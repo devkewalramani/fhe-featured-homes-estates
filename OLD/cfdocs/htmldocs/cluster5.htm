@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Enabling application isolation</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Enabling application isolation</h1>
+<p>When you install the J2EE version of ColdFusion MX Enterprise on top of JRun, you can use the JMC to create multiple server instances and deploy ColdFusion MX on each instance. This configuration provides multiple ColdFusion MX web applications in fully independent processes, with no shared ColdFusion or J2EE server resources. In this configuration, you typically have a single web server with multiple virtual hosts (or sites) and multiple server instances on one computer.</p>
+<p><strong>Note: </strong>Although this discussion describes using JRun 4, other J2EE application servers provide equivalent capabilities, and most of the concepts apply when deploying ColdFusion MX Enterprise on those J2EE servers.</p><p>Running independent applications this way has several advantages, including the following:</p>
+<ul><li>Errors at the levels of the ColdFusion application or the JRun server do not affect any other ColdFusion applications.</li>
+<li>You can support multihomed servers, where a single web server supports multiple IP addresses or domain names, such as www.mycompany.com and services.anothercompany.com, each running out of a separate web root.</li>
+<li>Individual applications can use different JVM configurations, or even different JVM implementations. This feature is particularly useful if one application requires a particularly large Java heap. To specify customized JVM options, start the JRun server instance from the command line using the <code>-config</code> option of the <code>jrun</code> command, which specifies a customized jvm.config file. This is explained in the &quot;Starting and stopping JRun servers&quot; discussion in <i>Installing JRun</i>.</li>
+</ul><p><strong>Note: </strong>These instructions describe creating multiple server instances on a single computer. To create multiple server instances on separate computers, each computer requires a separate license of ColdFusion MX Enterprise Edition.</p><p>To achieve complete application isolation, you use web-server-specific functionality to create a separate website for each application. Web servers have different terminology for this concept. For example, in IIS, you define separate websites (available in Windows server editions only) and in Apache, you create multiple virtual hosts.</p>
+<p>These instructions apply when running ColdFusion MX on JRun. The principles apply when running ColdFusion MX on other J2EE application servers. However, not all J2EE application servers integrate with external web servers. For more information, see <a  href="websea10.htm#wp102668">Multihoming</a>.</p>
+<p>These instructions assume that you deploy each application at the context root of /, which enables users to access CFM pages by specifying http://<i>hostname</i>/<i>pagename</i>.cfm. If other web applications are running in the server instance, another web application may already use the context root of / and you must deploy ColdFusion MX using a different context root, such as /cfusion, which requires that users access CFM pages by specifying http://<i>hostname</i>/<strong>cfusion</strong>/<i>pagename</i>.cfm. For more information on using a context root, see <i>Installing and Using ColdFusion MX</i>.</p>
+<p><strong>Note: </strong>Although cfusion is the context root, it does not relate to your web root directory structure and you still store CFM pages in the web root directory. </p><h4>To use multiple server instances for application isolation:</h4>
+<ol><li>Create a separate server instance.</li><li>Deploy ColdFusion MX on the server instance.</li><li>Open the ColdFusion MX Administrator on the server instance using the built-in web server (<i>hostname</i>:<i>portnumber</i>/CFIDE/administrator/index.cfm) and define the resources (such as data sources and Verity collections) required for the application. Performing this step also ensures that ColdFusion MX was deployed successfully.</li><li>Using your web-server-specific method, create a virtual website (or separate website) for the application. </li><p>This is different for each web server; for more information, see <a  href="websea10.htm#wp102668">Multihoming</a> or consult your web server documentation.</p>
+<li>Test each virtual website to ensure that HTML pages are served correctly.</li><li>Follow the instructions for your web server to configure the connection between your virtual website and the server instance. For more information, see <a  href="cluster6.htm#wp103759">Web server configuration for application isolation</a>.</li><li>Store your application's CFM files in the web root of the virtual website.</li><li>Test your application using the virtual website.</li><li>Test the ColdFusion MX Administrator. If you configured your web server during installation, the CFIDE directory is under the original web root and you must copy it to each virtual website or create a web server mapping to the original CFIDE directory.</li><li>Repeat these steps for each server instance.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cluster5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

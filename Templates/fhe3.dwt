@@ -1,0 +1,43 @@
+
+<HEAD>
+<!-- TemplateBeginEditable name="doctitle" -->
+<TITLE>Welcome To Featured Homes&amp;Estates.</TITLE>
+<!-- TemplateEndEditable -->
+
+<!-- TemplateBeginEditable name="head" -->
+
+<!-- TemplateEndEditable -->
+</HEAD>
+
+<BODY bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" >
+
+<table width="816" border="0" align="center" bgcolor="#FFFFCD" >
+<tr>
+    <td height="114" bgcolor="#FFFFCD">
+	<table width="810" height="100" background="../images/template_banner.jpg">
+	<td width="52" align="left" valign="bottom">&nbsp;</td>
+	<td width="739" align="left" valign="bottom">
+	<font size="5" face="Arial Narrow" color="#669ACC">
+	<!-- TemplateBeginEditable name="Banner_Title" -->
+	TYPE IN YOUR TITLE HERE
+	<!-- TemplateEndEditable -->
+	</font>
+	</td>
+	</table>    
+	<div align="right"><font size="2" face="Verdana"><a href="http://www.4featuredhomes.com">HOME</a> | <a href="http://www.4featuredhomes.com/aboutus.cfm">ABOUT US</a> | <a href="http://www.4featuredhomes.com/contactus.cfm">CONTACT US</a> </font></div>
+	</td>
+  </tr>
+  <tr>
+    <td width="810" height="100%" bgcolor="#FFFFCD">
+	<hr width="100%" noshade> 
+	<font size="1" face="Verdana" color="#669ACC">
+	  <!-- TemplateBeginEditable name="body" -->
+	  <br>
+	  <br><br>
+	  <!-- TemplateEndEditable -->	  </font>    </td>
+  </tr>
+	<tr>
+	<td bgcolor="#FFFFCD"><div align="left"><img src="../images/copyright.jpg" width="100%" height="15"></div></td>
+  </tr>
+</table>
+</BODY>

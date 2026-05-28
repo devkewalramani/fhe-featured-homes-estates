@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Defining the function using the cffunction tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Defining the function using the cffunction tag</h1>
+<p>The following code replaces CFScript statements with their equivalent CFML tags.</p>
+<pre><code>&lt;cffunction name=&quot;TotalInterest&quot;&gt;</code>
+<code>   &lt;cfargument name=&quot;principal&quot; required=&quot;Yes&quot;&gt;</code>
+<code>   &lt;cfargument name=&quot;annualPercent&quot; required=&quot;Yes&quot;&gt; </code>
+<code>   &lt;cfargument name=&quot;months&quot; required=&quot;Yes&quot;&gt;</code>
+<code>   &lt;cfset years = 0&gt;</code>
+<code>   &lt;cfset interestRate = 0&gt;</code>
+<code>   &lt;cfset totalInterest = 0&gt;</code>
+<code>   &lt;cfset principal = trim(principal)&gt;</code>
+<code>   &lt;cfset principal = REReplace(principal,&quot;[\$,]&quot;,&quot;&quot;,&quot;ALL&quot;)&gt;</code>
+<code>   &lt;cfset annualPercent = Replace(annualPercent,&quot;%&quot;,&quot;&quot;,&quot;ALL&quot;)&gt;</code>
+<code>   &lt;cfset interestRate = annualPercent / 100&gt;</code>
+<code>   &lt;cfset years = months / 12&gt;</code>
+<code>   &lt;cfset totalInterest = principal*</code>
+<code>         (((1+ interestRate)^years)-1)&gt;</code>
+<code>   &lt;cfreturn DollarFormat(totalInterest)&gt;</code>
+<code>&lt;/cffunction&gt;</code>
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

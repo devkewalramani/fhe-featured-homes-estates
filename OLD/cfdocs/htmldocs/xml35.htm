@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Converting a query object to XML</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Converting a query object to XML</h1>
+<p>The following example shows how to convert a query object to XML. It uses <code>cfquery</code> to get a list of employees from the CompanyInfo database and saves the information as an XML document.</p>
+<pre>&lt;!--- Query the database and get the names in the employee table ---&gt;
+&lt;cfquery name=&quot;myQuery&quot; datasource=&quot;CompanyInfo&quot;&gt;
+  SELECT FirstName, LastName
+   FROM employee 
+&lt;/cfquery&gt;
+
+&lt;!--- Create an XML document object containing the data ---&gt;
+&lt;cfxml variable=&quot;mydoc&quot;&gt;
+   &lt;employee&gt;
+      &lt;cfoutput query=&quot;myQuery&quot;&gt;
+          &lt;name&gt;
+            &lt;first&gt;#FirstName#&lt;/first&gt;
+            &lt;last&gt;#LastName#&lt;/last&gt;
+         &lt;/name&gt;
+      &lt;/cfoutput&gt;
+   &lt;/employee&gt;
+&lt;/cfxml&gt;
+
+&lt;!--- dump the resulting XML document object ---&gt;
+&lt;cfdump var=#mydoc#&gt;
+&lt;!--- Write the XML to a file ---&gt;
+&lt;cffile action=&quot;write&quot; file=&quot;C:\inetpub\wwwroot\xml\employee.xml&quot;
+      output=#toString(mydoc)#&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml35.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

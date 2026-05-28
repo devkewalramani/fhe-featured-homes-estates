@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Deleting elements</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Deleting elements</h1>
+<p>There are many ways to delete individual or multiple elements.</p>
+<h4>Deleting individual elements</h4>
+<p>Use the <a  href="functia6.htm#wp1100409">ArrayDeleteAt</a> function to delete a specific element from an XML document object. For example, the following line deletes the second child element in the mydoc.employee element:</p>
+<pre>&lt;cfset ArrayDeleteAt(mydoc.employee.XmlChildren, 2)&gt;
+</pre><p>If an element has only one child element with a specific name, you can also use the <a  href="functa93.htm#wp1112839">StructDelete</a> function to delete the child element. For example, the following line deletes the phoneNumber element named in the second employee.name element:</p>
+<pre>&lt;cfset StructDelete(mydoc.employee.name[2], &quot;phoneNumber&quot;)&gt; 
+</pre><p>When there are multiple child elements of the same name, you must specify the element position, either among the elements of the same name, or among all child elements. Fore example, you can use the following line to delete the second name element in mydoc.employee:</p>
+<pre>&lt;cfset ArrayDeleteAt(mydoc.employee.name, 2)&gt;
+</pre><p>You can also determine the position in the <code>XmlChildren</code> array of the element you want to delete and use that position. To do so, use the <a  href="funca121.htm#wp4279858">XmlChildPos</a> function. For example, the following lines determine the location of mydoc.employee.name[2] and delete the element:</p>
+<pre>&lt;cfset idx = <code>XmlChildPos(mydoc.employee, &quot;name&quot;, 2)</code>&gt;
+&lt;cfset ArrayDeleteAt(mydoc.employee.XmlChildren, idx)&gt;
+</pre><h4>Deleting multiple elements</h4>
+<p>If an element has multiple children with the same name, use the <code>StructDelete</code> function or <a  href="functia5.htm#wp1100366">ArrayClear</a> function with an element name to delete all of an element's child elements with that name. For example, both of the following lines delete all name elements from the employee structure:</p>
+<pre>&lt;cfset StructDelete(mydoc.employee, &quot;name&quot;)&gt;
+&lt;cfset ArrayClear(mydoc.employee.name)&gt;
+</pre><p>Use the <code>StructDelete</code> or <code>ArrayClear</code> function with <code>XmlChildren</code> to delete all of an element's child elements. For example, each of the following lines deletes all child elements of the mydoc.employee.name[2] element:</p>
+<pre>&lt;cfset StructDelete(mydoc.employee.name[2], &quot;XmlChildren&quot;)&gt;
+&lt;cfset ArrayClear(mydoc.employee.name[2].XmlChildren)&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

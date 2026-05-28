@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring a sandbox</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring a sandbox</h1>
+<p>Before you begin security sandbox configuration, analyze your application and its usage to determine the tags, functions, and resources that it requires. You can then configure the sandbox to enable access to the required resources and disable usage of the appropriate tags and functions. For example, if the applications in the sandbox do not use the <code>cfregistry</code> tag, you can safely disable it.</p>
+<p><strong>Note: </strong>In the Standard Edition, the Root Security Context is the only sandbox. There is no initial list of defined directory permissions.</p><h4>To configure a sandbox:</h4>
+<ol><li>Open the <strong>Security &gt; Sandbox Security page (Security &gt; Resource Security</strong> in Standard Edition) in the ColdFusion MX Administrator.</li><li>(Enterprise Edition only) In the list of Defined Directory Permissions, click the name or Edit icon for the directory.</li><p>A screen with several tabs appears. This is the initial screen in Standard Edition. The remaining steps describe the use of each tab.</p>
+<li>To disable a data source, in the left column of the Datasources tab, highlight the data source, and click the right arrow.</li><p>By default, ColdFusion pages in this sandbox can access all data sources.</p>
+<p><strong>Note: </strong>If &lt;&lt;ALL DATASOURCES&gt;&gt; is in the Enabled Datasources column, any data source that you add when creating this sandbox is enabled. If you move &lt;&lt;ALL DATASOURCES&gt;&gt; to the Disabled Datasources column, any new data source is disabled.</p><li>Click the CFTags tab.</li><li>To disable tags, in the left column of the CFTags tab, highlight the tags, and click the right arrow.</li><p>By default, ColdFusion pages in this sandbox can access all listed tags.</p>
+<li>Click the CFFunctions tab.</li><li>To disable functions, in the left column of the CFFunctions tab, highlight the functions, and click the right arrow.</li><p>By default, ColdFusion pages in this sandbox can access all listed functions.</p>
+<li>Click the Files/Dirs tab.</li><li>To enable files or directories, in the File Path box, enter or browse to the files or directories; for example, C:\pix. A file path consisting of the special token &lt;&lt;ALL FILES&gt;&gt; matches any file. For information on using the \- and \* wildcard characters, see <a  href="securit9.htm#wp1117493">About directories and permissions</a>.</li><li>Select the permissions.</li><p>For example, select the Read check box to let ColdFusion pages in the mytestapps sandbox read files in the C:\pix directory.</p>
+<li>Click Add Files/Paths. When editing an existing sandbox, this button reads Edit Files/Paths.</li><p>The file path and its permissions appear in the Secured Files and Directories list.</p>
+<li>In the Secured Files and Directories list, verify that the file path is correct.</li><p>The character after the backslash is important. For information, see <a  href="securit9.htm#wp1117493">About directories and permissions</a>.</p>
+<p><strong>Note: </strong>The Files/Dirs tab works together with the file-based permissions of the operating system. To restrict a user from browsing another user's directory, you must use file-based permissions.</p><li>Click the IP/Port tab.</li><li>To turn off default behavior (global access to all IP addresses and ports) enter the IP addresses and port numbers that pages in this sandbox can connect to using tags that access external resources (for example, <code>cfmail</code>, <code>cfpop</code>, <code>cfldap</code>, <code>cfhttp</code>, and so on). You can specify an IP address, a server name (such as www.someservername.com), or a domain name (such as someservername.com). Specifying a port restriction is optional.</li><p><strong>Note: </strong>This behavior differs from other tabs, such as CFTags, where you select items to disable. If you set any values in this tab, external-resource tags executed in this sandbox can access only the specified servers and ports.</p><p>For example, to allow this sandbox access to 207.88.220.3 on ports 80 and lower, perform the following steps:</p>
+<ol><li>In the IP Address field, enter 207.88.220.3.</li><li>In the Port field, enter 80, and click This Port and Lower.</li><p><strong>Tip: </strong>To deny access by these ColdFusion tags to an entire site, enable access for a local resource, such as your local mail server, ftp server, and so on.</p></ol><li>Click Finish to save changes to the sandbox.</li></ol><p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/securi11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

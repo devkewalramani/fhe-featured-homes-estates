@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>A CFML page that uses the Employee class</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>A CFML page that uses the Employee class</h1>
+<p>Save the following text as JEmployee.cfm:</p>
+<pre>&lt;html&gt;
+&lt;body&gt;
+&lt;cfobject action=&quot;create&quot; type=&quot;java&quot; class=&quot;Employee&quot; name=&quot;emp&quot;&gt;
+&lt;!--- &lt;cfset emp.init()&gt; ---&gt;
+&lt;cfset emp.firstname=&quot;john&quot;&gt;
+&lt;cfset emp.lastname=&quot;doe&quot;&gt;
+&lt;cfset firstname=emp.firstname&gt;
+&lt;cfset lastname=emp.lastname&gt;
+&lt;/body&gt;
+
+&lt;cfoutput&gt;
+   Employee name is  #firstname# #lastname#
+&lt;/cfoutput&gt;
+&lt;/html&gt;
+</pre><p>When you view the page in your browser, you get the following output: </p>
+<p>Employee name is john doe</p>
+<h4>Reviewing the code</h4>
+<p>The following table describes the CFML code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfobject action=create<br />   type=java class=Employee<br />   name=emp&gt;
+</pre></td>
+<td><p>Loads the Employee Java class and gives it an object name of emp.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;!--- &lt;cfset emp.init()&gt; ---&gt;
+</pre></td>
+<td><p>Does not call a constructor. ColdFusion invokes the default constructor when it first uses the class; in this case, when it processes the next line.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfset emp.firstname=&quot;john&quot;&gt;
+&lt;cfset emp.lastname=&quot;doe&quot;&gt;
+</pre></td>
+<td><p>Sets the public fields in the emp object to your values.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfset firstname=emp.firstname&gt;
+&lt;cfset lastname=emp.lastname&gt;
+</pre></td>
+<td><p>Gets the field values back from emp object.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput&gt;
+   Employee name is #firstname#<br />      #lastname#
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Displays the retrieved values.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfinvokeargument</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfinvokeargument</h1>
+<h4></h4>
+<p>Passes the name and value of a parameter to a component method or a web service. This tag is used within the <a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a> tag. </p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfinvokeargument<br />   name=&quot;argument name&quot;<br />   value=&quot;argument value&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa4.htm#wp2855190"><code>cfargument</code></a><code>, </code><a  href="tags-a16.htm#wp3350776"><code>cfcomponent</code></a><code>, </code><a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a><code>, </code><a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-b18.htm#wp2498235"><code>cfproperty</code></a><code>, </code><a  href="tags-a28.htm#wp2498057"><code>cfreturn</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Argument name</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Argument value</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You can have multiple <code>cfinvokeargument</code> tags in a <code>cfinvoke</code> tag body.</p>
+<p>You can use <code>cfinvokeargument</code> tag to dynamically determine the arguments to be passed. For example, you can use conditional processing to determine the argument name, or you can use a <code>cfif</code> tag to determine whether to execute the <code>cfinvokeargument</code> tag.</p>
+<h4>1</h4>
+<pre>&lt;cfinvoke 
+   component=&quot;nasdaq.quote&quot; 
+   method=&quot;getLastTradePrice&quot;
+   returnVariable=&quot;res&quot;&gt;
+   <strong>&lt;cfinvokeargument </strong>
+<strong>      name=&quot;symbol&quot; value=&quot;mot&quot;&gt;</strong>
+   <strong>&lt;cfinvokeargument </strong>
+<strong>      name=&quot;symbol&quot;    value=&quot;macr&quot;&gt;</strong>
+&lt;/cfinvoke&gt;
+
+&lt;cfoutput&gt;#res#&lt;/cfoutput&gt;
+</pre><h4>2</h4>
+<pre>&lt;cfinvoke
+   webservice =&quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;
+   method =&quot;BabelFish&quot;
+   returnVariable = &quot;varName&quot;
+   &gt;
+<strong>   &lt;cfinvokeargument </strong>
+<strong>      name=&quot;translationmode&quot; value=&quot;en_es&quot;&gt;</strong>
+<strong>   &lt;cfinvokeargument </strong>
+<strong>      name=&quot;sourcedata&quot; value=&quot;Hello world, friend&quot;&gt;</strong>
+&lt;/cfinvoke&gt;
+&lt;cfoutput&gt;#varName#&lt;/cfoutput&gt;   
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p68.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

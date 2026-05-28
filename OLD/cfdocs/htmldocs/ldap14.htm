@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Getting all the attributes of an entry</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Getting all the attributes of an entry</h1>
+<p>Typically, you do not use a query that gets all the attributes in an entry. Such a query would return attributes that are used only by the directory server. However, you can get all the attributes by specifying attributes=&quot;*&quot; in your query.</p>
+<p>If you do this, ColdFusion returns the results in a structure in which each element contains a single attribute name-value pair. The tag does <i>not</i> return a query object. ColdFusion does this because LDAP directory entries, unlike the rows in a relational table, vary depending on their object class.</p>
+<p>For example, the following code retrieves the contents of the Airius directory:</p>
+<pre>&lt;cfldap name=&quot;GetList&quot;
+<pre>server=#myServer#
+action=&quot;query&quot;
+attributes=&quot;*&quot;
+scope=&quot;subtree&quot;
+start=&quot;o=airius.com&quot;
+sort=&quot;sn,cn&quot;&gt;</pre> 
+</pre><p>This tag returns entries for all the people in the organization and entries for all the groups. The group entries have a different object class, and therefore different attributes from the person entries. If ColdFusion returned both types of entries in one query object, some rows would have only the group-specific attribute values and the other rows would have only person-specific attribute values. Instead, ColdFusion returns a structure in which each attribute is an entry.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ldap14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

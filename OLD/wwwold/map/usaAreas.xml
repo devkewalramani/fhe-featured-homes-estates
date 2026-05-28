@@ -1,0 +1,53 @@
+<areas>
+	<area areaId="AL" areaLabel="Alabama" areaCategory="state" />
+	<area areaId="AK" areaLabel="Alaska" areaCategory="state" />
+	<area areaId="AZ" areaLabel="Arizona" areaCategory="state" />
+	<area areaId="AR" areaLabel="Arkansas" areaCategory="state" />
+	<area areaId="CA" areaLabel="California" areaCategory="state" />
+	<area areaId="CO" areaLabel="Colorado" areaCategory="state" />
+	<area areaId="CT" areaLabel="Connecticut" areaCategory="state" />
+	<area areaId="DE" areaLabel="Delaware" areaCategory="state" />
+	<area areaId="DC" areaLabel="District of Columbia" areaCategory="state" />
+	<area areaId="FL" areaLabel="Florida" areaCategory="state" />
+	<area areaId="GA" areaLabel="Georgia" areaCategory="state" />
+	<area areaId="HI" areaLabel="Hawaii" areaCategory="state" />
+	<area areaId="ID" areaLabel="Idaho" areaCategory="state" />
+	<area areaId="IL" areaLabel="Illinois" areaCategory="state" />
+	<area areaId="IN" areaLabel="Indiana" areaCategory="state" />
+	<area areaId="IA" areaLabel="Iowa" areaCategory="state" />
+	<area areaId="KS" areaLabel="Kansas" areaCategory="state" />
+	<area areaId="KY" areaLabel="Kentucky" areaCategory="state" />
+	<area areaId="LA" areaLabel="Louisiana" areaCategory="state" />
+	<area areaId="ME" areaLabel="Maine" areaCategory="state" />
+	<area areaId="MD" areaLabel="Maryland" areaCategory="state" />
+	<area areaId="MA" areaLabel="Massachusetts" areaCategory="state" />
+	<area areaId="MI" areaLabel="Michigan" areaCategory="state" />
+	<area areaId="MN" areaLabel="Minnesota" areaCategory="state" />
+	<area areaId="MS" areaLabel="Mississippi" areaCategory="state" />
+	<area areaId="MO" areaLabel="Missouri" areaCategory="state" />
+	<area areaId="MT" areaLabel="Montana" areaCategory="state" />
+	<area areaId="NE" areaLabel="Nebraska" areaCategory="state" />
+	<area areaId="NV" areaLabel="Nevada" areaCategory="state" />
+	<area areaId="NH" areaLabel="New Hampshire" areaCategory="state" />
+	<area areaId="NJ" areaLabel="New Jersey" areaCategory="state" />
+	<area areaId="NM" areaLabel="New Mexico" areaCategory="state" />
+	<area areaId="NY" areaLabel="New York" areaCategory="state" />
+	<area areaId="NC" areaLabel="North Carolina" areaCategory="state" />
+	<area areaId="ND" areaLabel="North Dakota" areaCategory="state" />
+	<area areaId="OH" areaLabel="Ohio" areaCategory="state" />
+	<area areaId="OK" areaLabel="Oklahoma" areaCategory="state" />
+	<area areaId="OR" areaLabel="Oregon" areaCategory="state" />
+	<area areaId="PA" areaLabel="Pennsylvania" areaCategory="state" />
+	<area areaId="RI" areaLabel="Rhode Island" areaCategory="state" />
+	<area areaId="SC" areaLabel="South Carolina" areaCategory="state" />
+	<area areaId="SD" areaLabel="South Dakota" areaCategory="state" />
+	<area areaId="TN" areaLabel="Tennessee" areaCategory="state" />
+	<area areaId="TX" areaLabel="Texas" areaCategory="state" />
+	<area areaId="UT" areaLabel="Utah" areaCategory="state" />
+	<area areaId="VT" areaLabel="Vermont" areaCategory="state" />
+	<area areaId="VA" areaLabel="Virginia" areaCategory="state" />
+	<area areaId="WA" areaLabel="Washington" areaCategory="state" />
+	<area areaId="WV" areaLabel="West Virginia" areaCategory="state" />
+	<area areaId="WI" areaLabel="Wisconsin" areaCategory="state" />
+	<area areaId="WY" areaLabel="Wyoming" areaCategory="state" />
+</areas>

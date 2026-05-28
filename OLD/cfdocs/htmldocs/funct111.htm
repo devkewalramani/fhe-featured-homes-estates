@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>GetTimeZoneInfo</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>GetTimeZoneInfo</h1>
+<h4></h4>
+<p>Gets local time zone information for the computer on which it is called, relative to Universal Time Coordinated (UTC). UTC is the mean solar time of the meridian of Greenwich, England, used as the basis for calculating standard time throughout the world.</p>
+<p>ColdFusion stores date and time values as date-time objects: real numbers on a universal time line. It converts an object to a time zone when it formats an object; it converts a date/time value from a time zone to a real number when it parses a value.</p>
+<h4></h4>
+<p>Structure that contains these elements and keys:</p>
+<ul><li>utcTotalOffset: offset of local time, in seconds, from UTC</li>
+<ul><li>A plus sign indicates a time zone west of UTC (such as a zone in North America) </li>
+<li>A minus sign indicates a time zone east of UTC (such as a zone in Germany)</li>
+</ul><li>utcHourOffset: offset, in hours of local time, from UTC</li>
+<li>utcMinuteOffset: offset, in minutes, beyond the hours offset. For North America, this is 0. For countries that are not exactly on the hour offset, the number is between 0 and 60. For example, standard time in Adelaide, Australia is offset 9 hours and 30 minutes from UTC.</li>
+<li>isDSTOn: True, if Daylight Savings Time (DST) is on in the host; False, otherwise</li>
+</ul><h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a>, <a  href="functi12.htm#wp1099325">International functions</a></p>
+<h4></h4>
+<pre><code><strong>GetTimeZoneInfo</strong></code>()
+</pre><h4></h4>
+<p><a  href="functi57.htm#wp1103075"><code>DateConvert</code></a><code>, </code><a  href="functi41.htm#wp1224498"><code>CreateDateTime</code></a><code>, </code><a  href="functi60.htm#wp1103355"><code>DatePart</code></a></p>
+<h4></h4>
+<pre>&lt;h3&gt;GetTimeZoneInfo Example&lt;/h3&gt;
+&lt;!--- This example shows the use of GetTimeZoneInfo ---&gt;
+&lt;cfoutput&gt;
+The local date and time are #now()#.
+&lt;/cfoutput&gt;
+
+&lt;cfset info = <strong>GetTimeZoneInfo()</strong>&gt;
+&lt;cfoutput&gt;
+&lt;p&gt;Total offset in seconds is #info.utcTotalOffset#.&lt;/p&gt;
+&lt;p&gt;Offset in hours is #info.utcHourOffset#.&lt;/p&gt;
+&lt;p&gt;Offset in minutes minus the offset in hours is
+   #info.utcMinuteOffset#.&lt;/p&gt;
+&lt;p&gt;Is Daylight Savings Time in effect? #info.isDSTOn#.&lt;/p&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct111.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

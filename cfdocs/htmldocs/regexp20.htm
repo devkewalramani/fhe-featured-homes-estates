@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Specifying minimal matching</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Specifying minimal matching</h1>
+<p>The regular expression quantifiers ?, *, +, {min,} and {min,max} specify a minimum and/or maximum number of instances of a given expression to match. By default, ColdFusion locates the greatest number characters in the search string that match the regular expression. This behavior is called <i>maximal matching</i>.</p>
+<p>For example, you use the regular expression &quot;&lt;b&gt;(.*)&lt;/b&gt;&quot; to search the string &quot;&lt;b&gt;one&lt;/b&gt; &lt;b&gt;two&lt;/b&gt;&quot;. The regular expression &quot;&lt;b&gt;(.*)&lt;/b&gt;&quot;, matches both of the following:</p>
+<ul><li>&lt;b&gt;one&lt;/b&gt;</li>
+<li>&lt;b&gt;one&lt;/b&gt; &lt;b&gt;two&lt;/b&gt;</li>
+</ul><p>By default, ColdFusion always tries to match the regular expression to the largest string in the search string. The following code shows the results of this example:</p>
+<pre>&lt;cfset sLenPos=REFind(&quot;<strong>&lt;b&gt;(.*)&lt;/b&gt;</strong>&quot;, &quot;&lt;b&gt;one&lt;/b&gt; &lt;b&gt;two&lt;/b&gt;&quot;, 1, &quot;True&quot;)&gt;
+&lt;cfoutput&gt;
+   &lt;cfdump var=&quot;#sLenPos#&quot;&gt;
+&lt;/cfoutput&gt;&lt;br&gt;
+</pre><p>The following figure shows the output of the <code>cfdump</code> tag:</p>
+<br />
+<img src="images/regex_m5.jpg" alt="Output of the cfdump tag" border="0" hspace="0" vspace="0"/>
+<br />
+<p>Thus, the starting position of the string is 1 and its length is 21, which corresponds to the largest of the two possible matches. </p>
+<p>However, sometimes you might want to override this default behavior to find the shortest string that matches the regular expression. ColdFusion includes minimal-matching quantifiers that let you specify to match on the smallest string. The following table describes these expressions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Expression
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>*? </p>
+</td>
+<td><p>minimal-matching version of *</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>+?</p>
+</td>
+<td><p>minimal-matching version of +</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>?? </p>
+</td>
+<td><p>minimal-matching version of ?</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>{min,}?</p>
+</td>
+<td><p>minimal-matching version of {min,}</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>{min,max}? </p>
+</td>
+<td><p>minimal-matching version of {min,max}</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>{n}?</p>
+</td>
+<td><p>(no different from {n}, supported for notational consistency)</p>
+</td>
+</tr>
+</table>
+<p>If you modify the previous example to use the minimal-matching syntax, the code is as follows:</p>
+<pre>&lt;cfset sLenPos=REFind(&quot;<strong>&lt;b&gt;(.*?)&lt;/b&gt;</strong>&quot;, &quot;&lt;b&gt;one&lt;/b&gt; &lt;b&gt;two&lt;/b&gt;&quot;, 1, &quot;True&quot;)&gt;
+&lt;cfoutput&gt;
+   &lt;cfdump var=&quot;#sLenPos#&quot;&gt;
+&lt;/cfoutput&gt;&lt;br&gt;
+</pre><p>The following figure shows the output of the <code>cfdump</code> tag:</p>
+<br />
+<img src="images/regex_m6.jpg" alt="Output of the cfdump tag" border="0" hspace="0" vspace="0"/>
+<br />
+<p>Thus, the length of the string found by the regular expression is 10, corresponding to the string &quot;&lt;b&gt;one&lt;/b&gt;&quot;.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

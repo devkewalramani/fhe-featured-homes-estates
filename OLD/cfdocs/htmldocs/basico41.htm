@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Custom Extensions section</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Custom Extensions section</h1>
+<p>You can extend the functionality of the ColdFusion Administrator by adding links to other web applications and sites. These links appear under the Custom Extensions section in the left navigation pane of the Administrator.</p>
+<p><strong>Note: </strong>You must create a link for the Custom Extensions section to appear in the Administrator.</p><p>To extend the Administrator, create a file that contains the HTML link code, followed by a <code>&lt;BR&gt;</code>, with a separate line for each link. Do not include other HTML code, such as <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code> tags. Save this file as extensionscustom.cfm in the Administrator root directory (/CFIDE/administrator/).</p>
+<p>For example, the following file adds to the Administrator links for Bowdoin College, Universidad Complutense de Madrid, and La Sapienza:</p>
+<pre>&lt;a href=&quot;http://www.bowdoin.edu/&quot; target=&quot;content&quot;&gt;Bowdoin College&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;http://www.http://www.ucm.es/&quot; target=&quot;_blank&quot;&gt;Universidad Complutense de Madrid&lt;/a&gt;&lt;br&gt;
+&lt;a href=&quot;http://www.uniroma1.it/&quot; target=&quot;_blank&quot;&gt;La Sapienza&lt;/a&gt;&lt;br&gt;
+</pre><p>When you click a link, the page displays. The target attribute is required; if you specify target=&quot;content&quot;, the page appears in the main pane of the Administrator. If you specify any other value for the target attribute, the page appears in a new window.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basico41.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

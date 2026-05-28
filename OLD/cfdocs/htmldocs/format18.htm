@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling no query results</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling no query results</h1>
+<p>Your code must accommodate the cases where a query does not return any records. To determine whether a search has retrieved records, use the <code>RecordCount</code> query variable. You can use the variable in a conditional logic expression that determines how to display search results appropriately to users.</p>
+<p>For more information on query variables, including <code>RecordCount</code>, see <a  href="querydb.htm#wp1127430">Accessing and Retrieving Data</a>.</p>
+<p>For example, to inform the user when no records were found by the GetEmployees query, insert the following code before displaying the data:</p>
+<pre>&lt;cfif GetEmployees.RecordCount IS &quot;0&quot;&gt;
+   No records match your search criteria. &lt;BR&gt;
+&lt;cfelse&gt;
+</pre><p>You must do the following:</p>
+<ul><li>Prefix <code>RecordCount</code> with the query name.</li>
+<li>Add a procedure after the <a  href="tags-p60.htm#wp1100123"><code>cfif</code></a> tag that displays a message to the user.</li>
+<li>Add a procedure after the <a  href="tags-p22.htm#wp3138301"><code>cfelse</code></a> tag to format the returned data.</li>
+<li>Follow the second procedure with a <code>&lt;/cfif&gt;</code> tag end to indicate the end of the conditional code.</li>
+</ul><h4>To return search results to users:</h4>
+<ol><li>Edit the page actionpage.cfm.</li><li>Change the page so that it appears as follows:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Retrieving Employee Data Based on Criteria from Form&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;cfquery name=&quot;GetEmployees&quot; datasource=&quot;CompanyInfo&quot;&gt; 
+   SELECT Departmt.Dept_Name,
+      Employee.FirstName,
+      Employee.LastName,
+      Employee.StartDate,
+      Employee.Salary
+   FROM Departmt, Employee
+   WHERE Departmt.Dept_ID = Employee.Dept_ID
+   &lt;cfif isdefined(&quot;Form.Department&quot;)&gt;
+      AND Departmt.Dept_Name = &lt;cfqueryparam value=&quot;#Form.Department#&quot; <br />         CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt;
+   &lt;/cfif&gt;
+   &lt;cfif Form.LastName is not &quot;&quot;&gt;
+      AND Employee.LastName = &lt;cfqueryparam value=&quot;#Form.LastName#&quot; <br />         CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt; 
+   &lt;/cfif&gt;
+&lt;/cfquery&gt;
+
+<code><strong>&lt;cfif GetEmployees.recordcount is &quot;0&quot;&gt;</strong></code>
+<code><strong>No records match your search criteria. &lt;br&gt;</strong></code>
+<code><strong>Please go back to the form and try again.</strong></code>
+<code><strong>&lt;cfelse&gt;</strong></code>
+&lt;h4&gt;Employee Data Based on Criteria from Form&lt;/h4&gt;
+&lt;table&gt;
+&lt;tr&gt;
+&lt;th&gt;First Name&lt;/th&gt;
+&lt;th&gt;Last Name&lt;/th&gt;
+&lt;th&gt;Salary&lt;/th&gt;
+&lt;/tr&gt;
+&lt;cfoutput query=&quot;GetEmployees&quot;&gt;
+&lt;tr&gt;
+&lt;td&gt;#FirstName#&lt;/td&gt;
+&lt;td&gt;#LastName#&lt;/td&gt;
+&lt;td&gt;#Salary#&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+<code><strong>&lt;/cfif&gt;</strong></code>
+&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file.</li><li>Return to the form, enter search criteria, and submit the form. </li><li>If no records match the criteria you specified, the message appears.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

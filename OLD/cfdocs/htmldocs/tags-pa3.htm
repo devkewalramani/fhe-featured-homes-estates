@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfapplication</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfapplication</h1>
+<h4></h4>
+<p>Defines the scope of a ColdFusion application; enables and disables storage of Client variables; specifies the Client variable storage mechanism; enables Session variables; and sets Application variable timeouts. </p>
+<h4></h4>
+<p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+<h4></h4>
+<pre>&lt;cfapplication <br />   name = &quot;application_name&quot;<br />   loginStorage = &quot;cookie&quot; or &quot;session&quot;<br />   clientManagement = &quot;Yes&quot; or &quot;No&quot;<br />   clientStorage = &quot;datasource_name&quot; or &quot;Registry&quot; or &quot;Cookie&quot; <br />   setClientCookies = &quot;Yes&quot; or &quot;No&quot; <br />   sessionManagement = &quot;Yes&quot; or &quot;No&quot;<br />   sessionTimeout = #CreateTimeSpan(days, hours, minutes, seconds)#<br />   applicationTimeout = #CreateTimeSpan(days, hours, minutes, seconds)#<br />   setDomainCookies = &quot;Yes&quot; or &quot;No&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa5.htm#wp3393273"><code>cfassociate</code></a><code>, </code><a  href="tags-p24.htm#wp2022557"><code>cferror</code></a><code>, </code><a  href="tags-p71.htm#wp1100787"><code>cflock</code></a><code>, </code><a  href="tags-pb4.htm#wp1810047"><code>cfmodule</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Added <code>loginStorage</code> attribute</p>
+<p>ColdFusion MX:</p>
+<ul><li>Changed how persistent scopes are available: Server, Session, and Application scope variables are stored in memory as structures. In earlier releases, only Session and Application scope variables were stored this way. You cannot access the UDF function scope as a structure. </li>
+<li>Changed the algorithm for setting the CFTOKEN variable value: if the registry key UUIDToken is a non-zero value, ColdFusion uses a number constructed from the UUID plus a random number. Otherwise, ColdFusion sets the CFTOKEN variable default value using a positive random integer. (In earlier releases, ColdFusion always used a number constructed from the UUID plus a random number.)  </li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>See Description</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of application. Up to 64 characters.</p>
+<p>For Application and Session variables: Required. </p>
+<p>For Client variables: Optional</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>loginStorage</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>cookie</p>
+</td>
+<td><ul><li>cookie: store login information in the Cookie scope</li>
+<li>session: store login information in the Session scope</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>clientManagement</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: enables client variables</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>clientStorage</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>registry</p>
+</td>
+<td><p>How client variables are stored:</p>
+<ul><li>datasource_name: in ODBC or native data source. You must create storage repository in the Administrator.</li>
+<li>registry: in the system registry.</li>
+<li>cookie: on client computer in a cookie. Scalable. If client disables cookies in the browser, client variables do not work.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>setClientCookies</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: enables client cookies</li>
+<li>No: ColdFusion does not automatically send CFID and CFTOKEN cookies to client browser; you must manually code CFID and CFTOKEN on the URL for every page that uses Session or Client variables.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sessionManagement</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: enables session variables</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>sessionTimeout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Specified in Variables page of ColdFusion Administrator</p>
+</td>
+<td><p>Lifespan of session variables. CreateTimeSpan function and values in days, hours, minutes, and seconds, separated by commas. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>applicationTimeout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Specified in Variables page of ColdFusion Administrator</p>
+</td>
+<td><p>Lifespan of application variables. CreateTimeSpan function and values in days, hours, minutes, and seconds, separated by commas.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>setDomainCookies</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: Sets CFID and CFTOKEN cookies for a domain (not a host). Required, for applications running on clusters.</li>
+<li>No</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag is typically used in the Application.cfm file, to set defaults for a ColdFusion application.</p>
+<p>This tag enables application variables, unless they are disabled in the ColdFusion Administrator. The Administrator setting also overrides the <code>sessionManagement</code> attribute. For more information, see <i>Configuring and Administering ColdFusion MX</i>. </p>
+<h4>Server, application, and session variables</h4>
+<p>When you display, set, or update variables in the server, application, and session scopes, use the <code>cflock</code> tag with the <code>scope</code> attribute set to the following value: </p>
+<ul><li>For server variables, specify &quot;<code>server</code>&quot;</li>
+<li>For application variables, specify &quot;<code>application</code>&quot;</li>
+<li>For session variables, specify &quot;<code>session</code>&quot;</li>
+</ul><p>For information about locking scopes, see <a  href="tags-p71.htm#wp1100787">cflock</a>.</p>
+<p>If ColdFusion is running on a cluster, you must specify <code>clientStorage = &quot;cookie&quot; </code>or a data source name; you cannot specify <code>&quot;registry&quot;</code>.</p>
+<p>If you use this tag to activate the Application and Client scopes, ColdFusion saves the application name as a key, whose maximum length is 64 characters. If an application name is longer than this, the client store fails during database processing. </p>
+<p><strong>Note: </strong>The CFTOKEN variable is 8 bytes in length. Its range is 10000000 -99999999.If you specify <code>ClientStorage=cookie</code>, any Client scope variables set following a <code>cfflush</code> tag are not saved in the Client browser.</p><h4></h4>
+<pre>&lt;!--- This example shows how to use cflock to guarantee consistent data <br />updates to variables in Application, Server, and Session scopes. ---&gt;
+   &lt;h3&gt;cfapplication Example&lt;/h3&gt;
+   &lt;p&gt;cfapplication defines scoping for a ColdFusion application and <br />enables or disables the storing of application and/or sessionvariables.<br />This tag is placed in a special file calledApplication.cfm that is run<br />before any other CF page in a directory where the Application.cfm file<br />appears.
+
+   <strong>&lt;cfapplication name = &quot;ETurtle&quot; </strong>
+<strong>      sessionTimeout = #CreateTimeSpan(0, 0, 0, 60)# </strong>
+<strong>      sessionManagement = &quot;Yes&quot;&gt;</strong>
+   &lt;!---    Initialize session and application variables used by E-Turtleneck. <br />Use session scope for session variables. ---&gt; 
+   &lt;cflock scope = &quot;Session&quot; timeout = &quot;30&quot; type = &quot;Exclusive&quot;&gt;
+      &lt;cfif NOT IsDefined(&quot;session.size&quot;)&gt;
+         &lt;cfset session.size = &quot;&quot;&gt;
+      &lt;/cfif&gt;
+      &lt;cfif NOT IsDefined(&quot;session.color&quot;)&gt;
+         &lt;cfset session.color = &quot;&quot;&gt;
+      &lt;/cfif&gt;
+   &lt;/cflock&gt;
+   &lt;!--- Use the application scope for the application variable. This variable<br />keeps track of total number of turtlenecks sold. ---&gt;
+   &lt;cflock scope = &quot;Application&quot; timeout = &quot;30&quot; type = &quot;Exclusive&quot;&gt;
+      &lt;cfif NOT IsDefined(&quot;application.number&quot;)&gt;
+         &lt;cfset application.number = 1&gt;
+      &lt;/cfif&gt;
+   &lt;/cflock&gt;
+   &lt;cflock scope = &quot;Application&quot; timeout = &quot;30&quot; type = &quot;readOnly&quot;&gt;
+      &lt;cfoutput&gt;
+      E-Turtleneck is proud to say that we have sold #application.number#<br />      turtlenecks to date.
+      &lt;/cfoutput&gt;
+   &lt;/cflock&gt; 
+&lt;!--- End of Application.cfm ---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pa3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>XmlElemNew</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>XmlElemNew</h1>
+<h4></h4>
+<p>Creates an XML document object element.</p>
+<h4></h4>
+<p>An XML document object element. </p>
+<h4></h4>
+<p><a  href="functi10.htm#wp3490127">Extensibility functions</a>, <a  href="functi20.htm#wp3468770">XML functions</a></p>
+<h4></h4>
+<pre><code><strong>XmlElemNew</strong></code>(<i>xmlObj, childName</i>)
+</pre><h4></h4>
+<p><a  href="tags-b21.htm#wp2497244"><code>cfxml</code></a><code>, </code><a  href="funct144.htm#wp4046340"><code>IsXmlDoc</code></a><code>, </code><a  href="funca121.htm#wp4279858"><code>XmlChildPos</code></a><code>, </code><a  href="funca123.htm#wp4569342"><code>XmlFormat</code></a><code>, </code><a  href="funca124.htm#wp4279953"><code>XmlNew</code></a><code>, </code><a  href="funca125.htm#wp4280051"><code>XmlParse</code></a><code>, </code><a  href="funca126.htm#wp4279636"><code>XmlSearch</code></a><code>, </code><a  href="funca127.htm#wp4280345"><code>XmlTransform</code></a> </p>
+<h4></h4>
+<p>ColdFusion MX: Added this function.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>xmlObj</p>
+</td>
+<td><p>The name of an XML object. An XML document or an element.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>childName</p>
+</td>
+<td><p>The name of the element to create. This element becomes a child element of <code>xmlObj</code> in the tree.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example creates and displays a ColdFusion document object. For more information on this example, see <a  href="xml.htm#wp1158596">Using XML and WDDX</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<pre>&lt;cfset testVar = True&gt;
+&lt;cfscript&gt;
+   MyDoc = XmlNew();
+   MyDoc.xmlRoot = <strong>XmlElemNew(MyDoc,&quot;MyRoot&quot;)</strong>;
+   if (testVar IS TRUE)
+      MyDoc.MyRoot.XmlText = &quot;The value of testVar is True.&quot;;
+   else 
+      MyDoc.MyRoot.XmlText = &quot;The value of testVar is False.&quot;;
+   for (i = 1; i LTE 4; i = i + 1)
+      {
+      MyDoc.MyRoot.XmlChildren[i] = <strong>XmlElemNew(MyDoc,&quot;childNode&quot;)</strong>;
+      MyDoc.MyRoot.XmlChildren[i].XmlText = &quot;This is Child node &quot; &amp; i &amp;&quot;.&quot;;
+      }
+&lt;/cfscript&gt;
+&lt;cfdump var=#MyDoc#&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca122.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

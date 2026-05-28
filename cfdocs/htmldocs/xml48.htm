@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfwddx tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfwddx tag</h1>
+<p>The <a  href="tags-c20.htm#wp2682044">cfwddx</a> tag can do the following conversions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>From
+</th>
+<th>To
+</th>
+</tr>
+<tr valign="top">
+<td><p>CFML</p>
+</td>
+<td><p>WDDX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>CFML</p>
+</td>
+<td><p>JavaScript</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>WDDX</p>
+</td>
+<td><p>CFML</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>WDDX</p>
+</td>
+<td><p>JavaScript</p>
+</td>
+</tr>
+</table>
+<p>A typical <code>cfwddx</code> tag used to convert a CFML query object to WDDX looks like the following:</p>
+<pre>&lt;cfwddx action=&quot;cfml2wddx&quot; input=&quot;#MyQueryObject#&quot; output=&quot;WddxTextVariable&quot;&gt;
+</pre><p>In this example, MyQueryObject is the name of the query object variable, and WddxTextVariable is the name of the variable in which to store the resulting WDDX XML. Note</p>
+<p>For more information on the <a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a> tag, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml48.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

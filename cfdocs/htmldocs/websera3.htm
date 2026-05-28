@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the built-in web server</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the built-in web server</h1>
+<p>The ColdFusion MX server configuration is built on top of JRun, which includes the JRun web server, also called the built-in web server. Although not intended for use in a production environment, the built-in web server is particularly useful in the following cases:</p>
+<ul><li><strong>Coexistence/transition</strong>&#160;The built-in web server lets you run a previous version of ColdFusion (using an external web server) and ColdFusion MX (using the built-in web server) on the same machine while you migrate your existing applications to ColdFusion MX.</li>
+<li><strong>Development</strong>&#160;If your workstation runs ColdFusion MX but does not run an external web server, you can still develop and test ColdFusion applications locally through the built-in web server. </li>
+</ul><p>All web servers listen on a TCP/IP port and this port can be specified in the URL. By default, web servers listen for HTTP request on port 80 (for example, http://www.macromedia.com and http://www.macromedia.com:80 are the same). Similarly, 443 is the default port for HTTPS requests.</p>
+<p>By default in the server configuration, the built-in web server listens on port 8500. For example, to access the ColdFusion MX Administrator through the built-in web server, specify http://<i>servername</i>:8500/CFIDE/administrator/index.cfm.</p>
+<p>If you enable the built-in web server during the installation process and port 8500 is already in use, the installer automatically finds the next available port above 8500 and configures the built-in web server to use that port. If you think that your built-in web server is using a port other than 8500, open <i>cf_root</i>/runtime/servers/default/SERVER-INF/jrun.xml in a text editor and examine the <code>port</code> attribute of the WebService service.</p>
+<p><strong>Note: </strong>When installing ColdFusion MX Enterprise Edition using the option that also installs JRun 4, the installation wizard always configures the built-in web server, even if you select an external web server.</p><p>The following list outlines additional facts related to the built-in web server.</p>
+<ul><li>Whenever possible, you should choose to configure your external web server as part of ColdFusion MX installation, except for the two cases mentioned at the beginning of this discussion (coexistence with a previous ColdFusion version and when there is no web server on the computer). If you select the built-in web server by mistake, you must run the Web Server Configuration Tool manually to configure your external web server after the installation. The Web Server Configuration Tool is described in <a  href="websera5.htm#wp102669">Web server configuration</a>. </li>
+<li>The default web root when using the built-in web server is <i>cf_root</i>/wwwroot.</li>
+<li>When using the built-in web server, the ColdFusion MX Administrator is in the <i>cf_root</i>/wwwroot/CFIDE directory by default.</li>
+<li>If you want the built-in web server to serve pages from a different web root directory, define a virtual mapping in the <i>cf_root</i>/wwwroot/WEB-INF/jrun-web.xml file, as the following example shows: </li>
+<pre> &lt;virtual-mapping&gt;
+   &lt;resource-path&gt;/*&lt;/resource-path&gt;
+   &lt;system-path&gt;C:/myApps/wwwroot&lt;/system-path&gt;
+ &lt;/virtual-mapping&gt;</pre> 
+<p><strong>Warning: </strong>If you have CFML pages under your external web server&#39;s root, ensure that ColdFusion MX has been configured to serve these pages through the external web server. If you have not configured ColdFusion MX to use an external web server, your external web server will serve CFML source code for ColdFusion pages saved under its web root. </p></ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websera3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

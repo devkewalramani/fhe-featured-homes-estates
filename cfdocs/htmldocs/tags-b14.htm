@@ -1,0 +1,404 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfpop</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfpop</h1>
+<h4></h4>
+<p>Retrieves or deletes e-mail messages from a POP mail server.</p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a>, <a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+<h4></h4>
+<pre>&lt;cfpop <br />   server = &quot;servername&quot;<br />   port = &quot;port_number&quot;<br />   username = &quot;username&quot;<br />   password = &quot;password&quot;<br />   action = &quot;action&quot;<br />   name = &quot;queryname&quot;<br />   messageNumber = &quot;number&quot;<br />   uid = &quot;number&quot; <br />   attachmentPath = &quot;path&quot;<br />   timeout = &quot;seconds&quot;<br />   maxRows = &quot;number&quot;<br />   startRow = &quot;number&quot;<br />   generateUniqueFilenames = &quot;boolean&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p39.htm#wp1800554"><code>cfftp</code></a><code>, </code><a  href="tags-p58.htm#wp1632966"><code>cfhttp</code></a><code>, </code><a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a><code>, </code><a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a><code>, </code><a  href="tags-pb2.htm#wp1101294"><code>cfmailparam</code></a><code>, </code><a  href="functa80.htm#wp5042691"><code>SetLocale</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: </p>
+<ul><li>Added support for multipart mail mesages with Text and HTML parts.</li>
+<li>Changed the attachment name separator: the TAB character is now the separator between attachment names in the <code>attachments</code> and <code>attachmentfiles</code> query fields if a message has multiple attachments. This behavior is identical to ColdFusion 5 and earlier versions.</li>
+</ul><p>ColdFusion MX: Changed the attachment name separator: the comma separates names in the <code>attachments</code> and <code>attachmentfiles</code> query fields if a message has multiple attachments. </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>server</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>POP server identifier:</p>
+<ul><li>A host name; for example, &quot;<code>biff.upperlip.com</code>&quot;</li>
+<li>An IP address; for example, &quot;<code>192.1.2.225</code>&quot;</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>port</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>110</p>
+</td>
+<td><p>POP port</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>username</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A user name</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>password</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Password that corresponds to <code>username</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>getHeaderOnly</p>
+</td>
+<td><ul><li>getHeaderOnly: returns message header information only</li>
+<li>getAll: returns message header information, message text, and attachments if attachmentPath is specified</li>
+<li>delete: deletes messages on POP server </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>Required if <code>action = &quot;getAll&quot;</code> or <code>&quot;getHeaderOnly&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name for query object that contains the retrieved message information.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>message<br />Number</p>
+</td>
+<td><p></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message number or comma-delimited list of message numbers to get or delete. Invalid message numbers are ignored.</p>
+<p>Ignored if <code>uid</code> is specified.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>uid</p>
+</td>
+<td><p></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>UID or a comma-delimited list of UIDs to get or delete. Invalid UIDs are ignored..</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>attachmentPath</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>action=&quot;getAll&quot;</code>, specifies a directory in which to save any attachments. If the directory does not exist, ColdFusion creates it.</p>
+<p>If you omit this attribute, ColdFusion does not save any attachments. If you specify a relative path, the path root is the ColdFusion temporary directory, which is returned by the <code>GetTempDirectory</code> function..</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>timeout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>60</p>
+</td>
+<td><p>Maximum time, in seconds, to wait for mail processing.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>maxRows</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>retrieves all available rows</p>
+</td>
+<td><p>Number of messages to return or delete, starting with the number in <code>startRow</code>. Ignored if <code>messageNumber</code> or <code>uid</code> is specified,</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>startRow</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>First row number to get or delete. Ignored if <code>messageNumber</code> or <code>uid</code> is specified,</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>generate<br />Unique<br />Filenames</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: Generate unique filenames for files attached to an e-mail message, to avoid naming conflicts when files are saved</li>
+<li>No</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>cfpop</code> tag retrieves one or more mail messages from a POP server and populates a ColdFusion query object with the resulting messages, one message per row. Alternatively, it deletes one or more messages from the POP server.</p>
+<p>To optimize performance, two retrieve options are available. Message header information is typically short, and therefore quick to transfer. Message text and attachments can be very long, and therefore take longer to process.</p>
+<h4>cfpop query variables</h4>
+<p>The following table describes the variables that provide information about the query that is returned by <code>cfpop</code>: <table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable names
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>queryname.recordCount</p>
+</td>
+<td><p>Number of records returned by query</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>queryname.currentRow</p>
+</td>
+<td><p>Current row that <code>cfoutput</code> is processing</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryname.columnList</p>
+</td>
+<td><p>List of column names in query</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><i>queryname</i>.UID</p>
+</td>
+<td><p>Unique identifier for the e-mail message file</p>
+</td>
+</tr>
+</table></p>
+<h4>Query message header and body columns</h4>
+<p>The following table lists the message header and body columns that are returned if <code>action</code> = &quot;<code>getHeaderOnly&quot;</code> or &quot;<code>getAll&quot;</code>: <table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Column name
+</th>
+<th>getHeaderOnly returns 
+</th>
+<th>getAll returns
+</th>
+</tr>
+<tr valign="top">
+<td><p>queryname.date</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>queryname.from</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryname.messagenumber</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>queryname.replyto</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryname.subject</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>queryname.cc</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryname.to</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>queryname.body</p>
+</td>
+<td><p>not available</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryname.textBody</p>
+</td>
+<td><p>not available</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>queryname.HTMLBody</p>
+</td>
+<td><p>not available</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryname.header</p>
+</td>
+<td><p>not available</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>queryname.attachments</p>
+</td>
+<td><p>not available</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryname.attachmentfiles</p>
+</td>
+<td><p>not available</p>
+</td>
+<td><p>yes</p>
+</td>
+</tr>
+</table></p>
+<p>If the mail message includes a part with a Content-Type of text/plain, the queryname.textBody column contains the part's message content. If the mail message includes a part with a Content-Type of text/HTML, the queryname.HTMLBody column contains the part's message content. If no Content-Type matches these types, the columns are empty. The queryname.Body column always contains the first message body found.</p>
+<p>The queryname.attachments column contains a tab-separated list of all the attachment names. The queryname.attachments column contains a tab-separated list of the locations of the attachment files. Use the <code>cffile</code> tag to delete these temporary files when you have processed them.</p>
+<p>To create a ColdFusion date/time object from the date-time string that is extracted from a mail message in the <code>queryname.date</code> column, use the following table: <table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Locale 
+</th>
+<th>How to create a ColdFusion date/time object from queryname.date
+</th>
+</tr>
+<tr valign="top">
+<td><p>English (US) </p>
+</td>
+<td><p>Use the <a  href="functa51.htm#wp1110355"><code>ParseDateTime</code></a> function. If you specify the <code>pop-conversion</code> attribute, the function adjusts the date/time object to UTC.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Other</p>
+</td>
+<td><p>Extract the date part of string; pass it to the <a  href="functa36.htm#wp1109393"><code>LSParseDateTime</code></a> function</p>
+</td>
+</tr>
+</table></p>
+<p><strong>Note: </strong>To set the default display format of date, time, number, and currency values, use the <a  href="functa80.htm#wp5042691"><code>SetLocale</code></a> function. </p><p>For more information on <code>cfpop</code>, see <a  href="email.htm#wp1120458">Sending and Receiving E-Mail</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4></h4>
+<pre>&lt;!--- This view-only example shows the use of cfpop ---&gt;
+&lt;h3&gt;cfpop Example&lt;/h3&gt;
+&lt;p&gt;cfpop lets you retrieve and manipulate mail in a POP3 mailbox. <br />This view-only example shows how to create one feature of <br />a mail client, to display the mail headers in a POP3 mailbox.
+&lt;p&gt;To execute this, un-comment this code and run with a mail-enabled CF Server.
+&lt;!--- 
+&lt;cfif IsDefined(&quot;form.server &quot;)&gt;
+   &lt;!--- make sure server, username are not empty ---&gt;
+   &lt;cfif form.server is not &quot;&quot; and form.username is not &quot;&quot;&gt;
+      &lt;cfpop server = &quot;#server# &quot; username = #UserName# password = #pwd#
+      action = &quot;GETHEADERONLY &quot; name = &quot;GetHeaders &quot;&gt;
+      &lt;h3&gt;Message Headers in Your Inbox&lt;/h3&gt;
+      &lt;p&gt;Number of Records: 
+      &lt;cfoutput&gt;#GetHeaders.recordCount#&lt;/cfoutput&gt;&lt;/p&gt;
+
+      &lt;ul&gt;
+         &lt;cfoutput query = &quot;GetHeaders&quot;&gt;
+         &lt;li&gt;Row: #currentRow#: From: #From# -- Subject: #Subject#
+         &lt;/cfoutput&gt;
+      &lt;/ul&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+
+&lt;form action = &quot;cfpop.cfm &quot; method = &quot;post&quot;&gt;
+   &lt;p&gt;Enter your mail server:
+   &lt;p&gt;&lt;input type = &quot;Text&quot; name = &quot;server&quot;&gt;
+   &lt;p&gt;Enter your username:
+   &lt;p&gt;&lt;input type = &quot;Text&quot; name = &quot;username&quot;&gt;
+   &lt;p&gt;Enter your password:
+   &lt;p&gt;&lt;input type = &quot;password&quot; name = &quot;pwd&quot;&gt;
+   &lt;input type = &quot;Submit&quot; name = &quot;get message headers&quot;&gt;
+&lt;/form&gt; 
+---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-b14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

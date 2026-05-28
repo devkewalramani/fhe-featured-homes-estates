@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Error messages and the standard error format</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Error messages and the standard error format</h1>
+<p>If your application does not handle an error, ColdFusion displays a diagnostic message in the user's browser.</p>
+<p>Error information is also written to a log file for later review. (For information on error logging, see <a  href="errors25.htm#wp1103550">Logging errors with the cflog tag</a>.)</p>
+<p>The standard error format consists of the information listed in the following table. ColdFusion does not always display all sections.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Section
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Error description</p>
+</td>
+<td><p>A brief, typically on-line, description of the error.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Error message</p>
+</td>
+<td><p>A detailed description of the error. The error message diagnostic information displayed depends on the type of error. For example, if you specify an invalid attribute for a tag, this section includes a list of all valid tag attributes.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Error location</p>
+</td>
+<td><p>The page and line number where ColdFusion encountered the error, followed by a short section of your CFML that includes the line. This section does not display for all errors. </p>
+<p>In some cases, the cause of an error can be several lines above the place where ColdFusion determines that there is a problem, so the line that initially causes the error might not be in the display.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Resources</p>
+</td>
+<td><p>Links to documentation, the Knowledge Base, and other resources that can help you resolve the problem.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Error environment information</p>
+</td>
+<td><p>Information about the request that caused the error. All error messages include the following:</p>
+<ul><li>User browser</li>
+<li>User IP address</li>
+<li>Date and time of error</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Stack trace</p>
+</td>
+<td><p>The Java stack at the time of the exception, including the specific Java class of the exception. This section can be helpful if you must contact Macromedia Technical Support.</p>
+<p>The stack trace is collapsed by default. Click the heading to display the trace. </p>
+</td>
+</tr>
+</table>
+<p><strong>Tip: </strong>If you get a message that does not explicitly identify the cause of the error, check the key system parameters, such as available memory and disk space.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

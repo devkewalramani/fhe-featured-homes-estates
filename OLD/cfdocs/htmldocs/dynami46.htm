@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling failed validation </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling failed validation </h1>
+<p>The <code>onerror</code> attribute lets you specify a JavaScript function to execute if a validation fails. For example, if you use the <code>onvalidate</code> attribute to specify a JavaScript function to handle input validation, you can also use the <code>onerror</code> attribute to specify a JavaScript function to handle a failed validation (that is, when <code>onvalidate</code> returns a false value). If you use the <code>validate</code> attribute, you can also use the <code>onerror</code> attribute to specify a JavaScript function handle validation errors. The following <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tags support the <code>onerror</code> attribute:</p>
+<ul><li><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a></li>
+<li><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a></li>
+<li><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a> </li>
+<li><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a></li>
+<li><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a></li>
+<li><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a></li>
+</ul><p>ColdFusion passes the following JavaScript objects to the function in the <code>onerror</code> attribute:</p>
+<ul><li><code>form_object</code></li>
+<li><code>input_object</code></li>
+<li><code>object_value</code></li>
+<li>error message text</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami46.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

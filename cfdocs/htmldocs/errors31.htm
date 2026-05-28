@@ -1,0 +1,233 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exception information in cfcatch blocks</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exception information in cfcatch blocks</h1>
+<p>Within the body of a <a  href="tags-a10.htm#wp3395038"><code>cfcatch</code></a> tag, the active exception's properties are available in a <code>cfcatch</code> object. The following sections describe the object contents.</p>
+<h4>Standard cfcatch variables</h4>
+<p>The following table describes the variables that are available in most cfcatch blocks:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Property variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.Detail
+</pre></td>
+<td><p>A detailed message from the CFML compiler. This message, which can contain HTML formatting, can help to determine which tag threw the exception. </p>
+<p>The <code>cfcatch.Detail</code> value is available in the CFScript <code>cfcatch</code> statement as the <code>exceptionVariable</code> parameter.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.ErrorCode
+</pre></td>
+<td><p>The <code>cfthrow</code> tag can supply a value for this code through the <code>errorCode</code> attribute. For <code>Type=&quot;Database&quot;</code>, <code>cfcatch.ErrorCode</code> has the same value as <code>cfcatch.SQLState</code>. </p>
+<p>Otherwise, the value of <code>cfcatch.ErrorCode</code> is the empty string.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.ExtendedInfo
+</pre></td>
+<td><p>Custom error message information. This is returned only to <code>cfcatch</code> tags for which the <code>type</code> attribute is <code>Application</code> or a custom type.</p>
+<p>Otherwise, the value of <code>cfcatch.ExtendedInfo</code> is the empty string.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.Message
+</pre></td>
+<td><p>The exception's default diagnostic message, if one was provided. If no diagnostic message is available, this is an empty string.</p>
+<p>The <code>cfcatch.Message</code> value is included in the value of the CFScript <code>catch</code> statement <code>exceptionVariable</code> parameter.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.RootCause
+</pre></td>
+<td><p>The Java servlet exception reported by the JVM as the cause of the &quot;root cause&quot; of the exception. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.TagContext
+</pre></td>
+<td><p>An array of structures structure containing information for each tag in the tag stack The tag stack consists of each tag that is currently open.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.Type 
+</pre></td>
+<td><p>The exception's type, returned as a string.</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>If you use <a  href="tags-p21.htm#wp1734655"><code>cfdump</code></a> to display the cfcatch variable, the display does not include variables that do not have values.</p><p>The <code>cfcatch.TagContext</code> variable contains an array of tag information structures. Each structure represents one level of the active tag context at the time when ColdFusion detected the exception. That is, there is one structure for each tag that is open at the time of the exception. For example, if the exception occurs in a tag on a custom tag page, the tag context displays information about the called custom tag and the tag in which the error occurs.</p>
+<p>The structure at position 1 in the array represents the currently executing tag at the time the exception was detected. The structure at position <a  href="functia9.htm#wp1100537"><code>ArrayLen</code></a><code>(cfcatch.tagContext)</code> represents the initial tag in the stack of tags that were executing when the compiler detected the exception.</p>
+<p>The following table lists the tagContext structure attributes:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Entry
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Column</p>
+</td>
+<td><p>Obsolete (retained for backwards compatibility). Always 0.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ID</p>
+</td>
+<td><p>The tag in which the exception occurred. Exceptions in CFScript are indicated by two question marks (??). All custom tags, including those called directly, are identified as cfmodule.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Line</p>
+</td>
+<td><p>The line on the page in which the tag is located.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Raw_Trace</p>
+</td>
+<td><p>The raw Java stack trace for the error.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Template</p>
+</td>
+<td><p>The pathname of the application page that contains the tag.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Type</p>
+</td>
+<td><p>The type of page; it is always a ColdFusion page.</p>
+</td>
+</tr>
+</table>
+<h4>Database exceptions </h4>
+<p>The following additional variables are available whenever the exception type is database:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Property variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.NativeErrorCode
+</pre></td>
+<td><p>The native error code associated with this exception. Database drivers typically provide error codes to assist in the diagnosis of failing database operations. The values assumed by <code>cfcatch.NativeErrorCode</code> are driver-dependent.</p>
+<p>If no error code is provided, the value of <code>cfcatch.nativeErrorCode</code> is -1. The value is 0 for queries of queries.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.SQLState
+</pre></td>
+<td><p>The SQLState code associated with this exception. Database drivers typically provide error codes to assist in the diagnosis of failing database operations. SQLState codes are more consistent across database systems than native error codes. </p>
+<p>If the driver does not provide an SQLState value, the value of <code>cfcatch.SQLState</code> is -1.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.Sql
+</pre></td>
+<td><p>The SQL statement sent to the data source.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.queryError
+</pre></td>
+<td><p>The error message as reported by the database driver.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.where
+</pre></td>
+<td><p>If the query uses the <a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a> tag, query parameter name-value pairs.</p>
+</td>
+</tr>
+</table>
+<h4>Expression exceptions</h4>
+<p>The following variable is only available for Expression exceptions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Property variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.ErrNumber
+</pre></td>
+<td><p>An internal expression error number, valid only when <code>type=&quot;Expression&quot;</code>.</p>
+</td>
+</tr>
+</table>
+<h4>Locking exceptions </h4>
+<p>The following additional information is available for exceptions related to errors that occur in <a  href="tags-p71.htm#wp1100787"><code>cflock</code></a> tags:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Property variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.lockName
+</pre></td>
+<td><p>The name of the affected lock. This is set to &quot;anonymous&quot; if the lock name is unknown.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.lockOperation
+</pre></td>
+<td><p>The operation that failed. This is set to &quot;unknown&quot; if the failed operation is unknown.</p>
+</td>
+</tr>
+</table>
+<h4>Missing include exceptions </h4>
+<p>The following additional variable is available if the error is caused by a missing file specified by a <a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a> tag:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Property variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.missingFileName
+</pre></td>
+<td><p>The name of the missing file.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

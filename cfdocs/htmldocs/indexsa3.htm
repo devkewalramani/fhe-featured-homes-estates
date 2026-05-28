@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using simple queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using simple queries</h1>
+<p>The simple query is the default query type and is appropriate for the vast majority of searches. When entering text on a search form, you perform a simple query by entering a word or comma-delimited strings, with optional wildcard characters. Verity treats each comma as a logical OR. If you omit the commas, Verity treats the expression as a phrase.</p>
+<p><strong>Caution: </strong>Many web search engines assume a logical AND for multiple word searches, and search for a phrase only if you use quotation marks. Because Verity treats multiple word searches differently, it might help your users if you provide examples on your search page or a brief explanation of how to search.</p><p>The following table shows examples of simple searches:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Example
+</th>
+<th>Search result
+</th>
+</tr>
+<tr valign="top">
+<td><p>low,brass,instrument</p>
+</td>
+<td><p>low or brass or instrument</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>low brass instrument</p>
+</td>
+<td><p>the phrase, low brass instrument</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>film</p>
+</td>
+<td><p>film, films, filming, or filmed</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>filming AND fun</p>
+</td>
+<td><p>film, films, filming, or filmed, and fun</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>filming OR fun</p>
+</td>
+<td><p>film, films, filming, or filmed, or fun</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>filming NOT fun</p>
+</td>
+<td><p>film, films, filming, or filmed, but not fun</p>
+</td>
+</tr>
+</table>
+<p>The operators AND and OR, and the modifier NOT, do not require angle brackets (&lt;&gt;). Operators typically require angle brackets and are used in explicit queries. For more information about operators and modifiers, see <a  href="indexa17.htm#wp1096988">Operators and modifiers</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexsa3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using a cfif tag to enforce business rules</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using a cfif tag to enforce business rules</h1>
+<p>The <code>cfif</code> tag lets you create conditions that evaluate to either True or False. Therefore, to use the <code>cfif</code> tag to test whether a trip name was entered (business rule 1)on the Trip Edit form, you code the following <code>cfif</code> statement:</p>
+<pre>&lt;cfif Form.tripName EQ &quot;&quot;&gt;
+   &lt;cfoutput&gt; Trip Name cannot be blank. &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+</pre><p>In the previous example, the <code>cfif</code> statement tests to see if the value of the form variable <code>tripName</code> is blank. If the trip name condition evaluates to True, ColdFusion sends &quot;Trip name cannot be blank&quot; to the browser.</p>
+<p><strong>Note: </strong>The keyword <code>EQ</code> is an operator used to test for equality. For more information about the <code>cfif</code> tag and its operators, see <i>Developing ColdFusion MX Applications</i>.</p><h4>Evaluating check box and radio button variables</h4>
+<p>Business rule 8 in the Compass Travel new trip policy requires you to test the value of the <code>depositRequired</code> check box form variable. Check box and radio button variables are only passed to the action page when the user selects these options on the form. Therefore, an error occurs if the action page tries to use a variable that was not been passed. </p>
+<p>To insure an error does not occur, you will use the <code>IsDefined </code>function in a <code>cfif</code> statement to determine whether the user selected the Deposit Required check box option on the form: </p>
+<pre>&lt;cfif not IsDefined(&quot;Form.depositRequired&quot;)&gt;
+   &lt;cfset form.depositRequired = &quot;No&quot;&gt;
+&lt;/cfif&gt;
+</pre><p>The <code>cfif</code> statement and the <code>IsDefined</code> function evaluate the value of the form variable <code>depositRequired</code> to determine if a value exists. The statement <code>not</code> <code>IsDefined</code> returns True if the specified variable is not found and the <code>cfset</code> statement sets the form variable to No. No indicates a deposit is not required; Yes indicates a deposit is required. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_rul8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

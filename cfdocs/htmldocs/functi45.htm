@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CreateObject: component object</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CreateObject: component object</h1>
+<h4></h4>
+<p>The <code>CreateObject</code> function can create an instance of a ColdFusion component (CFC) object. </p>
+<h4></h4>
+<p>A component object.</p>
+<h4></h4>
+<pre><code><strong>CreateObject</strong></code>(<i>type, component-name</i>) 
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Type of object to create.</p>
+<ul><li>com</li>
+<li>corba</li>
+<li>java</li>
+<li>component</li>
+<li>webservice</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>component-name</p>
+</td>
+<td><p>The CFC name; corresponds to the name of the file that defines the component; for example, use engineComp to specify the component defined in the engineComp.cfc file</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>On UNIX systems, ColdFusion searches first for a file with a name that matches the specified component name, but is all lower case. If it does not find the file, it looks for a file name that matches the component name exactly, with the identical character casing.</p>
+<p>In the following example, the CFScript statements assign the <code>tellTimeCFC</code> variable to the <code>tellTime</code> component using the <code>CreateObject</code> function. The <code>CreateObject</code> function references the component in another directory. To invoke component methods, you use function syntax. For more information, see <a  href="building.htm#wp1170255">Building and Using ColdFusion Components</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4></h4>
+<pre>&lt;b&gt;Server&#39;s Local Time:&lt;/b&gt;
+&lt;cfscript&gt;
+   tellTimeCFC=<strong>CreateObject(&quot;component&quot;,&quot;appResources.components.</strong>
+<strong>      tellTime&quot;)</strong>;
+   tellTimeCFC.getLocalTime();      
+&lt;/cfscript&gt;
+&lt;br&gt;
+&lt;b&gt;Calculated UTC Time:&lt;/b&gt;
+&lt;cfscript&gt;
+   tellTimeCFC.getUTCTime();
+&lt;/cfscript&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi45.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

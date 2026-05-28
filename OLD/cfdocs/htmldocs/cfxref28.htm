@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CCFXRequest::SetVariable</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CCFXRequest::SetVariable</h1>
+<h4></h4>
+<pre>void CCFXRequest::SetVariable(LPCSTR lpszName, LPCSTR lpszValue)
+</pre><h4></h4>
+<p>Sets a variable in the calling template. If the variable name already exists in the template, its value is replaced. If it does not exist, a variable is created. The values of variables created using <code>SetVariable</code> can be accessed in the same manner as other template variables (for example, <code>#MessageSent#</code>).</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>lpszName</p>
+</td>
+<td><p>Name of variable</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>lpszValue</p>
+</td>
+<td><p>Value of variable</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example sets the value of a variable named <code>&#39;MessageSent&#39;</code> based on the success of an operation performed by the custom tag:</p>
+<pre>BOOL bMessageSent;<br />...attempt to send the message...<br />if ( bMessageSent == TRUE )<br />{<br />               pRequest-&gt;SetVariable( &quot;MessageSent&quot;, &quot;Yes&quot; ) ;<br />}<br />else<br />{<br />               pRequest-&gt;SetVariable( &quot;MessageSent&quot;, &quot;No&quot; ) ;<br />}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxref28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

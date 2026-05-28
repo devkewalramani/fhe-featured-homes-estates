@@ -1,0 +1,112 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CreateDate</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CreateDate</h1>
+<h4></h4>
+<p>Creates a date/time object.</p>
+<h4></h4>
+<p>A date/time value.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>CreateDate</strong></code>(<i>year</i>, <i>month</i>, <i>day</i>)
+</pre><h4></h4>
+<p><a  href="functi41.htm#wp1224498"><code>CreateDateTime</code></a><code>, </code><a  href="functi49.htm#wp1102341"><code>CreateODBCDate</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>year</p>
+</td>
+<td><p>Integer in the range 0-9999. Integers in the range 0-29 are converted to 2000-2029. Integers in the range 30-99 are converted to 1930-1999. You cannot specify dates before AD 100.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>month</p>
+</td>
+<td><p>Integer in the range 1 (January) - 12 (December)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>day</p>
+</td>
+<td><p>Integer in the range 1 - 31</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p><code>CreateDate</code> is a subset of <a  href="functi41.htm#wp1224498"><code>CreateDateTime</code></a>.</p>
+<p>The time in the returned object is set to 00:00:00.</p>
+<h4></h4>
+<pre>&lt;h3&gt;CreateDate Example&lt;/h3&gt;
+&lt;CFIF IsDefined(&quot;form.year&quot;)&gt;
+&lt;p&gt;Your date value, generated with CreateDate:
+&lt;CFSET yourDate = CreateDate(form.year, form.month, form.day)&gt;
+&lt;cfoutput&gt;
+&lt;ul&gt;
+   &lt;li&gt;Formatted with CreateDate: #CreateDate(form.year, form.month, form.day)#
+   &lt;li&gt;Formatted with CreateDateTime: #CreateDateTime(form.year, form.month,<br />form.day, 12,13,0)#
+   &lt;li&gt;Formatted with CreateODBCDate: #CreateODBCDate(yourDate)#
+   &lt;li&gt;Formatted with CreateODBCDateTime: #CreateODBCDateTime(yourDate)#
+&lt;/ul&gt;
+
+&lt;p&gt;The same value can be formatted with DateFormat:
+&lt;ul&gt;
+   &lt;li&gt;Formatted with CreateDate and DateFormat: 
+         #DateFormat(CreateDate(form.year, form.month, form.day), &quot;mmm-dd-yyyy&quot;)#
+   &lt;li&gt;Formatted with CreateDateTime and DateFormat: 
+         #DateFormat(CreateDateTime(form.year, form.month, form.day, 12,13,0))#
+   &lt;li&gt;Formatted with CreateODBCDate and DateFormat: 
+         #DateFormat(CreateODBCDate(yourDate), &quot;mmmm d, yyyy&quot;)#
+   &lt;li&gt;Formatted with CreateODBCDateTime and DateFormat: 
+         #DateFormat(CreateODBCDateTime(yourDate), &quot;d/m/yy&quot;)#
+&lt;/ul&gt;
+&lt;/cfoutput&gt;
+&lt;/CFIF&gt;
+&lt;CFFORM ACTION=&quot;createdate.cfm&quot; METHOD=&quot;POST&quot;&gt;
+&lt;p&gt;Enter the year, month and day, as integers:
+&lt;PRE&gt;
+Year   &lt;CFINPUT TYPE=&quot;Text&quot; NAME=&quot;year&quot; VALUE=&quot;1998&quot; VALIDATE=&quot;integer&quot; 
+      REQUIRED=&quot;Yes&quot;&gt;
+Month   &lt;CFINPUT TYPE=&quot;Text&quot; NAME=&quot;month&quot; VALUE=&quot;6&quot; VALIDATE=&quot;integer&quot; 
+      REQUIRED=&quot;Yes&quot;&gt;
+Day   &lt;CFINPUT TYPE=&quot;Text&quot; NAME=&quot;day&quot; VALUE=&quot;8&quot; VALIDATE=&quot;integer&quot; 
+      REQUIRED=&quot;Yes&quot;&gt;
+&lt;/PRE&gt;
+&lt;p&gt;&lt;INPUT TYPE=&quot;Submit&quot; NAME=&quot;&quot;&gt; &lt;INPUT TYPE=&quot;RESET&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi40.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

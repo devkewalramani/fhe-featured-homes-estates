@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the Code Compatibility Analyzer</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the Code Compatibility Analyzer</h1>
+<p>The Code Compatibility Analyzer has two purposes:</p>
+<ul><li>It can validate your application's CFML syntax. To do so, the analyzer runs the ColdFusion compiler on your pages, but does not execute the compiled code. It reports errors that the compiler encounters.</li>
+<li>It can identify places where ColdFusion MX might behave differently than previous versions. The analyzer identifies the following kinds of features:</li>
+<ul><li><strong>No longer supported</strong>&#160;Their use results in errors. For example, ColdFusion now generates an error if you use the <a  href="tags-p72.htm#wp1842314"><code>cflog</code></a> tag with the <code>thread=&quot;Yes&quot;</code> attribute.</li>
+<li><strong>Deprecated</strong>&#160;They are still available, but their use is not recommended and the they might not be available in future releases. Deprecated features might also behave differently now than in previous releases. For example, the <code>cfservlet</code> tag is deprecated.</li>
+<li><strong>Modified behavior</strong>&#160;They might behave differently than in previous versions. For example, the <a  href="funca102.htm#wp1113381"><code>StructKeyList</code></a> function no longer lists the structure key names in alphabetical order.</li>
+<p>The analyzer provides information about the incompatibility and its severity, and suggests a remedy where one is required.</p>
+</ul></ul><p>You can run the Code Compatibility Analyzer from the ColdFusion MX Administrator. Select Code Analyzer from the list of Debugging &amp; Logging pages.</p>
+<p><strong>Note: </strong>The CFML analyzer does not execute the pages that it checks. Therefore, it cannot detect invalid attribute combinations if the attribute values are provided dynamically at runtime.</p><p>For more information on using the Code Compatibility Analyzer, see <i>Migrating ColdFusion Applications</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/debug27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

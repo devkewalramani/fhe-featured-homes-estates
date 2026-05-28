@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfabort</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfabort</h1>
+<h4></h4>
+<p>Stops the processing of a ColdFusion page at the tag location. ColdFusion returns everything that was processed before the tag. The tag is often used with conditional logic to stop processing a page when a condition occurs.</p>
+<h4></h4>
+<p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+<h4></h4>
+<pre>&lt;cfabort 
+   showError = &quot;error_message&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa7.htm#wp1097484"><code>cfbreak</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p26.htm#wp1098252"><code>cfexit</code></a><code>, </code><a  href="tags-p60.htm#wp1100123"><code>cfif</code></a><code>, </code><a  href="tags-p70.htm#wp1100753"><code>cflocation</code></a><code>, </code><a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a><code>, </code><a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>showError</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Error to display, in a standard ColdFusion error page, when tag executes.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>When you use the <code>cfabort</code> and <code>cferror</code> tags together, the <code>cfabort</code> tag halts processing immediately; the <code>cferror</code> tag redirects output to a specified page. </p>
+<p>If this tag does not contain a <code>showError</code> attribute value, processing stops when the tag is reached and ColdFusion returns the page contents up to the line that contains the <code>cfabort</code> tag.</p>
+<p>When you use this tag with the <code>showError</code> attribute, but do not define an error page using <code>cferror</code>, page processing stops when the <code>cfabort</code> tag is reached. The message in <code>showError</code> displays to the client.</p>
+<p>When you use this tag with the <code>showError</code> attribute and an error page using <code>cferror</code>, ColdFusion redirects output to the error page specified in the <code>cferror</code> tag.</p>
+<h4></h4>
+<pre>&lt;!--- this example shows the use of <code>cfabort </code>to stop processing. 
+In the second example, where cfabort is used, the result never displays ---&gt;
+
+&lt;h3&gt;Example A: Let the instruction complete itself&lt;/h3&gt;
+&lt;!--- first, set a variable ---&gt;
+&lt;cfset myVariable = 3&gt;
+&lt;!--- now, perform a loop that increments this value ---&gt;
+&lt;cfloop from = &quot;1&quot; to = &quot;4&quot; index = &quot;Counter&quot;&gt;
+   &lt;cfset myVariable = myVariable + 1&gt;
+&lt;/cfloop&gt;
+
+&lt;cfoutput&gt;
+&lt;p&gt;   The value of myVariable after incrementing through the loop #Counter# times is:<br />#myVariable#
+&lt;/cfoutput&gt;
+
+&lt;h3&gt;Example B: Use cfabort to halt the instruction&lt;/h3&gt;
+&lt;!--- reset the variable and show the use of cfabort ---&gt;
+&lt;cfset myVariable = 3&gt;
+&lt;!--- now, perform a loop that increments this value ---&gt;
+&lt;cfloop from = &quot;1&quot; to = &quot;4&quot; index = &quot;Counter&quot;&gt;
+   &lt;!--- on the second time through the loop, cfabort ---&gt;
+   &lt;cfif Counter is 2&gt;
+      <strong>&lt;cfabort&gt;</strong>
+   &lt;!--- processing is stopped, and subsequent operations are not carried out ---&gt;   
+   &lt;cfelse&gt;
+   &lt;cfset myVariable = myVariable + 1&gt;
+   &lt;/cfif&gt;   
+&lt;/cfloop&gt;
+
+&lt;cfoutput&gt;
+&lt;p&gt;   The value of myVariable after incrementing through the loop<br />#counter# times is: #myVariable#
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pt1.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

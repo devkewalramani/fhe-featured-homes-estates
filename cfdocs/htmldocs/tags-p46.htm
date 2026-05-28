@@ -1,0 +1,606 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfgrid</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfgrid</h1>
+<h4></h4>
+<p>Used within the <code>cfform </code>tag. Puts a grid control (a table of data) in a ColdFusion form. To specify grid columns and row data, use the <code>cfgridcolumn</code> and <code>cfgridrow</code> tags, or use the <code>query</code> attribute, with or without <code>cfgridcolumn</code> tags.</p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cfgrid <br />   name = &quot;name&quot;<br />   height = &quot;integer&quot;<br />   width = &quot;integer&quot;<br />   autoWidth = &quot;Yes&quot; or &quot;No&quot;<br />   vSpace = &quot;integer&quot;<br />   hSpace = &quot;integer&quot;<br />   align = &quot;value&quot;<br />   query = &quot;query_name&quot;<br />   insert = &quot;Yes&quot; or &quot;No&quot;<br />   delete = &quot;Yes&quot; or &quot;No&quot;<br />   sort = &quot;Yes&quot; or &quot;No&quot;<br />   font = &quot;column_font&quot;<br />   fontSize = &quot;size&quot;<br />   italic = &quot;Yes&quot; or &quot;No&quot;<br />   bold = &quot;Yes&quot; or &quot;No&quot;<br />   textColor = &quot;web color&quot;<br />   href = &quot;URL&quot;<br />   hrefKey = &quot;column_name&quot;<br />   target = &quot;URL_target&quot;<br />   appendKey = &quot;Yes&quot; or &quot;No&quot;<br />   highlightHref = &quot;Yes&quot; or &quot;No&quot;<br />   onValidate = &quot;javascript_function&quot;<br />   onError = &quot;text&quot;<br />   gridDataAlign = &quot;position&quot;<br />   gridLines = &quot;Yes&quot; or &quot;No&quot;<br />   rowHeight = &quot;pixels&quot;<br />   rowHeaders = &quot;Yes&quot; or &quot;No&quot;<br />   rowHeaderAlign = &quot;position&quot;<br />   rowHeaderFont = &quot;font_name&quot;<br />   rowHeaderFontSize = &quot;size&quot;<br />   rowHeaderItalic = &quot;Yes&quot; or &quot;No&quot;<br />   rowHeaderBold = &quot;Yes&quot; or &quot;No&quot;<br />   rowHeaderTextColor = &quot;web color&quot;<br />   colHeaders = &quot;Yes&quot; or &quot;No&quot;<br />   colHeaderAlign = &quot;position&quot;<br />   colHeaderFont = &quot;font_name&quot;<br />   colHeaderFontSize = &quot;size&quot;<br />   colHeaderItalic = &quot;Yes&quot; or &quot;No&quot;<br />   colHeaderBold = &quot;Yes&quot; or &quot;No&quot;<br />   colHeaderTextColor = &quot;web color&quot;<br />   bgColor = &quot;web color&quot;<br />   selectColor = &quot;web color&quot;<br />   selectMode = &quot;mode&quot;<br />   maxRows = &quot;number&quot;<br />   notSupported = &quot;text&quot;<br />   pictureBar = &quot;Yes&quot; or &quot;No&quot;<br />   insertButton = &quot;text&quot;<br />   deleteButton = &quot;text&quot;<br />   sortAscendingButton = &quot;text&quot;<br />   sortDescendingButton = &quot;text&quot;&gt;<br />&lt;/cfgrid&gt;
+</pre><h4></h4>
+<p><a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code>, </code><a  href="tags-p54.htm#wp1099725"><code>cfgridrow</code></a><code>, </code><a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a><code>, </code><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a><code>, </code><a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed the <code>rowHeaderWidth</code> attribute: ColdFusion does not use the <code>rowHeaderWidth</code> attribute. You can omit it.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of grid element.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>height</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>300</p>
+</td>
+<td><p>Height of grid control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>width</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>300</p>
+</td>
+<td><p>Width of grid control, in pixels. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>autoWidth</p>
+</td>
+<td><p>Optional; see description</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: sets column widths so that all columns display within grid width. </li>
+<li>No: sets columns to equal widths. User can resize columns. Horizontal scroll bars are not available, because if you specify a column width and set <code>autoWidth = &quot;Yes&quot;</code>, ColdFusion sets to this width, if possible.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>vSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Vertical space above and below grid control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Horizontal space to left and right of grid control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>align</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Alignment of the grid cell contents: </p>
+<ul><li>Top</li>
+<li>Left</li>
+<li>Bottom</li>
+<li>Baseline</li>
+<li>Texttop</li>
+<li>Absbottom</li>
+<li>Middle</li>
+<li>Absmiddle</li>
+<li>Right</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>query</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of query associated with grid control. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>insert</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: user can insert row data in grid. Takes effect only if <code>selectmode=&quot;edit&quot;</code></li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>delete</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: user can delete row data from grid. Takes effect only if <code>selectmode=&quot;edit&quot;</code></li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>sort</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><p>The sort button performs simple text sort on column. User can sort columns by clicking column head or by clicking sort buttons. Not valid with <code>selectmode=browse</code>.</p>
+<ul><li>Yes: sort buttons display on grid control </li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>font</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font of column data in the grid control. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>fontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Size of text in the grid control, in points.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>italic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays grid control text in italic</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>bold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays grid control text in bold</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>textColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Black</p>
+</td>
+<td><p>Color of text in grid control; hex or text. </p>
+<p>Hex value or supported named color; see name list in the Usage section.</p>
+<p>For a hex value, use the form <code>&quot;</code><code>##xxxxxx</code><code>&quot;</code>, where x = 0-9 or A-F; use two pound signs or none. </p>
+<p>For a list of the supported named colors, see <a  href="tags-a11.htm#wp2619630">cfchart</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>href</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>URL o r query column name that contains a URL to hyperlink each grid cell with. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hrefKey</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>The query column to use for the value appended to the <code>href</code> URL of each cell, instead of the cell&#39;s value. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>target</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Target of <code>href</code> URL.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>appendKey</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: When used with <code>href</code>, appends &quot;GFGRIDKEY=&quot; and the value of the cell to each cell&#39;s URL.</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>highlightHref</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: highlights links associated with a <code>cfgrid</code> with an <code>href</code> attribute value</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>onValidate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A JavaScript function to validate user input. The form object, input object, and input object value are passed to routine, which returns True if validation succeeds; False otherwise. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>onError</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A JavaScript function to execute if validation fails.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>gridDataAlign</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Left</p>
+</td>
+<td><ul><li>Left: left-aligns data within column.</li>
+<li>Right: right-aligns data within column.</li>
+<li>Center: center-aligns data within column.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>gridLines</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: enables row and column rules in grid control</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>rowHeight</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Minimum row height, in pixels, of grid control. Used with <code>cfgridcolumn type = &quot;Image&quot;</code><code>;</code> defines space for graphics to display in row.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>rowHeaders</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: displays a column of numeric row labels in grid control</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>rowHeaderAlign</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Left</p>
+</td>
+<td><ul><li>Left: left-aligns data within row header</li>
+<li>Right: right-aligns data within row header</li>
+<li>Center: center-aligns data within row header</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>rowHeaderFont</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Row label font.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>rowHeaderFontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Row label text size in grid control, in points.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>rowHeaderItalic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays row label text in italic</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>rowHeaderBold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays row label text in bold</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>rowHeaderTextColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Black</p>
+</td>
+<td><p>Text color of grid control row headers. </p>
+<ul><li>Options: same as for <code>textColor</code> attribute</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>colHeaders</p>
+</td>
+<td><p>Optional; see description</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: displays column headers in grid control</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>colHeaderAlign</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Left</p>
+</td>
+<td><ul><li>Left </li>
+<li>Right </li>
+<li>Center </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>colHeaderFont</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font of column header in grid control. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>colHeaderFontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Size of column header text in grid control, in points.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>colHeaderItalic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays column headers in italics</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>colHeaderBold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays column headers in bold</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>colHeaderTextColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Color of grid control column headers. </p>
+<ul><li>Options: same as for <code>textColor</code> attribute</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>bgColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Background color of grid control. </p>
+<ul><li>Options: same as for <code>textColor</code> attribute</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>selectColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Background color for a selected item. </p>
+<ul><li>Options: same as for <code>textColor</code> attribute</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>selectMode</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Browse</p>
+</td>
+<td><p>Selection mode for items in grid control. </p>
+<ul><li>Edit: user can edit grid data. Selecting a cell opens the editor for the cell type. </li>
+<li>Single: user selections are limited to selected cell. </li>
+<li>Row: user selections automatically extend to the row that contains selected cell. </li>
+<li>Column: user selections automatically extend to column that contains selected cell. </li>
+<li>Browse: user can only browse grid data</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>maxRows</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Maximum number of rows to display in grid.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>notSupported</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>(See Description)</p>
+</td>
+<td><p>Text to display if page that contains Java applet-based cfform control is opened by a browser that does not support Java or has Java support disabled. </p>
+<p>Default: &quot;&lt;b&gt; Browser must support Java to view ColdFusion Java Applets&lt;/b&gt;&quot;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>pictureBar</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: images for Insert, Delete, Sort buttons</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>insertButton</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Insert</p>
+</td>
+<td><p>Insert button. Takes effect only if <code>selectmode=&quot;edit&quot;</code><code>.</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>deleteButton</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Delete</p>
+</td>
+<td><p>Text of Delete button text. Takes effect only if <code>selectmode=&quot;edit&quot;</code><code>. </code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>sortAscendingButton</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>A -&gt; Z</p>
+</td>
+<td><p>Sort button text</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sortDescendingButton</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Z -&gt; A</p>
+</td>
+<td><p>Sort button text</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You can populate a <code>cfgrid</code> with data from a <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a>. If you do not specify any <a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a> entries, ColdFusion generates a default set of columns, which includes each column in the query. A default header for each column is created by replacing hyphen or underscore characters in the table column name with spaces. The first character, and any character after a space, are changed to uppercase; all other characters are lowercase.</p>
+<p>This tag requires the client to download a Java applet; therefore, this tag might be slightly slower than using an HTML form element or the <code>cfinput</code> tag to get the same information. </p>
+<p>For this tag to work properly. the browser must be JavaScript-enabled. </p>
+<p>This tag requires an end tag.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p46.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

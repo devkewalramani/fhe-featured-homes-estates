@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Right</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Right</h1>
+<h4></h4>
+<p>Gets a specified number of characters from a string, beginning at the right.</p>
+<h4></h4>
+<ul><li>If the length of the string is greater than or equal to <code><i>count</i></code>, the rightmost <code><i>count</i></code> characters of the string</li>
+<li>If <code><i>count</i></code> is greater than the length of the string, the whole string</li>
+<li>If <code><i>count</i></code> is greater than 1, and the string is empty, an empty string</li>
+</ul><h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Right</strong></code>(<code><i>string, count</i></code>)
+</pre><h4></h4>
+<p><a  href="functa42.htm#wp1109750"><code>Mid</code></a><code>, </code><a  href="functib2.htm#wp4926453"><code>Left</code></a><code>, </code><a  href="functa73.htm#wp1111632"><code>Reverse</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>count</p>
+</td>
+<td><p>A positive integer or a variable that contains one. Number of characters to return.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;Right Example&lt;/h3&gt;
+&lt;cfif IsDefined(&quot;Form.MyText&quot;)&gt;
+&lt;!--- if len is 0, then err ---&gt;
+   &lt;cfif Len(FORM.myText) is not 0&gt;
+      &lt;cfif Len(FORM.myText) LTE FORM.RemoveChars&gt;
+      &lt;p&gt;Your string &lt;cfoutput&gt;#FORM.myText#&lt;/cfoutput&gt;
+      only has &lt;cfoutput&gt;#Len(FORM.myText)#&lt;/cfoutput&gt;
+      characters. You cannot output the &lt;cfoutput&gt;#FORM.removeChars#
+     &lt;/cfoutput&gt;
+      rightmost characters of this string because it is not long enough
+      &lt;cfelse&gt;
+      &lt;p&gt;Your original string: &lt;cfoutput&gt;#FORM.myText#&lt;/cfoutput&gt;
+      &lt;p&gt;Your changed string, showing only the <br />&lt;cfoutput&gt;#FORM.removeChars#&lt;/cfoutput&gt; rightmost characters:
+      &lt;cfoutput&gt;#<strong>right(Form.myText, FORM.removeChars)</strong>#
+       &lt;/cfoutput&gt;
+      &lt;/cfif&gt;
+   &lt;cfelse&gt;
+   &lt;p&gt;Please enter a string
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa74.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

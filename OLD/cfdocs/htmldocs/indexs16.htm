@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfsearch tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfsearch tag</h1>
+<p>You use the <a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a> tag to search an indexed collection. Searching a Verity collection is similar to a standard ColdFusion query: both use a dedicated ColdFusion tag that requires a <code>name</code> attribute for their searches. The following table compares the two tags:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>cfquery
+</th>
+<th>cfsearch
+</th>
+</tr>
+<tr valign="top">
+<td><p>Searches a data source</p>
+</td>
+<td><p>Searches a collection</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Requires name attribute</p>
+</td>
+<td><p>Requires name attribute</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Uses SQL statements to specify search criteria</p>
+</td>
+<td><p>Uses a criteria attribute to specify search criteria</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Returns variables keyed to database table field names</p>
+</td>
+<td><p>Returns a unique set of variables</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Uses cfoutput to display query results</p>
+</td>
+<td><p>Uses cfoutput to display search results</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>You receive an error if you attempt to search a collection that has not been indexed.</p><p>The following are important attributes for the <code>cfsearch</code> tag:</p>
+<ul><li><strong>name</strong>&#160;The name of the search query.</li>
+<li><strong>collection</strong>&#160;The name of the collection(s) being searched. Use a fully qualified path for an external collection. Separate multiple collections with a comma; for example, <code>collection = &quot;sprocket_docs,CodeColl&quot;.</code></li>
+<li><strong>criteria</strong>&#160;The search target (can be dynamic).</li>
+</ul><p>Each <code>cfsearch</code> returns variables that provide the following information about the search:</p>
+<ul><li><strong>RecordCount</strong>&#160;The total number of records returned by the search.</li>
+<li><strong>CurrentRow</strong>&#160;The current row of the record set being processed by <code>cfoutput</code>.</li>
+<li><strong>RecordsSearched</strong>&#160;The total number of records in the index that were searched. If no records were returned in the search, this property returns a null value.</li>
+</ul><p><strong>Note: </strong>To use <code>cfsearch</code> to search a Verity K2 Server collection, the <code>collection</code> attribute must be the collection&#39;s unique alias name as defined in the k2server.ini and the <code>external</code> attribute must be &quot;No&quot; (the default). For more detail, see <i>Configuring and Administering ColdFusion MX</i>.</p><p>You can use search form and results pages similar to the following examples to search a collection.</p>
+<h4>To create a search form:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Searching a collection&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Searching a collection&lt;/h2&gt;
+
+&lt;form method=&quot;post&quot; action=&quot;collection_search_action.cfm&quot;&gt;
+   &lt;p&gt;Enter search term(s) in the box below. You can use AND, OR, NOT, and
+   parentheses. Surround an exact phrase with quotation marks.&lt;/p&gt;
+   &lt;p&gt;&lt;input type=&quot;text&quot; name=&quot;criteria&quot; size=&quot;50&quot; maxLength=&quot;50&quot;&gt;
+   &lt;/p&gt;
+   &lt;input type=&quot;submit&quot; value=&quot;Search&quot;&gt; 
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as collection_search_form.cfm.</li></ol><p>Enter a search target word(s) in this form, which passes this as the variable <code>criteria</code> to the action page, which displays the search results.</p>
+<h4>To create the results page:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Search Results&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;cfsearch 
+   name = &quot;codecoll_results&quot;
+   collection = &quot;CodeColl&quot;
+   criteria = &quot;#Form.Criteria#&quot;&gt;
+
+&lt;h2&gt;Search Results&lt;/h2&gt;
+&lt;cfoutput&gt;
+Your search returned #codecoll_results.RecordCount# file(s).
+&lt;/cfoutput&gt;
+
+&lt;cfoutput query=&quot;codecoll_results&quot;&gt;
+   &lt;p&gt;
+   File: &lt;a href=&quot;#URL#&quot;&gt;#Key#&lt;/a&gt;&lt;br&gt;
+   Document Title (if any): #Title#&lt;br&gt;
+   Score: #Score#&lt;br&gt;
+   Summary: #Summary#&lt;/p&gt;
+&lt;/cfoutput&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as collection_search_action.cfm.</li><li>View collection_search_form.cfm in the web browser:</li><br />
+<img src="images/collect4.jpg" alt="The search form allowing you to enter AND, OR, NOT, and parentheses" border="0" hspace="0" vspace="0"/>
+<br />
+<li>Enter a target word(s) and click Search.</li><p>The following figure shows how the output appears:</p>
+<br />
+<img src="images/collect8.jpg" alt="The search results page showing the score and result summary" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p><strong>Note: </strong>As part of the indexing process, Verity automatically produces a summary of every document file or every query record set that gets indexed. The default summary selects the best sentences, based on internal rules, up to a maximum of 500 characters. Every <code>cfsearch</code> operation returns summary information by default. For more information on this topic, see <a  href="indexseb.htm#wp1160419">Using Verity Search Expressions</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexs16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

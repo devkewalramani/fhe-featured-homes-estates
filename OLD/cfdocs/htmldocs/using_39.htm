@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>BNF for Query of Queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>BNF for Query of Queries</h1>
+<p>The Backus Naur Form (BNF) is a formal notation to describe programming syntax. The following is the BNF for Query of Queries:</p>
+<pre>Input ::= select_statement 
+
+select_statement ::= select_expression ( &lt;ORDER&gt; &lt;BY&gt; order_by_list )? 
+
+select_expression ::= ( &lt;OPENPAREN&gt; select_expression &lt;CLOSEPAREN&gt; |
+      select_specification ) ( &lt;UNION&gt; ( &lt;ALL&gt; )? select_expression )? 
+
+select_specification ::= &lt;SELECT&gt; ( &lt;ALL&gt; | &lt;DISTINCT&gt; )? select_list &lt;FROM&gt;
+      from_table_list ( &lt;WHERE&gt; cond_exp )? ( &lt;GROUP&gt; &lt;BY&gt; group_by_list )? 
+      ( &lt;HAVING&gt; cond_exp )? 
+
+order_by_list ::= order_by_column ( &lt;COMMA&gt; order_by_column )* 
+
+order_by_column ::= ( &lt;IDENTIFIER&gt; | &lt;INTEGER_LITERAL&gt; ) ( &lt;ASC&gt; | &lt;DESC&gt; )? 
+
+group_by_list ::= column_ref ( &lt;COMMA&gt; column_ref )* 
+
+from_table_list ::= &lt;IDENTIFIER&gt; ( &lt;COMMA&gt; &lt;IDENTIFIER&gt; )* 
+
+select_list ::= select_column ( &lt;COMMA&gt; select_column )* 
+
+select_column ::= &lt;ASTERISK&gt; 
+ | &lt;IDENTIFIER&gt; &lt;DOT&gt; ( &lt;ASTERISK&gt; | &lt;IDENTIFIER&gt; ( alias )? ) 
+ | expression ( alias )? 
+
+alias ::= ( &lt;AS&gt; )? &lt;IDENTIFIER&gt; 
+
+cond_exp ::= cond_term ( &lt;OR&gt; cond_exp )? 
+
+cond_term ::= cond_factor ( &lt;AND&gt; cond_term )? 
+
+cond_factor ::= ( &lt;NOT&gt; )? cond_test 
+
+cond_test ::= cond_primary ( &lt;IS&gt; ( &lt;NOT&gt; )? ( &lt;TRUE&gt; | &lt;FALSE&gt; | &lt;UNKNOWN&gt; ) )? 
+
+cond_primary ::= simple_cond 
+ | &lt;OPENPAREN&gt; cond_exp &lt;CLOSEPAREN&gt; 
+
+simple_cond ::= like_cond 
+ | null_cond 
+ | between_cond 
+ | in_cond 
+ | comparison_cond 
+
+null_cond ::= row_constructor &lt;IS&gt; ( &lt;NOT&gt; )? &lt;NULL&gt; 
+
+comparison_cond ::= row_constructor comparison_operator row_constructor 
+
+between_cond ::= row_constructor ( &lt;NOT&gt; )? &lt;BETWEEN&gt; row_constructor 
+      &lt;AND&gt; row_constructor 
+
+in_cond ::= row_constructor ( &lt;NOT&gt; )? &lt;IN&gt; &lt;OPENPAREN&gt; ( expression_list )
+      &lt;CLOSEPAREN&gt; 
+
+row_constructor ::= expression 
+
+comparison_operator ::= &lt;LESSEQUAL&gt; 
+ | &lt;GREATEREQUAL&gt; 
+ | &lt;NOTEQUAL&gt; 
+ | &lt;NOTEQUAL2&gt; 
+ | &lt;EQUAL&gt; 
+ | &lt;LESS&gt; 
+ | &lt;GREATER&gt; 
+
+like_cond ::= string_exp ( &lt;NOT&gt; )? &lt;LIKE&gt; string_exp 
+
+expression_list ::= expression ( &lt;COMMA&gt; expression )? 
+
+expression ::= &lt;STRING_LITERAL&gt; 
+ | &lt;OPENPAREN&gt; &lt;STRING_LITERAL&gt; &lt;CLOSEPAREN&gt; 
+ | numeric_exp 
+
+numeric_exp ::= numeric_term ( ( &lt;PLUS&gt; | &lt;MINUS&gt; ) numeric_exp )? 
+
+numeric_term ::= numeric_factor ( ( &lt;ASTERISK&gt; | &lt;SLASH&gt; ) numeric_term )? 
+
+numeric_factor ::= ( &lt;PLUS&gt; | &lt;MINUS&gt; )? numeric_primary 
+
+numeric_primary ::= &lt;INTEGER_LITERAL&gt; 
+ | &lt;FLOATING_POINT_LITERAL&gt; 
+ | aggregate_func 
+ | column_ref 
+ | &lt;OPENPAREN&gt; numeric_exp &lt;CLOSEPAREN&gt; 
+
+aggregate_func ::= &lt;COUNT&gt; &lt;OPENPAREN&gt; count_param &lt;CLOSEPAREN&gt; 
+ | ( &lt;AVG&gt; | &lt;SUM&gt; | &lt;MIN&gt; | &lt;MAX&gt; ) &lt;OPENPAREN&gt; ( &lt;ALL&gt; | &lt;DISTINCT&gt; )?
+      numeric_exp &lt;CLOSEPAREN&gt; 
+
+count_param ::= &lt;ASTERISK&gt; 
+ | ( &lt;ALL&gt; | &lt;DISTINCT&gt; )? numeric_exp 
+
+string_exp ::= &lt;STRING_LITERAL&gt; 
+ | column_ref 
+ | &lt;OPENPAREN&gt; string_exp &lt;CLOSEPAREN&gt; 
+
+column_ref ::= &lt;IDENTIFIER&gt; ( &lt;DOT&gt; &lt;IDENTIFIER&gt; )?
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_39.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ToBinary</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ToBinary</h1>
+<h4></h4>
+<p>Calculates the binary representation of Base64-encoded data. </p>
+<h4></h4>
+<p>The binary representation of Base64-encoded data.</p>
+<h4></h4>
+<p><a  href="functio5.htm#wp1098761">Conversion functions</a>, <a  href="functi15.htm#wp3493621">Other functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>ToBinary</strong></code>(<i>string_in_Base64 or binary_value)</i>
+</pre><h4></h4>
+<ul><li><a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> for information about loading and reading binary data</li>
+<li><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a><code> </code>for information about serializing and deserializing binary data</li>
+<li><a  href="funct125.htm#wp1106300"><code>IsBinary</code></a> and <a  href="funca108.htm#wp1113775"><code>ToBase64</code></a> for checking format and converting to Base64 </li>
+<li><a  href="functib3.htm#wp1107139"><code>Len</code></a> for determining the length of a binary object</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string_in_Base64 or binary_value</p>
+</td>
+<td><p>A string or a variable that contains one:</p>
+<ul><li>In Base64 format to convert to binary</li>
+<li>In binary format to test whether it is valid</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>Base64 provides 6-bit encoding of 8-bit ASCII characters. From Base64 data, you can recreate the binary object that it represents, such as a GIF, JPG, or executable file. </p>
+<h4></h4>
+<pre>&lt;h3&gt;ToBinary Example&lt;/h3&gt;
+&lt;!---- Initialize data. ----&gt;
+&lt;cfset charData = &quot;&quot;&gt;
+&lt;!---- Create a string of ASCII characters (32-255); concatenate them. ----&gt;
+&lt;cfloop index = &quot;data&quot; from = &quot;32&quot; to = &quot;255&quot;&gt;
+   &lt;cfset ch = chr(data)&gt;
+   &lt;cfset charData = charData &amp; ch&gt;
+&lt;/cfloop&gt;
+&lt;p&gt;The following string is the concatenation of all characters (32 to 255) <br />from the ASCII table.&lt;br&gt;
+&lt;cfoutput&gt;#charData#&lt;/cfoutput&gt;&lt;/p&gt;
+&lt;!----- Create a Base64 representation of this string. -----&gt;
+&lt;cfset data64 = toBase64(charData)&gt;
+
+&lt;!--- Convert string to binary. ----&gt;
+&lt;cfset binaryData = <strong>toBinary(data64)</strong>&gt;
+&lt;!--- Convert binary back to Base64. ---&gt;
+&lt;cfset another64 = toBase64(binaryData)&gt;
+&lt;!---- Compare another64 with data64 to ensure that they are equal. ----&gt;
+&lt;cfif another64 eq data64&gt;
+   &lt;h3&gt;Base64 representation of binary data is identical to the Base64<br />representation of string data.&lt;/h3&gt;
+&lt;cfelse&gt;
+   &lt;h3&gt;Conversion error.&lt;/h3&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca109.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

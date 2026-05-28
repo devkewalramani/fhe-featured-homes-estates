@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Functions</h1>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Function syntax
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><code><i>object</i></code><code>.addColumn(</code><code><i>name</i></code><code>)</code></p>
+</td>
+<td><p>Adds a column to all rows in a WddxRecordset instance.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><code><i>object</i></code><code>.addRows(</code><code><i>n</i></code><code>)</code></p>
+</td>
+<td><p>Adds rows to all columns in a WddxRecordset instance.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><code><i>object</i></code><code>.dump(</code><code><i>escapeStrings</i></code><code>)</code></p>
+</td>
+<td><p>Displays WddxRecordset object data. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><code><i>object</i></code><code>.getField(</code><code><i>row</i></code><code>, </code><code><i>col</i></code><code>)</code></p>
+</td>
+<td><p>Returns the element in a row/column position.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><code><i>object</i></code><code>.getRowCount()</code></p>
+</td>
+<td><p>Indicates the number of rows in a WddxRecordset instance.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><code><i>object</i></code><code>.setField(</code><code><i>row</i></code><code>, </code><code><i>col</i></code><code>, </code><code><i>value</i></code><code>)</code></p>
+</td>
+<td><p>Sets the element in a row/column position.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><code><i>object</i></code><code>.wddxSerialize(</code><code><i>serializer</i></code><code>)</code></p>
+</td>
+<td><p>Serializes a record set.</p>
+</td>
+</tr>
+</table>:
+<h4></h4>
+<p>HTML table of the WddxRecordset object data. </p>
+<h4></h4>
+<p>Convenient for debugging and testing record sets. The boolean parameter <code>escapeStrings</code> determines whether<code> &lt;&gt;&amp; </code>characters in string values are escaped as <code>&amp;lt;&amp;gt;&amp;amp; </code>in HTML. </p>
+<h4></h4>
+<pre>&lt;!--- Create a simple query ---&gt; 
+&lt;cfquery name = &quot;q&quot; datasource =&quot;cfsnippets&quot;&gt; 
+SELECT Message_Id, Thread_id, Username, Posted 
+FROM messages 
+&lt;/cfquery&gt; 
+&lt;!--- Load the wddx.js file, which includes the dump function ---&gt; 
+&lt;script type=&quot;text/javascript&quot; src=&quot;/CFIDE/scripts/wddx.js&quot;&gt;&lt;/script&gt; 
+&lt;script&gt; 
+// Use WDDX to move from CFML data to JS 
+&lt;cfwddx action=&quot;cfml2js&quot; input=&quot;#q#&quot; topLevelVariable=&quot;qj&quot;&gt; 
+// Dump the record set 
+document.write(qj.dump(true)); 
+&lt;/script&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/wddx10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Special characters</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Special characters</h1>
+<p>The double quotation marks (&quot;), single quotation mark (&#39;), and pound sign (#) characters have special meaning to ColdFusion. To include any of them in a string, double the character; for example, use ## to represent a single # character. </p>
+<p>The need to escape the single- and double-quotation marks is context-sensitive. Inside a double-quoted string, you do not need to escape single-quote (apostrophe) characters. Inside a single-quoted string, you do not escape double-quote characters.</p>
+<p>The following example illustrates escaping special characters, including the use of mixed single and double quotes. </p>
+<pre>&lt;cfset mystring = &quot;We all said &quot;&quot;For He&#39;s a jolly good fellow.&quot;&quot;&quot;&gt;
+&lt;cfset mystring2 = &#39;Then we said &quot;For She&#39;&#39;s a jolly good fellow&quot;.&#39;&gt;
+&lt;cfoutput&gt;
+   #mystring#&lt;br&gt;
+   #mystring2#&lt;br&gt;
+   Here is a pound sign: ##
+&lt;/cfoutput&gt;
+</pre><p>The output looks like this:</p>
+<pre>We all said &quot;For He&#39;s a jolly good fellow.&quot;
+Then we said &quot;For She&#39;s a jolly good fellow.&quot;
+Here is a pound sign: # 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/elemen26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

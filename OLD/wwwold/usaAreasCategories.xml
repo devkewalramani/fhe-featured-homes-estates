@@ -1,0 +1,8 @@
+<areasCategory>
+	<areaCategory catId="state" catEnabled="true" catSummary="">
+		<Link lnkEvent="OnRelease" lnkTarget="_blank" lnkUrl="/lookup.cfm" />
+		<Link lnkEvent="OnRollOver" lnkTarget="" lnkUrl="" />
+		<Link lnkEvent="OnRollOut" lnkTarget="" lnkUrl="" />
+		<Color colorNormal="0xFFFFFF" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	</areaCategory> 
+</areasCategory>

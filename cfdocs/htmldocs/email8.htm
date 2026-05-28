@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Sending e-mail to multiple recipients </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Sending e-mail to multiple recipients </h1>
+<p>In addition to simply using a comma-delimited list in the <code>to</code> attribute of the <a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a> tag, you can send e-mail to multiple recipients by using the <code>query</code> attribute of the <code>cfmail</code> tag.</p>
+<p>In the following example, a query (BetaTesters) retrieves a list of people who are beta testing ColdFusion. This query then notifies each beta tester that a new release is available. The contents of the <code>cfmail</code> tag body are not dynamic. What is dynamic is the list of e-mail addresses to which the message is sent. Using the variable <code>#TesterEMail#,</code> which refers to the TesterEmail column in the Betas table, in the <code>to</code> attribute enables the dynamic list:</p>
+<pre>&lt;cfquery name=&quot;BetaTesters&quot; datasource=&quot;myDSN&quot;&gt;
+   SELECT * FROM BETAS
+&lt;/cfquery&gt;
+
+&lt;cfmail query=&quot;BetaTesters&quot;
+   from=&quot;beta@MyCompany.com&quot;
+   to=&quot;#BetaTesters.TesterEMail#&quot;
+   subject=&quot;Widget Beta Four Available&quot;&gt;
+
+To all Widget beta testers:
+
+Widget Beta Four is now available 
+for downloading from the MyCompany site.
+The URL for the download is:
+
+http://beta.mycompany.com
+
+Regards,
+Widget Technical Support
+beta@MyCompany.com
+
+&lt;/cfmail&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/email8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

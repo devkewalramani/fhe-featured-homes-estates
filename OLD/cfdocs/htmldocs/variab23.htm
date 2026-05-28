@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Getting a variable</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Getting a variable</h1>
+<p>ColdFusion can correctly get variable values even if a simple variable name includes a period. For example, the following set of steps shows how ColdFusion gets MyVar.a.b, as in <code>&lt;cfset Var2 = myVar.a.b&gt;</code> or <code>IsDefined(myVar.a.b</code>):</p>
+<ol><li>Looks for myVar in an internal table of names (the symbol table).</li><li>If myVar is the name of a complex object, including a scope, looks for an element named a in the object.</li><p>If myVar is not the name of a complex object, checks whether myVar.a is the name of a complex object and skips step 3.</p>
+<li>If myVar is the name of a complex object, checks whether a is a complex object.</li><li>If a or myVar.a is the name of a complex object, checks whether b is the name of a simple variable, and returns the value of b.</li><p>If myVar is a complex object but a is not a complex object, checks whether a.b is the name of a simple variable and returns its value.</p>
+<p>If myVar.a is not a complex object, checks whether myVar.a.b is the name of a simple variable and returns its value.</p>
+</ol><p>This way, even if myVar.a.b is a simple variable name, ColdFusion correctly resolves the variable name and can get its value.</p>
+<p>You can also use array notation to get a simple variable with a name that includes periods. In this form of array notation, you use the scope name (or the complex variable that contains the simple variable) as the &quot;array&quot; name. You put the simple variable name, in single- or double-quotation marks, inside the square brackets. </p>
+<p>Using array notation is more efficient than using plain dot notation because ColdFusion does not have to analyze and look up all the possible key combinations. For example, both of the following lines write the value of myVar.a.b, but the second line is more efficient than the first:</p>
+<pre>&lt;cfoutput&gt;myVar.a.b is: #myVar.a.b#&lt;br&gt;&lt;/cfoutput&gt;
+&lt;cfoutput&gt;myVar.a.b is: #Variables[&quot;myVar.a.b&quot;]#&lt;br&gt;&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

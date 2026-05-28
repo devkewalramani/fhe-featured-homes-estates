@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>SSL</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>SSL</h1>
+<p>The web server connectors supports the use of secure sockets layer (SSL) between the web server and a ColdFusion server. This is typically not necessary, since the web server is behind a firewall in most production configurations. However, for maximum security, you can use SSL with the web server connector.</p>
+<h4>To enable SSL for the web server connector:</h4>
+<ol><li>Generate a keystore using the following Java <code>keytool</code> command. For example:</li><pre>keytool -genkey -dname &quot;cn=&lt;server name or IP address&gt;, ou=CFEngineering, o=Macromedia, L=Newton, ST=MA, C=US&quot; -keyalg rsa -keystore &lt;keystore name&gt; </pre><li>When prompted, enter appropriate passwords that are six or more characters in length. </li><li>Rerun <code>keytool</code> to add certificates to the keystore.</li><p><strong>Note: </strong>In a production environment you would obtain a signed certificate from a certificate authority.</p><li>Open the <i>cf_root</i>/runtime/servers/default/SERVER-INF/jrun.xml file in a text editor and set the ProxyService <code>keyStore</code>, <code>keyStorePassword</code>, and <code>trustStore</code> (optional) attributes to appropriate values. The <code>keyStore</code> and <code>trustStore</code> attributes should be the paths and filenames of the keystore and truststore files.</li><li>Download and build OpenSSL. The OpenSSL distribution is available at http://openssl.org in a tar.gz file. You must download the distribution and build it for your operating system based on the included installation instructions. Place the compiled OpenSSL code in a directory that is in your system path, such as <i>cf_root</i>/runtime/servers/lib.</li><li>Open the web server connector configuration file (for example, jrun.ini, httpd.conf, or magnus.conf) and set the <code>ssl</code> property to true.</li><p><strong>Note: </strong>If using Apache virtual hosts, the <code>ssl</code> property must be outside of any <code>VirtualHost</code> directives.</p></ol><p>To use SSL with the built-in web server, enable the SSLService in the <i>cf_root</i>/runtime/servers/default/SERVER-INF/jrun.xml file and set the <code>keyStore</code>, <code>keyStorePassword</code>, and <code>trustStore</code> attributes to appropriate values.</p>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websea14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

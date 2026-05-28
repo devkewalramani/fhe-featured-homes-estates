@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Updating a SQL row using cfupdate</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Updating a SQL row using cfupdate</h1>
+<p>To update an existing SQL row, ColdFusion offers a simple approach for updating SQL rows through the use of the <code>cfupdate</code> tag. Like <code>cfinsert</code>, the <code>cfupdate</code> tag has <code>datasource</code> and <code>tablename </code>attributes to specify where the data is to be inserted. The tag also has a <code>formfields</code> attribute to identify which fields are to be inserted. <code>Formfields</code> is a comma-separated list of form fields to insert. If this attribute is not specified, all fields in the form are included in the operation. </p>
+<p>All the fields of the tripedit.cfm page have corresponding columns in the Trips table, so you can omit the <code>FormFields</code> attribute for both the <code>cfinsert</code> and <code>cfupdate</code> tags. If the <code>tripID</code> form field is passed from the TripEdit page the cfupdate tag is used otherwise the <code>cfinsert</code> tag is executed. The following example uses the <code>cfupdate</code> and <code>cfinsert</code> without the <code>FormFields</code> attribute:</p>
+<pre>&lt;cfif not isdefined(&quot;form.tripID&quot;)&gt;
+   &lt;cfinsert datasource=&quot;CompassTravel&quot; tablename=&quot;Trips&quot;&gt; 
+      &lt;cflocation url=&quot;tripdetail.cfm&quot;&gt;
+   &lt;cfelse&gt;
+   &lt;cfupdate datasource=&quot;CompassTravel&quot; tablename=&quot;Trips&quot;&gt;
+      &lt;cflocation url=&quot;tripdetail.cfm?ID=#Form.tripID#&quot;&gt;
+&lt;/cfif&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following tables describes the <code>cfinsert</code> and <code>cfupdate</code> code:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif not isdefined(&quot;form.tripID&quot;)&gt;
+   &lt;cfinsert datasource=&quot;CompassTravel&quot;
+   tablename=&quot;Trips&quot;&gt; 
+      &lt;cflocation url=&quot;tripdetail.cfm&quot;&gt;
+&lt;cfelse&gt;
+&lt;cfupdate datasource=&quot;CompassTravel&quot;
+   tablename=&quot;Trips&quot;&gt;
+&lt;cflocation url=&quot;tripdetail.cfm?ID=#Form.tripID#&quot;&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>The ColdFusion function <code>IsDefined</code> determines whether the hidden field tripID was passed to the action page from tripedit.cfm. If there is a current trip, the <code>isDefined</code> function returns True. When there is no current trip, the <code>cfif</code> statement is True. When the <code>cfif</code> statement is True, the <code>cfinsert</code> tag executes and the main page displays with the updated trip. If the <code>cfif</code> statement evaluates to False, the <code>cfinsert</code> statement executes and the first trip displays in the main page. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_upd8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

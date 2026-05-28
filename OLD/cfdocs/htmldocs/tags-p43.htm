@@ -1,0 +1,175 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cffunction</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cffunction</h1>
+<h4></h4>
+<p>Defines a function that you can call in CFML. Required to defined ColdFusion component methods.</p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cffunction<br />   name = &quot;methodName&quot;<br />   returnType = &quot;dataType&quot;<br />   roles = &quot;securityRoles&quot;<br />   access = &quot;methodAccess&quot;<br />   output = &quot;yes&quot; or &quot;no&quot;<br />   displayName = &quot;name&quot;<br />   Hint = &quot;hint text&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa4.htm#wp2855190"><code>cfargument</code></a><code>, </code><a  href="tags-a16.htm#wp3350776"><code>cfcomponent</code></a><code>, </code><a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a><code>, </code><a  href="tags-p68.htm#wp3014048"><code>cfinvokeargument</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-b18.htm#wp2498235"><code>cfproperty</code></a><code>, </code><a  href="tags-a28.htm#wp2498057"><code>cfreturn</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A string; a component method that is used within the <code>cfcomponent</code> tag.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>returnType</p>
+</td>
+<td><p>Required for a web service; Optional, otherwise.</p>
+</td>
+<td><p>&#160;any</p>
+</td>
+<td><p>String; a type name; data type of the function return value:</p>
+<ul><li>any</li>
+<li>array</li>
+<li>binary</li>
+<li>boolean</li>
+<li>date</li>
+<li>guid - The argument must be a UUID or GUID of the form <i>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</i> where each<i> x</i> is a character representing a hexadecimal number (0-9A-F).</li>
+<li>numeric</li>
+<li>query</li>
+<li>string</li>
+<li>struct</li>
+<li>uuid - The argument must be a ColdFusion UUID of the form <i>xxxxxxxx-xxxx-xxxx-xxxxxxxxxxxxxxxx</i> where each<i> x</i> is a character representing a hexadecimal number (0-9A-F).</li>
+<li>variableName: a string formatted according to ColdFusion variable naming conventions.</li>
+<li>a component name - If the type attribute value is not one of the preceding items, ColdFusion treats it as the name of a ColdFusion component. When The function executes, it generates an error if the argument that is passed in is not a CFC with the specified name.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>roles</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&quot;&quot; (empty)</p>
+</td>
+<td><p>A comma-delimited list of ColdFusion security roles that can invoke the method. Only users who are logged in with the specified roles can execute the function. If this attribute is omitted, all users can invoke the method.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>access</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>public</p>
+</td>
+<td><p>The client security context from which the method can be invoked:</p>
+<ul><li>private: available only to the component that declares the method and any components that extend the component in which it is defined</li>
+<li>package: available only to the component that declares the method, components that extend the component, or any other components in the package</li>
+<li>public: available to a locally executing page or component method</li>
+<li>remote: available to a locally or remotely executing page or component method, or a remote client through a URL, Flash, or a web service. To publish the function as a web service, this option is required.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>output</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Function body is processed as standard CFML</p>
+</td>
+<td><p>Specifies under which conditions the function can generate HTML output.</p>
+<ul><li>yes: The entire function body is processed as if it were within a <code>cfoutput</code> tag. Variables names surrounded by number signs (#) are automatically replaced with their values.</li>
+<li>no: The function is processed as if it were within a <code>cfsilent</code> tag</li>
+<li>If you do not specify this attribute, the function body is processed as standard CFML. Any variables must be in <code>cfoutput</code> tags.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>displayname</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p><code>&#160;</code></p>
+</td>
+<td><p>Meaningful only for CFC method parameters. A value to be displayed in parentheses following the function name when using introspection to show information about the CFC.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>hint</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Meaningful only for CFC method parameters. Text to be displayed when using introspection to show information about the CFC. The <code>hint</code> attribute value follows the syntax line in the function description.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>cffunction</code> tag can define a function that you call in the same manner as a ColdFusion built in function. </p>
+<p>To define a ColdFusion component (CFC) method, you must use a <code>cffunction</code> tag. For information on using the <code>cffunction</code> tag.</p>
+<p>The following example shows <code>cffunction</code> tag attributes for a simple CFC method that returns a ColdFusion Query object.</p>
+<pre>&lt;cffunction
+   name=&quot;getEmployees&quot; 
+   access=&quot;remote&quot; 
+   returnType=&quot;query&quot; 
+   hint=&quot;This query returns all records in the employee database. It can<br />drill-down or narrow the search, based on optional input parameters.&quot;&gt;
+</pre><p>For information on using the <code>cffunction</code> tag for ColdFusion components, see <a  href="building.htm#wp1170255">Building and Using ColdFusion Components</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<p>If you specify a <code>roles</code> attribute, the function executes only if a user is logged in and belongs to one of the specified roles.</p>
+<p>If you specify <code>variableName</code> for the <code>returnType</code> attribute, the function must return a string that is in ColdFusion variable name format; that is, the function must return a string that starts with a letter, underscore, or Unicode currency symbol, and consist of letters, numbers, and underscores (_), periods, and Unicode currency symbols, only. ColdFusion does not check whether the value corresponds to an existing ColdFusion variable.</p>
+<h4></h4>
+<pre>&lt;cfcomponent&gt;
+   <strong>&lt;cffunction name=&quot;getEmp&quot;&gt;</strong>
+<strong>       &lt;cfquery </strong>
+<strong>            name=&quot;empQuery&quot; datasource=&quot;ExampleApps&quot; &gt;</strong>
+<strong>            SELECT FIRSTNAME, LASTNAME, EMAIL</strong>
+<strong>            FROM tblEmployees</strong>
+<strong>       &lt;/cfquery&gt;</strong>
+<strong>       &lt;cfreturn empQuery&gt;</strong>
+<strong>   &lt;/cffunction&gt;</strong>
+   <strong>&lt;cffunction name=&quot;getDept&quot;&gt;</strong>
+<strong>      &lt;cfquery <br />name=&quot;deptQuery&quot; datasource=&quot;ExampleApps&quot; &gt;</strong>
+<strong>          SELECT *</strong>
+<strong>          FROM tblDepartments</strong>
+<strong>       &lt;/cfquery&gt;</strong>
+<strong>       &lt;cfreturn deptQuery&gt;</strong>
+<strong>   &lt;/cffunction&gt;</strong>
+&lt;/cfcomponent&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p43.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

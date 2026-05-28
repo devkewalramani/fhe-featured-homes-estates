@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Passing parameters in direct method invocations</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Passing parameters in direct method invocations</h1>
+<p>ColdFusion provides three methods for passing parameters to CFC methods in direct method invocations:</p>
+<ul><li>You can pass the parameters the form of comma-separated name=&quot;value&quot; entries, as in the following CFScript example:</li>
+<pre>authorized = securityCFC.getAuth(name=&quot;Almonzo&quot;, Password=&quot;LauRa123&quot;);</pre><li>You can pass the parameters in an <code>argumentsCollection</code> structure. The following code is equivalent to the previous example:</li>
+<pre>argsColl = structNew();
+argsColl.username = &quot;Amonzo&quot;;
+argsColl.password = &quot;LauRa123;
+authorized = securityCFC.getAuth(argumentsCollection = argsColl);</pre> 
+<li>You can pass positional parameters to a method by separating them with commas. The following example calls the <code>getAuth</code> method and passes the name and password as positional parameters: </li>
+<pre>authorized = securityCFC.getAuth(&quot;Almonzo&quot;, &quot;lauRa123&quot;);</pre><p><strong>Note: </strong>For more information on using positional parameters and component methods in ColdFusion functions, see <a  href="udfs4.htm#wp1161675">Creating user-defined functions</a> in <a  href="udfs.htm#wp1167053"></a></p></ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfreport</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfreport</h1>
+<h4></h4>
+<p>Runs a predefined Crystal Reports report. Applies only to Windows systems. Uses the CFCRYSTAL.exe file to generate reports. Sets parameters in the Crystal Reports engine according to its attribute values.</p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfreport <br />   report = &quot;report_path&quot;<br />   dataSource = &quot;ds_name&quot; <br />   type = &quot;type&quot; <br />   timeout = &quot;number of seconds&quot; <br />   orderBy = &quot;result_order&quot;<br />   username = &quot;username&quot;<br />   password = &quot;password&quot;<br />   formula = &quot;formula&quot;&gt;<br />&lt;/cfreport&gt;
+</pre><h4></h4>
+<p><a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a><code>, </code><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed data source connection behavior: Crystal Reports now establishes an independent connection to the data source. The connection is not subject to any ColdFusion data source-specific restrictions. For example, the Crystal Reports server can access a data source, regardless of whether it is disabled in the ColdFusion Administrator.  </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>datasource</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of registered or native data source. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>standard</p>
+</td>
+<td><ul><li>standard (not valid for Crystal Reports 8.0)</li>
+<li>netscape</li>
+<li>microsoft </li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>timeout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Maximum time, in seconds, in which a connection must be made to a Crystal Report. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>report</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Report path. Store Crystal Reports files in the same directories as ColdFusion page files.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>orderBy</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Orders results according to your specifications.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>username</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Username required for entry into database from which report is created. Overrides default settings for data source in ColdFusion Administrator.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>password</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Password that corresponds to username required for database access. Overrides default settings for data source in ColdFusion Administrator.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>formula</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>One or more named formulas. Terminate each formula with a semicolon. Use the format:</p>
+<pre><code>formula = &quot;formulaname1 = &#39;formula1&#39;;formulaname2 = &#39;formula2&#39;;&quot;</code>
+</pre><p>If you use a semicolon in a formula, you must escape it by typing it twice (;;). For example:</p>
+<pre><code>formula = &quot;Name1 = &#39;Val_1a;;Val_1b&#39;;Name2 = &#39;Val2&#39;;&quot;</code>
+</pre></td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag requires an end tag.</p>
+<h4></h4>
+<pre>&lt;!--- This view-only example shows the use of cfreport ---&gt;
+&lt;h3&gt;cfreport Tag&lt;h3&gt;
+&lt;p&gt;cfreport lets reports from the Crystal Reports Professional report writer<br />display through a ColdFusion interface. To run, the tag requires the <br />name of the report. cfreport can also pass information to the report <br />file displayed, to change the output conditions.
+&lt;p&gt;This example would run a report called &quot;monthlysales.rpt &quot; and pass it an<br />optional filter condition to show only the information for a subset <br />of the report.
+
+<strong>&lt;cfreport report = '/reports/monthlysales.rpt'&gt;</strong>
+<strong>     {Departments.Department} = `International'</strong>
+<strong>&lt;/cfreport&gt;</strong>
+
+&lt;p&gt;Substitute your report files and filters for this code. cfreport can put <br />Crystal Reports into web pages.
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

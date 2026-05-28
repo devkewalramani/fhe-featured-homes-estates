@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using components directly in CFScript and CFML</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using components directly in CFScript and CFML</h1>
+<p>You can invoke methods of a component instance directly using CFScript or in CFML tags. After you instantiate a component, you can invoke the component methods any place that you can use ColdFusion functions.</p>
+<p>You can also access data in the component's This scope directly in CFScript and <a  href="tags-pc5.htm#wp1103445">cfset</a> assignment statements. For example, if a User data CFC has a This.lastUpdated property, you could have code such as the following:</p>
+<pre>&lt;cfobject name=&quot;userDataCFC&quot; component=&quot;userData&quot;&gt;
+&lt;cfif DateDiff(&quot;d&quot;, userDataCFC.lastUpdated, Now()) GT 30&gt;
+   &lt;!--- code to deal with older data here ---&gt;
+&lt;/cfif&gt;
+</pre><p>For more information, see <a  href="buildi46.htm#wp1181350">The This scope</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

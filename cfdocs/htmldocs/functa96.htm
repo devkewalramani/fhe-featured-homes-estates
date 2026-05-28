@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructFindValue</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructFindValue</h1>
+<h4></h4>
+<p>Searches recursively through a substructure of nested arrays, structures, and other elements for structures with values that match the search key in the <code>value</code><i> </i>parameter. </p>
+<h4></h4>
+<p>An array that contains structures with values that match the search key <i>value</i>. If none are found, returns an array of size 0.</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructFindValue</strong></code>( <i>top, value [, scope]</i>)
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>top</p>
+</td>
+<td><p>ColdFusion object (a structure or an array) from which to start search. This attribute requires an object, not a name of an object.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>String or a variable that contains one for which to search. </p>
+<p>The type must be a simple object. Arrays and structures are not supported. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>scope</p>
+</td>
+<td><ul><li>one: function returns one matching key (default)</li>
+<li>all: function returns all matching keys</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>The fields of each structure in the returned array are:</p>
+<ul><li><code>Key</code>: name of the key in which the value was found</li>
+<li><code>Path</code>: string which could be used to reach the found key</li>
+<li><code>Owner</code>: parent object that contains the found key</li>
+</ul><p>A structure's keys are unordered. </p>
+<h4></h4>
+<pre>&lt;cfset aResults = StructFindValue( #request#, &quot;235&quot; )&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa96.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

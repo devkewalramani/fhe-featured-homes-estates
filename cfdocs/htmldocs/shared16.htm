@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Choosing a client variable storage method</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Choosing a client variable storage method</h1>
+<p>By default, Coldfusion stores client variables in the Registry. In most cases, however, it is more appropriate to store the information as client cookies or in a SQL database. </p>
+<p>The ColdFusion MX Administrator Client Variables page controls the default client variable location. You can override the default location by specifying a <code>clientStorage</code> attribute in the <a  href="tags-pa3.htm#wp1097308"><code>cfapplication</code></a> tag.</p>
+<p>You can specify the following values in the <code>clientStorage</code> attribute:</p>
+<ul><li><code>Registry</code>(default)</li>
+<li>Name of a data source configured in ColdFusion MX Administrator</li>
+<li><code>Cookie</code></li>
+</ul><p>Generally, it is most efficient to store client variables in a database. Although the Registry option is the default, the Registry has significant limitations for client data storage. The Registry cannot be used in clustered systems and its use for client variables on UNIX is not supported in ColdFusion MX.</p>
+<h4>Using cookie storage</h4>
+<p>When you set the <code>cfapplication</code> tag <code>clientstorage=&quot;Cookie&quot;</code> attribute, the cookie that ColdFusion creates has the application&#39;s name. Storing client data in a cookie is scalable to large numbers of clients, but this storage mechanism has some limitations. In particular, if the client turns off cookies in the browser, client variables do not work.</p>
+<p>Consider the following additional limitations before implementing cookie storage for client variables:</p>
+<ul><li>Any Client variable that you set after a <code>cfflush</code> tag is not sent to the browser, so the variable value does not get saved.</li>
+<li>Some browsers allow only 20 cookies to be set from a particular host. ColdFusion uses two of these cookies for the <code>CFID</code> and <code>CFToken</code> identifiers, and also creates a cookie named <code>cfglobals</code> to hold global data about the client, such as <code>HitCount</code>, <code>TimeCreated</code>, and <code>LastVisit</code>. This limits you to 17 unique applications per client-host pair.</li>
+<li>Some browsers set a size limit of 4K bytes per cookie. ColdFusion encodes nonalphanumeric data in cookies with a URL encoding scheme that expands at a 3-1 ratio, which means you should not store large amounts of data per client. ColdFusion throws an error if you try to store more than 4,000 encoded bytes of data for a client.</li>
+</ul><h4>Configuring database storage</h4>
+<p>When you specify a database for client variable storage, do not always have to manually create the data tables that store the client variables. </p>
+<p>If ColdFusion can identify that the database you are using supports SQL creation of database tables, you only need to create the database in advance. When you click the Add button on the Select Data Source to Add as Client Store box on the Memory Variables page, the Administrator displays a Add/Edit Client Store page which contains a Create Client Database Tables selection box. Select this option to have ColdFusion create the necessary tables in your database. (The option does not appear if the database already has the required tables.)</p>
+<p>If your database does not support SQL creation of tables, or if you are using the ODBC socket [Macromedia] driver to access your database, you must use your database tool to create the client variable tables. Create the CDATA and CGLOBAL tables.</p>
+<p>The CDATA table must have the following columns:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Column
+</th>
+<th>Data type
+</th>
+</tr>
+<tr valign="top">
+<td><p>cfid</p>
+</td>
+<td><p>CHAR(64), TEXT, VARCHAR, or any data type capable of taking variable length strings up to 64 characters</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>app</p>
+</td>
+<td><p>CHAR(64), TEXT, VARCHAR, or any data type capable of taking variable length strings up to 64 characters</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>data</p>
+</td>
+<td><p>MEMO, LONGTEXT, LONG VARCHAR, CLOB, or any data type capable of taking long, indeterminate-length strings</p>
+</td>
+</tr>
+</table>
+<p>The CGLOBAL table must have the following columns:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Column
+</th>
+<th>Data type
+</th>
+</tr>
+<tr valign="top">
+<td><p>cfid</p>
+</td>
+<td><p>CHAR(64), TEXT, VARCHAR, or any data type capable of taking variable length strings up to 64 characters</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>data</p>
+</td>
+<td><p>MEMO, LONGTEXT, LONG VARCHAR, CLOB, or any data type capable of taking long, indeterminate-length strings</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>lvisit</p>
+</td>
+<td><p>TIMESTAMP, DATETIME, DATE, or any data type that stores date and time values</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Different databases use different names for their data types. The names in the preceding tables are common, but your database might use other names.</p><p>To improve performance, you should also create indexes when you create these tables. For the CDATA table, index these cfid and app columns. For the CGLOBAL table, index the cfid column.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cftransaction</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cftransaction</h1>
+<h4></h4>
+<p>Instructs the database management system to treat multiple database operations as a single transaction. Provides database commit and rollback processing.</p>
+<h4></h4>
+<p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cftransaction <br />   action = &quot;begin&quot; or &quot;commit&quot; or &quot;rollback&quot;<br />   isolation = &quot;read_uncommitted&quot; or &quot;read_committed&quot; or <br />      &quot;repeatable_read&quot; &gt;
+&lt;/cftransaction&gt;
+</pre><h4></h4>
+<p><a  href="tags-p66.htm#wp1100472"><code>cfinsert</code></a><code>, </code><a  href="tags-b16.htm#wp1102102"><code>cfprocparam</code></a><code>, </code><a  href="tags-b17.htm#wp1102246"><code>cfprocresult</code></a><code>, </code><a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a><code>, </code><a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a><code>, </code><a  href="tags-pc9.htm#wp2607555"><code>cfstoredproc</code></a><code>, </code><a  href="tags-c19.htm#wp1104662"><code>cfupdate</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>begin</p>
+</td>
+<td><ul><li>begin: the start of the block of code to execute.</li>
+<li>commit: commits a pending transaction</li>
+<li>rollback: rolls back a pending transaction</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>isolation</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>ODBC lock type. </p>
+<ul><li>read_uncommitted</li>
+<li>read_committed</li>
+<li>repeatable_read</li>
+<li>serializable</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>Within a transaction block, you can do the following:</p>
+<ul><li>Commit a database transaction by nesting the <code>&lt;cftransaction action = &quot;commit&quot;/&gt;</code> tag within the block</li>
+<li>Roll back a transaction by nesting the <code>&lt;cftransaction action = &quot;rollback&quot;/&gt;</code> tag within the block </li>
+</ul><p>(In these examples, the slash is alternate syntax that is the equivalent of an end tag.)</p>
+<p>Within a transaction block, you can write queries to more than one database, but you must commit or rollback a transaction to one database before writing a query to another. Using CFML error handling, you control whether each transaction is committed, based on the success or failure of the database query. To control how the database engine performs locking during the transaction, use the <code>isolation</code> attribute. </p>
+<h4></h4>
+<pre>&lt;p&gt;CFTRANSACTION can be used to group multiple queries that use CFQUERY
+into one business event. Changes to data that is requested by the queries
+are not committed to the datasource until all actions within the transaction 
+block have executed successfully.
+&lt;p&gt;This a view-only example. 
+&lt;!--- 
+&lt;cftransaction&gt;
+   &lt;cfquery name=&#39;makeNewCourse&#39; datasource=&#39;Snippets&#39;&gt;
+   INSERT INTO Courses
+      (Number, Descript)
+   VALUES
+      (&#39;#myNumber#&#39;, &#39;#myDescription#&#39;)
+   &lt;/cfquery&gt;
+
+   &lt;cfquery name=&#39;insertNewCourseToList&#39; datasource=&#39;Snippets&#39;&gt;
+   INSERT INTO CourseList
+      (CorNumber, CorDesc, Dept_ID,
+      CorName, CorLevel, LastUpdate)
+   VALUES
+      (&#39;#myNumber#&#39;, &#39;#myDescription#&#39;, &#39;#myDepartment#&#39;,
+      &#39;#myDescription#&#39;, &#39;#myCorLevel#&#39;, #Now()#)
+   &lt;/cfquery&gt;
+&lt;/cftransaction&gt; 
+---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

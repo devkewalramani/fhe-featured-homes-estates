@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: create an action page with server-side validation</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: create an action page with server-side validation</h1>
+<p>In this exercise you build an action page (tripeditaction.cfm)to validate the data passed to ColdFusion MX from the tripedit.cfm data entry page. You use the <code>cfif</code> and c<code>fset </code>tags to build edits that ensure the data passed is valid per the Compass Travel business rules. Additionally, you will use the ColdFusion <code>IsDefined</code> function to check to see if data was entered in the data entry form (tripedit.cfm).</p>
+<h4>To build trip edit action page and validate data passed:</h4>
+<ol><li>Open an editor and create a new page called tripeditaction.cfm in the my_app directory. The new page appears as follows:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Untitled&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>To ensure that Compass Travel business rule 7 is met, insert the following code above the <code>&lt;html&gt; </code>tag on the tripeditaction.cfm page. For your convenience, business rule 7 is repeated.</li><p><strong>Business rule 7</strong>: The trip's price and base cost are required. Both values are positive numeric values. The trip price must have at least a 20% markup over base cost. </p>
+<pre>&lt;!--- Base Cost is Required and must be Numeric ---&gt;
+&lt;cfif Form.baseCost EQ &quot;&quot; or IsNumeric(Form.baseCost) EQ False&gt;
+   &lt;cfset IsOk = &quot;No&quot;&gt;
+   &lt;cfoutput&gt;Base cost must be a number and cannot be blank.&lt;/cfoutput&gt;
+&lt;cfelse&gt;
+   &lt;!--- Price must be 20% greater than Base Cost ---&gt;
+   &lt;cfif Form.baseCost * 1.2 GT #Form.price#&gt;
+      &lt;cfset IsOk = &quot;No&quot;&gt;
+      &lt;cfoutput&gt;Price must be marked up at least 20% above cost.&lt;/cfoutput&gt;&lt;br&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;</pre> 
+<p><strong>Note: </strong>The code for business rule 7 uses ColdFusion <code>cfif</code> and <code>cfelse</code> conditional processing tags. The code inside the <code>cfif </code>tags only executes when the condition evaluates to True. To perform other actions when the condition evaluates to False, the <code>cfelse </code>tag is used. For more information about using conditional processing tags, see <i>Developing ColdFusion MX Applications</i>.</p><li>Save the page.</li><li>Use the following steps to test the code to see if it meets the objective of business rule 7:</li><ol><li>View the tripedit.cfm page in the browser. </li><li>In the form, enter the number 500 in both the Price and Base cost<strong> </strong>fields. </li><li>Click the Save button. </li><p>The trip price error message displays: &quot;Price must be marked up at least 20% above cost.&quot;</p>
+<li>Click the browser Back button to return to the tripedit.cfm page.</li><li>To avoid the error, enter the number 800 in the Price field and click Save.</li></ol><li>Complete all the business rules using server-side validation. You must insert the code for each business rule above the <code>&lt;html&gt;</code> tag. As an example, see the tripeditaction1.cfm page in the solutions directory.</li><p><strong>Tip: </strong>You can either modify your new tripeditaction.cfm page to include the code necessary to meet all ten business rules or you can copy the tripeditaction1.cfm page from the solutions directory to tripeditaction.cfm in the my_app directory.</p><li>Test various combinations to make sure all the Compass Travel business rules are enforced by filling out the fields on the form and clicking save.</li><p>Testing recommendations:</p>
+<ul><li>Leave out required fields, such as trip name or location.</li>
+<li>Enter a non-numeric value in Number of People, such as <i>one</i>.</li>
+<li>Leave the entire form blank and click Save. The following messages appear:</li>
+<p>Trip name cannot be blank. A trip leader must be specified. Photo filename must be specified. The number of people must be a number and cannot be blank. Trip location cannot be blank. Base cost must be a number and cannot be blank. Price must be a number and cannot be blank. </p>
+</ul></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

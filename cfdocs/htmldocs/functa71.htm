@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>REReplace</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>REReplace</h1>
+<h4></h4>
+<p>Uses a regular expression (RE) to search a string for a string pattern and replace it with another. The search is case-sensitive.</p>
+<h4></h4>
+<p>If the <code>scope</code> attribute is set to <code>one</code>, returns a string with the first occurrence of the regular expression replaced by the value of <i>substring</i>.</p>
+<p>If the <code>scope</code> attribute is set to <code>all</code>, returns a string with all occurrences of the regular expression replaced by the value of <i>substring</i>. </p>
+<p>If the function finds no matches, it returns a copy of the string unchanged. </p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>REReplace</strong></code>(<i>string</i>, <i>reg_expression</i>, <i>substring</i> [, <i>scope</i> ])
+</pre><h4></h4>
+<p><a  href="functa63.htm#wp1111015"><code>REFind</code></a><code>, </code><a  href="functa68.htm#wp1111342"><code>Replace</code></a><code>, </code><a  href="functa69.htm#wp1111398"><code>ReplaceList</code></a><code>, </code><a  href="functa72.htm#wp1111577"><code>REReplaceNoCase</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Added supports for the following special codes in a replacement substring, to control case conversion: </p>
+<ul><li>\u - uppercase the next character</li>
+<li>\l - lowercase the next character</li>
+<li>\U - uppercase until \E </li>
+<li>\L - lowercase until \E </li>
+<li>\E - end \U or \L</li>
+</ul><p>For more information on new features, see <a  href="functa63.htm#wp1111015"><code>REFind</code></a><code>.</code></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one. String within which to search. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>reg_expression</p>
+</td>
+<td><p>Regular expression to replace. The search is case-sensitive. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>substring</p>
+</td>
+<td><p>A string or a variable that contains one. Replaces <code>reg_expression</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>scope</p>
+</td>
+<td><ul><li>one: replace the first occurrence (default)</li>
+<li>all: replace all occurrences</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>For details on using regular expressions, see <a  href="regexp.htm#wp1100400">Using Regular Expressions in Functions</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4></h4>
+<pre>&lt;p&gt;The REReplace function returns &lt;i&gt;string&lt;/i&gt; with a regular expression replaced<br />with &lt;i&gt;substring&lt;/i&gt; in the specified scope. Case-sensitive search.
+&lt;p&gt;REReplace(&quot;CABARET&quot;,&quot;C|B&quot;,&quot;G&quot;,&quot;ALL&quot;):   
+&lt;cfoutput&gt;#REReplace(&quot;CABARET&quot;,&quot;C|B&quot;,&quot;G&quot;,&quot;ALL&quot;)#&lt;/cfoutput&gt;
+&lt;p&gt;REReplace(&quot;CABARET&quot;,&quot;[A-Z]&quot;,&quot;G&quot;,&quot;ALL&quot;):   
+&lt;cfoutput&gt;#REReplace(&quot;CABARET&quot;,&quot;[A-Z]&quot;,&quot;G&quot;,&quot;ALL&quot;)#&lt;/cfoutput&gt;
+&lt;p&gt;REReplace(&quot;I love jellies&quot;,&quot;jell(y|ies)&quot;,&quot;cookies&quot;):
+&lt;cfoutput&gt;#REReplace(&quot;I love jellies&quot;,&quot;jell(y|ies)&quot;,&quot;cookies&quot;)#
+ &lt;/cfoutput&gt;
+&lt;p&gt;REReplace(&quot;I love jelly&quot;,&quot;jell(y|ies)&quot;,&quot;cookies&quot;):
+&lt;cfoutput&gt;#REReplace(&quot;I love jelly&quot;,&quot;jell(y|ies)&quot;,&quot;cookies&quot;)#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa71.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

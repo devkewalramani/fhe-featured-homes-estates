@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CreateTime</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CreateTime</h1>
+<h4></h4>
+<p>Creates a time variable.</p>
+<h4></h4>
+<p>A time variable.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>CreateTime</strong></code>(<i>hour</i>, <i>minute</i>, <i>second</i>)
+</pre><h4></h4>
+<p><a  href="functi51.htm#wp1102559"><code>CreateODBCTime</code></a><code>, </code><a  href="functi41.htm#wp1224498"><code>CreateDateTime</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>hour</p>
+</td>
+<td><p>Number in the range 0-23</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>minute</p>
+</td>
+<td><p>Number in the range 0-59</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>second</p>
+</td>
+<td><p>Number in the range 0-59</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p><code>CreateTime</code> is a subset of <a  href="functi41.htm#wp1224498"><code>CreateDateTime</code></a>.</p>
+<p>A time variable is a special case of a date/time variable. The date part of a time variable is set to December 30, 1899. </p>
+<h4></h4>
+<pre>&lt;h3&gt;CreateTime Example&lt;/h3&gt;
+&lt;cfif IsDefined(&quot;FORM.hour&quot;)&gt;
+Your time value, presented using CreateTime time function:
+&lt;cfset yourTime = CreateTime(FORM.hour, FORM.minute, FORM.second)&gt;
+&lt;cfoutput&gt;&lt;ul&gt;
+   &lt;li&gt;Formatted with timeFormat: #TimeFormat(yourTime)#
+   &lt;li&gt;Formatted with timeFormat and hh:mm:ss: #TimeFormat(yourTime, &#39;hh:mm:ss&#39;)#
+&lt;/ul&gt;&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;CFFORM action=&quot;createtime.cfm&quot; METHOD=&quot;post&quot;&gt;
+&lt;PRE&gt;Hour         &lt;CFINPUT TYPE=&quot;Text&quot; NAME=&quot;hour&quot; VALUE=&quot;16&quot; RANGE=&quot;0,23&quot; 
+   MESSAGE=&quot;You must enter an hour (0-23)&quot; VALIDATE=&quot;integer&quot; REQUIRED=&quot;Yes&quot;&gt;
+Minute         &lt;CFINPUT TYPE=&quot;Text&quot; NAME=&quot;minute&quot; VALUE=&quot;12&quot; RANGE=&quot;0,59&quot; 
+   MESSAGE=&quot;You must enter a minute value (0-59)&quot; VALIDATE=&quot;integer&quot;<br />REQUIRED=&quot;Yes&quot;&gt;
+Second         &lt;CFINPUT TYPE=&quot;Text&quot; NAME=&quot;second&quot; VALUE=&quot;0&quot; RANGE=&quot;0,59&quot; 
+   MESSAGE=&quot;You must enter a value for seconds (0-59)&quot; VALIDATE=&quot;integer&quot;<br />REQUIRED=&quot;Yes&quot;&gt;
+&lt;/PRE&gt;
+&lt;p&gt;&lt;INPUT TYPE=&quot;Submit&quot; NAME=&quot;&quot;&gt; &lt;INPUT TYPE=&quot;RESET&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi52.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Embedding URLs in a cftree </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Embedding URLs in a cftree </h1>
+<p>The <code>href</code> attribute in the <a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a> tag lets you designate tree items as links. To use this feature in a <code>cftree</code>, you define the destination of the link in the <code>href</code> attribute of <code>cftreeitem</code>. The URL for the link can be a relative URL or an absolute URL as in the following examples.</p>
+<h4>To embed links in a cftree:</h4>
+<ol><li>Create a ColdFusion page named tree3.cfm with the following contents:</li><pre>&lt;cfform action=&quot;submit.cfm&quot;&gt;
+
+&lt;cftree name=&quot;oak&quot;
+   highlighthref=&quot;Yes&quot;
+   height=&quot;100&quot;
+   width=&quot;200&quot;
+   hspace=&quot;100&quot;
+   vspace=&quot;6&quot;
+   hscroll=&quot;No&quot;
+   vscroll=&quot;No&quot;
+   border=&quot;No&quot;&gt;
+
+   &lt;cftreeitem value=&quot;Important Links&quot;&gt;
+   &lt;cftreeitem value=&quot;Macromedia Home&quot;
+      parent=&quot;Important Links&quot;
+      img=&quot;document&quot;
+<code><strong>      href=&quot;http://www.macromedia.com&quot;&gt;</strong></code>
+   &lt;cftreeitem value=&quot;ColdFusion Home&quot;
+      parent=&quot;Important Links&quot;
+      img=&quot;document&quot;
+<code><strong>      href=&quot;http://www.coldfusion.com&quot;&gt;</strong></code>
+&lt;/cftree&gt;
+&lt;/cfform&gt;</pre> 
+<li>Save the page and view it in your browser. The following figure shows the output of this code:</li><br />
+<img src="images/treelin8.jpg" alt="Embedded links in a tree control" border="0" hspace="0" vspace="0"/>
+<br />
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

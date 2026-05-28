@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuration files</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuration files</h1>
+<p>The Web Server Configuration Tool stores properties in configuration files, as follows:</p>
+<ul><li><strong>IIS</strong>&#160;In the jrun.ini file, typically found in a subdirectory of the <i>cf_root</i>/runtime/lib/wsconfig directory. It also defines a filter and extension mappings in the IIS metabase.</li>
+<li><strong>Apache</strong>&#160;In the httpd.conf file, typically found in the <i>apache_root</i>/conf directory.</li>
+<li><strong>Netscape/iPlanet</strong>&#160;In the obj.conf and magnus.conf files, typically found in the <i>server</i>-http-<i>xxx</i>/config directory.</li>
+</ul><p>The following table describes the web server connector properties in the web server configuration files. The web server connector uses these settings to help it find the ColdFusion server and know which servers to connect to.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Property
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>bootstrap</p>
+</td>
+<td><p>The IP address and port on which the JRun server's proxy service is listening for connector requests. JRun must also be configured to listen on this port/address combination, the ProxyService must be activated, and the JRun server must be running. For example, 127.0.0.1 51010.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>serverstore</p>
+</td>
+<td><p>The name of file that contains information on for the associated JRun server. The connector creates this file automatically. The default is jrunserver.store.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>verbose</p>
+</td>
+<td><p>Creates more detailed web server log file entries for the connector. Enabling this option can cause the web server's log files to fill quickly. Specify true or false; the default is false. In Apache, the connector writes to the error log; on iPlanet, to errors; and on IIS, the connector writes to its own log in the related wsconfig subdirectory.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>scriptpath</p>
+</td>
+<td><p>IIS only. Points to the virtual /JRunScripts directory on the web server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>errorurl</p>
+</td>
+<td><p>(Optional) Specifies the URL to a file containing a customized error message. This property is commented out by default.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ssl</p>
+</td>
+<td><p>(Optional) Enables SSL between the web server and the JRun server. Specify true or false. Because most web servers are already inside a firewall, you typically leave this property set to false (the default).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>apialloc</p>
+</td>
+<td><p>Enables native OS memory allocation rather than the web server's allocator (for use on Solaris with iPlanet at the direction of Macromedia Support staff).</p>
+</td>
+</tr>
+</table>
+<p>Each time you run the Web Server Configuration Tool, it creates a new directory beneath <i>cf_root</i>/runtime/lib/wsconfig. For example, the first time you run the tool, it creates files under <i>cf_root</i>/runtime/lib/wsconfig/1, the second time, it creates <i>cf_root</i>/runtime/lib/wsconfig/2, and so on. Each of these subdirectories contains the appropriate platform-specific connector module and web server-specific supporting files.</p>
+<a name="wp103613"> </a><h3>Example configuration files</h3>
+<p>To help describe the web server configuration file parameters, this section provides examples of connector-specific web server properties. These examples assume that JRun and the web server are on the same computer.</p>
+<h4>Apache configuration file</h4>
+<p>A typical httpd.conf file for an installation of ColdFusion on the same machine as an Apache 2.0 web server follows.</p>
+<pre>...
+LoadModule jrun_module /opt/coldfusionmx/runtime/lib/wsconfig/1/mod_jrun20.so
+&lt;IfModule mod_jrun20.c&gt;
+&#160;&#160;JRunConfig Verbose false
+&#160;&#160;JRunConfig Apialloc false
+&#160;&#160;JRunConfig Ssl false
+&#160;&#160;JRunConfig Ignoresuffixmap false
+&#160;&#160;JRunConfig Serverstore &quot;/opt/coldfusionmx/runtime/lib/wsconfig/1/jrunserver.store&quot;
+&#160;&#160;JRunConfig Bootstrap 127.0.0.1:51010
+&#160;&#160;#JRunConfig Errorurl &lt;optionally redirect to this URL on errors&gt;
+&#160;&#160;AddHandler jrun-handler .cfm .cfc .cfml .jsp .jws
+&lt;/IfModule&gt;
+</pre><h4>IIS configuration file</h4>
+<p>For IIS, JRun uses the jrun.ini file to initialize jrun.dll (jrun_iis6.dll on IIS 6). A typical jrun.ini file follows:</p>
+<pre>verbose=false
+scriptpath=/JRunScripts/jrun.dll
+serverstore=C:/CFusionMX/runtime/lib/wsconfig/1/jrunserver.store
+bootstrap=127.0.0.1:51010
+apialloc=false
+ssl=false
+ignoresuffixmap=true
+#errorurl=&lt;optionally redirect to this URL on errors&gt;
+</pre><h4>Netscape/iPlanet configuration file</h4>
+<p>A typical obj.conf file for Netscape/iPlanet web servers follows:</p>
+<pre>...
+&lt;Object name=default&gt;
+NameTrans fn=&quot;jrunfilter&quot; serverstore=&quot;C:/CFusionMX/runtime/lib/wsconfig/2/jrunserver.store&quot; bootstrap=&quot;127.0.0.1:51010&quot;
+...
+ObjectType fn=type-by-exp exp=*.cfm type=&quot;jrun-internal/&quot;
+ObjectType fn=type-by-exp exp=*.cfc type=&quot;jrun-internal/&quot;
+ObjectType fn=type-by-exp exp=*.cfml type=&quot;jrun-internal/&quot;
+ObjectType fn=type-by-exp exp=*.jsp type=&quot;jrun-internal/&quot;
+ObjectType fn=type-by-exp exp=*.jws type=&quot;jrun-internal/&quot;
+ObjectType fn=type-by-extension
+ObjectType fn=force-type type=text/plain
+Service method=(GET|POST) type=&quot;jrun-internal/&quot; fn=&quot;jrunservice&quot;
+Service type=&quot;magnus-internal/jsp&quot; fn=&quot;NSServletService&quot;
+Service method=(GET|HEAD) type=magnus-internal/imagemap fn=imagemap
+Service method=(GET|HEAD) type=magnus-internal/directory fn=index-common
+Service method=(GET|HEAD|POST) type=*~magnus-internal/* fn=send-file
+AddLog fn=flex-log name=&quot;access&quot;
+&lt;/Object&gt;
+...
+&lt;Object name=&quot;jrun&quot;&gt;
+PathCheck fn=&quot;jrunfilter&quot;
+Service fn=&quot;jrunservice&quot;
+&lt;/Object&gt;
+...
+</pre><p>A typical magnus.conf file for Netscape/iPlanet web servers follows:</p>
+<pre>...
+Init fn=&quot;load-modules&quot; shlib=&quot;C:/CFusionMX/runtime/lib/wsconfig/2/jrun_nsapi35.dll&quot;
+funcs=&quot;jruninit,jrunfilter,jrunservice&quot;
+Init fn=&quot;jruninit&quot; serverstore=&quot;C:/CFusionMX/runtime/lib/wsconfig/2/jrunserver.store&quot;
+bootstrap=&quot;127.0.0.1:51010&quot; verbose=&quot;false&quot; apialloc=&quot;false&quot; ssl=&quot;false&quot; ignoresuffixmap=&quot;false&quot;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websera8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

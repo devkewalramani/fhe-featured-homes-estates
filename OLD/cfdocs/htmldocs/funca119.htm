@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Wrap</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Wrap</h1>
+<h4></h4>
+<p>Wraps text so that each line has a specified maximum number of characters.</p>
+<h4></h4>
+<p>String containing the wrapped text.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Wrap</strong></code>(<i>string,</i> <i>limit</i>[, <i>strip</i>])
+</pre><h4></h4>
+<p><a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Added this function</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>String or variable that contains one. The text to wrap.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>limit</p>
+</td>
+<td><p>Positive integer maximum number of characters to allow on a line.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>strip</p>
+</td>
+<td><p>Boolean specifying whether to remove all existing newline and carriage return characters in the input string with spaces before wrapping the text. Default: False.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Inserts line break at the location of the first white space character (such as a space, tab, or new line) before the specified limit on a line. If a line has no whitespace characters before the limit, inserts a line break at the limit. Uses the operating-system specific line break: newline for UNIX, carriage return and newline on Windows.</p>
+<p>If you specify the <code>strip</code> parameter, all existing line breaks are removed, so any paragraph formatting is lost.</p>
+<p>Use this function to limit the length of text lines, such as text to be included in a mail message. The <a  href="tags-pta.htm#wp2355015">cfmail</a> and <a  href="tags-pb3.htm#wp2732354">cfmailpart</a> tag <code>wraptext</code> attributes use this function </p>
+<h4></h4>
+<pre>&lt;h3&gt;Wrap Example&lt;/h3&gt;
+&lt;cfset inputText=&quot;This is an example of a text message that we want to wrap. It is rather long and needs to be broken into shorter lines.&quot;&gt;
+&lt;cfoutput&gt;#Wrap(inputText, 59)#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca119.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

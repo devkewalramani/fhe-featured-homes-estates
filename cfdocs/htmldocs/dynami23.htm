@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Working with a data grid and entering data </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Working with a data grid and entering data </h1>
+<p>The following figure shows an example grid created using the <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> tag: </p>
+<br />
+<img src="images/grid2.jpg" alt="Example grid created using the cfgrid tag" border="0" hspace="0" vspace="0"/>
+<br />
+<p>The following table describes some navigating tips:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Action
+</th>
+<th>Procedure
+</th>
+</tr>
+<tr valign="top">
+<td><p>Sorting grid rows</p>
+</td>
+<td><p>Double-click the column header to sort a column in ascending order. Double-click again to sort the rows in descending order.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Rearranging columns</p>
+</td>
+<td><p>Click any column heading and drag the column to a new position.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Determining editable grid areas</p>
+</td>
+<td><p>When you click an editable cell, it is surrounded by a yellow box. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Determining noneditable grid areas</p>
+</td>
+<td><p>When you click a cell (or row or column) that you cannot edit, its background color changes. The default color is salmon pink. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Editing a grid cell</p>
+</td>
+<td><p>Double-click the cell. You must press Return when you finish entering the data.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Deleting a row</p>
+</td>
+<td><p>Click any cell in the row and click the Delete button.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Inserting a row</p>
+</td>
+<td><p>Click the Insert button. An empty row appears at the bottom of the grid. To enter a value in each cell, double-click the cell, enter the value, and click Return.</p>
+</td>
+</tr>
+</table>
+<h4>To populate a grid from a query:</h4>
+<ol><li>Create a new ColdFusion page named grid1.cfm with the following contents: </li><pre>&lt;cfquery name=&quot;empdata&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT * FROM Employee
+&lt;/cfquery&gt;
+
+&lt;cfform name=&quot;Form1&quot; action=&quot;submit.cfm&quot; &gt;
+
+<code><strong>   &lt;cfgrid name=&quot;employee_grid&quot; query=&quot;empdata&quot;</strong></code>
+<code><strong>         selectmode=&quot;single&quot;&gt;</strong></code>
+<code><strong>      &lt;cfgridcolumn name=&quot;Emp_ID&quot;&gt;</strong></code>
+<code><strong>      &lt;cfgridcolumn name=&quot;LastName&quot;&gt;</strong></code>
+<code><strong>      &lt;cfgridcolumn name=&quot;Dept_ID&quot;&gt;</strong></code>
+   &lt;/cfgrid&gt;
+
+&lt;br&gt;&lt;input type=&quot;Submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/cfform&gt;</pre> 
+<p><strong>Note: </strong>Use the <a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code> display=&quot;No&quot;</code> attribute to hide columns that you want to include in the grid but not expose to an end user. You typically use this attribute to include columns such as the table's primary key column in the results returned by <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a>.</p><li>Save the file and view it in your browser. The following figure shows the output of this code:</li><br />
+<img src="images/grid9.jpg" alt="Grid populated from a query" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfgrid name=&quot;employee_grid&quot;<br />   query=&quot;empdata&quot;
+</pre></td>
+<td><p>Create a grid named &quot;employee_grid&quot; and populate it with the results of the query &quot;empdata&quot;.</p>
+<p>If you specify a <a  href="tags-p46.htm#wp1836171">cfgrid</a> tag with a query attribute defined and no corresponding <a  href="tags-p51.htm#wp1099558">cfgridcolumn</a> attributes, the grid contains all the columns in the query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>selectmode=&quot;single&quot;&gt;
+</pre></td>
+<td><p>Allow the user to select only one cell. Other modes are row, column, and edit.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfgridcolumn name=&quot;Emp_ID&quot;&gt;
+</pre></td>
+<td><p>Put the contents of the Emp_ID column in the query results in the first column of the grid.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfgridcolumn name=&quot;LastName&quot;&gt;
+</pre></td>
+<td><p>Put the contents of the LastName column in the query results in the second column of the grid.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfgridcolumn name=&quot;Dept_ID&quot;&gt;
+</pre></td>
+<td><p>Put the contents of the Dept_ID column in the query results in the third column of the grid.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

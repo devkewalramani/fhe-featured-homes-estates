@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Form notes and considerations </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Form notes and considerations </h1>
+<p>When using forms, keep the following guidelines in mind:</p>
+<ul><li>To make the coding process easy to follow, name form controls the same as target database fields.</li>
+<li>For ease of use, limit radio buttons to between three and five mutually exclusive options. If you need more options, consider a drop-down list.</li>
+<li>Use list boxes to allow the user to choose from many options or to chose multiple items from a list.</li>
+<li>All the data that you collect on a form is automatically passed as form variables to the associated action page.</li>
+<li>Check boxes, radio buttons, and multiple select boxes do not pass to action pages unless they are selected on a form. If you try to reference these variables on the action page, you receive an error if they are not present. For information on how to determine if a variable exists on the action page, see <a  href="format10.htm#wp1110466">Testing for a variable&#39;s existence</a>.</li>
+<li>You can dynamically populate drop-down lists using query data. For more information, see <a  href="format20.htm#wp1133149">Dynamically populating list boxes</a>.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/formatd5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

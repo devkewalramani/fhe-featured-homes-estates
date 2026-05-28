@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The Employee class</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The Employee class</h1>
+<p>The Employee class has four data members: FirstName and LastName are public, and Salary and JobGrade are private. The Employee class has three overloaded constructors and a overloaded SetJobGrade method. </p>
+<p>Save the following Java source code in the file Employee.java, compile it, and place the resulting Employee.class file in a directory that is specified in the classpath:</p>
+<pre>public class Employee {
+
+public String FirstName;
+public String LastName;
+private float Salary;
+private int   JobGrade;
+
+public Employee() {
+  FirstName =&quot;&quot;;
+  LastName =&quot;&quot;;
+  Salary   = 0.0f;
+  JobGrade = 0;
+}
+
+public Employee(String First, String Last) {
+  FirstName = First;
+  LastName = Last;
+  Salary   = 0.0f;
+  JobGrade = 0;
+}
+
+public Employee(String First, String Last, float salary, int grade) {
+  FirstName = First;
+  LastName = Last;
+  Salary   = salary;
+  JobGrade = grade;
+}
+
+public void SetSalary(float Dollars) {
+   Salary = Dollars;
+}
+
+public float GetSalary() {
+  return Salary;
+}
+
+public void SetJobGrade(int grade) {
+  JobGrade = grade;
+}
+
+public void SetJobGrade(String Grade) {
+  if (Grade.equals(&quot;CEO&quot;)) {
+    JobGrade = 3;
+  }
+  else if (Grade.equals(&quot;MANAGER&quot;)) {
+    JobGrade = 2;
+  }
+  else if (Grade.equals(&quot;DEVELOPER&quot;)) {
+    JobGrade = 1;
+  }
+}
+
+public int GetJobGrade() {
+  return JobGrade;
+}
+
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

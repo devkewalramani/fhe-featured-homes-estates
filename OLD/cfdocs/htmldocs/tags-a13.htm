@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfchartseries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfchartseries</h1>
+<h4></h4>
+<p>Used with the <code>cfchart</code> tag. This tag defines the style in which chart data displays: bar, line, pie, and so on. </p>
+<h4></h4>
+<p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>, <a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfchartseries <br />   type=&quot;type&quot;<br />   query=&quot;queryName&quot;<br />   itemColumn=&quot;queryColumn&quot;<br />   valueColumn=&quot;queryColumn&quot;<br />   seriesLabel=&quot;Label Text&quot;<br />   seriesColor=&quot;Hex value or Web color&quot; <br />   paintStyle=&quot;plain, raise, shade, light&quot;<br />   markerStyle=&quot;style&quot;<br />   colorlist = &quot;list&quot;&gt;<br />&lt;/cfchartseries&gt;
+</pre><h4></h4>
+<p><a  href="tags-a11.htm#wp2619630"><code>cfchart</code></a><code>, </code><a  href="tags-a12.htm#wp2748541"><code>cfchartdata</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed interpolation behavior: the tag now interpolates data points on line charts with multiple series.</p>
+<p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Sets the chart display style:</p>
+<ul><li>bar</li>
+<li>line</li>
+<li>pyramid</li>
+<li>area</li>
+<li>cone</li>
+<li>curve</li>
+<li>cylinder</li>
+<li>step</li>
+<li>scatter</li>
+<li>pie</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>query</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of ColdFusion query from which to get data.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>itemColumn</p>
+</td>
+<td><p>Required if <code>query</code> attribute is specified</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of a column in the query specified in the <code>query</code> attribute; contains the item label for a data point to graph.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>valueColumn</p>
+</td>
+<td><p>Required if <code>query</code> attribute is specified</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of a column in the query specified in the <code>query</code> attribute; contains data values to graph.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>seriesLabel</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Text of data series label</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>seriesColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Color of the main element (such as the bars) of a chart. For a pie chart, the color of the first slice.</p>
+<p>Hex value or supported named color; see name list in the <a  href="tags-a11.htm#wp2619630"><code>cfchart</code></a> Usage section.</p>
+<p>For a hex value, use the form <code>&quot;##xxxxxx&quot;</code>, where x = 0-9 or A-F; use two pound signs or none. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>paintStyle</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>plain</p>
+</td>
+<td><p>Sets the paint display style of the data series.</p>
+<ul><li>plain: solid color</li>
+<li>raise: the appearance of a button</li>
+<li>shade: gradient fill, darker at the edges</li>
+<li>light: a lighter shade of color; gradient fill</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>markerStyle</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>rectangle</p>
+</td>
+<td><p>Applies to <code>chartseries</code> <code>type</code> attribute values <code>line</code>, <code>curve</code> and <code>scatter</code>, and <code>show3D</code><code> </code>attribute value<code> </code><code>no</code>.</p>
+<p>Sets the icon that marks a data point:</p>
+<ul><li>rectangle</li>
+<li>triangle</li>
+<li>diamond</li>
+<li>circle</li>
+<li>letter</li>
+<li>mcross</li>
+<li>snow</li>
+<li>rcross</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>colorlist</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Applies if <code>chartseries</code> <code>type</code> attribute = <code>&quot;pie&quot;</code>. Sets pie slice colors.</p>
+<p>Comma-delimited list of hex values or supported, named web colors; see name list in the <a  href="tags-a11.htm#wp2619630"><code>cfchart</code></a> Usage section.</p>
+<p>For a hex value, use the form <code>&quot;##xxxxxx&quot;</code>, where x = 0-9 or A-F; use two pound signs or none. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>If a chart has multiple line series, ColdFusion interpolates missing data points in the common X axis range. For example, if one series has data points at 0, 10, and 20 on the X axis and a second series has data points at 0, 20, and 30, ColdFusion calculates and displays a data point for X=10 on the second series line, but it does not calculate an X=30 value for the first series.</p>
+<p>For a pie chart, ColdFusion sets pie slice colors as follows:</p>
+<ul><li>If the <code>seriesColor</code> attribute is omitted, ColdFusion automatically colors the slices </li>
+<li>If the <code>seriesColor</code> attribute is specified, ColdFusion automatically colors the slices after the first one, starting with the specified color for the first slice</li>
+<li>If the <code>colorList</code> attribute is specified, ColdFusion colors the slices after the first one, according to the list</li>
+</ul><p>ColdFusion Generates an error if you use more than 16 <code>chartseries</code> tags in one <code>cfchart</code> tag.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

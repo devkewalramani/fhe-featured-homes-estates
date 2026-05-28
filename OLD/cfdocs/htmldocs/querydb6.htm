@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building queries</h1>
+<p>As discussed earlier in this chapter, you build queries using the <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag and SQL.</p>
+<p><strong>Note: </strong>This and many subsequent procedures use the CompanyInfo data source that connects to the company.mdb database. This data source is installed by default. For information on adding or configuring a data source, see <i>Configuring and Administering ColdFusion MX</i>.</p><h4>To query the table:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Employee List&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Employee List&lt;/h1&gt;
+<code><strong>&lt;cfquery name=&quot;EmpList&quot; datasource=&quot;CompanyInfo&quot;&gt;</strong></code>
+<code><strong>   SELECT FirstName, LastName, Salary, Contract</strong></code>
+<code><strong>   FROM Employee</strong></code>
+<code><strong>&lt;/cfquery&gt;</strong></code>
+<code><strong>&lt;/body&gt;</strong></code>
+&lt;/html&gt;</pre> 
+<li>Save the page as emplist.cfm in the myapps directory under your <i>web_root </i>directory. For example, the default path on a Windows computer would be:</li><p>C:\CFusionMX\wwwroot\myapps\</p>
+<li>Enter the following URL in your web browser:</li><p>http://127.0.0.1/myapps/emplist.cfm</p>
+<p>Only the header appears, as the following figure shows:</p>
+<br />
+<img src="images/emplist3.jpg" alt="The header text from emplist.cfm in a browser" border="0" hspace="0" vspace="0"/>
+<br />
+<li>View the source in the browser:</li><br />
+<img src="images/emplist_.jpg" alt="Viewing the browser source code for emplist.cfm" border="0" hspace="0" vspace="0"/>
+<br />
+<p>ColdFusion creates the EmpList data set, but only HTML and text return to the browser. When you view the page's source, you see only HTML tags and the heading &quot;Employee List.&quot; To display the data set on the page, you must code tags and variables to output the data.</p>
+</ol><h4>Reviewing the code</h4>
+<p>The query you just created retrieves data from the CompanyInfo database. The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;EmpList&quot; datasource=&quot;CompanyInfo&quot;&gt;
+</pre></td>
+<td><p>Queries the database specified in the CompanyInfo data source.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>SELECT FirstName, LastName, Salary, Contract
+FROM Employee
+</pre></td>
+<td><p>Gets information from the FirstName, LastName, Salary, and Contract fields in the Employee table.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;/cfquery&gt;
+</pre></td>
+<td><p>Ends the <code>cfquery</code> block.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/querydb6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

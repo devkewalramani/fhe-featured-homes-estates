@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating an update action page with cfupdate</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating an update action page with cfupdate</h1>
+<p>The <a  href="tags-c19.htm#wp1104662"><code>cfupdate</code></a> tag is the easiest way to handle simple updates from a front-end form. The <code>cfupdate</code> tag has an almost identical syntax to the <a  href="tags-p66.htm#wp1100472"><code>cfinsert</code></a> tag.</p>
+<p>To use the <code>cfupdate</code> tag, you must include the primary key field(s) in your form submittal. The <code>cfupdate</code> tag automatically detects the primary key field(s) in the table that you are updating and looks for them in the submitted form fields. ColdFusion uses the primary key field(s) to select the record to update (therefore, you cannot update the primary key value itself). It then uses the remaining form fields that you submit to update the corresponding fields in the record. Your form only needs to have fields for the database fields that you want to change.</p>
+<h4>To create an update page with cfupdate:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Update Employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;cfif not isdefined(&quot;Form.Contract&quot;)&gt;
+   &lt;cfset form.contract = &quot;No&quot;&gt;
+&lt;cfelse&gt;
+   &lt;cfset form.contract = &quot;Yes&quot;&gt;
+&lt;/cfif&gt;
+
+&lt;cfupdate datasource=&quot;CompanyInfo&quot;
+   tablename=&quot;Employee&quot;&gt;
+
+&lt;h1&gt;Employee Updated&lt;/h1&gt;
+&lt;cfoutput&gt;
+You have updated the information for #Form.FirstName#
+#Form.LastName# in the employee database.
+&lt;/cfoutput&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as update_action.cfm.</li><li>View update_form.cfm in your web browser by specifying the page URL and an Employee ID; for example, enter the following:</li><p>http://localhost/myapps/update_form.cfm?Emp_ID=3</p>
+<p>The current information for that record appears:</p>
+<br />
+<img src="images/update_f.jpg" alt="An HTML update form using the cfupdate tag" border="0" hspace="0" vspace="0"/>
+<br />
+<li>Enter new values in any of the fields, and click Update Information.</li><p>ColdFusion updates the record in the Employee table with your new values and displays a confirmation message.</p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif not isdefined(&quot;Form.Contract&quot;)&gt;
+   &lt;cfset Form.contract = &quot;No&quot;&gt;
+&lt;cfelse&gt;
+   &lt;cfset form.contract = &quot;Yes&quot;&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>Sets the value of Form.Contract to No if it is not defined, or to Yes if it is defined. If the Contractor check box is unchecked, no value is passed to the action page; however, the database field must have some value. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfupdate datasource=&quot;CompanyInfo&quot;
+   tablename=&quot;Employee&quot;&gt;
+</pre></td>
+<td><p>Updates the record in the database that matches the primary key on the form (Emp_ID). Updates all fields in the record with names that match the names of form controls.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput&gt;
+You have updated the information for
+   #Form.FirstName# #Form.LastName#
+   in the employee database.
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Informs the user that the change was made successfully.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/update13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

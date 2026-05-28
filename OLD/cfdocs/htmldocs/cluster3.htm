@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Defining additional server instances</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Defining additional server instances</h1>
+<p>A single installation of JRun supports multiple server instances (also called JRun servers) running on the same machine. Each server instance has associated with it a separate running Java Virtual Machine (JVM), which executes all ColdFusion pages for that instance. The JVM, also known as the Java Runtime Environment (JRE), is the software implementation of a CPU. It contains everything necessary to run programs written for the Java platform. Additionally, you can define classpaths, data sources, and other resources for each application at the server instance level.</p>
+<p>You use the J2EE application server's management console to define and manage server instances. For JRun, this is the JRun Management Console (JMC). For more information on the JMC, see <i>Getting Started with JRun</i> in the JRun documentation set.</p>
+<h4>To define a server instance:</h4>
+<ol><li>Ensure that the admin JRun server is running by starting the JRun Launcher (<i>jrun_root</i>/bin/jrun.exe in Windows, <i>jrun_root</i>/bin/jrun on UNIX). Start the admin server if it is not running.</li><li>Open the JMC by typing http://<i>hostname</i>:8000 in a browser. You are prompted for the user name and password specified during the installation.</li><li>Select Create New Server, and specify a host name, server name, and server directory. In most cases you can accept the suggested host name and server directory.</li><li>Click Create Server. JRun shows the ports to be used by the new server instance.</li><li>(Optional) Specify different port numbers and click Update Port Numbers. The JMC automatically looks for unused ports so you don't typically change the suggested port numbers. Make a note of the JRun web server (JWS) port number; you use it later in this procedure to ensure a successful server startup.</li><li>Click Finish. JRun creates a server that includes a default enterprise application.</li><li>Start the server instance using the JMC, the JRun Launcher, or the command line (<i>jrun_root</i><code>/bin jrun start </code><i>servername</i>).</li><li>Ensure that the server instance is running by typing http://<i>hostname</i>:<i>jwsportnumber</i>/index.jsp in a browser. A Welcome page appears.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cluster3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

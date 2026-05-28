@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Consuming ColdFusion web services</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Consuming ColdFusion web services</h1>
+<p>Your application might consume web services created in ColdFusion. You do not have to perform any special processing on the input parameters or return values because ColdFusion handles data mappings automatically when consuming a ColdFusion web service. </p>
+<p>For example, when ColdFusion publishes a web service that returns a query, or takes a query as an input, the WSDL file for that service lists its data type as QueryBean. However, a ColdFusion application consuming this web service can pass a ColdFusion query object to the function as an input, or write a returned QueryBean to a ColdFusion query object.</p>
+<p><strong>Note: </strong>For a list of how ColdFusion data types map to WSDL data types, see <a  href="webser23.htm#wp1176953">Data conversions between ColdFusion and WSDL data types</a>. </p><p>The following example shows a ColdFusion component that takes a query as input and echoes the query back to the caller: </p>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&#39;echoQuery&#39; returnType=&#39;query&#39; access=&#39;remote&#39;&gt;
+      &lt;cfargument name=&#39;input&#39; type=&#39;query&#39;&gt;
+      &lt;cfreturn #arguments.input#&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre><p>If you add this web service in Dreamweaver MX, you see a description of it in the Components tab of the Application panel.</p>
+<p><strong>Note: </strong>This figure assumes that you create a web component named echotypes.cfc that contains the echoQuery function definition shown above, and that you write the echotypes.cfc file to your web root directory. </p><p>In the WSDL file for the echotypes.cfc component, you see the following definitions that specify the type of the function's input and output as QueryBean: </p>
+<pre>&lt;wsdl:message name=&quot;echoQueryRequest&quot;&gt;
+   &lt;wsdl:part name=&quot;input&quot; type=&quot;tns1:QueryBean&quot;/&gt;
+&lt;/wsdl:message&gt;
+&lt;wsdl:message name=&quot;echoQueryResponse&quot;&gt;
+   &lt;wsdl:part name=&quot;return&quot; type=&quot;tns1:QueryBean&quot;/&gt;
+&lt;/wsdl:message&gt;
+</pre><p>Since ColdFusion automatically handles mappings to ColdFusion data types, you can call this web service as the following example shows: </p>
+<pre>&lt;head&gt;
+&lt;title&gt;Passing queries to web services&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;cfquery name=&quot;GetEmployees&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT FirstName, LastName, Salary
+   FROM Employee
+&lt;/cfquery&gt;
+
+&lt;cfinvoke 
+   webservice = &quot;http://localhost/echotypes.cfc?wsdl&quot;
+   method = &quot;echoQuery&quot;
+   input=&quot;#GetEmployees#&quot;
+   returnVariable = &quot;returnedQuery&quot;&gt;
+
+&lt;cfoutput&gt;
+   Is returned result a query? #isQuery(returnedQuery)# &lt;br&gt;&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;cfoutput query=&quot;returnedQuery&quot;&gt;
+   #FirstName#
+   #LastName#
+   #Salary#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;/body&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

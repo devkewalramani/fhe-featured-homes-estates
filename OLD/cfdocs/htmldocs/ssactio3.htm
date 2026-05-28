@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Client-side ActionScript requirements</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Client-side ActionScript requirements</h1>
+<p>On the client side, you only need a small piece of code that establishes a connection to the Flash Remoting service and references the server-side ActionScript you want to use.</p>
+<p>For example (note embedded comments):</p>
+<pre>// This #include is needed to connect to the Flash Remoting service
+#include &quot;NetServices.as&quot;
+
+// This line determines where Flash MX should look for the Flash Remoting service.
+// Ordinarily, you enter the URL to your ColdFusion server.
+// Port 8500 is the Flash Remoting service default.
+<code><strong>NetServices.setDefaultGatewayUrl(&quot;http://mycfserver:8500&quot;);</strong></code> 
+
+// With the Flash Remoting service URL defined, you can create a connection.
+<code><strong>gatewayConnnection = NetServices.createGatewayConnection();</strong></code> 
+
+// Reference the server-side ActionScript.
+// In this case, the stockquotes script file lives in the web root of the 
+// ColdFusion server identified previously. If it lived in a subdirectory
+// of the web root called &quot;mydir,&quot; you would reference it 
+// as &quot;mydir.stockquotes&quot;.
+<code><strong>stockService = gatewayConnnection.getService(&quot;stockquotes&quot;, this);</strong></code> 
+
+// This line invokes the getQuotes() method defined in the stockquotes
+// server-side ActionScript.
+<code><strong>stockService.getQuotes(&quot;macr&quot;);</strong></code> 
+
+// Once the record set is returned, you handle the results.
+// This part is up to you.
+<code><strong>function getQuotes_Result ( result )</strong></code> 
+<code><strong>{</strong></code> 
+<code><strong>   // Do something with results</strong></code> 
+<code><strong>}</strong></code> 
+</pre><p><strong>Note: </strong>Client-side ActionScript does not support the two new server-side ActionScript functions, <code>CF.query</code> and <code>CF.http</code>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssactio3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

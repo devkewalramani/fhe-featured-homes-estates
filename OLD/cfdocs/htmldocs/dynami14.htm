@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating a multilevel tree control</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating a multilevel tree control</h1>
+<p>The following figure shows an example of a multilevel tree:</p>
+<br />
+<img src="images/multil10.jpg" alt="Multilevel tree control" border="0" hspace="0" vspace="0"/>
+<br />
+<p>When populating a <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a>, you create the multilevel structure of the tree by specifying a parent for each <a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a> in the tree. The <code>parent</code> attribute of <code>cftreeitem</code> allows your <code>cftree</code> to show relationships between elements in the tree.</p>
+<p>In this example, every <code>cftreeitem</code>, except the top level <i>Divisions</i>, specifies a parent. For example, the <code>cftreeitem</code> <i>Development</i> specifies a parent of <i>Divisions</i>. </p>
+<p>The following code populates the tree directly, not from a query:</p>
+<pre>&lt;cfform name=&quot;form2&quot; action=&quot;cfform_submit.cfm&quot;&gt;
+&lt;cftree name=&quot;tree1&quot; hscroll=&quot;No&quot; vscroll=&quot;No&quot;
+   border=&quot;No&quot;&gt;
+   &lt;cftreeitem value=&quot;Divisions&quot;&gt;
+   &lt;cftreeitem value=&quot;Development&quot; 
+      parent=&quot;Divisions&quot; img=&quot;folder&quot;&gt;
+   &lt;cftreeitem value=&quot;Product One&quot; 
+      parent=&quot;Development&quot;&gt;
+   &lt;cftreeitem value=&quot;Product Two&quot; 
+      parent=&quot;Development&quot;&gt;
+   &lt;cftreeitem value=&quot;GUI&quot; 
+      parent=&quot;Product Two&quot; img=&quot;document&quot;&gt;
+   &lt;cftreeitem value=&quot;Kernel&quot; 
+      parent=&quot;Product Two&quot; img=&quot;document&quot;&gt;
+   &lt;cftreeitem value=&quot;Product Three&quot; 
+      parent=&quot;Development&quot;&gt;
+   &lt;cftreeitem value=&quot;QA&quot; 
+      parent=&quot;Divisions&quot; img=&quot;folder&quot;&gt;
+   &lt;cftreeitem value=&quot;Product One&quot;
+      parent=&quot;QA&quot;&gt;
+   &lt;cftreeitem value=&quot;Product Two&quot; parent=&quot;QA&quot;&gt;
+   &lt;cftreeitem value=&quot;Product Three&quot;
+      parent=&quot;QA&quot;&gt;
+   &lt;cftreeitem value=&quot;Support&quot;
+      parent=&quot;Divisions&quot; img=&quot;fixed&quot;&gt;
+   &lt;cftreeitem value=&quot;Product Two&quot;
+      parent=&quot;Support&quot;&gt;
+   &lt;cftreeitem value=&quot;Sales&quot;
+      parent=&quot;Divisions&quot; img=&quot;cd&quot;&gt;
+   &lt;cftreeitem value=&quot;Marketing&quot;
+      parent=&quot;Divisions&quot; img=&quot;document&quot;&gt;
+   &lt;cftreeitem value=&quot;Finance&quot;
+      parent=&quot;Divisions&quot; img=&quot;element&quot;&gt;
+&lt;/cftree&gt;
+
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

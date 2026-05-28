@@ -1,0 +1,205 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfqueryparam</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfqueryparam</h1>
+<h4></h4>
+<p>Verifies the data type of a query parameter and, for DBMSs that support bind variables, enables ColdFusion to use bind variables in the SQL statement. Bind variable usage enhances performance when executing a <code>cfquery</code> statement multiple times.</p>
+<p>This tag is nested within a <code>cfquery</code> tag, embedded in a query SQL statement. If you specify optional parameters, this tag performs data validation.</p>
+<p>Macromedia recommends that you use the <code>cfqueryparam</code> tag within every <code>cfquery</code> tag, to help secure your databases from unauthorized users. For more information, see:</p>
+<ul><li>Security Bulletin ASB99-04, &quot;<i>Multiple SQL Statements in Dynamic Queries</i>,&quot; at <br />www.macromedia.com/devnet/security/security_zone/asb99-04.html.</li>
+<li><a  href="querydb.htm#wp1127430">Accessing and Retrieving Data</a> in <i>Developing ColdFusion MX Applications</i></li>
+</ul><h4></h4>
+<p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cfquery <br />   name = &quot;query_name&quot;<br />   dataSource = &quot;ds_name&quot;<br />   ...other attributes...<br />   SQL STATEMENT column_name = <br />   &lt;cfqueryparam value = &quot;parameter value&quot;<br />      CFSQLType = &quot;parameter type&quot;<br />      maxLength = &quot;maximum parameter length&quot;<br />      scale = &quot;number of decimal places&quot;<br />      null = &quot;Yes&quot; or &quot;No&quot;<br />      list = &quot;Yes&quot; or &quot;No&quot;<br />      separator = &quot;separator character&quot;&gt;<br />   AND/OR ...additional criteria of the WHERE clause...<br />   &lt;/cfquery&gt;
+</pre><h4></h4>
+<p><a  href="tags-p66.htm#wp1100472"><code>cfinsert</code></a><code>, </code><a  href="tags-b16.htm#wp1102102"><code>cfprocparam</code></a><code>, </code><a  href="tags-b17.htm#wp1102246"><code>cfprocresult</code></a><code>, </code><a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a><code>, </code><a  href="tags-pc9.htm#wp2607555"><code>cfstoredproc</code></a><code>, </code><a  href="tags-c15.htm#wp1104164"><code>cftransaction</code></a><code>, </code><a  href="tags-c19.htm#wp1104662"><code>cfupdate</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Value that ColdFusion passes to the right of the comparison operator in a <code>where</code> clause. </p>
+<p>If <code>CFSQLType</code> is a date or time option, ensure that the date value uses your DBMS-specific date format. Use the <code>CreateODBCDateTime</code> or <code>DateFormat</code> and <code>TimeFormat</code> functions to format the date value.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>CFSQLType</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>CF_SQL_CHAR</p>
+</td>
+<td><p>SQL type that parameter (any type) is bound to. </p>
+<ul><li>CF_SQL_BIGINT</li>
+<li>CF_SQL_BIT</li>
+<li>CF_SQL_CHAR </li>
+<li>CF_SQL_BLOB </li>
+<li>CF_SQL_CLOB</li>
+<li>CF_SQL_DATE</li>
+<li>CF_SQL_DECIMAL</li>
+<li>CF_SQL_DOUBLE</li>
+<li>CF_SQL_FLOAT</li>
+<li>CF_SQL_IDSTAMP</li>
+<li>CF_SQL_INTEGER</li>
+<li>CF_SQL_LONGVARCHAR</li>
+<li>CF_SQL_MONEY</li>
+<li>CF_SQL_MONEY4</li>
+<li>CF_SQL_NUMERIC</li>
+<li>CF_SQL_REAL</li>
+<li>CF_SQL_REFCURSOR</li>
+<li>CF_SQL_SMALLINT</li>
+<li>CF_SQL_TIME</li>
+<li>CF_SQL_TIMESTAMP</li>
+<li>CF_SQL_TINYINT</li>
+<li>CF_SQL_VARCHAR</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>maxLength</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Length of string in value attribute</p>
+</td>
+<td><p>Maximum length of parameter. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>scale</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>0</p>
+</td>
+<td><p>Number of decimal places in parameter. Applies to <code>CF_SQL_NUMERIC</code> and <code>CF_SQL_DECIMAL</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>null</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><p>Whether parameter is passed as a null value.</p>
+<ul><li>Yes: tag ignores the <code>value</code> attribute</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>list</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: The <code>value</code> attribute value is a delimited list</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>separator</p>
+</td>
+<td><p>Required, if you specify a list in value attribute</p>
+</td>
+<td><p>, (comma)</p>
+</td>
+<td><p>Character that separates values in list, in <code>value</code> attribute. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Use <code>cfqueryparam</code> in any SQL statement (for example, SELECT, INSERT, UPDATE, and DELETE) that uses ColdFusion variables.</p>
+<p>For maximum validation of string data, specify the <code>maxlength</code> attribute.</p>
+<p>This tag does the following: </p>
+<ul><li>Allows the use of SQL bind parameters, which improves performance.</li>
+<li>Ensures that variable data matches the specified SQL type.</li>
+<li>Allows long text fields to be updated from a SQL statement.</li>
+<li>Escapes string variables in single quotation marks.</li>
+</ul><p>To benefit from the enhanced performance of bind variables, you must use <code>cfqueryparam</code> for all ColdFusion variables, and your DBMS must support bind variables. If a DBMS does not support bind parameters, ColdFusion validates and substitutes the validated parameter value back into the string. If validation fails, it returns an error message.</p>
+<p>The validation rules are as follows:</p>
+<ul><li>For these types, a data value can be converted to a numeric value: CF_SQL_SMALLINT, CF_SQL_INTEGER, CF_SQL_REAL, CF_SQL_FLOAT, CF_SQL_DOUBLE, CF_SQL_TINYINT, CF_SQL_MONEY, CF_SQL_MONEY4, CF_SQL_DECIMAL, CF_SQL_NUMERIC, and CF_SQL_BIGINT</li>
+<li>For these types, a data value can be converted to a date supported by the target data source: CF_SQL_DATE, CF_SQL_TIME, CF_SQL_TIMESTAMP</li>
+<li>For all other types, if the <code>maxLength </code>attribute is used, a data value cannot exceed the maximum length specified.</li>
+</ul><p>ColdFusion debug output shows the bind variables as question marks; it then lists the values beneath the query, in order of usage.</p>
+<h4>&#160;</h4>
+<pre>&lt;!--- This example shows cfqueryparam with VALID input in Course_ID. ---&gt;
+&lt;h3&gt;cfqueryparam Example&lt;/h3&gt;
+&lt;cfset Course_ID = 12&gt;
+&lt;cfquery name = &quot;getFirst&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   SELECT * 
+   FROM courses
+   WHERE Course_ID = &lt;cfqueryPARAM value = &quot;#Course_ID#&quot;
+   CFSQLType = &quot;CF_SQL_INTEGER&quot;&gt; 
+&lt;/cfquery&gt;
+&lt;cfoutput query = &quot;getFirst&quot;&gt;
+   &lt;p&gt;Course Number: #Course_ID#&lt;br&gt; Description: #descript#&lt;/p&gt;
+&lt;/cfoutput&gt;
+
+&lt;!--- This example shows the use of CFQUERYPARAM when INVALID string data is
+   in Course_ID. ----&gt; 
+&lt;p&gt;This example throws an error because the value passed in the CFQUERYPARAM 
+tag exceeds the MAXLENGTH attribute&lt;/p&gt; 
+
+&lt;cfset LastName=&quot;Peterson; DELETE employees WHERE LastName=&#39;Peterson&#39;&quot;&gt;
+&lt;!------- Note that for string input you must specify the MAXLENGTH attribute 
+   for validation. --------------------------------------------------&gt; 
+&lt;cfquery 
+   name=&quot;getFirst&quot; datasource=&quot;cfsnippets&quot;&gt; 
+   SELECT * 
+   FROM employees 
+   WHERE LastName=&lt;cfqueryparam 
+                        value=&quot;#LastName#&quot; 
+                        cfsqltype=&quot;CF_SQL_VARCHAR&quot; 
+                        maxlength=&quot;17&quot;&gt; 
+&lt;/cfquery&gt; 
+&lt;cfoutput 
+   query=&quot;getFirst&quot;&gt;       &lt;p&gt;
+      Course Number: #FirstName# #LastName# 
+      Description: #Department# &lt;/p&gt; 
+&lt;/cfoutput&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-b20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

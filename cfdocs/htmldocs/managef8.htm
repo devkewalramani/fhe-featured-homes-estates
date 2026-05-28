@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Evaluating the results of a file upload</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Evaluating the results of a file upload</h1>
+<p>After a file upload is completed, you can retrieve status information using file upload status variables. This status information includes data about the file, such as its name and the directory where it was saved. </p>
+<p>You can access file upload status variables using dot notation, using either file.varname or cffile.varname. Although you can use either the File or cffile prefix for file upload status variables, cffile is preferred; for example, cffile.ClientDirectory. The File prefix is retained for backward compatibility.</p>
+<p><strong>Note: </strong>File status variables are read-only. They are set to the results of the most recent <code>cffile</code> operation. If two <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> tags execute, the results of the first are overwritten by the subsequent <code>cffile</code> operation.</p><p>The following table describes the file upload status variables that are available after an upload:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>attemptedServerFile</p>
+</td>
+<td><p>Initial name that ColdFusion uses when attempting to save a file; for example, myfile.txt. (see <a  href="managef5.htm#wp1118764">Resolving conflicting filenames</a>).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>clientDirectory</p>
+</td>
+<td><p>Directory on the client's system from which the file was uploaded.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>clientFile</p>
+</td>
+<td><p>Full name of the source file on the client's system with the file extension; for example, myfile.txt.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>clientFileName</p>
+</td>
+<td><p>Name of the source file on the client's system without an extension; for example, myfile.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>clientFileExt</p>
+</td>
+<td><p>Extension of the source file on the client's system without a period; for example, txt (not .txt).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>contentType</p>
+</td>
+<td><p>MIME content type of the saved file; for example, <code>image</code> for <code>image/gif</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>contentSubType</p>
+</td>
+<td><p>MIME content subtype of the saved file; for example, <code>gif</code> for <code>image/gif</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>dateLastAccessed</p>
+</td>
+<td><p>Date that the uploaded file was last accessed.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>fileExisted</p>
+</td>
+<td><p>Indicates (Yes or No) whether the file already existed with the same path.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fileSize</p>
+</td>
+<td><p>Size of the uploaded file.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>fileWasAppended</p>
+</td>
+<td><p>Indicates (Yes or No) whether ColdFusion appended the uploaded file to an existing file.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fileWasOverwritten</p>
+</td>
+<td><p>Indicates (Yes or No) whether ColdFusion overwrote a file. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>fileWasRenamed</p>
+</td>
+<td><p>Indicates (Yes or No) whether the uploaded file was renamed to avoid a name conflict.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fileWasSaved</p>
+</td>
+<td><p>Indicates (Yes or No) whether ColdFusion saved the uploaded file. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>oldFileSize</p>
+</td>
+<td><p>Size of the file that was overwritten in the file upload operation. Empty if no file was overwritten.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>serverDirectory</p>
+</td>
+<td><p>Directory where the file was saved on the server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>serverFile</p>
+</td>
+<td><p>Full name of the file saved on the server with the file extension; for example, myfile.txt.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>serverFileName</p>
+</td>
+<td><p>Name of the file saved on the server without an extension; for example, myfile.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>serverFileExt</p>
+</td>
+<td><p>Extension of the file saved on the server without a period; for example, txt (not .txt).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>timeCreated</p>
+</td>
+<td><p>Date and time the uploaded file was created.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>timeLastModified</p>
+</td>
+<td><p>Date and time of the last modification to the uploaded file.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/managef8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

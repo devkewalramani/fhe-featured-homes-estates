@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the Flash Remoting service with ColdFusion pages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the Flash Remoting service with ColdFusion pages</h1>
+<p>When building a ColdFusion page that interacts with Flash movies, the directory name that contains the ColdFusion pages translates to the Flash service name in ActionScript. The individual ColdFusion page names contained in that directory translate to service functions in ActionScript. </p>
+<p>In your CFML, you use the Flash variable scope to access parameters passed from Flash movies and return values to Flash movies. To access parameters passed from Flash movies, you use the parameter name appended to the <code>Flash</code> variable or the <code>Flash.Params</code> array. To return values to the Flash application, use the <code>Flash.Result </code>variable. To set an increment value for records to be returned to the Flash application, use the<code> Flash.Pagesize</code> variable. </p>
+<p>The following table shows the variables contained in the Flash scope:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable
+</th>
+<th>Description
+</th>
+<th>For more information
+</th>
+</tr>
+<tr valign="top">
+<td><p>Flash.Params</p>
+</td>
+<td><p>A structure containing the parameters passed from the Flash movie.</p>
+</td>
+<td><p>See <a  href="usingsa5.htm#wp1160745">Accessing parameters passed from Flash</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Flash.Result</p>
+</td>
+<td><p>The variable returned to the Flash movie that called the function.</p>
+</td>
+<td><p>See <a  href="usingsa6.htm#wp1160803">Returning results to Flash</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Flash.Pagesize</p>
+</td>
+<td><p>The number of records returned at a time to Flash.</p>
+</td>
+<td><p>See <a  href="usingsa7.htm#wp1160826">Returning records in increments to Flash</a>.</p>
+</td>
+</tr>
+</table>
+<p>In addition, the following table compares the ColdFusion data types and their ActionScript equivalents:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>ActionScript data type
+</th>
+<th>ColdFusion MX data type
+</th>
+</tr>
+<tr valign="top">
+<td><p>Number (primitive data type)</p>
+</td>
+<td><p>Number</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>boolean (primitive data type)</p>
+</td>
+<td><p>boolean</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>String</p>
+</td>
+<td><p>String</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ActionScript (AS) object</p>
+</td>
+<td><p>Structure</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>AS Object (as the only argument passed to a service function)</p>
+</td>
+<td><p>Arguments to the service function. ColdFusion pages (.cfm): <code>flash</code> variable scope, ColdFusion components (.cfc): named arguments</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>null</p>
+</td>
+<td><p>null (ASC returns 0, which translates to not defined)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>undefined</p>
+</td>
+<td><p>null (ASC returns 0, which translates to not defined)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Ordered array</p>
+</td>
+<td><p>Array</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Named array</p>
+</td>
+<td><p>Struct</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Date object</p>
+</td>
+<td><p>Date</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>XML object</p>
+</td>
+<td><p>XML document</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>RecordSet</p>
+</td>
+<td><p>Query object</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usingsa4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using switch and case statements</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using switch and case statements</h1>
+<p>The <code>switch</code> statement and its dependent <code>case</code> and <code>default</code> statements have the following syntax:</p>
+<pre>switch (expression) {<br />   case constant: [case constant:]... statement(s) break; <br />   [case constant: [case constant:]... statement(s) break;]... <br />   [default: statement(s)] }
+</pre><p>Use the following rules and recommendations for <code>switch</code> statements:</p>
+<ul><li>You cannot mix Boolean and numeric constant values in a <code>switch</code> statement.</li>
+<li>Each constant value must be a constant (that is, not a variable, a function, or other expression).</li>
+<li>Multiple <code>case</code> <i>constant:</i> statements can precede the statement or statements to execute if any of the cases are true. This lets you specify several matches for one code block.</li>
+<li>No two constant values can be the same.</li>
+<li>The statements following the colon in a <code>case</code> statement block do not have to be in braces. If a constant value equals the <code>switch</code> expression, ColdFusion executes all statements through the <code>break</code> statement.</li>
+<li>The <code>break</code> statement at the end of the <code>case</code> statement tells ColdFusion to exit the <code>switch</code> statement. ColdFusion does not generate an error message if you omit a <code>break</code> statement. However, if you omit it, ColdFusion executes all the statements in the following case statement, <i>even if that case is false</i>. In nearly all circumstances, this is not what you want to do.</li>
+<li>You can have only one <code>default</code> statement in a <code>switch</code> statement block. ColdFusion executes the statements in the <code>default</code> block if none of the <code>case</code> statement constants equals the expression value. </li>
+<li>The <code>default</code> statement does not have to follow all <code>switch</code> statements, but it is good programming practice to do so. If any <code>switch</code> statements follow the <code>default</code> statement you must end the <code>default</code> block code with a <code>break</code> statement. </li>
+<li>The <code>default</code> statement is not required. However, you should use one if the <code>case</code> constants do not include all possible values of the expression.</li>
+<li>The <code>default</code> statement does not have to follow all the <code>case</code> statements; however, it is good programming practice to put it there.</li>
+</ul><p>The following <code>switch</code> statement takes the value of a name variable: </p>
+<ol><li>If the name is John or Robert, it sets both the male variable and the found variable to True. </li><li>If the name is Mary, it sets the male variable to False and the found variable to True. </li><li>Otherwise, it sets the found variable to False.</li></ol><pre>switch(name)&#160;{
+   case &quot;John&quot;: case &quot;Robert&quot;:
+      male=True;
+      found=True;
+      break;
+   case &quot;Mary&quot;:
+      male=False;
+      found=True;
+      break;
+   default:
+      found=False;
+} //end switch
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfscri19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

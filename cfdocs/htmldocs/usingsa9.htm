@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using component metadata with the Flash Remoting service</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using component metadata with the Flash Remoting service</h1>
+<p>Flash MX designers can use the Service Browser in the Flash MX authoring environment to discover business logic functionality built in ColdFusion. You use the <code>description</code> attribute of the <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> and <a  href="tags-pa4.htm#wp2855190"><code>cfargument</code></a> tags to describe the ColdFusion functionality to the Service Browser. </p>
+<h4>To create a ColdFusion component that describes itself to the Service Browser:</h4>
+<ol><li>Open <code>flashComponents.cfc</code>, and modify the code so that it appears as follows:</li><pre>&lt;cfcomponent name=&quot;flashComponent&quot;&gt;
+   &lt;cffunction name=&quot;helloWorld&quot; access=&quot;remote&quot; returnType=&quot;Struct&quot; 
+      description=&quot;Returns hello message&quot;&gt;
+      &lt;cfset tempStruct = StructNew()&gt;
+      &lt;cfset tempStruct.timeVar = DateFormat(Now ())&gt;
+      &lt;cfset tempStruct.helloMessage = &quot;Hello World&quot;&gt;
+      &lt;cfreturn tempStruct&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<p>In this example, the <code>description</code> attribute of the <code>cffunction</code> tag supplies a short text description of the component method.</p>
+<li>Save the file.</li><li>Open the Flash MX authoring environment, and open the Service Browser.</li><li>If not already present, add your Flash Remoting service URL, such as http://localhost:8500/flashservices/gateway. </li><li>To add the flashComponent service, enter helloExamples.flashComponent. </li><li>When you click the getTime folder, the description appears in the Service Browser as shown in the following figure:</li><br />
+<img src="images/salsacs2.jpg" alt="Service Browser user interface" border="0" hspace="0" vspace="0"/>
+<br />
+.</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usingsa9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

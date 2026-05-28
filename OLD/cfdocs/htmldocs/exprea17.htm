@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Nested pound signs</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Nested pound signs</h1>
+<p>In a few cases, you can nest pound signs in an expression. The following example uses nested pound signs:</p>
+<pre>&lt;cfset Sentence = &quot;The length of the full name is<br />#Len(&quot;#FirstName# #LastName#&quot;)#&quot;&gt;
+</pre><p>In this example, pound signs are nested so that the values of the variables FirstName and LastName are inserted in the string whose length the <a  href="functib3.htm#wp1107139"><code>Len</code></a> function calculates. </p>
+<p>Nested pound signs imply a complex expression that can typically be written more clearly and efficiently without the nesting. For example, you can rewrite the preceding code example without the nested pound signs, as follows:</p>
+<pre>&lt;cfset Sentence2 = &quot;The length of the full name is #Len(FirstName &amp; &quot; &quot;<br />&amp; LastName)#&quot;&gt;
+</pre><p>The following achieves the same results and can further improve readability:</p>
+<pre>&lt;cfset FullName = &quot;#FirstName# #LastName#&quot;&gt;
+&lt;cfset Sentence = &quot;The length of the full name 
+   is #Len(FullName)#&quot;&gt;
+</pre><p>A common mistake is to put pound signs around the arguments of functions, as in:</p>
+<pre>&lt;cfset ResultText = &quot;#Len(#TheText#)#&quot;&gt;
+&lt;cfset ResultText = &quot;#Min(#ThisVariable#, 5 + #ThatVariable#)#&quot;&gt;
+&lt;cfset ResultText = &quot;#Len(#Left(&quot;Some text&quot;, 4)#)#&quot;&gt;
+</pre><p>These statements result in errors. As a general rule, never put pound signs around function arguments.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

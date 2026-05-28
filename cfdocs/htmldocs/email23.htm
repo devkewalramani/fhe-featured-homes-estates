@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Deleting messages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Deleting messages</h1>
+<p>By default, retrieved messages remain on the POP mail server. If you want to delete retrieved messages, you must set the <code>action</code> attribute of the <a  href="tags-b14.htm#wp1101854"><code>cfpop</code></a> tag to Delete. You must also specify use the <code>messagenumber</code> attribute to specify the numbers of the messages to delete.</p>
+<p>Using <code>cfpop</code> to delete a message permanently removes it from the server. If the <code>messagenumber</code> does not correspond to a message on the server, ColdFusion generates an error.</p>
+<p><strong>Note: </strong>Message numbers are reassigned at the end of every POP mail server communication that contains a delete action. For example, if you retrieve four messages from a POP mail server, the server returns the message numbers 1,2,3,4. If you delete messages 1 and 2 with a single <code>cfpop</code> tag, messages 3 and 4 are assigned message numbers 1 and 2, respectively.</p><h4>To delete messages:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;POP Mail Message Delete Example&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h2&gt;This example deletes messages:&lt;/h2&gt;
+
+&lt;cfpop server=&quot;mail.company.com&quot;
+   username=#username#
+   password=#password#
+   action=&quot;Delete&quot;
+   messagenumber=&quot;1,2,3&quot;&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Edit the following lines so that they refer to valid values for your POP mail server, username, and password:</li><pre>&lt;<code>cfpop</code> server=&quot;mail.company.com&quot;
+   username=#username#
+   password=#password#</pre> 
+<li>Save the file as message_delete.cfm in the myapps directory under your <i>web_root</i> and view the file in your web browser.</li><p><strong>Caution: </strong>When you view this page in your web browser, ColdFusion immediately deletes the messages from the POP server.</p></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/email23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructFind</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructFind</h1>
+<h4></h4>
+<p>Determines the value associated with a key in a structure. </p>
+<h4></h4>
+<p>The value associated with a key in a structure; if <i>structure</i> does not exist, throws an exception.</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructFind</strong></code>(<i>structure</i>, <i>key</i>)
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>structure</p>
+</td>
+<td><p>Structure that contains the value to return</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>key</p>
+</td>
+<td><p>Key whose value to return</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>A structure's keys are unordered. </p>
+<h4></h4>
+<pre>&lt;!--- This view-only example shows the use of StructFind. ---&gt;
+&lt;p&gt;This file is identical to addemployee.cfm, which is called by StructNew,<br />StructClear, and StructDelete. It adds employees. Employee information <br />is passed through the employee structure (EMPINFO attribute). In UNIX,<br />you must also add the Emp_ID.
+&lt;!--- 
+&lt;cfswitch expression = &quot;#ThisTag.ExecutionMode#&quot;&gt;
+  &lt;cfcase value = &quot;start&quot;&gt;
+   &lt;cfif StructIsEmpty(attributes.EMPINFO)&gt;
+    &lt;cfoutput&gt;Error. No employee data was passed.&lt;/cfoutput&gt;
+     &lt;cfexit method = &quot;ExitTag&quot;&gt;
+   &lt;cfelse&gt;
+     &lt;cfquery name = &quot;AddEmployee&quot; datasource = &quot;cfsnippets&quot;&gt;
+     INSERT INTO Employees (FirstName, LastName, Email, Phone, Department)
+      VALUES 
+       &lt;cfoutput&gt;
+        (
+         `#<strong>StructFind(attributes.EMPINFO, &quot;firstname&quot;)</strong>#' ,
+         `#<strong>StructFind(attributes.EMPINFO, &quot;lastname&quot;)</strong>#' ,
+         `#<strong>StructFind(attributes.EMPINFO, &quot;email&quot;)</strong>#' ,
+         `#<strong>StructFind(attributes.EMPINFO, &quot;phone&quot;)</strong>#' ,
+         `#<strong>StructFind(attributes.EMPINFO, &quot;department&quot;)</strong>#' )
+       &lt;/cfoutput&gt; 
+    &lt;/cfquery&gt;
+   &lt;/cfif&gt;
+   &lt;cfoutput&gt;&lt;hr&gt;Employee Add Complete&lt;/cfoutput&gt;
+  &lt;/cfcase&gt;
+&lt;/cfswitch&gt; ---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa94.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

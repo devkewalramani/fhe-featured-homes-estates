@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating a collection with the cfcollection tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating a collection with the cfcollection tag</h1>
+<p>The following are cases in which you might prefer using the <a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a> tag rather than the ColdFusion MX Administrator to create a collection:</p>
+<ul><li>You want your ColdFusion application to be able to create, delete, and maintain a collection.</li>
+<li>You do not want to expose the ColdFusion MX Administrator to users.</li>
+<li>You want to create indexes on servers that you cannot access directly; for example, if you use a hosting company.</li>
+</ul><p>When using the <code>cfcollection</code> tag, you can specify the same attributes as in the ColdFusion MX Administrator:</p>
+<ul><li><strong>action</strong>&#160;(Optional) The action to perform on the collection (create, delete, repair, or optimize). The default value for the <code>action</code> attribute is <code>list</code>. For more information, see <a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a> in <i>CFML Reference</i>.</li>
+<li><strong>collection</strong>&#160;The name of the new collection, or the name of a collection upon which you will perform an action.</li>
+<li><strong>path</strong>&#160;The location for the Verity collection.</li>
+<li><strong>language</strong>&#160;(Optional) The language used to create the collection (English, by default).</li>
+</ul><p>You can create a collection by directly assigning a value to the <code>name</code> attribute of the <code>cfcollection</code> tag, as shown in the following code:</p>
+<pre>&lt;cfcollection action = &quot;create&quot;
+   collection = &quot;a_new_collection&quot;
+   path = &quot;c:\CFusionMX\verity\collections\&quot;&gt;
+</pre><p>If you want your users to be able to dynamically supply the name and location for a new collection, use the following procedures to create form and action pages.</p>
+<h4>To create a simple collection form page:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Collection Creation Input Form&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h2&gt;Specify a collection&lt;/h2&gt;
+&lt;form action=&quot;collection_create_action.cfm&quot; method=&quot;POST&quot;&gt;
+   
+   &lt;p&gt;Collection name: 
+   &lt;input type=&quot;text&quot; name=&quot;CollectionName&quot; size=&quot;25&quot;&gt;&lt;/p&gt;
+   
+   &lt;p&gt;What do you want to do with the collection?&lt;/p&gt;
+   &lt;input type=&quot;radio&quot; 
+      name=&quot;CollectionAction&quot; 
+      value=&quot;Create&quot; checked&gt;Create&lt;br&gt;
+   &lt;input type=&quot;radio&quot; 
+      name=&quot;CollectionAction&quot; 
+      value=&quot;Repair&quot;&gt;Repair&lt;br&gt;
+   &lt;input type=&quot;radio&quot; 
+      name=&quot;CollectionAction&quot; 
+      value=&quot;Optimize&quot;&gt;Optimize&lt;br&gt;
+   &lt;input type=&quot;submit&quot; 
+      name=&quot;submit&quot; 
+      value=&quot;Submit&quot;&gt; 
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as collection_create_form.cfm in the myapps directory under the web root directory.</li></ol><p><strong>Note: </strong>The form will not work until you write an action page for it, which is the next procedure.</p><h4>To create a collection action page:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;cfcollection&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h2&gt;Collection creation&lt;/h2&gt;
+
+&lt;cfoutput&gt;
+
+   &lt;cfswitch expression=#Form.collectionaction#&gt;
+      &lt;cfcase value=&quot;Create&quot;&gt;
+         &lt;cfcollection action=&quot;Create&quot;
+         collection=&quot;#Form.CollectionName#&quot;
+         path=&quot;c:\cfusionmx\verity\collections\&quot;&gt;
+         &lt;p&gt;The collection #Form.CollectionName# is created.
+      &lt;/cfcase&gt;
+
+      &lt;cfcase value=&quot;Repair&quot;&gt;
+         &lt;cfcollection action=&quot;Repair&quot;
+         collection=&quot;#Form.CollectionName#&quot;&gt;
+         &lt;p&gt;The collection #Form.CollectionName# is repaired.
+      &lt;/cfcase&gt;
+
+      &lt;cfcase value=&quot;Optimize&quot;&gt;
+         &lt;cfcollection action=&quot;Optimize&quot;
+         collection=&quot;#Form.CollectionName#&quot;&gt;
+         &lt;p&gt;The collection #Form.CollectionName# is optimized.
+      &lt;/cfcase&gt;
+
+      &lt;cfcase value=&quot;Delete&quot;&gt;
+         &lt;cfcollection action=&quot;Delete&quot;
+         collection=&quot;#Form.CollectionName#&quot;&gt;
+         &lt;p&gt;Collection deleted.
+      &lt;/cfcase&gt;
+   &lt;/cfswitch&gt;
+&lt;/cfoutput&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as collection_create_action.cfm in the myapps directory under the web root directory.</li><li>In the web browser, enter the following URL to display the form page:</li><p>http://127.0.0.1/myapps/collection_create_form.cfm</p>
+<p>The following figure shows how the output appears:</p>
+<br />
+<img src="images/collect9.jpg" alt="The form for creating, repairing, or optimizing a collection" border="0" hspace="0" vspace="0"/>
+<br />
+<li>Enter a collection name; for example, CodeColl.</li><li>Verify that Create is selected and submit the form.</li><li>(Optional) In the ColdFusion MX Administrator, reload the Verity Collections page.</li></ol><p>The name and full path of the new collection appear in the list of Connected Verity Collections.</p>
+<p>You successfully created a collection, named CodeColl, that currently has no data. For information on indexing your collection using CFML, see <a  href="indexs14.htm#wp1179041">Indexing a collection using the cfindex tag</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexs13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

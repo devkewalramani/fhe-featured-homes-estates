@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfregistry action = &quot;set&quot;</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfregistry action = &quot;set&quot;</h1>
+<h4></h4>
+<p>Adds a registry key, adds a value, or updates a value. </p>
+<h4></h4>
+<pre>&lt;cfregistry <br />   action = &quot;set&quot;<br />   branch = &quot;branch&quot;<br />   entry = &quot;key or value&quot;<br />   type = &quot;value type&quot;<br />   value = &quot;data&quot;&gt;
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>set</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>branch</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of a registry branch.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>entry</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Key or value to set.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>string: set a string value (default).</li>
+<li>dWord: set a DWord value.</li>
+<li>key: create a key.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Value data to set. If you omit this attribute, <code>cfregistry</code> creates default value, as follows:</p>
+<ul><li>string: creates an empty string: <code>&quot;&quot;</code></li>
+<li>dWord: creates a value of <code>0</code> (zero)</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>If it does not exist<code>,</code> <code>cfregistry</code> creates the key or value.</p>
+<h4></h4>
+<pre>&lt;!--- This example uses cfregistry Set Action to modify registry value data ---&gt;
+&lt;!--- Normally you pass in a file name instead of setting one here. ---&gt;
+&lt;cfset FileName = &quot;dummy.cfm&quot;&gt;
+&lt;cfregistry action = &quot;set&quot;
+ branch = &quot;HKEY_LOCAL_MACHINE\Software\cflangref&quot;
+ entry = &quot;LastCFM01&quot; type = &quot;String&quot; value = &quot;#FileName#&quot;&gt;
+&lt;h1&gt;cfregistry action = &quot;set&quot;&lt;/h1&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

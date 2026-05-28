@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Prefix and infix notation</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Prefix and infix notation</h1>
+<p>By default, Verity uses <i>infix notation</i>, in which precedence is implicit in the expression; for example, the AND operator takes precedence over the OR operator.</p>
+<p>You can use <i>prefix notation</i> with any operator except an evidence operator (typically, STEM, WILDCARD, or WORD; for a description of evidence operators, see <a  href="indexa18.htm#wp1187376">Evidence operators</a>). In prefix notation, the expression explicitly specifies precedence. Rather than repeating an operator, you can use prefix notation to list the operator once and list the search targets in parentheses. For example, the following expressions are equivalent:</p>
+<ul><li>Moses &lt;NEAR&gt; Larry &lt;NEAR&gt; Jerome &lt;NEAR&gt; Daniel &lt;NEAR&gt; Jacob</li>
+<li>&lt;NEAR&gt;(Moses,Larry,Jerome,Daniel,Jacob)</li>
+</ul><p>The following prefix notation example searches first for documents that contain Larry and Jerome, then for documents that contain Moses:</p>
+<p>	OR (Moses, AND (Larry,Jerome))</p>
+<p>The infix notation equivalent of this is as follows:</p>
+<p>	Moses OR (Larry AND Jerome) </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexa13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

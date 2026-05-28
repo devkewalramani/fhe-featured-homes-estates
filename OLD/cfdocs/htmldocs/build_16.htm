@@ -1,0 +1,223 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Understanding basic SQL SELECT statements</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Understanding basic SQL SELECT statements</h1>
+<p>The SQL SELECT statement retrieves columns of data from a database. The tabular result is stored in a <i>result</i> table (called the record set).</p>
+<p>You use the following SELECT statement to retrieve information from a table:</p>
+<pre>SELECT <code><i>column_name</i></code>(s) FROM <code><i>table_name</i></code>
+</pre><p>Consider a table named Clients to hold information about people with the following rows:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>LastName
+</th>
+<th>FirstName
+</th>
+<th>Address
+</th>
+<th>City
+</th>
+</tr>
+<tr valign="top">
+<td><p>Jones</p>
+</td>
+<td><p>Tom</p>
+</td>
+<td><p>12 State St</p>
+</td>
+<td><p>Boston</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Adams</p>
+</td>
+<td><p>Anita</p>
+</td>
+<td><p>521 Beacon St</p>
+</td>
+<td><p>Boston</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Green</p>
+</td>
+<td><p>Peter</p>
+</td>
+<td><p>1 Broadway</p>
+</td>
+<td><p>New York</p>
+</td>
+</tr>
+</table>
+<p>To select the columns named LastName and FirstName, use the following SELECT statement:</p>
+<pre>SELECT LastName, FirstName FROM Clients
+</pre><p>The result of this SQL statement contains the following data:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>LastName
+</th>
+<th>FirstName
+</th>
+</tr>
+<tr valign="top">
+<td><p>Jones</p>
+</td>
+<td><p>Tom</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Adams</p>
+</td>
+<td><p>Anita</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Green</p>
+</td>
+<td><p>Peter</p>
+</td>
+</tr>
+</table>
+<h4>Using the SQL WHERE clause to limit the rows returned</h4>
+<p>To conditionally select data from a table, you can add a WHERE clause to the SELECT statement resulting in the following syntax:</p>
+<pre>SELECT <code><i>column_name</i></code><i> </i>FROM <code><i>table_name</i></code><i> </i>WHERE <code><i>column condition value</i></code>
+</pre><p>With the WHERE clause, you can use any of the following operators:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Operator
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>=</p>
+</td>
+<td><p>Equal</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&lt;&gt;</p>
+</td>
+<td><p>Not equal</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&gt;</p>
+</td>
+<td><p>Greater than</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&lt;</p>
+</td>
+<td><p>Less than</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&gt;=</p>
+</td>
+<td><p>Greater than or equal</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&lt;=</p>
+</td>
+<td><p>Less than or equal</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>BETWEEN</p>
+</td>
+<td><p>Between an inclusive range</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>AND</p>
+</td>
+<td><p>Joins one or more conditions</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>OR</p>
+</td>
+<td><p>Joins one or more conditions</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>LIKE</p>
+</td>
+<td><p>Specifies a search for a pattern in a column. You can use a &quot;%&quot; sign to define wildcards (missing letters in the pattern) before and after the pattern.</p>
+</td>
+</tr>
+</table>
+<p>For example, to select the columns named Last Name and First Name for Clients whose City is Boston, use the following SELECT statement:</p>
+<pre>SELECT LastName, FirstName FROM Clients Where City = &#39;Boston&#39;
+</pre><p>The result of the preceding SQL statement contains the following data:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>LastName
+</th>
+<th>FirstName
+</th>
+</tr>
+<tr valign="top">
+<td><p>Jones</p>
+</td>
+<td><p>Tom</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Adams</p>
+</td>
+<td><p>Anita</p>
+</td>
+</tr>
+</table>
+<p>You can compose a WHERE clause with one or more conditions; these are called <i>subclauses</i>. You join subclauses using the operators AND and OR.The AND operator displays a row if ALL conditions listed are True. The OR operator displays a row if ANY of the conditions listed are True. An example of a WHERE clause with multiple subclauses follows:</p>
+<pre>SELECT LastName FROM Clients Where City = &#39;Boston&#39; AND FirstName = &#39;Anita&#39;
+</pre><p>The result of the preceding SQL statement contains the following data:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>LastName
+</th>
+</tr>
+<tr valign="top">
+<td><p>Adams </p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>The preceding SQL SELECT examples use single quotation marks around the value. SQL uses single quotation marks around text values. Most database systems will also accept double quotation marks. Do not enclose numeric values in quotation marks. </p><h4>Sorting the results</h4>
+<p>You use the ORDER BY clause to sort the result rows. The following SQL statement returns an alphabetic list of people sorted by last name then first name from the Clients table:</p>
+<pre>SELECT * FROM Clients Order By LastName, FirstName
+</pre><p>The default is to return the results in ascending order (top to bottom). If you include the DESC keyword in the ORDER BY clause, the rows are returned in descending order (bottom to top).</p>
+<p>The following statement returns a reverse alphabetic list of the Clients table: </p>
+<pre>SELECT * FROM Clients Order By LastName, FirstName DESC
+</pre><p><strong>Note: </strong>The SQL SELECT statement is quite powerful. There are several other options for retrieving data from a SQL database using the SELECT statement, which are not described in this book. For more information, consult a SQL reference. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/build_16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

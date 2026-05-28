@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Locale-specific dates and times</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Locale-specific dates and times</h1>
+<p>ColdFusion provides several functions that let you input and output dates and times (and numbers and currency values) in formats that are specific to the current locale. A <i>locale</i> identifies a language and locality, such as English (US) or French (Swiss). Use these functions to input or output dates and times in formats other than the U.S. standard formats. (Use the <a  href="functa80.htm#wp5042691"><code>SetLocale</code></a> function to specify the locale.) The following example shows how to do this:</p>
+<pre>&lt;cfset oldlocale = SetLocale(&quot;French (Standard)&quot;)&gt;
+&lt;cfoutput&gt;#LSDateFormat(Now(), &quot;ddd, dd mmmm, yyyy&quot;)#&lt;/cfoutput&gt;
+</pre><p>This example outputs a line like the following:</p>
+<p>mar., 03 juin, 2003 </p>
+<p>For more information on international functions, see <a  href="i18n.htm#wp1141005">Developing Globalized Applications</a> and <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

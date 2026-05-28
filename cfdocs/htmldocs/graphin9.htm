@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Combining a query and data points</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Combining a query and data points</h1>
+<p>To chart data from both query and individual data values, you specify the query name, and related attributes, in the <a  href="tags-a13.htm#wp2741830"><code>cfchartseries</code></a> tag, and provide additional data points using the <a  href="tags-a12.htm#wp2748541"><code>cfchartdata</code></a> tag.</p>
+<p>ColdFusion displays the chart data specified by a <code>cfchartdata</code> tag before the data from a query; for example, to the left on a bar chart. You can use the <code>sortXAxis</code> attribute of <a  href="tags-a11.htm#wp2619630"><code>cfchart</code></a> to sort data alphabetically long the x-axis. </p>
+<p>One use of combining queries and data points could be if the database is missing data for one department, you can add the information manually. The following example adds data for the Facilities and Documentation departments to the salary data obtained from the query shown in the previous section: </p>
+<pre>&lt;cfchart 
+
+   &lt;cfchartseries 
+      type=&quot;bar&quot;
+      query=&quot;DataTable&quot;
+      itemColumn =&quot;Dept_Name&quot; 
+      valueColumn=&quot;AvgByDept&quot;
+      &gt;
+      &lt;cfchartdata item=&quot;Facilities&quot; value=&quot;35000&quot;&gt;
+      &lt;cfchartdata item=&quot;Documentation&quot; value=&quot;725000&quot;&gt;
+   &lt;/cfchartseries&gt;
+&lt;/cfchart&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphin9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Field searches</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Field searches</h1>
+<p><i>Fields</i> are extracted from the document and stored in the collection for retrieval and searching, and can be returned on a results list. Zones, on the other hand, are merely the definitions of &quot;regions&quot; of a document for searching purposes, and are not physically extracted from the document in the same way that fields are extracted.</p>
+<p>You must define a region of text as a zone before it can be a field. Therefore, it can be only a zone, or it can be both a field and a zone. Whether you define a region of text as a zone only or as both a field and a zone depends on your particular requirements. </p>
+<p>A field must be defined in the style file, style.ufl, before you create the collection. To map zones to fields (to display field data), you must define and add these extra fields to style.ufl.</p>
+<p>You can specify the values for the <a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a> attributes TITLE, KEY, URL, and CUSTOM as document fields for use with relational operators in the <code>criteria</code> attribute. (The SCORE and SUMMARY attributes are automatically returned by a <code>cfsearch</code>; these attributes are different for each record of a collection as the search criteria changes.) Text comparison operators can reference the following document fields:</p>
+<ul><li><code>cf_title</code></li>
+<li><code>cf_key</code></li>
+<li><code>cf_url</code></li>
+<li><code>cf_custom1</code></li>
+<li><code>cf_custom2</code></li>
+</ul><p>To explore how to use document fields to refine a search, consider the following database table, named Calls. This table has four fields and three records, as the following table shows:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>call_ID
+</th>
+<th>Problem_Description
+</th>
+<th>Short_Description
+</th>
+<th>Product
+</th>
+</tr>
+<tr valign="top">
+<td><p>1</p>
+</td>
+<td><p>Can&#39;t bold text properly under certain conditions</p>
+</td>
+<td><p>Bold Problem</p>
+</td>
+<td><p>HomeSite+</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>2</p>
+</td>
+<td><p>Certain optional attributes are acting as required attributes</p>
+</td>
+<td><p>Attributes Problem</p>
+</td>
+<td><p>ColdFusion</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>3</p>
+</td>
+<td><p>Can't do a File/Open in certain cases</p>
+</td>
+<td><p>File Open Problem</p>
+</td>
+<td><p>HomeSite+</p>
+</td>
+</tr>
+</table>
+<p>A Verity search for the word certain returns three records. However, you can use the document fields to restrict your search; for example, a search to retrieve HomeSite+ problems with the word certain in the problem description.</p>
+<p>These are the requirements to run this procedure:</p>
+<ul><li>Create and populate the Calls table in a database of your choice</li>
+<li>Create a collection named Training (you can do this in CFML or in the ColdFusion MX Administrator).</li>
+</ul><p>The following table shows the relationship between the database column and <code>cfindex</code> attribute: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th><br />Database column
+</th>
+<th>The cfindex<br />attribute
+</th>
+<th><br />Comment
+</th>
+</tr>
+<tr valign="top">
+<td><p>call_ID</p>
+</td>
+<td><p>key</p>
+</td>
+<td><p>The primary key of a database table is often a key attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Problem_Description</p>
+</td>
+<td><p>body</p>
+</td>
+<td><p>This column is the information to be indexed.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Short_Description</p>
+</td>
+<td><p>title</p>
+</td>
+<td><p>A short description is conceptually equivalent to a title, as in a running title of a journal article.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Product</p>
+</td>
+<td><p>custom1</p>
+</td>
+<td><p>This field refines the search.</p>
+</td>
+</tr>
+</table>
+<p>You begin by selecting all data in a query: </p>
+<pre><code>&lt;cfquery name = &quot;Calls&quot; datasource = &quot;MyDSN&quot;&gt;</code>
+<code>   Select * from Calls</code>
+<code>&lt;/cfquery&gt;</code>
+</pre><p>The following code shows the <code>cfindex</code> tag for indexing the collection (the <code>type</code> attribute is set to custom for tablular data):</p>
+<pre><code>&lt;cfindex</code>
+<code>   query = &quot;Calls&quot;</code>
+<code>   collection = &quot;training&quot;</code>
+<code>   action = &quot;UPDATE&quot;</code>
+<code>   type = &quot;CUSTOM&quot;</code>
+<code>   </code><code><strong>title = &quot;Short_Description&quot;</strong></code>
+<code><strong>   key = &quot;Call_ID&quot;</strong></code>
+<code><strong>   body = &quot;Problem_Description&quot;</strong></code>
+<code><strong>   custom1 = &quot;Product&quot;&gt;</strong></code>
+</pre><p>To perform the refined search for HomeSite+ problems with the word certain in the problem description, the <code>cfsearch</code> tag uses the CONTAINS operator in its <code>criteria</code> attribute:</p>
+<pre>&lt;cfsearch
+   collection = &quot;training&quot;
+   name = &quot;search_calls&quot;
+   <code><strong>criteria = &quot;certain and CF_CUSTOM1 &lt;CONTAINS&gt; HomeSite&quot;&gt;</strong></code>
+</pre><p>The following code displays the results of the refined search:</p>
+<pre>&lt;table border=&quot;1&quot; cellspacing=&quot;5&quot;&gt;
+&lt;tr&gt;
+   &lt;th align=&quot;LEFT&quot;&gt;KEY&lt;/th&gt;
+   &lt;th align=&quot;LEFT&quot;&gt;TITLE&lt;/th&gt;
+   &lt;th align=&quot;LEFT&quot;&gt;CUSTOM1&lt;/th&gt;
+&lt;/tr&gt;
+
+&lt;cfoutput query = &quot;search_calls&quot;&gt;
+&lt;tr&gt;
+   &lt;td&gt;#KEY#&lt;/td&gt;
+   &lt;td&gt;#TITLE#&lt;/td&gt;
+   &lt;td&gt;#CUSTOM1#&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+&lt;/table&gt;
+</pre><p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexa22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

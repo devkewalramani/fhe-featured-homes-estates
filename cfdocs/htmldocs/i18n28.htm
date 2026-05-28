@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>File data </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>File data </h1>
+<p>You use the <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> tag to write to and read from text files. By default, the <code>cffile</code> tag assumes that the text that you are reading, writing, copying, moving, or appending is in the JVM default file character encoding, which is typically the system default character encoding. For <code>cffile action=&quot;Read&quot;</code>, ColdFusion MX 6.1 also checks for a byte order mark (BOM) at the start of the file; if there is one, it uses the character encoding that the BOM specifies.</p>
+<p><strong>Note: </strong>To specify the JVM default file character encoding, use the <code>-Dfile.encoding=</code> switch in the JVM Arguments field of the ColdFusion MX Administrator Java and JVM Settings page.</p><p>Problems can arise if the file character encoding does not correspond to JVM character encoding, particularly if the number of bytes used for characters in one encoding does not match the number of bytes used for characters in the other encoding.</p>
+<p>For example, assume that the JVM default file character encoding is ISO 8859-1, which uses a single byte for each character, and the file uses Shift-JIS, which uses a two-byte representation for many characters. When reading the file, the <code>cffile</code> tag treats each byte as an ISO 8859-1 character, and converts it into its corresponding two-byte Unicode representation. Because the characters are in Shift-JIS, the conversion corrupts the data, converting each two-byte Shift-JIS character into two Unicode characters.</p>
+<p>To enable the <code>cffile</code> tag to correctly read and write text that is not encoded in the JVM default character encoding, you can pass the <code>charset</code> attribute to it. Specify as a value the character encoding of the data to read or write, as the following example shows: </p>
+<pre>&lt;cffile action=&quot;read&quot; 
+   charset=&quot;EUC-KR&quot; 
+   file = &quot;c:\web\message.txt&quot; 
+   variable = &quot;Message&quot; &gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

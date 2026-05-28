@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using database-directed indexing</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using database-directed indexing</h1>
+<p>You can use the <a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a> tag with a database that contains information on how to construct, or populate, the index. The <code>cfindex</code> tag has a <code>type</code> attribute, which can have <code>custom</code>, <code>file</code>, or <code>path</code> as its value. When <code>type=custom</code>, ColdFusion populates a collection with the contents of the record set. When <code>type=file</code> or <code>type=custom</code>, the record set becomes the input to perform any action-as defined by the <code>action</code> attribute-that uses the <code>key</code> attribute as input for filenames or filepaths.</p>
+<p>The following figure shows a database that you can use to populate a collection:</p>
+<br />
+<img src="images/book_d13.jpg" alt="The database (record set) that, working with the cfindex tag, can direct the indexing process of a collection" border="0" hspace="0" vspace="0"/>
+<br />
+<p>The following code shows how to populate a collection named snippets with files that are specified in the description column of the database:</p>
+<pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Database-directed index population&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;cfquery name=&quot;bookquery&quot; 
+    datasource=&quot;book&quot;&gt;
+    SELECT * FROM book where bookid=&#39;file&#39;
+        &lt;/cfquery&gt;
+
+&lt;cfoutput query=&quot;bookquery&quot;&gt;
+    #url#,#description# &lt;br&gt;
+
+&lt;cfindex collection=&quot;snippets&quot; action=&quot;update&quot; type=&quot;file&quot; query=&quot;bookquery&quot; key=&quot;description&quot; urlpath=&quot;url&quot;&gt;
+
+&lt;/cfoutput&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><p>Use the following code to search the snippets collection and display the results:</p>
+<pre>&lt;cfsearch name=&quot;mySearch&quot; collection=&quot;snippets&quot; criteria=&quot;*.,.*&quot;&gt;
+&lt;cfdump var=&quot;#mySearch#&quot;&gt;
+</pre><p>The following code shows how to populate the snippets collection with paths that are specified in the description column of the database:</p>
+<pre>&lt;html&gt;
+&lt;cfquery name=&quot;bookquery&quot; 
+    datasource=&quot;book&quot;&gt;
+    SELECT * FROM book where bookid=&#39;path1&#39; or bookid=&#39;path2&#39;
+        &lt;/cfquery&gt;
+
+&lt;cfoutput query=&quot;bookquery&quot;&gt;
+    #url#,#description# &lt;br&gt;
+    
+&lt;cfindex collection=&quot;snippets&quot; action=&quot;update&quot; type=&quot;path&quot; query=&quot;bookquery&quot; key=&quot;description&quot; urlpath=&quot;url&quot; &gt;
+
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexs21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

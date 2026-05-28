@@ -1,0 +1,172 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="ISO-8859-1">
+<cfsilent>
+<!--
+L10N Resource File
+Section: Verity
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="pagenameq8">Verity Collections</cfcase>
+<cfcase value="verity_welcome">
+The Verity indexing engine allows you to easily develop search capabilities for your ColdFusion applications. 
+A Verity collection is a group of information that can be indexed and searched as a set. Use this form to create, map, and manage your Verity collections. 
+</cfcase>
+<cfcase value="l10n_add">Add New Verity Collections</cfcase>
+<cfcase value="name">Name</cfcase>
+<cfcase value="verity_name_required">A name for your verity collection is required.</cfcase>
+<cfcase value="path">Path</cfcase>
+<cfcase value="browse_button">Browse Server</cfcase>
+<cfcase value="lang">Language</cfcase>
+<cfcase value="arabic">Arabic</cfcase>
+<cfcase value="simplified_chinese">Chinese (simplified)</cfcase>
+<cfcase value="traditional_chinese">Chinese (traditional)</cfcase>
+<cfcase value="czech">Czech</cfcase>
+<cfcase value="danish">Danish</cfcase>
+<cfcase value="dutch">Dutch</cfcase>
+<cfcase value="english">English</cfcase>
+<cfcase value="finnish">Finnish</cfcase>
+<cfcase value="french">French</cfcase>
+<cfcase value="german">German</cfcase>
+<cfcase value="greek">Greek</cfcase>
+<cfcase value="hebrew">Hebrew</cfcase>
+<cfcase value="hungarian">Hungarian</cfcase>
+<cfcase value="italian">Italian</cfcase>
+<cfcase value="japanese">Japanese</cfcase>
+<cfcase value="korean">Korean</cfcase>
+<cfcase value="norwegian">Norwegian</cfcase>
+<cfcase value="bokmal">Norwegian (Bokmal)</cfcase>
+<cfcase value="nynorsk">Norwegian (Nynorsk)</cfcase>
+<cfcase value="polish">Polish</cfcase>
+<cfcase value="portuguese">Portuguese</cfcase>
+<cfcase value="russian">Russian</cfcase>
+<cfcase value="spanish">Spanish</cfcase>
+<cfcase value="swedish">Swedish</cfcase>
+<cfcase value="turkish">Turkish</cfcase>
+<cfcase value="l10n_addcol">Create Collection</cfcase>
+<cfcase value="verity_repair_warn"><cfoutput>
+Repairing a collection can take several minutes. #CALLER.nl# 
+No other action should be taken on the collection until the repair is complete. #CALLER.nl# Proceed?
+</cfoutput></cfcase>
+<cfcase value="verity_optimize_warn"><cfoutput>Optimizing a collection can take several minutes. #CALLER.nl# Proceed?</cfoutput></cfcase>
+<cfcase value="verity_purge_warn"><cfoutput>Purging a collection cannot be undone. #CALLER.nl# Remove all indices in this collection?</cfoutput></cfcase>
+<cfcase value="verity_delete_warn"><cfoutput>Deleting a collection cannot be undone. #CALLER.nl# Destroy this collection?</cfoutput></cfcase>
+<cfcase value="l10n_irepair3">Repair Collection</cfcase>
+<cfcase value="l10n_ioptimize3">Optimize Collection</cfcase>
+<cfcase value="l10n_ipurge3">Purge Collection</cfcase>
+<cfcase value="l10n_idelete3">Delete Collection</cfcase>
+<cfcase value="l10n_iindex3">Index Collection</cfcase>
+<cfcase value="conn1z2">Connected Local Verity Collections</cfcase>
+<cfcase value="actions">Actions</cfcase>
+<cfcase value="aliasname">Name</cfcase>
+<cfcase value="Mapped">Mapped</cfcase>
+<cfcase value="onlineStatus">Online</cfcase>
+<cfcase value="type">External</cfcase>
+<cfcase value="language">Language</cfcase>
+<cfcase value="k2server">K2 Server</cfcase>
+<cfcase value="yes">YES</cfcase>
+<cfcase value="no">NO</cfcase>
+<cfcase value="no_collections">
+There are currently no available collections.<br />
+Please use the form above to create or map to a collection.
+</cfcase>
+<cfcase value="conn">Connected K2 Verity Collections</cfcase>
+<cfcase value="no_k2_collections">
+There are currently no available K2 collections.<br />
+</cfcase>
+<cfcase value="valid_collection_name">Please enter a valid name for this collection.</cfcase>
+<cfcase value="valid_collection_path">Please enter a valid Directory Path for this collection.</cfcase>
+<cfcase value="collection_indexed"><cfoutput>Collection <cfoutput>#CALLER.collectionname#</cfoutput> Indexed</cfoutput></cfcase>
+<cfcase value="pagename">Index Verity Collections</cfcase>
+<cfcase value="l10n_indexcollection">Index Collection:</cfcase>
+<cfcase value="l10n_indexextensions">File Extensions</cfcase>
+<cfcase value="l10n_indexdirpath">Directory Path</cfcase>
+<cfcase value="browser_server">Browse Server</cfcase>
+<cfcase value="recurse_index_sub_dirs">Recursively Index Sub Directories</cfcase>
+<cfcase value="l10n_indexreturnurl">Return URL</cfcase>
+<cfcase value="10n_indexlanguage">Language</cfcase>
+<cfcase value="cancel">Cancel</cfcase>
+<cfcase value="submit">Submit</cfcase>
+<cfcase value="k2updated"><cfoutput>
+<i>Verity Server location</i> updated to #CALLER.K2ServerAddress#.
+</cfoutput></cfcase>
+<cfcase value="k2_pagename">Verity K2 Server</cfcase>
+<cfcase value="k2_delete">Delete K2 Server Link</cfcase>
+<cfcase value="k2_edit">Edit K2 Server Link</cfcase>
+<cfcase value="l10n_addk2">Add Verity K2 Server</cfcase>
+<cfcase value="k2_host">K2 Server Host Name</cfcase>
+<cfcase value="k2_port">K2 Server Port</cfcase>
+<cfcase value="k2sumbit">Connect</cfcase>
+<cfcase value="connvconnections">Connected Verity Collections</cfcase>
+<cfcase value="Port">Port</cfcase>
+<cfcase value="Broker">Broker</cfcase>
+<cfcase value="DocCountLimit">Doc Count Limit</cfcase>
+<cfcase value="max_doccount_exceeded"><cfoutput>
+WARNING: Index count of #CALLER.docCount_l10n# has exceeded the maximum document or 
+database row limits licensed in this ColdFusion server product edition (#CALLER.docCount_l10n#). 
+Additional information regarding the indexing limits associated with 
+ColdFusion editions can be found at <i><a target="_top" href="http://www.macromedia.com/software/coldfusion/">http://www.macromedia.com/software/coldfusion/</a></i>.
+</cfoutput></cfcase>
+<cfcase value="no_k2collections"><cfoutput>
+There are currently no available K2 collections at <i>#CALLER.K2ServerName#:#CALLER.K2ServerPort#</i>. 
+You must manually edit the k2server.ini file to register collections and must start the
+server for the K2 server to search.  Please see the online Help for details.
+</cfoutput></cfcase>
+<cfcase value="conn020">Connected Verity K2 Collections</cfcase>
+<cfcase value="error_create"><cfoutput>
+  Unable to create collection #FORM.NewCollectionName#.<br />
+  #CALLER.CFCATCH.Message#<br />
+  #CALLER.CFCATCH.Detail#<br />
+  </cfoutput></cfcase>
+<cfcase value="error_repair"><cfoutput>
+Unable to repair collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_repaired"><cfoutput>#URL.CollectionName# Repaired</cfoutput></cfcase>
+<cfcase value="error_optimize"><cfoutput>
+Unable to optimize collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_optimized"><cfoutput>#URL.CollectionName# Optimized</cfoutput></cfcase>
+<cfcase value="error_purge"><cfoutput>
+Unable to purge collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_purged"><cfoutput>#URL.CollectionName# Purged</cfoutput></cfcase>
+<cfcase value="error_delete"><cfoutput>
+Unable to delete collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_deleted"><cfoutput>#URL.CollectionName# removed from Verity Collections List.</cfoutput></cfcase>
+<cfcase value="verityiniterror">
+You must configure your application server to enable Verity. 
+For instructions, see "Installing and Using ColdFusion MX."
+</cfcase>
+<cfcase value="errors_get"><cfoutput>
+Unable to retrieve a list of collections.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="error_indexing_collection"><cfoutput>
+There was an error indexing this collection. <br />
+#CALLER.cfcatch.message#<br />
+#CALLER.cfcatch.detail#
+</cfoutput></cfcase>
+<cfcase value="error_host">Please enter a valid host name or IP address <i>( xxx.xxx.xxx.xxx )</i>.</cfcase>
+<cfcase value="error_port">Please enter a valid port. The default port is 9901.</cfcase>
+<cfcase value="error_k2update">
+An error occurred while attempting to save your changes. 
+Please contact a system administrator.
+</cfcase>
+<cfcase value="error_k2connect">An error occurred attempting to connect to the Verity K2 Server.</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

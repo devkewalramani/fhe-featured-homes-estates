@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Transforming documents with XSLT</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Transforming documents with XSLT</h1>
+<p>The Extensible Stylesheet Language Transformation (XSLT) technology transforms an XML document into another format or representation. For example, one common use of XSLT is to convert XML documents into HTML for display in a browser. XSLT has many other uses, including converting XML data to another format, such as converting XML in a vocabulary used by an order entry application into a vocabulary used by an order fulfillment application.</p>
+<p>XSLT transforms an XML document by applying an Extensible Stylesheet Language (XSL) stylesheet. (When stored in a file, XSL stylesheets typically have the suffix xsl.) ColdFusion provides the <a  href="funca127.htm#wp4280345">XmlTransform</a><code> </code>function to apply an XSL transformation to an XML document. The function takes an XML document in string format or as an XML document object, and an XSL stylesheet in string format, and returns the transformed document as a string.</p>
+<p>The following code:</p>
+<ol><li>Reads the simpletransform.xsl stylesheet file into a string variable.</li><li>Uses the stylesheet to transform the mydoc XML document object.</li><li>Saves the resulting transformed document in a second file.</li></ol><pre>&lt;cffile action=&quot;read&quot; file=&quot;C:\Neo\wwwroot\testdocs\simpletransform.xsl&quot;<br />variable=&quot;xslDoc&quot;&gt;
+&lt;cfset transformedXML = XmlTransform(mydoc, xslDoc)&gt;
+&lt;cffile action=&quot;write&quot; file=&quot;C:\Neo\wwwroot\testdocs\transformeddoc.xml&quot;<br />output=transformedXML&gt;
+</pre><p>XSL and XSLT are specified by the World-Wide Web Consortium (W3C). For detailed information on XSL, XSLT, and XSL stylesheets, see the W3C website at <br />www.w3.org/Style/XSL/. There are also several books on using XSL and XSLT.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml36.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

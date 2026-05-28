@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Accessing a JSP page or servlet from a ColdFusion page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Accessing a JSP page or servlet from a ColdFusion page</h1>
+<p>To access a JSP page or servlet from a ColdFusion page, you use the <a  href="funct104.htm#wp4209678"><code>GetPageContext</code></a> function with the <code>forward</code> or the <code>include</code> method. For example, to include a JSP &quot;Hello World&quot; page in your ColdFusion application, use the following line:</p>
+<pre>GetPageContext().include(&quot;hello.jsp&quot;);
+</pre><p>To pass parameters to the JSP page, include the parameters in the page URL.</p>
+<p>For example, you might want to integrate an existing JSP customer response component into a new ColdFusion order processing application. The order processing application provides the order number, total cost, and expected shipping date, and the customer response component sends the response to the e-mail address on file for the particular customer number. The ColdFusion application might use the following CFScript code to call the response JSP page:</p>
+<pre>urlParams = &quot;UID=#order.uid#&amp;cost=#order.total#&amp;orderNo=#order.orderNo#<br />&amp;shipDate=#order.shipDateNo#&quot;
+getPageContext().forward(URLEncodedFormat(&quot;/responsegen/responsegen.jsp<br />?#urlParams#&quot;));
+</pre><p>To access a servlet that exposes the same functionality, you use the same code, although the URL would change. For example, to run a servlet called HelloWorldServlet, you put the servlet .java or .class file in the <i>serverroot/</i>WEB-INF/classes directory and refer to the servlet with the URL /servlet/HelloWorldServlet.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

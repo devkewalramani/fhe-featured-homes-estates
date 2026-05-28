@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: building a query using SQL, cfquery, and cfoutput</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: building a query using SQL, cfquery, and cfoutput</h1>
+<p>Follow these steps to build a query that lists the current trips from the Compass Travel database.</p>
+<h4>To build the query:</h4>
+<ol><li>Open an editor and create a new ColdFusion page (.cfm). </li><li>At the top of the file, enter the following code to dynamically retrieve the names of the current trips listed in the Compass Travel database:</li><pre>&lt;cfquery name=&quot;TripResult&quot; datasource=&quot;compasstravel&quot;&gt;
+      SELECT tripName FROM trips
+&lt;/cfquery&gt;
+&lt;html&gt;
+   &lt;head&gt;
+      &lt;title&gt;Trip Listing&lt;/TITLE&gt;
+   &lt;/head&gt;
+   &lt;body&gt;
+      &lt;h1&gt;Trip List&lt;/h1&gt;
+      &lt;cfoutput query=&quot;TripResult&quot;&gt;#tripName#&lt;BR&gt;&lt;/cfoutput&gt;
+   &lt;/body&gt;
+&lt;/html&gt; </pre> 
+<li>Save the file as triplisting.cfm in the my_app directory.</li><li>View the triplisting.cfm page in a browser. The page lists all the trip names retrieved from Compass Travel database. </li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the code used to build the query:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;TripResult&quot; datasource=&quot;CompassTravel&quot;&gt;
+</pre></td>
+<td><p>ColdFusion query named &quot;TripResult&quot;. Submits any SQL statement between the <code>cfquery</code> start and end tags to the data source specified in the datasource attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>SELECT tripName FROM trips
+</pre></td>
+<td><p>SQL SELECT statement to retrieve all tripName(s) from the trips table.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput query=&quot;TripResult&quot;&gt; #tripName#&lt;BR&gt;&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Output code block. Displays the value of the column tripName for each row in the result set from the &quot;TripResult&quot; query.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/build_10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

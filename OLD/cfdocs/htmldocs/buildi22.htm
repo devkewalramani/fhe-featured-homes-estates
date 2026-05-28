@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Invoking component methods directly</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Invoking component methods directly</h1>
+<p>To invoke component methods directly, use the <a  href="functi42.htm#wp1102241">CreateObject</a> function or <a  href="tags-pb5.htm#wp1810139">cfobject</a> tag to instantiate the component. Thereafter, use the instance name followed by a period and the method you are calling to invoke an instance methods. You must always use parentheses after the method name, even if the method does not take any parameters. </p>
+<p>You can use this syntax anywhere that you can use a ColdFusion function, such as in <code>cfset</code> tags or surrounded by pound (#) signs in the body of a <a  href="tags-b12.htm#wp1101659">cfoutput</a> tag.</p>
+<h4>Invoking component methods in CFScript</h4>
+<p>The following example shows how to invoke component methods in CFScript:</p>
+<pre>&lt;!--- instantiate once and reuse the instance---&gt;
+&lt;cfscript&gt;
+   tellTimeCFC=createObject(&quot;component&quot;,&quot;tellTime&quot;);
+   writeOutput(&quot;Server&#39;s Local Time: &quot; &amp; tellTimeCFC.getLocalTime());
+   writeOutput(&quot;&lt;br&gt; Calculated UTC Time: &quot; &amp; tellTimeCFC.getUTCTime());
+&lt;/cfscript&gt;
+</pre><p>In the example, the three CFScript statements do the following:</p>
+<ol><li>The <code>CreateObject</code> function instantiates the tellTime CFC as tellTimeCFC.</li><li>The first <a  href="funca120.htm#wp1114329">WriteOutput</a> function displays text followed by the results returned by the <code>getLocalTime</code> method of the tellTimeCFC instance.</li><li>The second <code>WriteOutput</code> function displays text followed by the results returned by the <code>getUTCTime</code> method of the tellTimeCFC instance.</li></ol><p>In CFScript, you use the method name in standard function syntax, such as <code>methodName</code>().</p>
+<h4>Invoking component methods in CFML</h4>
+<p>The following example uses CFML tags to produce the same results as the CFScript example.</p>
+<pre>&lt;cfobject name=&quot;tellTimeCFC&quot; component=&quot;tellTime&quot;&gt;
+&lt;cfoutput&gt;
+   Server&#39;s Local Time: #tellTimeCFC.getLocalTime()#&lt;br&gt;
+   Calculated UTC Time: #tellTimeCFC.getUTCTime()#
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

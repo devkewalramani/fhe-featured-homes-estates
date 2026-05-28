@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>QuotedValueList</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>QuotedValueList</h1>
+<h4></h4>
+<p>Gets the values of each record returned from an executed query. ColdFusion does not evaluate the arguments. </p>
+<h4></h4>
+<p>A delimited list of the values of each record returned from an executed query. Each value is enclosed in single quotation marks.</p>
+<h4></h4>
+<p><a  href="functi16.htm#wp1099653">Query functions</a></p>
+<h4></h4>
+<pre><code><strong>QuotedValueList</strong></code>(<i>query.column</i> [, <i>delimiter</i> ])
+</pre><h4></h4>
+<p><a  href="funca117.htm#wp1114236"><code>ValueList</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query.column</p>
+</td>
+<td><p>Name of an executed query and column. Separate query name and column name with a period.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>delimiter</p>
+</td>
+<td><p>A string or a variable that contains one. Character(s) that separate column data.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;QuotedValueList Example&lt;/h3&gt;
+&lt;!--- use the contents of one query to create another dynamically ---&gt;
+&lt;cfset List = &quot;`BIOL', `CHEM'&quot;&gt;
+&lt;!--- first, get the department IDs in our list ---&gt;
+&lt;cfquery name = &quot;GetDepartments&quot; datasource = &quot;cfsnippets&quot;&gt;
+   SELECT Dept_ID FROM Departments
+   WHERE Dept_ID IN (#PreserveSingleQuotes(List)#)
+&lt;/cfquery&gt;
+&lt;!--- now, select the courses for that department based on the
+quotedValueList produced from our previous query ---&gt;
+&lt;cfquery name = &quot;GetCourseList&quot; datasource = &quot;cfsnippets&quot;&gt;
+   SELECT *
+   FROM CourseList
+   WHERE Dept_ID IN (#<strong>QuotedValueList(GetDepartments.Dept_ID)</strong>#)
+&lt;/cfquery&gt;
+&lt;!--- now, output the results ---&gt;
+&lt;cfoutput QUERY = &quot;GetCourseList&quot; &gt;
+&lt;pre&gt;#Course_ID#   #Dept_ID#   #CorNumber#   #CorName#&lt;/pre&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa59.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

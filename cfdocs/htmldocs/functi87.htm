@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>GetBaseTagData</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>GetBaseTagData</h1>
+<h4></h4>
+<p>Used within a custom tag. Finds calling (ancestor) tag by name and accesses its data.</p>
+<h4></h4>
+<p>An object that contains data (variables, scopes, and so on) from an ancestor tag. If there is no ancestor by the specified name, or if the ancestor does not expose data (for example, <code>cfif</code>), an exception is thrown. </p>
+<h4></h4>
+<p><a  href="functi15.htm#wp3493621">Other functions</a></p>
+<h4></h4>
+<pre><code><strong>GetBaseTagData</strong></code>(<i>tagname</i> [, <i>instancenumber </i>] )
+</pre><h4></h4>
+<p><a  href="functi88.htm#wp1104790"><code>GetBaseTagList</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>tagname</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Ancestor tag name for which to return data</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>instancenumber</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>1 (closest ancestor)</p>
+</td>
+<td><p>Number of ancestor levels to jump before returning data</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of GetBaseTagData <br />function. Typically used in custom tags.---&gt;
+...
+&lt;cfif trim(inCustomTag) neq &quot;&quot;&gt;
+      &lt;cfoutput&gt;
+         Running in the context of a custom
+         tag named #inCustomTag#.&lt;p&gt;
+      &lt;/cfoutput&gt;
+      &lt;!--- Get the tag instance data ---&gt;
+      &lt;cfset tagData = GetBaseTagData(inCustomTag)&gt;
+      &lt;!--- Find the tag&#39;s execution mode ---&gt;
+      Located inside the 
+      &lt;cfif tagData.thisTag.executionMode neq 'inactive'&gt;
+         template
+      &lt;cfelse&gt;
+         BODY
+      &lt;/cfif&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi87.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

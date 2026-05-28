@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>XML document object management reference</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>XML document object management reference</h1>
+<p>The following tables provide a quick reference to the ways you can modify the contents of an XML document object. The sections that follow describe in detail how to modify XML contents.</p>
+<h4>Adding</h4>
+<p>Use the following techniques to add new information to an element:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Type
+</th>
+<th>Using a function
+</th>
+<th>Using an assignment statement
+</th>
+</tr>
+<tr valign="top">
+<td><p>Attribute</p>
+</td>
+<td><pre><a  href="functa98.htm#wp1113006">StructInsert</a>(<code><i>xmlElemPath</i></code>.XmlAttributes, <br />   &quot;key&quot;, &quot;<code><i>value</i></code>&quot;)
+</pre></td>
+<td><pre><code><i>xmlElemPath</i></code>.XmlAttributes.<i>key</i> =
+   &quot;<code><i>value</i></code>&quot;
+
+<code><i>xmlElemPath</i></code>.XmlAttributes[&quot;<i>key</i>&quot;] 
+   = &quot;<code><i>value</i></code>&quot;
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Child element</p>
+</td>
+<td><p>To append:</p>
+<pre><a  href="functia3.htm#wp1100231"><code>ArrayAppend</code></a>(<code><i>xmlElempath</i></code>.XmlChildren,<br />   <code><i>newElem</i></code>)<br />
+</pre><p>To insert:</p>
+<pre><a  href="functia7.htm#wp1100451"><code>ArrayInsertAt</code></a>(<code><i>xmlElempath</i></code>.<br />   XmlChildren, <code><i>position</i></code>, <code><i>newElem</i></code>)
+</pre></td>
+<td><p>To append:</p>
+<pre><code><i>xmlElemPath</i></code><i>.</i>XmlChildren[<i>i</i>] =
+   <code><i>newElem</i></code>
+
+<code><i>xmlElemPath</i></code><i>.</i><code><i>newChildName</i></code> =
+   <code><i>newElem</i></code>
+</pre><p>(where <i>newChildName</i> must be the same as <i>newElem</i>.XmlName and cannot be an indexed name such as name[3])</p>
+</td>
+</tr>
+</table>
+<h4>Deleting</h4>
+<p>Use the following techniques to delete information from an element:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Type
+</th>
+<th>Using a function
+</th>
+<th>Using an assignment statement
+</th>
+</tr>
+<tr valign="top">
+<td><p>Property</p>
+</td>
+<td><pre><a  href="functa93.htm#wp1112839">StructDelete</a>(<code><i>xmlElemPath</i></code>, <code><i>propertyName</i></code>)
+</pre></td>
+<td><pre><code><i>xmlElemPath</i></code><i>.</i><code><i>propertyName</i></code>=&quot;&quot;
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Attribute</p>
+</td>
+<td><p>All attributes:</p>
+<pre>StructDelete(<code><i>xmlElemPath</i></code>, XmlAttributes)
+
+</pre><p>A specific attribute:</p>
+<pre>StructDelete(<code><i>xmlElemPath</i></code>.XmlAttributes,<br />&quot;<code><i>attributeName</i></code>&quot;)
+</pre></td>
+<td><p>Not available</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Child element</p>
+</td>
+<td><p>All children of an element:</p>
+<pre>StructDelete(<code><i>xmlElemPath</i></code>, &quot;XmlChildren&quot;)
+or
+<a  href="functia5.htm#wp1100366"><code>ArrayClear</code></a>(<code><i>xmlElemPath</i></code>.XmlChildren)
+
+</pre><p>All children with a specific name:</p>
+<pre>StructDelete(<code><i>xmlElementpath</i></code>,<br />   &quot;<code><i>elemName</i></code>&quot;)
+ArrayClear(<code><i>xmlElemPath</i></code>.<code><i>elemName</i></code>)
+
+</pre><p>A specific child:</p>
+<pre><a  href="functia6.htm#wp1100409"><code>ArrayDeleteAt</code></a>(<code><i>xmlElemPath</i></code>.XmlChildren,<br />   <code><i>position</i></code>)
+ArrayDeleteAt(<code><i>xmlElemPath</i></code>.<code><i>elemName</i></code>,<br />   <code><i>position</i></code>)
+</pre></td>
+<td><p>Not available</p>
+</td>
+</tr>
+</table>
+<h4>Changing</h4>
+<p>Use the following techniques to change the contents of an element:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Type
+</th>
+<th>Using a function
+</th>
+<th>Using an assignment statement
+</th>
+</tr>
+<tr valign="top">
+<td><p>Property</p>
+</td>
+<td><pre><a  href="funca105.htm#wp1113595">StructUpdate</a>(<code><i>xmlElemPath</i></code>,<br />   &quot;<code><i>propertyName</i></code>&quot;, &quot;<code><i>value</i></code>&quot;)
+</pre></td>
+<td><pre><code><i>xmlElemPath.propertyName</i></code> =
+   &quot;<code><i>value</i></code>&quot;
+
+<code><i>xmlElemPath</i></code>[&quot;<code><i>propertyName</i></code>&quot;] =
+   &quot;<code><i>value</i></code>&quot;
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Attribute</p>
+</td>
+<td><pre>StructUpdate(<code><i>xmlElemPath</i></code>.XmlAttributes,<br />   &quot;<code><i>attributeName</i></code>&quot;, &quot;<code><i>value</i></code>&quot;)
+
+</pre></td>
+<td><pre><code><i>xmlElemPath</i></code>.XmlAttributes.
+   <code><i>attributeName</i></code>=&quot;<code><i>value</i></code>&quot;
+
+<code><i>xmlElemPath</i></code>.XmlAttributes
+   [&quot;<code><i>attributeName</i></code>&quot;] = &quot;<code><i>value</i></code>&quot;
+</pre></td>
+</tr>
+<tr valign="top">
+<td><p>Child element</p>
+<p>(replace)</p>
+</td>
+<td><pre><a  href="functa15.htm#wp1100826"><code>ArraySet</code></a>(<code><i>xmlElemPath</i></code>.<code><i>XmlChildren</i></code>, <code><i>index</i></code>,<br />   <code><i>index</i></code>, <code><i>newElement</i></code>)
+</pre><p></p>
+<p>(use the same value for both index entries to change one element)</p>
+</td>
+<td><p>Replace first or only child named <i>elementName</i>:</p>
+<pre><code><i>parentElemPath</i></code>.<code><i>elementName</i></code> =
+   <code><i>newElement</i></code>
+
+<code><i>parentElemPath</i></code>[&quot;<code><i>elementName</i></code>&quot;]
+   = <code><i>newElement</i></code>
+
+</pre><p>Replace a specific child named <i>elementName</i>:</p>
+<pre><code><i>parentElemPath</i></code>.<code><i>elementName</i></code>
+   [<code><i>index</i></code>] = <code><i>newElement</i></code>
+</pre><p>or</p>
+<pre><code><i>parentElemPath</i></code>[&quot;<code><i>elementName</i></code>&quot;]
+   [<code><i>index</i></code>] = <code><i>newElement</i></code>
+</pre></td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

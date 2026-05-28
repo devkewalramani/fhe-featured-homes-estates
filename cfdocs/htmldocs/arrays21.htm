@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Structure notation</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Structure notation</h1>
+<p>ColdFusion supports two types of notation for referencing structure contents. Which notation you use depends on your requirements:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Notation
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Object.property</p>
+</td>
+<td><p>You can refer to a property, prop, of an object, obj, as obj.prop. This notation is useful for simple assignments, as in this example:</p>
+<pre>depts.John=&quot;Sales&quot;
+</pre><p>Use this notation only when you know the property names (keys) in advance and they are strings, with no special characters, numbers, or spaces. You cannot use the dot notation when the property, or key, is dynamic.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Associative arrays</p>
+</td>
+<td><p>If you do not know the key name in advance, or it contains spaces, numbers, or special characters, you can use associative array notation. This notation uses structures as arrays with string indexes; for example:</p>
+<pre>depts[&quot;John&quot;]=&quot;Sales&quot;
+depts[employeeName]=&quot;Sales&quot; 
+</pre><p>You can use a variable (such as employeeName) as an associative array index. Therefore, you must enclose any literal key names in quotes. </p>
+<p>For information on using associative array references containing variables, see <a  href="exprea25.htm#wp2736092">Dynamically constructing structure references</a>.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

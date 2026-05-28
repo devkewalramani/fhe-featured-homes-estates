@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Len</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Len</h1>
+<h4></h4>
+<p>Determines the length of a string or binary object.</p>
+<h4></h4>
+<p>Number; length of a string or a binary object.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Len</strong></code>(<i>string or binary object</i>)
+</pre><h4></h4>
+<p><a  href="funca109.htm#wp1113854"><code>ToBinary</code></a><code>, </code><a  href="functib2.htm#wp4926453"><code>Left</code></a><code>, </code><a  href="functa74.htm#wp1111684"><code>Right</code></a><code>, </code><a  href="functa42.htm#wp1109750"><code>Mid</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed Unicode support: ColdFusion supports the Java UCS-2 representation of Unicode character values 0-65535. (ColdFusion 5 and earlier releases supported ASCII values 1-255. When calculating a length, some string-processing functions processed the ASCII 0 (NUL) character, but did not process subsequent characters of the string.) </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string, the name of a string, or a binary object </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;Len Example&lt;/h3&gt;
+
+&lt;cfif IsDefined(&quot;Form.MyText&quot;)&gt;
+&lt;!--- if len is 0, then err ---&gt;
+   &lt;cfif <code><strong>Len(FORM.myText)</strong></code> is not 0&gt;
+   &lt;p&gt;Your string, &lt;cfoutput&gt;&quot;#FORM.myText#&quot;&lt;/cfoutput&gt;,
+   has &lt;cfoutput&gt;#<code><strong>Len(FORM.myText)</strong></code>#&lt;/cfoutput&gt; characters.
+   &lt;cfelse&gt;
+   &lt;p&gt;Please enter a string of more than 0 characters.
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+
+&lt;form action = &quot;<code><strong>len.cfm</strong></code>&quot;&gt;
+&lt;p&gt;Type in some text to see the length of your string.
+
+&lt;br&gt;&lt;input type = &quot;Text&quot; name = &quot;MyText&quot;&gt;
+&lt;br&gt;&lt;input type = &quot;Submit&quot; name = &quot;Remove characters&quot;&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functib3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

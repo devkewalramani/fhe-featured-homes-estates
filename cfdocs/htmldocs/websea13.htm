@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Sun ONE Web Server (iPlanet)</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Sun ONE Web Server (iPlanet)</h1>
+<p>When using Sun ONE Web Server version 6, you use the Server Administrator to create virtual servers and run the Web Server Configuration Tool. You store CFM pages under the web root of each virtual website.</p>
+<p><strong>Note: </strong>For earlier versions of iPlanet and Netscape Enterprise Server (NES), you must create separate server instances for each site and run the Web Server Configuration Tool once for each site.</p><h4>To connect multiple virtual hosts on a web server to a single ColdFusion server:</h4>
+<ol><li>Using the Sun ONE Web Server Administrator, create virtual web servers for use by ColdFusion MX. For more information, see your Sun ONE Web Server documentation.</li><li>Configure DNS for each virtual website, as described in your web server documentation.</li><li>Test each virtual server to ensure that HTML pages are served correctly.</li><li>Run the Web Server Configuration Tool, as follows:</li><ul><li><strong>GUI</strong>&#160;Specify Netscape Enterprise Server/iPlanet for the Web Server, specify the directory containing the obj.conf and magnus.conf files, and select the Configure web server for ColdFusion MX applications option.</li>
+<li><strong>Command line</strong>&#160;Specify <code>-ws</code> <code>iplanet</code> and the directory containing the obj.conf file, as shown in the following example:</li>
+<pre>/opt/coldfusionmx/runtime/jre/bin/java -jar /opt/coldfusionmx/runtime/lib/wsconfig.jar -ws iplanet -dir [path to config] -map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre></ul><li>The JavaScript validation used by the <code>cfform</code> tag references the CFIDE/scripts/cfform.js file. However in a multi-homed environment, each virtual website may not contain this directory and file. Either copy this file and store it in your virtual website's web root in a CFIDE/scripts directory or modify all <code>cfform</code> tags to use the <code>scriptsrc</code> attribute to specify the location of the cfform.js file.</li><li>Ensure that Cache Web Server Paths is disabled in the Caching page of the ColdFusion MX Administrator (in the J2EE configuration on JRun, set the <code>cacheRealPath</code> attribute to false for the ProxyService in the jrun.xml file).</li><li>Test each virtual server to ensure that CFM pages are served correctly.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websea13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Starting and stopping services</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Starting and stopping services</h1>
+<p>This section describes how to start and stop Windows services.</p>
+<p><strong>Note: </strong>In the ColdFusion MX Administrator, if you enable or disable security or change any option in the Java and JVM Settings page, you must stop and restart ColdFusion MX for your changes to take effect. This applies to the server configuration only; in the J2EE configuration, you use application-server-specific methods to update Java settings.</p><h4>To start or stop a ColdFusion service:</h4>
+<ol><li>Open the Services dialog box:</li><ul><li>In Windows NT 4.0, select <strong>Start &gt; Settings &gt; Control Panel &gt; Services</strong>. </li>
+<li>In Windows 2000, Windows XP, or Windows 2003, select <strong>Start &gt; Settings &gt; Control&#160;Panel &gt; Administrative Tools &gt; Services</strong>.</li>
+<li>For other Windows platforms, see the Windows online Help.</li>
+<p>If a service is running, its status appears as Started in the Status column. If it is not running, no status appears for the service.</p>
+</ul><li>Right-click a service, and select Stop, Start, or Restart.</li><p>The Services window refreshes.</p>
+</ol><h4>To set ColdFusion MX to start automatically or manually:</h4>
+<ol><li>Open the Services dialog box:</li><ul><li>In Windows NT 4.0, select <strong>Start &gt; Settings &gt; Control Panel &gt; Services</strong>. </li>
+<li>In Windows 2000, Windows XP, or Windows 2003, select <strong>Start &gt; Settings &gt; Control Panel &gt; Administrative Tools &gt; Services</strong>.</li>
+<li>For other Windows platforms, see the Windows online Help.</li>
+</ul><li>Do one of the following:</li><ul><li>In Windows NT, double-click the service to configure. </li>
+<p>The dialog box for the service opens. </p>
+<li>In Windows 2000, Windows XP, or Windows 2003, right-click the service that you want to configure and select Properties.</li>
+<p>In the Properties dialog box, click the General tab.</p>
+</ul><li>Select one of the following options in the Startup Type frame or drop-down list box:</li><ul><li><strong>Automatic</strong>&#160;Starts the service automatically when you start the computer.</li>
+<li><strong>Manual</strong>&#160;Requires a user or dependent service to manually start the service.</li>
+</ul><li>Click OK. </li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/configu6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

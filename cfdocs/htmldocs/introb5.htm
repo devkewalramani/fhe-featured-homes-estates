@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>How a web server and web application server work together</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>How a web server and web application server work together</h1>
+<p>The following steps explain how a web server and web application server work together to process a page request:</p>
+<ol><li>The user requests a page by typing a URL in a browser, and the web server receives the request.</li><li>The web server looks at the file extension to determine whether a web application server must process the page. Then, one of the following actions occur:</li><ul><li>If the user requests a file that is a simple web page (often one with an HTM or HTML extension), the web server fulfills the request and sends the file to the browser.</li>
+<li>If the user requests a file that is a page that a web application server must process (one with a CFM, CFML, or CFC extension for ColdFusion requests), the web server passes the request to the web application server. The web application server processes the page and sends the results to the web server, which returns those results to the browser. The following figure shows this process:</li>
+</ul></ol><p>Because web application servers interpret programming instructions and generate output that a web browser can interpret, they let web developers build highly interactive and data-rich websites, which can do tasks such as the following: </p>
+<ul><li>Query other database applications for data.</li>
+<li>Dynamically populate form elements.</li>
+<li>Dynamically generate Flash application data.</li>
+<li>Provide application security.</li>
+<li>Integrate with other systems using standard protocols such as HTTP, FTP, LDAP, POP, and SMTP.</li>
+<li>Create shopping carts and e-commerce websites.</li>
+<li>Respond with an e-mail message immediately after a user submits a form.</li>
+<li>Return the results of keyword searches.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/introb5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

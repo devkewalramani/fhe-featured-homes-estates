@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Summary execution time format</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Summary execution time format</h1>
+<p>The summary format displays one entry for each ColdFusion page processed during the request. If a page is processed multiple times it appears only once in the summary. For example, if a custom tag gets called three time in a request, it appears only once in the output. In the classic.cfm output format, the summary format looks like the following figure:</p>
+<br />
+<img src="images/classi16.jpg" alt="The summary format displays one entry for each ColdFusion page processed during the request." border="0" hspace="0" vspace="0"/>
+<br />
+<p>The following table describes the display fields:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Column
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Total Time</p>
+</td>
+<td><p>The total time required to process all instances of the page<i> and all pages that it uses</i>. For example, if a request causes a page to be processed two times, and the page includes another page, the total time includes the time required to process both pages twice.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Avg Time</p>
+</td>
+<td><p>The average time for processing each instance of this page and the pages that it uses. The Avg Time multiplied by the Count equals the Total Time.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Count</p>
+</td>
+<td><p>The number of times the page is processed for the request.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Template</p>
+</td>
+<td><p>The path name of the page.</p>
+</td>
+</tr>
+</table>
+<p>The page icon indicates the requested page.</p>
+<p>Any page with an average processing time that exceeds the highlight value that you set in the ColdFusion MX Administrator Debugging Settings page appears in red.</p>
+<p>The next to last line of the output displays the time that ColdFusion took to parse, compile, and load pages, and to start and end page processing. This figure is not included in the individual page execution times. The last line shows the sum of all the time it took to process the request.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/debug8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

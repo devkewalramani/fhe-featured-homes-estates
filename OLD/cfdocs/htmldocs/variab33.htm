@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Examples of type conversion in expression evaluation</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Examples of type conversion in expression evaluation</h1>
+<p>The following examples demonstrate ColdFusion expression evaluation.</p>
+<h4>Example 1</h4>
+<pre>2 * True + &quot;YES&quot; - (&#39;y&#39; &amp; &quot;es&quot;)
+</pre><p>Result value as string: &quot;2&quot;</p>
+<p>Explanation: (2*True) is equal to 2; (&quot;YES&quot;- &quot;yes&quot;) is equal to 0; 2 + 0 equals 2.</p>
+<h4>Example 2</h4>
+<pre>True AND 2 * 3
+</pre><p>Result value as string: &quot;YES&quot;</p>
+<p>Explanation: 6 is converted to Boolean True because it is nonzero; True AND True is True.</p>
+<h4>Example 3</h4>
+<pre>&quot;Five is &quot; &amp; 5
+</pre><p>Result value as string: &quot;Five is 5&quot;</p>
+<p>Explanation: 5 is converted to the string &quot;5&quot;.</p>
+<h4>Example 4</h4>
+<pre>DateFormat(&quot;October 30, 2001&quot; + 1)
+</pre><p>Result value as string: &quot;31-Oct-01&quot;</p>
+<p>Explanation: The addition operator forces the string &quot;October 30, 2001&quot; to be converted to a date-time object and then to a number. The number is incremented by one. The DateFormat function requires its argument to be a date-time object; thus, the result of the addition is converted to a date-time object. One is added to the date-time object, moving it ahead by one day to October 31, 2001.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab33.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

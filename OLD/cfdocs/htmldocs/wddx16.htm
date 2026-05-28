@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>wddxSerialize</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>wddxSerialize</h1>
+<h4></h4>
+<p>Serializes a record set.</p>
+<h4></h4>
+<pre><strong>object</strong>.wddxSerialize( <strong>serializer</strong> )
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>object</p>
+</td>
+<td><p>Instance name of the WddxRecordset object</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>serializer</p>
+</td>
+<td><p>WddxSerializer instance</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Returns a Boolean True if serialization was successful; or False if an error occurs.</p>
+<h4></h4>
+<p>This is an internal function; you do not typically call it.</p>
+<h4></h4>
+<p>This example is from the WddxSerializer <code>serializeValue</code> function:</p>
+<pre>...
+else if (typeof(obj) == &quot;object&quot;)
+{
+if (obj == null)
+{
+// Null values become empty strings
+this.write(&quot;&lt;string&gt;&lt;/string&gt;&quot;);
+}
+else if (typeof(obj.wddxSerialize) == &quot;function&quot;)
+{
+// Object knows how to serialize itself
+bSuccess = obj.wddxSerialize(this);
+}
+...
+</pre><p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/wddx16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>setField</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>setField</h1>
+<h4></h4>
+<p>Sets the element in the specified row/column position.</p>
+<h4></h4>
+<pre><strong>object</strong>.setField( <strong>row</strong>, <strong>col</strong>, <strong>value</strong> )
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>object</p>
+</td>
+<td><p>Instance name of a WddxRecordset object</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>row</p>
+</td>
+<td><p>Integer; row that contains the element to set</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>col</p>
+</td>
+<td><p>Integer or string; the column containing the element to set</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>Value to set</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>None.</p>
+<h4></h4>
+<p>Call this function to set a value in a WddxRecordset instance.</p>
+<h4></h4>
+<p>This example calls the <code>setField</code> function:</p>
+<pre>// create a new recordset
+rs = new WddxRecordset();
+
+// add a new column
+rs.addColumn(&quot;NewColumn&quot;);
+
+// extend the record set by 3 rows
+rs.addRows(3);
+
+// set an element in the first row
+// newValue is a previously defined variable
+rs.setField(0, &quot;NewColumn&quot;, newValue);
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/wddx15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

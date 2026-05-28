@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Saving and exporting an XML document object</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Saving and exporting an XML document object</h1>
+<p>The <a  href="funca110.htm#wp1225944"><code>ToString</code></a> function converts an XML document object to a text string. You can then use the string variable in any ColdFusion tag or function. </p>
+<p>To save the XML document in a file, use the <code>ToString</code> function to convert the document object to a string variable, then use the <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> tag to save the string as a file. For example, use the following code to save the XML document myXMLDocument in the file C:\temp\myxmldoc.xml:</p>
+<pre>&lt;cfset XMLText=ToString(myXMLDocument)&gt;
+&lt;cffile action=&quot;write&quot; file=&quot;C:\temp\myxmldoc.xml&quot; output=&quot;#XMLText#&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

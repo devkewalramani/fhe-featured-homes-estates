@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About the Arguments scope</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About the Arguments scope</h1>
+<p>All function arguments exist in their own scope, the Arguments scope. </p>
+<p>The Arguments scope exists for the life of a function call. When the function returns, the scope and its variables are destroyed. </p>
+<p>However, destroying the Argument scope does not destroy variables, such as structures or query objects, that ColdFusion passes to the function by reference. The variables on the calling page that you use as function arguments continue to exist; if the function changes the argument value, the variable in the calling page reflects the changed value.</p>
+<p>The Arguments scope is special, in that you can treat the scope as either an array <i>or</i> a structure. This dual nature of the Arguments scope is useful because it makes it easy to use arguments in any of the following circumstances: </p>
+<ul><li>You define the function using CFScript.</li>
+<li>You define the function using the <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag.</li>
+<li>You pass arguments using argument name=value format.</li>
+<li>You pass arguments as values only.</li>
+<li>The function takes optional, undeclared arguments.</li>
+</ul><p>The following sections describe the general rules for using the Arguments scope as an array and a structure. For more information on using the Arguments scope in functions defined using CFScript, see <a  href="udfs14.htm#wp1166570">Using the Arguments scope in CFScript</a>. For more information on using the Arguments scope in functions defined using the <code>cffunction</code> tag, see <a  href="udfs18.htm#wp1163335">Using the Arguments scope in cffunction definitions</a>.</p>
+<h4>The contents of the Arguments scope</h4>
+<p>The following rules apply to the Arguments scope and its contents:</p>
+<ul><li>The scope contains all the arguments passed into a function. </li>
+<li>If you use <code>cffunction</code> to define the function, the scope always contains an entry &quot;slot&quot; for each declared argument, even if you do not pass the argument to the function when you call it. If you do not pass a declared (optional) argument, the scope entry for that argument is empty.</li>
+<p>When you call a function that you defined using CFScript, you must pass the function a value for each argument declared in the function definition. Therefore, the Arguments scope for a CFScript call does not have empty slots.</p>
+</ul><p>The following example shows these rules. Assume that you have a function declared, as follows:</p>
+<pre>&lt;cffunction name=&quot;TestFunction&quot;&gt;
+   &lt;cfargument name=&quot;Arg1&quot; &gt;
+   &lt;cfargument name=&quot;Arg2&quot;&gt;
+&lt;/cffunction&gt;   
+</pre><p>You can call this function with a single argument, as in the following line:</p>
+<pre>&lt;cfset TestFunction(1)&gt;
+</pre><p>The resulting Arguments scope looks like the following:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th colspan="2" rowspan="1">As an array
+</th>
+<th colspan="2" rowspan="1">As a structure
+</th>
+</tr>
+<tr valign="top">
+<th>Entry
+</th>
+<th>Value
+</th>
+<th>Entry
+</th>
+<th>Value
+</th>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>1</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>Arg1</p>
+</td>
+<td><p>1</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>2</p>
+</td>
+<td><p>undefined</p>
+</td>
+<td><p>Arg2</p>
+</td>
+<td><p>undefined</p>
+</td>
+</tr>
+</table>
+<p>In this example, the following functions return the value 2 because there are two defined arguments:</p>
+<pre>ArrayLen(Arguments)
+StructCount(Arguments)
+</pre><p>However, the following tests return the value False, because the contents of the second element in the Arguments scope is undefined.</p>
+<pre>Isdefined(&quot;Arguments.Arg2&quot;)
+testArg2 = Arguments[2]&gt;
+Isdefined(&quot;testArg2&quot;)
+</pre><p><strong>Note: </strong>The <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function does not test the existence of array elements. Instead, put any code that might try to access an undefined array element in a try block and use a catch block to handle exceptions that arise if a elements do not exist. </p><h4>Using the Arguments scope as an array</h4>
+<p>The following rules apply to referencing Arguments scope as an array:</p>
+<ul><li>If you call the function using unnamed arguments, the array index is the position of the argument in the function call. </li>
+<li>If you use names to pass the arguments, the array indexes correspond to the order in which the arguments are declared in the function definition.</li>
+<li>If you use names to pass arguments, and do not pass all the arguments defined in the function, the Arguments array has an empty entry at the index corresponding to the argument that was not passed. This rule applies only to functions created using the <code>cffunction</code> tag.</li>
+<li>If you use a name to pass an optional argument that is not declared in the function definition, the array index of the argument is the sum of the following:</li>
+<ol><li>The number of arguments defined with names in the function.</li><li>The position of the optional argument among the arguments passed in that do not have names defined in the function. </li><p>However, using argument names in this manner is not good programming practice because you cannot ensure that you always use the same optional argument names when calling the function.</p>
+</ol></ul><p>To demonstrate these rules, define a simple function that displays the contents of its Arguments array and call the function with various argument combinations, as shown in the following example:</p>
+<pre>&lt;cffunction name=&quot;TestFunction&quot; &gt;
+   &lt;cfargument name=&quot;Arg1&quot;&gt;
+   &lt;cfargument name=&quot;Arg2&quot;&gt;
+   &lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;#ArrayLen(Arguments)#&quot;&gt;
+      &lt;cfoutput&gt;Argument #i#: #Arguments[i]#&lt;br&gt;&lt;/cfoutput&gt;
+   &lt;/cfloop&gt;
+&lt;/cffunction&gt;   
+
+&lt;strong&gt;One Unnamed argument&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(1)&gt;
+&lt;strong&gt;Two Unnamed arguments&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(1, 2)&gt;
+&lt;strong&gt;Three Unnamed arguments&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(1, 2, 3)&gt;
+&lt;strong&gt;Arg1:&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(Arg1=8)&gt;
+&lt;strong&gt;Arg2:&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(Arg2=9)&gt;
+&lt;strong&gt;Arg1=8, Arg2=9:&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(Arg1=8, Arg2=9)&gt;
+&lt;strong&gt;Arg2=6, Arg1=7&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(Arg2=6, Arg1=7)&gt;
+&lt;strong&gt;Arg1=8, Arg2=9, Arg3=10:&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(Arg1=8, Arg2=9, Arg3=10)&gt;
+&lt;strong&gt;Arg2=6, Arg3=99, Arg1=7&lt;/strong&gt;&lt;br&gt;
+&lt;cfset TestFunction(Arg2=6, Arg3=99, Arg1=7)&gt;
+</pre><p><strong>Note: </strong>Although you can use the Arguments scope as an array, the <code>IsArray(Arguments)</code> function always returns false and the <a  href="tags-p21.htm#wp1734655"><code>cfdump</code></a> tag displays the scope as a structure.</p><h4>Using the Arguments scope as a structure</h4>
+<p>The following rule applies when referencing Arguments scope as a structure:</p>
+<ul><li>Use the argument names as structure keys. For example, if your function definition includes a Principal argument, refer to the argument as Arguments.Principal.</li>
+</ul><p>The following rules are also true, but <i>avoid writing code that uses them</i>. To ensure program clarity, only use the Arguments structure for arguments that you name in the function definition. Use the Arguments scope as an array for optional arguments that you do not declare in the function definition.</p>
+<ul><li>If the function can take unnamed optional arguments, use array notation to reference the unnamed arguments. For example, if the function declaration includes two named arguments and you call the function with three arguments, refer to the third argument as Arguments[3]. To determine if an unnamed optional argument exists, use the <code>StructKeyExists</code> function; for example, <code>structKeyExists(Arguments,&quot;3&quot;)</code>.</li>
+<li>If you do not name an optional argument in the function definition, but do use a name for it in the function call, use the name specified in the function call For example, if you have an unnamed optional argument and call the function using the name myOptArg for the argument, you can refer to the argument as Arguments.myOptArg in the function body. This usage, however, is poor programming practice, as it makes the function definition contents depend on variable names in the code that calls the function.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

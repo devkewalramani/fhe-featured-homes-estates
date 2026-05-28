@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ToString</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ToString</h1>
+<h4></h4>
+<p>Converts a value to a string. </p>
+<h4></h4>
+<p>A string.</p>
+<h4></h4>
+<p><a  href="functio5.htm#wp1098761">Conversion functions</a>, <a  href="functi15.htm#wp3493621">Other functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>ToString</strong></code>(<i>any_value[, encoding]</i>)
+</pre><h4></h4>
+<p><a  href="funca108.htm#wp1113775"><code>ToBase64</code></a><code>, </code><a  href="funca109.htm#wp1113854"><code>ToBinary</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<ul><li>Changed Unicode support: ColdFusion supports the Java UCS-2 representation of Unicode character values 0-65535. (ColdFusion 5 and earlier releases supported ASCII values 1-255.) </li>
+<li>Added the <code>encoding</code> attribute. </li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>any_value</p>
+</td>
+<td><p>Value to convert to a string</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>encoding </p>
+</td>
+<td><p>The character encoding (character set) of the string. The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>For more information on character encoding, see:<br />www.w3.org/International/O-charset.html. </p>
+<p>Default: the encoding of the page on which the function is called. See <a  href="tags-a17.htm#wp2850760">cfcontent</a>.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This function can convert simple values and binary values that do not contain Byte zero. If this function cannot convert a value, it throws an exception. This function can convert an XML document object to a string representation.</p>
+<p><strong>Note: </strong>You can use this function to reverse Base64 encoding of a string. Convert the Base64 encoded object to a binary object, then use this function to convert the binary object to a string. </p><h4></h4>
+<pre>&lt;h3&gt;ToString Example&lt;/h3&gt;
+&lt;!---- Initialize data. ------&gt;
+&lt;cfset charData = &quot;&quot;&gt;
+&lt;!----- Create string of ASCII characters (32-255) and concatenate them. ----&gt;
+&lt;cfloop index = &quot;data&quot; from = &quot;32&quot; to = &quot;255&quot;&gt;
+   &lt;cfset ch = chr(data)&gt;
+   &lt;cfset charData = charData &amp; ch&gt;
+&lt;/cfloop&gt;
+&lt;p&gt;The following string is the concatenation of characters (32 to 255) <br />from the ASCII table.&lt;br&gt;
+&lt;cfoutput&gt;#charData#&lt;/cfoutput&gt;&lt;/p&gt;
+
+&lt;!------ Create a Base64 representation of this string. ----&gt;
+&lt;cfset data64 = toBase64(#charData#)&gt;
+&lt;p&gt;
+The following string is the Base64 representation of the string.&lt;br&gt;
+&lt;cfoutput&gt;#data64#&lt;/cfoutput&gt;&lt;/p&gt;
+&lt;!---- Create a binary representation of Base64 data. ---&gt;
+&lt;cfset dataBinary = toBinary(data64)&gt;
+
+&lt;!---- Create the string representation of the binary data. -----&gt;
+&lt;cfset dataString = <strong>ToString(dataBinary)</strong>&gt;
+&lt;p&gt;The following is the string representation of the binary data.&lt;br&gt;
+&lt;cfoutput&gt;#dataString#&lt;/cfoutput&gt;&lt;/p&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca110.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

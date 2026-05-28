@@ -1,0 +1,358 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: Extensions
+
+Locale: Japanese (ja)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="applets_edit_pagename">登録された Java アプレットの追加/編集</cfcase>
+
+<cfcase value="l10n_editjavaapplet">登録された Java アプレットの追加/編集</cfcase>
+
+<cfcase value="applets_name">アプレット名</cfcase>
+
+<cfcase value="applet_name_Required">アプレット名が必要です</cfcase>
+
+<cfcase value="applets_code">コード</cfcase>
+
+<cfcase value="applet_code_Required">アプレットコードが必要です</cfcase>
+
+<cfcase value="applets_codebase">コードベース</cfcase>
+
+<cfcase value="applet_codebase_Required">アプレットコードベースが必要です</cfcase>
+
+<cfcase value="applets_archive">アーカイブファイル</cfcase>
+
+<cfcase value="applets_method">メソッド</cfcase>
+
+<cfcase value="applets_height">高さ</cfcase>
+
+<cfcase value="applets_width">幅</cfcase>
+
+<cfcase value="applets_vspace">垂直方向の余白</cfcase>
+
+<cfcase value="applets_hspace">水平方向の余白</cfcase>
+
+<cfcase value="applets_align">行揃え</cfcase>
+
+<cfcase value="applets_nsmessage">サポートされないときのメッセージ</cfcase>
+
+<cfcase value="applets_parameters">アプレットパラメータ</cfcase>
+
+<cfcase value="applets_parameter_name">パラメータ名</cfcase>
+
+<cfcase value="applets_value">値</cfcase>
+
+<cfcase value="delete_param">パラメータの削除</cfcase>
+
+<cfcase value="add">追加</cfcase>
+
+<cfcase value="cancel">キャンセル</cfcase>
+
+<cfcase value="submit">送信</cfcase>
+
+<cfcase value="applets_pagename">Java アプレット</cfcase>
+
+<cfcase value="applets_welcome">
+ColdFusion には、CFFORM タグを使用してアクセスする Java アプレットがいくつかあります。独自のアプレットを登録し、CFAPPLET タグを使用してそのアプレットを CFFORM フォームに追加できます。CFAPPLET を使用して CFFORM に Java アプレットを配置する前に、ColdFusion Administrator にそのアプレットを登録する必要があります。
+</cfcase>
+
+<cfcase value="delete_applet_confirmation">このアプレットを削除してもよろしいですか。</cfcase>
+
+<cfcase value="applet_register_button">新規アプレットの登録</cfcase>
+
+<cfcase value="applet_registered">登録された Java アプレット</cfcase>
+
+<cfcase value="applet_actions">アクション</cfcase>
+
+<cfcase value="applet_applet">アプレット</cfcase>
+
+<cfcase value="applet_code">コード</cfcase>
+
+<cfcase value="applet_method">メソッド</cfcase>
+
+<cfcase value="applet_codebase">コードベース</cfcase>
+
+<cfcase value="edit_applet">アプレットの編集</cfcase>
+
+<cfcase value="delete_applet">アプレットの削除</cfcase>
+
+<cfcase value="noappletsfound">アプレットが見つかりません。</cfcase>
+
+<cfcase value="pagenameq1">CFX タグ</cfcase>
+
+<cfcase value="cfx_welcome">
+CFX タグは、CFML を拡張して強化するために ColdFusion アプリケーションプログラミングインターフェイス (API) に対して書かれたカスタムタグです。C++ を使用して、Windows プラットフォーム上では dll として、Unix プラットフォーム上では共有オブジェクト .so/sl として、CFX タグを構築します。cfx.jar ファイル内で定義されている Java インターフェイスを拡張することにより、Java CFX は構築されます。
+</cfcase>
+
+<cfcase value="javacfx_register_button">Java CFX の登録</cfcase>
+
+<cfcase value="cppcfx_register_button">C++ CFX の登録</cfcase>
+
+<cfcase value="delete_cfx_confirmation">この CFX タグを削除してもよろしいですか。</cfcase>
+
+<cfcase value="cfx_registered_tags">登録された CFX タグ</cfcase>
+
+<cfcase value="actions">アクション</cfcase>
+
+<cfcase value="tag_name">タグ名</cfcase>
+
+<cfcase value="type">タイプ</cfcase>
+
+<cfcase value="description">説明</cfcase>
+
+<cfcase value="edit_cfx">CFX の編集</cfcase>
+
+<cfcase value="delete_cfx">CFX の削除</cfcase>
+
+<cfcase value="nocfxsfound">CFX が見つかりません。</cfcase>
+
+<cfcase value="pagename">C++ CFX タグの追加/編集</cfcase>
+
+<cfcase value="l10n_blurb_cpp">タグ名 (cfx_ 接頭辞の後) と、.dll、.so、または .sl サーバーライブラリへのパスを入力してください。<br/>詳細はオンラインヘルプを参照してください。</cfcase>
+
+<cfcase value="l10n_editjavacfx">C++ CFX タグの追加/編集</cfcase>
+
+<cfcase value="server_library">サーバーライブラリ</cfcase>
+
+<cfcase value="button_browse">サーバーのブラウズ</cfcase>
+
+<cfcase value="procedure">プロシージャ</cfcase>
+
+<cfcase value="keep_library_loaded">ロードしたライブラリの維持</cfcase>
+
+<cfcase value="check_box_library_ram">ライブラリを RAM で維持するには、このボックスをオンにします。</cfcase>
+
+<cfcase value="javapagetitle">Java CFX タグの追加/編集</cfcase>
+
+<cfcase value="l10n_blurb_java">
+cfx_ 接頭辞の後にタグ名と、インターフェイスを実装するクラス名を .class 拡張子なしで入力してください。クラスファイルは、サーバークラスパスからアクセス可能である必要があります。
+</cfcase>
+
+<cfcase value="l10n_editjava_cfx">Java CFX タグの追加/編集</cfcase>
+
+<cfcase value="class_name">クラス名</cfcase>
+
+<cfcase value="corba_pagename">CORBA コネクタ</cfcase>
+
+<cfcase value="corba_welcome">
+ColdFusion では、コネクタを使用して、ORB Java ライブラリが動的にロードされます。コネクタを追加し、ライブラリの位置を指定することができます。各コネクタは、ベンダのランタイムライブラリに依存します。また、適切なファイルを介して、ORB 初期化オプションを指定することもできます。
+</cfcase>
+
+<cfcase value="corba_changes_tip">
+<b>メモ: </b>コネクタの設定に加えられた変更は、サーバーを再起動した後で有効になります。
+</cfcase>
+
+<cfcase value="corba_buttons_register">
+CORBA コネクタの登録
+</cfcase>
+
+<cfcase value="delete_corba_confirmation">
+この CORBA オブジェクトを削除してもよろしいですか。
+</cfcase>
+
+<cfcase value="corba_registered">登録された CORBA コネクタ</cfcase>
+
+<cfcase value="l0n_actions">アクション</cfcase>
+
+<cfcase value="corba_name">名前</cfcase>
+
+<cfcase value="l10n_dllpath">クラスパス</cfcase>
+
+<cfcase value="edit">編集</cfcase>
+
+<cfcase value="delete">削除</cfcase>
+
+<cfcase value="corba_buttons_submit">ORB コネクタの選択</cfcase>
+
+<cfcase value="noorbsregistered">ORB は登録されていません。</cfcase>
+
+<cfcase value="corba_no_name">
+ORB 名を入力してください。
+</cfcase>
+
+<cfcase value="corba_invalid_name">
+ORB 名は英数文字に制限されます。
+</cfcase>
+
+<cfcase value="corba_edit_pagename">CORBA コネクタ</cfcase>
+
+<cfcase value="corba_edit">CORBA コネクタの編集:</cfcase>
+
+<cfcase value="corba_new">新規 CORBA コネクタ</cfcase>
+
+<cfcase value="l10n_corbaconnector">CORBA コネクタ</cfcase>
+
+<cfcase value="corba_orb_name">ORB 名</cfcase>
+
+<cfcase value="corba_class_name">ORB クラス名</cfcase>
+
+<cfcase value="corba_class_path">クラスパス</cfcase>
+
+<cfcase value="corba_button_browse">サーバーのブラウズ</cfcase>
+
+<cfcase value="corba_ptoperty_file">ORB プロパティファイル</cfcase>
+
+<cfcase value="sbzmet">送信</cfcase>
+
+<cfcase value="cazlbtn">キャンセル</cfcase>
+
+<cfcase value="ct_pagename">カスタムタグのパス</cfcase>
+
+<cfcase value="ct_path">
+カスタムタグによって、ColdFusion Markup Language (CFML) の機能が拡張されます。デフォルトのカスタムタグのパスは、インストールディレクトリ内にあります。カスタムタグに他のパスを指定することもできます。</cfcase>
+
+<cfcase value="ct_register">新規カスタムタグのパスの登録</cfcase>
+
+<cfcase value="ct_mapping">マッピング</cfcase>
+
+<cfcase value="ct_newpath">新規パス</cfcase>
+
+<cfcase value="button_add_path">パスの追加</cfcase>
+
+<cfcase value="button_edit_path">パスの編集</cfcase>
+
+<cfcase value="delete_customtagpath_confirmation">
+このカスタムタグのパスを削除してもよろしいですか。
+</cfcase>
+
+<cfcase value="tagpaths">現在のカスタムタグのパス</cfcase>
+
+<cfcase value="cf_path">パス</cfcase>
+
+<cfcase value="ct_nopathsfound">カスタムタグのパスが見つかりません。</cfcase>
+
+<cfcase value="webservice_pagename">Web サービス</cfcase>
+
+<cfcase value="webservice_welcome">
+ColdFusion では、名前を Web サービス URL にマッピングできます。
+</cfcase>
+
+<cfcase value="l10n_aewebservices">ColdFusion Web サービスの追加/編集</cfcase>
+
+<cfcase value="webservice_logical_path">Web サービス名</cfcase>
+
+<cfcase value="webservice_name_required">Web サービスの名前を入力してください。</cfcase>
+
+<cfcase value="webservice_dir_path">WSDL URL</cfcase>
+
+<cfcase value="webservice_dir_path_required">wsdl ファイルへの有効な URL を 入力してください。</cfcase>
+
+<cfcase value="webservice_username">ユーザー名</cfcase>
+
+<cfcase value="webservice_username_optional">ユーザー名を入力してください [オプション]</cfcase>
+
+<cfcase value="webservice_password">パスワード</cfcase>
+
+<cfcase value="webservice_password_optional">パスワードを入力してください [オプション]</cfcase>
+
+<cfcase value="button_webservice_update">Web サービスの更新</cfcase>
+
+<cfcase value="button_webservice_delete">Web サービスの削除</cfcase>
+
+<cfcase value="button_webservice_add">Web サービスの追加</cfcase>
+
+<cfcase value="l10n_awservices">アクティブな ColdFusion Web サービス</cfcase>
+
+<cfcase value="webservice_path">Web サービス名</cfcase>
+
+<cfcase value="webservice_wsdl_url">WSDL URL</cfcase>
+
+<cfcase value="webservice_edit">編集</cfcase>
+
+<cfcase value="webservice_refresh">更新</cfcase>
+
+<cfcase value="webservice_delete">削除</cfcase>
+
+<cfcase value="no_webservice">Web サービスを使用できません。</cfcase>
+
+<cfcase value="applets_error_noname">
+アプレットに名前を付ける必要があります。
+</cfcase>
+
+<cfcase value="applets_error_nocodebase">
+続行するためには、有効なコードベースを指定する必要があります。
+</cfcase>
+
+<cfcase value="applets_error_nocode_or_archive">
+続行するには、有効なコード属性またはアーカイブ属性を指定する必要があります。
+</cfcase>
+
+<cfcase value="applet_error_delete_old"><cfoutput>
+古いエントリを削除できないため、リクエストされたアプレットを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="applet_error_edit"><cfoutput>
+リクエストされたアプレットを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="applet_error_delete"><cfoutput>
+アプレット '#CALLER.applet#' を削除できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="applet_error_get"><cfoutput>
+登録されたアプレットのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="cfx_error_get"><cfoutput>
+CFX タグのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+
+<cfcase value="nativecfxiniterror">
+ネイティブ CFX サポートを有効にするために、ご使用のアプリケーションサーバーを設定する必要があります。設定手順については、アプリケーションサーバー用のマニュアル『ColdFusion MX のインストールと使用』の「ColdFusion MX の設定」を参照してください。
+</cfcase>
+
+<cfcase value="cfx_invalid_tagname_error">
+CFX 名は無効です。<br/>
+</cfcase>
+
+<cfcase value="corba_error_delete"><cfoutput>
+リクエストされた ORB #URL.orb# を削除できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="corba_error_apply"><cfoutput>
+デフォルトの ORB 設定を適用できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="corba_error_get"><cfoutput>
+登録された ORB コネクタのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="corba_error_edit"><cfoutput>
+リクエストされた ORB #FORM.name# を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="corba_error_orbget"><cfoutput>
+リクエストされた ORB #CALLER.name# を取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="ct_error_add"><cfoutput>
+カスタムタグのパス #CALLER.newPath# を追加できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+
+<cfcase value="map_error_update">
+Web サービスを作成する際のエラーです。正しい URL を入力したことを確認してください。
+</cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

@@ -1,0 +1,304 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfschedule</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfschedule</h1>
+<h4></h4>
+<p>Provides a programmatic interface to the ColdFusion scheduling engine. Can run a CFML page at scheduled intervals, with the option to write the page output to a static HTML page. This feature enables you to schedule pages that publish data, such as reports, without waiting while a database transaction is performed to populate the page.</p>
+<h4></h4>
+<p><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cfschedule <br />   action = &quot;update&quot;<br />   task = &quot;taskname&quot;<br />   operation = &quot;HTTPRequest&quot;<br />   file = &quot;filename&quot;<br />   path = &quot;path_to_file&quot;<br />   startDate = &quot;date&quot;<br />   startTime = &quot;time&quot;<br />   url = &quot;URL&quot;<br />   port = &quot;port_number&quot;<br />   publish = &quot;Yes&quot; or &quot;No&quot;<br />   endDate = &quot;date&quot;<br />   endTime = &quot;time&quot;<br />   interval = &quot;seconds&quot;<br />   requestTimeOut = &quot;seconds&quot;<br />   username = &quot;username&quot;<br />   password = &quot;password&quot;<br />   proxyServer = &quot;hostname&quot;<br />   proxyPort = &quot;port_number&quot;&gt;<br />   proxyUser = &quot;username&quot;<br />   proxyPassword = &quot;password&quot;<br />   resolveURL = &quot;Yes&quot; or &quot;No&quot;<br />&#160;<br />&lt;cfschedule <br />   action = &quot;delete&quot; <br />   task = &quot;TaskName&quot;&gt;<br />&#160;<br />&lt;cfschedule <br />   action = &quot;run&quot; <br />   task = &quot;TaskName&quot;&gt;
+</pre><h4></h4>
+<p>ColdFusion MX 6.1: Changed the way intervals are calculated. The day length now reflects changes between standard and daylight saving times. The month length is now the calendar month length, not four weeks. The scheduler handles leap years correctly.</p>
+<h4></h4>
+<p><a  href="tags-a18.htm#wp1097825"><code>cfcookie</code></a><code>, </code><a  href="tags-b13.htm#wp1101730"><code>cfparam</code></a><code>, </code><a  href="tags-a21.htm#wp1102654"><code>cfregistry</code></a><code>, </code><a  href="tags-a29.htm#wp1844410"><code>cfsavecontent</code></a><code>, </code><a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>delete: deletes the specified task </li>
+<li>update: updates an existing task or creates a new task, if one with the name specified by the <code>task</code> attribute does not exist</li>
+<li>run: executes the specified task </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>task</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of the task.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>operation</p>
+</td>
+<td><p>Required if <code>action = &quot;update&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Operation that the scheduler performs. Must be <code>HTTPRequest</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>file</p>
+</td>
+<td><p>Required if <code>publish = &quot;Yes&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of the file in which to store the published output of the scheuled task. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>path</p>
+</td>
+<td><p>Required if <code>publish = &quot;Yes&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Path to the directory in which to put the published file.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>startDate</p>
+</td>
+<td><p>Required if <code>action = &quot;update&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Date on which to first run the scheuled task. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>startTime</p>
+</td>
+<td><p>Required if <code>action = &quot;update&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Time at which to run the scheduled of task starts. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>url</p>
+</td>
+<td><p>Required if <code>action = &quot;update&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p> URL of the page to execute. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>port</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>80</p>
+</td>
+<td><p>Port to use on the server that is specified by the <code>url</code> parameter. If <code>resolveURL = &quot;yes&quot;</code>, retrieved document URLs that specify a port number are automatically resolved, to preserve links in the retrieved document. A port value in the <code>url</code> attribute overrides this value.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>publish</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: save the result to a file</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>endDate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Date when scheduled task ends. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>endTime</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Time when scheduled task ends (seconds).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>interval</p>
+</td>
+<td><p>Required if <code>action = &quot;update&quot;</code></p>
+</td>
+<td><p>One hour</p>
+</td>
+<td><p>Interval at which task is scheduled.</p>
+<ul><li>number of seconds (minimum is 60)</li>
+<li>once</li>
+<li>daily</li>
+<li>weekly</li>
+<li>monthly</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>requestTimeOut</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Can be used to extend the default timeout period.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>username</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Username, if URL is protected.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>password</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Password, if URL is protected.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>proxyServer</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Host name or IP address of a proxy server.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>proxyPort</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>80</p>
+</td>
+<td><p>Port number to use on the proxy server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>proxyUser</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>User name to provide to the proxy server.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>proxyPassword</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Password to provide to the proxy server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>resolveURL</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: resolve links in the output page to absolute references</li>
+<li>No</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag and the ColdFusion MX Administrator Scheduled task page schedule ColdFusion tasks. Tasks that you add or change using this tag are visible in the Aministrator. You can disable this tag in the Administrator Sandbox/Resource security page. This tag's success or failure status is written to the \cfusion\log\schedule.log file.</p>
+<p>When you create a task, you specify the URL of the ColdFusion page to execute, the date, time and frequency of execution, and whether to publish the task output to a HTML file. If the output is published, you specify the ouptupt file path and file.</p>
+<p>If you schedule a job to run monthly on any date in the range 28-31, the scheduler does the following:</p>
+<ul><li>If you schedule a monthly job to run on the last day of a month, the scheduled job will run on the last day of each month. For example, if you schedule a monthly job to start on January 31, it will run on Januray 31, February 28 or 29, March 31, April 30, and so on. </li>
+<li>If you schedule a monthly job to run on the 29th or 30th of the month, the job will run on the specified day of each month for 30 or 31-day months, and the last day of February. For example, if you schedule a monthly job to start on January 30, the job will run on January 30, February 28 or 29, March 30, April 30, and so on. </li>
+</ul><p>If you schedule a job to run once, the starting time is in the past, and the task has not yet run, it runs immediately. If you schedule a recurring job with a start time in the past, ColdFusion schedules the job to run on the next closest interval in the future.</p>
+<p>The Scheduler configuration file, <i>cf_root</i>\lib\neo-cron.xml contains all scheduled events, as individual entries.</p>
+<h4></h4>
+<pre>&lt;h3&gt;cfschedule Example&lt;/h3&gt;
+&lt;!--- This read-only example schedules a task. 
+      To run the example, remove the comments around the code 
+      and change the startDate, startTime, url, file, and path attributes
+      to approprate values. ---&gt;
+<strong>&lt;!--- </strong>
+<strong>&lt;cfschedule action = &quot;update&quot;</strong>
+<strong>   task = &quot;TaskName&quot; </strong>
+<strong>   operation = &quot;HTTPRequest&quot;</strong>
+<strong>   url = &quot;http://127.0.0.1/playpen/history.cfm&quot;</strong>
+<strong>   startDate = &quot;8/7/03&quot;</strong>
+<strong>   startTime = &quot;12:25 PM&quot;</strong>
+<strong>   interval = &quot;3600&quot;</strong>
+<strong>   resolveURL = &quot;Yes&quot;</strong>
+<strong>   publish = &quot;Yes&quot;</strong>
+<strong>   file = &quot;sample.html&quot;</strong>
+<strong>   path = &quot;c:\inetpub\wwwroot\playpen&quot;</strong>
+<strong>   requestTimeOut = &quot;600&quot;&gt;</strong>
+---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

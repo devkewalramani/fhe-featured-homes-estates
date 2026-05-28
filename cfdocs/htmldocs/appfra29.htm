@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfquery tag cachedWithin attribute</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfquery tag cachedWithin attribute</h1>
+<p>The <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag <code>cachedWithin</code> attribute tells ColdFusion to save the results of a database query for a specific period of time. This way, ColdFusion accesses the database on the first page request, and does not query the database on further requests until the specified time expires. Using the <code>cachedWithin</code> attribute can significantly limit the overhead of accessing databases that do not change rapidly. </p>
+<p>This technique is useful if the database contents only change at specific, known times, or if the database does not change frequently and the purpose of the query does not require absolutely up- to-date results.</p>
+<p>You must use the <a  href="functi53.htm#wp1102715"><code>CreateTimeSpan</code></a> function to specify the <code>cachedWithin</code> attribute value (in days, hours, minutes, seconds format). For example, the following code caches the results of getting the contents of the Employees table of the CompanyInfo data source for one hour.</p>
+<pre>&lt;cfquery datasource=&quot;CompanyInfo&quot; name=&quot;master&quot;
+<pre>   cachedWithin=#CreateTimeSpan(0,1,0,0)#&gt;
+   SELECT * FROM Employees
+&lt;/cfquery&gt;</pre> 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appfra29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Tag syntax</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Tag syntax</h1>
+<p>ColdFusion tags have the same format as HTML tags. They are enclosed in angle brackets (&lt; and &gt;) and can have zero or more named attributes. Many ColdFusion tags have bodies; that is, they have beginning and end tags with text to be processed between them. For example:</p>
+<pre><code>&lt;cfoutput&gt;</code>
+<code>   Hello #YourName#</code>! &lt;br&gt;
+<code>&lt;/cfoutput&gt;</code>
+</pre><p>Other tags, such as <a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a> and <a  href="tags-p39.htm#wp1800554"><code>cfftp</code></a>, never have bodies; all the required information goes between the beginning (&lt;) character and the ending (&gt;) character, as in the following example: </p>
+<pre>&lt;cfset YourName=&quot;Bob&quot;&gt;
+</pre><p>Sometimes, although the tag can have a body, you do not need to put anything in it because the attributes specify all the required information. You can omit the end tag and put a forward slash character before the closing (&gt;) character, as in the following example:</p>
+<pre>&lt;cfexecute name=&quot;C:\winNT\System32\netstat.exe&quot; arguments = &quot;-e&quot;<br />outputfile=&quot;C:\Temp\out.txt&quot; timeout = &quot;1&quot; /&gt;
+</pre><p><strong>Note: </strong>The <code>cfset</code> tag differs from other tags in that it has neither a body nor arguments. Instead, the tag encloses an assignment statement that assigns a value to a variable. The <code>cfset</code> tag can also call a function without assigning a value to a result variable.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/element5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

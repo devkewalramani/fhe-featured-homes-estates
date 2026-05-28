@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Returning records in increments to Flash</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Returning records in increments to Flash</h1>
+<p>ColdFusion lets you return record set results to Flash in increments. For example, if a query returns 20 records, you can set the <code>Flash.Pagesize</code> variable to return five records at a time to Flash. Incremental record sets lets you minimize the time that Flash application waits for the application server data to load.</p>
+<h4>To create a ColdFusion page that returns a incremental record set to Flash:</h4>
+<ol><li>Create a ColdFusion page, and save it as getData.cfm in the helloExamples directory.</li><li>Modify getData.cfm so that the code appears as follows:</li><pre>&lt;cfparam name=&quot;pagesize&quot; default=&quot;10&quot;&gt;
+&lt;cfif IsDefined(&quot;Flash.Params&quot;)&gt;
+   &lt;cfset pagesize = Flash.Params[1]&gt;
+&lt;/cfif&gt;
+&lt;cfquery name=&quot;myQuery&quot; datasource=&quot;ExampleApps&quot;&gt;
+   SELECT *
+   FROM tblParks
+&lt;/cfquery&gt;
+<strong>&lt;cfset Flash.Pagesize = pagesize&gt;</strong>
+&lt;cfset Flash.Result = myQuery&gt;</pre> 
+<p>In this example, if a single parameter is passed from the Flash application, the <code>pagesize</code> variable is set to the value of the <code>Flash.Params[1]</code> variable, otherwise the default is set to <code>10</code>. Next, a <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> statement queries the database. After that, the <code>pagesize</code> variable is assigned into the <code>Flash.Pagesize </code>variable. Finally, the query results are assigned into the <code>Flash.Result</code> variable, which is returned to Flash.</p>
+<li>Save your work.</li></ol><p>When you assign a value to the <code>Flash.Pagesize</code> variable, you are specifying that if the record set has more than a certain number of records, the record set becomes pageable and returns the number of records specified in the <code>Flash.Pagesize</code>. For example:</p>
+<pre>include &quot;NetServices.as&quot;
+NetServices.setDefaultGatewayUrl(&quot;http://localhost:8500/flashservices/gateway&quot;);
+gatewayConnection = NetServices.createGatewayConnection();
+CFMService = gatewayConnection.getService(<code><strong>&quot;helloExamples&quot;, </strong></code>this);
+<code><strong>CFMService.getData();</strong></code>
+</pre><p>After the initial delivery of records, the RecordSet ActionScript class becomes responsible for fetching records. You can configure the client-side RecordSet object to fetch records in various ways using the <code>setDeliveryMode</code> ActionScript function.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usingsa7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

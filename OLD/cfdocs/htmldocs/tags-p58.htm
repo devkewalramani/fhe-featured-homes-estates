@@ -1,0 +1,538 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfhttp</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfhttp</h1>
+<h4></h4>
+<p>Generates an HTTP request and handles the response from the server. </p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a>, <a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+<h4></h4>
+<pre>&lt;cfhttp <br />   url = &quot;server_URL&quot;<br />   port = &quot;port_number&quot;<br />   method = &quot;method_name&quot;<br />   proxyServer = &quot;hostname&quot;<br />   proxyPort = &quot;port_number&quot;<br />   proxyUser = &quot;username&quot;<br />   proxyPassword = &quot;password&quot;<br />   username = &quot;username&quot;<br />   password = &quot;password&quot;<br />   userAgent = &quot;user_agent&quot;<br />   charset = &quot;character encoding&quot;<br />   resolveURL = &quot;yes&quot; or &quot;no&quot;<br />   throwOnError = &quot;yes&quot; or no&quot;<br />   redirect = &quot;yes&quot; or &quot;no&quot;<br />   timeout = &quot;timeout_period&quot;<br />   getasbinary = &quot;yes or no&quot;<br />   multipart = &quot;yes or no&quot;<br />   path = &quot;path&quot;<br />   file = &quot;filename&quot;<br />   name = &quot;queryname&quot;<br />   columns = &quot;query_columns&quot;<br />   firstrowasheaders = &quot;yes&quot; or &quot;no&quot;<br />   delimiter = &quot;character&quot;<br />   textQualifier = &quot;character&quot;<br />&gt;
+   cfhttpparam tags [optional for some methods]<br />&lt;/cfhttp&gt;
+</pre><h4></h4>
+<p><a  href="tags-p59.htm#wp1100049"><code>cfhttpparam</code></a><code>, </code><a  href="functi97.htm#wp1955092"><code>GetHttpRequestData</code></a><code>, </code><a  href="tags-p39.htm#wp1800554"><code>cfftp</code></a><code>, </code><a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a><code>, </code><a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a><code>, </code><a  href="tags-b14.htm#wp1101854"><code>cfpop</code></a><code>, </code><a  href="functa79.htm#wp4567695"><code>SetEncoding</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1:</p>
+<ul><li>Added support for the following methods: HEAD, PUT, DELETE, OPTIONS, TRACE.</li>
+<li>Added <code>multipart</code>, <code>getAsBinary</code>, <code>proxyUser</code>, and <code>proxyPassword</code> attributes.</li>
+<li>Changed <code>httpparam</code> behavior: All operations can have <code>httpparam</code> tags.</li>
+<li>Added <code>cfhttp.errorDetail</code> return variable.</li>
+<li>Modified response body content types considered to be text</li>
+<li>Changed behavior for multiple headers: multiple headers of the same type are returned in an array.</li>
+<li>Added support for HTTPS proxy tunneling.</li>
+<li>Fixed bugs in code and documentation.</li>
+</ul><p>ColdFusion MX: </p>
+<ul><li>Added the <code>charset</code> and <code>firstrowasheaders</code> attributes. </li>
+<li>Changed Secure Sockets Layer (SSL) support: ColdFusion uses the Sun JSSE library, which supports 128-bit encryption, to support SSL. </li>
+</ul><h4></h4>
+<p>The following attributes control the HTTP transaction and can be used for all HTTP methods:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>url</p>
+</td>
+<td><p>Req</p>
+</td>
+<td><p>Uses the http protocol</p>
+</td>
+<td><p>Address of the resource on the server which will handle the request. The URL must include the hostname or IP address.</p>
+<p>If you do not specify the transaction protocol (http:// or https://), ColdFusion defaults to http.</p>
+<p>If you specify a port number in this attribute, it overrides any <code>port</code> attribute value.</p>
+<p>The <code>cfhttppparam</code> tag <code>URL</code> attribute appends query string attribute-value pairs to the URL.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>port</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>80 for http</p>
+<p>413 for https</p>
+</td>
+<td><p>Port number on the server to which to send the request. A port value in the <code>url</code> attribute overrides this value. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>method</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>GET</p>
+</td>
+<td><ul><li>GET&#160;Requests information from the server. Any data that the server requires to identify the requested information must be in the URL or in <code>cfhttp</code><code> </code><code>type=&quot;URL&quot;</code> tags.</li>
+<li>POST&#160;Sends information to the server for processing. Requires one or more <code>cfhttpparam</code> tags. Often used for submitting form-like data.</li>
+<li>PUT&#160;Requests the server to store the message body at the specified URL. Use this method to send files to the server.</li>
+<li>DELETE&#160;Requests the server to delete the specified URL.</li>
+<li>HEAD&#160;Identical to the GET method, but the server does not send a message body in the response. Use this method for testing hypertext links for validity and accessibility, determining the type or modification time of a document, or determining the type of server.</li>
+<li>TRACE&#160;Requests that the server echo the received HTTP headers back to the sender in the response body. Trace requests cannot have bodies. This method enables the ColdFusion application to see what is being received at the server, and use that data for testing or diagnostic information.</li>
+<li>OPTIONS&#160;A request for information about the communication options available for the server or the specified URL. This method enables the ColdFusion application to determine the options and requirements associated with a URL, or the capabilities of a server, without requesting any additional activity by the server.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>proxyServer</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Host name or IP address of a proxy server to which to send the request. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>proxyPort</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>80</p>
+</td>
+<td><p>Port number to use on the proxy server. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>proxyUser</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>User name to provide to the proxy server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>proxyPassword</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Password to provide to the proxy server.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>username</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A username. May be required by server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>password</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A password. May be required by server</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>userAgent</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>Cold<br />Fusion</p>
+</td>
+<td><p>Text to put in the user agent request header. Used to identify the request client software. Can make the ColdFusion application appear to be a browser.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>charset</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>For request: UTF-8</p>
+<p>For response: charset specified by response Content- Type header, or UTF-8 if response does not specify charset.</p>
+</td>
+<td><p>The character encoding of the request, including the URL query string and form or file data, and the response. The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>For more information character encodings, see:<br />www.w3.org/International/O-charset.html.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>resolveURL</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>No&#160;does not resolve URLs in the response body. As a result, any relative URL links in the response body do not work.</li>
+<li>Yes&#160;resolves URLs in the response body to absolute URLs, including the port number, so that links in a retrieved page remain functional. Applies to these HTML tags:</li>
+</ul><p>	- img src</p>
+<p>	- a href</p>
+<p>	- form action</p>
+<p>	- applet code</p>
+<p>	- script src</p>
+<p>	- embed src</p>
+<p>	- embed pluginspace</p>
+<p>	- body background</p>
+<p>	- frame src</p>
+<p>	- bgsound src</p>
+<p>	- object data</p>
+<p>	- object classid</p>
+<p>	- object codebase</p>
+<p>	- object usemap</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>throwOnError</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes&#160;if the server returns an error response code, throws an exception that can be caught using the <code>cftry</code> and <code>cfcatch</code> or ColdFusion error pages.</li>
+<li>No&#160;does not throw an exception if an error response is returned. In this case, your application can use the <code>cfhttp.StatusCode</code> variable to determine if there was an error and its cause.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>redirect</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>If the response header includes a Location field, determines whether to redirect execution to the URL specified in the field. </p>
+<ul><li>Yes&#160;redirects execution to the specified page.</li>
+<li>No&#160;stops execution and returns the response information in the <code>cfhttp</code> variable, or throws an error if the <code>throwOnError</code> attribute is True.</li>
+</ul><p>The <code>cfhttp.responseHeader.Location</code> variable contains the redirection path. ColdFusion follows a maximum of four redirects on a request. If there are more, ColdFusion functions as if <code>r</code><code>edirect =&quot;no&quot;</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>timeout</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Value, in seconds of the maximum time the request can take. If the timeout passes without a response, ColdFusion considers the request to have failed. </p>
+<p>If the client specifies a timeout in the URL search parameter (for example, ?RequestTime=120) ColdFusion uses the lesser of the URL timeout and the <code>timeout</code> attribute value;<code><strong> </strong></code>this ensures that the request times out before, or at the same time as, the page.</p>
+<p>If the URL does not specify a timeout, ColdFusion uses the lesser of the Administrator timeout and the <code>timeout</code> attribute value.</p>
+<p>If the timeout is not set in any of these, ColdFusion waits indefinitely for the <code>cfhttp</code> request to process.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>getAsBinary</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>No&#160;If ColdFusion does not recognize the response body type as text, convert it to a ColdFusion object.</li>
+<li>Auto&#160;If ColdFusion does not recognize the response body type as text, convert it to ColdFusion Binary type data. </li>
+<li>Yes&#160;Always convert the response body content into ColdFusion Binary type data, even if ColdFusion recognizes the response body type as text. </li>
+</ul><p>ColdFusion recognizes the response body as text if:</p>
+<ul><li>the header does not specify a content type </li>
+<li>the content type starts with &quot;text&quot;</li>
+<li>the content type starts with &quot;message&quot;</li>
+<li>the content type is &quot;application/octet-stream&quot;</li>
+</ul><p>If ColdFusion does not recognize the body as text and converts it to an object, but the body consists of text, the <code>cfoutput</code> tag can display it. The <code>cfoutput</code> tag cannot display Binary type data. (To convert binary data to text, use the <code>ToString</code> function.)</p>
+</td>
+</tr>
+</table>
+<p>The following attribute is used with the PUT method to determine how to send data specified with <code>httpparam type=&quot;formField&quot;</code>:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>multipart</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+<p>(Sends as multipart only if request includes File type data.)</p>
+</td>
+<td><p>Tells ColdFusion to send all data specified by <code>cfhttpparam type=&quot;formField&quot;</code> tags as multipart form data, with a Content-Type of multipart/form-data. By default, ColdFusion sends cfhttp requests that contain only formField data with a Content Type of application/x-www-form-urlencoded. (If the request also includes File type data, ColdFusion uses the multipart/form-data content type for all parts.) </p>
+<p>If Yes, ColdFusion also sends the request's charset in each Content-Type description. All form field data must be encoded in this character encoding, and ColdFusion does not URLEncode the data. (The field name must be in ISO-88591-1 or ASCII.) Some http parsers, including the one used by previous versions of ColdFusion, ignore the multipart form field character encoding description. </p>
+</td>
+</tr>
+</table>
+<p>The following attributes tell ColdFusion to put the HTTP response body in a file. You can put the response body in a file for GET, POST, PUT, DELETE, OPTIONS, and TRACE methods, but it is generally not useful with DELETE or OPTIONS.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>path</p>
+</td>
+<td><p>Required if <code>file</code> is specified.</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Tells ColdFusion to save the HTTP response body in a file. Contains the absolute path to the directory in which to store the file. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>file</p>
+</td>
+<td><p>Required if <code>path</code> is specified and not a GET method</p>
+</td>
+<td><p>See Description</p>
+</td>
+<td><p>Name of file in which to store the response body. </p>
+<p>For a GET operation, defaults to the file requested in the URL, if there is one. For example, if the URL in a GET method is http:www.myco.com/test.htm, the default file is test.htm. Do not specify the path to the directory in this attribute, use the <code>path</code> attribute.</p>
+</td>
+</tr>
+</table>
+<p>The following attributes tell ColdFusion to convert the HTTP response body into a ColdFusion query object. They can be used with the GET and POST methods only:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Tells ColdFusion to create a query object with the given name from the returned HTTP response body.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>columns</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>First row of response contains column names.</p>
+</td>
+<td><p>The column names for the query, separated by commas. Column names must start with a letter. The remaining characters can be letters, numbers, or underscores (_).</p>
+<p>If there are no column name headers in the response, specify this attribute to identify the column names. </p>
+<p>If you specify this attribute and the <code>firstrowasHeader</code> attribute is true (the default), the column names specified by this attribute replace the first line of the response. You can use this behavior to replace the column names retrieved by the request with your own names.</p>
+<p>If a duplicate column heading is encountered in either this attribute or in the column names from the response, ColdFusion appends an underscore to the name to make it unique.</p>
+<p>If the number of columns specified by this attribute does not equal the number of columns in the HTTP response body, ColdFusion generates an error.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>firstrowas<br />headers</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>Determines how ColdFusion processes the first row of the query record set.</p>
+<ul><li>Yes&#160;processes the first row as column heads. If you specify a <code>columns</code> attribute, ColdFusion ignores the first row of the file.</li>
+<li>No&#160;processes the first row as data. If you do not specify a <code>columns</code> attribute, ColdFusion generates column names by appending numbers to the word &quot;column&quot;; for example, &quot;column_1&quot;.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>delimiter</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>, [comma]</p>
+</td>
+<td><p>A character that separates query columns. The response body must use this character to separate the query columns.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>textQualifier</p>
+</td>
+<td><p>Opt</p>
+</td>
+<td><p>&quot; [double quotation mark]</p>
+</td>
+<td><p>A character that, optionally, specifies the start and end of a text column. This character must surround any text fields in the response body that contain the delimiter character as part of the field value.</p>
+<p>To include this character in column text, escape it by using two characters in place of one. For example, if the qualifier is a double quotation mark, escape it as <code>&quot;&quot;</code>. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>cfhttp</code> tag is a general-purpose tool for creating HTTP requests and handling the returned results. It enables you to generate most standard HTTP request types. You use embedded <code>cfhttpparam</code> tags to specify request headers and body content.</p>
+<p>When ColdFusion receives a response to a <code>cfhttp</code> request, it can put the response body (if any) in a file or the <code>cfhttp.FileContent </code>string variable. If the body text is structured as a result set, ColdFusion can put the body text in query object. You can also access the values of all returned headers and specify how to handle error status and redirections, and specify a timeout to prevent requests from hanging.</p>
+<p>The HTTP protocol is the backbone of the World Wide Web and is used for every web transaction. Because the <code>cfhttp</code> tag can generate most types of requests, it provides significant flexibility. Possible uses include:</p>
+<ul><li>Interacting with dynamic web sites and services that are not available as web services. (Use the the <a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a> tag to access SOAP web services.)</li>
+<li>Getting the contents of an HTML page or other file such as an image on a web server for use in your CFML page or storage in a file.</li>
+<li>Sending a secure request to a server by specifying the https protocol in the <code>url</code> attribute.</li>
+<li>Using the POST method to send a multipart/form-data style post to any URL that can handle such data and return results, including CGI executables or even other ColdFusion pages.</li>
+<li>Using the PUT method to upload files to a server that does not accept FTP requests.</li>
+</ul><p>This tag can, and for PUT and POST requests must, have a body that contains <code>cfhttpparam</code> tags. If this tag has <code>cfhttpparam</code> tags, it must have a <code>&lt;/cfhttp&gt;</code> end tag.</p>
+<h4>Variables returned by a cfhttp get operation</h4>
+<p>The cfhttp tag returns the following variables: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th> Name
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>cfhttp.charSet</p>
+</td>
+<td><p>Response character character set (character encoding) specified by the response Content-Type header.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>cfhttp.errorDetail</p>
+</td>
+<td><p>If the connection to the HTTP server fails, contains details about the failure.  For instance: &quot;Unknown host: my.co.com&quot;; otherwise, the empty string</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>cfhttp.fileContent</p>
+</td>
+<td><p>Response body; for example, the contents of a html page retrieved by a GET operation. Empty if you save the response in a file. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>cfhttp.header</p>
+</td>
+<td><p>Raw response header containing all header information in a single string. Contains the same information as the <code>cfhttp.responseHeader</code> variable.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>cfhttp.mimeType</p>
+</td>
+<td><p>MIME type specified by the response Content-Type header; for example, text/html.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>cfhttp.responseHeader</p>
+</td>
+<td><p>The response headers formatted into a structure. Each element key is the header name, such as Content-Type or Status_Code. If there is more than one instance of a header type, the type values are put in an array. </p>
+<p>One common technique is to dynamically access the cfhttp.responseHeader structure as a dynamic array; for example, #cfhttp.resonseHeader[fieldVariable]#.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>cfhttp.statusCode</p>
+</td>
+<td><p>The HTTP status_code header value followed by the HTTP Explanation header value, for example &quot;200 OK&quot;.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>cfhttp.text</p>
+</td>
+<td><p>Boolean; True if the response body content type is text. ColdFusion recognizes the response body as text if:</p>
+<ul><li>the header does not specify a content type </li>
+<li>the content type starts with &quot;text&quot;</li>
+<li>the content type starts with &quot;message&quot;</li>
+<li>the content type is &quot;application/octet-stream&quot;</li>
+</ul></td>
+</tr>
+</table>
+<h4>Building a query from a delimited text file</h4>
+<p>The <code>cfhttp</code> tag can create a ColdFusion query object form the response body. To do so, the response body must consist of lines of text, with each line having fields that are delimited by a character that identifies the column breaks. The default delimiter is a comma (,). The response data can also use a text qualifier; the default is a double quotation mark (&quot;). If you surround a string field in the text qualifier, the field can contain the delimiter character. To include the text qualifier in field text, escape it by using a double character. The following line shows a two-line request body that is converted into a query. It has three comma-delimited fields:</p>
+<pre>Field1,Field2,Field3
+&quot;A comma, in text&quot;,&quot;A quote: &quot;&quot;Oh My!&quot;&quot;&quot;,Plain text
+</pre><p>Run the following code to show how ColdFusion treats this data:</p>
+<pre>&lt;cfhttp method=&quot;Get&quot;
+   url=&quot;127.0.0.1:8500/tests/escapetest.txt&quot;
+   name=&quot;onerow&quot;&gt;
+&lt;cfdump var=&quot;#onerow#&quot;&gt;&lt;br&gt;
+</pre><p>Column names can be specified in three ways: </p>
+<ul><li>By default, ColdFusion uses the first row of the response as the column names. </li>
+<li>If you specify a comma-delimited <code>columns</code> attribute, ColdFusion uses the names specified in the attribute as the column names. Set <code>firstRowAsHeaders=&quot;No&quot;</code> if the first row of the response contains data. Otherwise, ColdFusion ignores the first row.</li>
+<li>If you do not specify a <code>columns</code> attribute and set <code>firstrowasheaders=&quot;No&quot;</code>, ColdFusion generates column names of the form Column_1, Column2, etc.</li>
+</ul><p>The <code>cfhttp</code> tag checks to ensure that column names in the data returned by the tag start with a letter and contain only letters, numbers, and underscores (_).</p>
+<p>ColdFusion checks for invalid column names. Column names must start with a letter. The remaining characters can be letters, numbers, or underscores (_). If a column name is not valid, ColdFusion generates an error.</p>
+<h4>Notes</h4>
+<ul><li>For the ColdFusion MX Administrator timeout and the URL timeout to take effect, you must enable the timeout in the ColdFusion MX Administrator, Server Settings page. For more information, see <i>Configuring and Administering ColdFusion MX</i>.</li>
+<li>The <code>cfhttp</code> tag supports Basic Authentication for all operations. However, Basic Authentication does not work if your web server has Windows NT Challenge/Response (Microsoft IIS) enabled.</li>
+<li>The <code>cfhttp</code> tag uses SSL to negotiate secure transactions.</li>
+<li>If you put the HTTP response body in a file, ColdFusion does not put it in the CFHTTP.FileContent variable or generate a query object. If you do not put the response body in a file, ColdFusion puts it in the CFHTTP.FileContent variable; if you specify a <code>name</code> attribute ColdFusion generates a query object.</li>
+<li>The <code>cfhttp</code> tag does not support NTLM or Digest Authentication with proxy servers. If a proxy server requires authentication, it must allow Basic Authentication.</li>
+</ul><h4></h4>
+<pre>&lt;!--- This example displays the information provided by the Macromedia
+Designer &amp; Developer Center XML feed, 
+http://www.macromedia.com/desdev/resources/macromedia_resources.xml 
+See http://www.macromedia.com/desdev/articles/xml_resource_feed.html
+for more information on this feed ---&gt;
+
+&lt;!--- Set the URL address ---&gt;
+&lt;cfset urlAddress=&quot;http://www.macromedia.com/desdev/resources/macromedia_resources.xml&quot;&gt;
+
+&lt;!--- Use the CFHTTP tag to get the file content represented by urladdress 
+      Note that /&gt;, not an end tag. terminates this tag ---&gt;
+&lt;cfhttp url=&quot;#urladdress#&quot; method=&quot;GET&quot; resolveurl=&quot;Yes&quot; throwOnError=&quot;Yes&quot;/&gt;
+
+&lt;!--- Parse the xml and output a list of resources ---&gt;
+&lt;cfset xmlDoc = XmlParse(CFHTTP.FileContent)&gt;
+&lt;!--- Get the array of resource elements, the xmlChildren of the xmlroot ---&gt;
+&lt;cfset resources=xmlDoc.xmlroot.xmlChildren&gt;
+&lt;cfset numresources=ArrayLen(resources)&gt;
+
+&lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;#numresources#&quot;&gt;
+    &lt;cfset item=resources[i]&gt;
+    &lt;cfoutput&gt;
+        &lt;strong&gt;&lt;a href=#item.url.xmltext#&gt;#item.title.xmltext#&lt;/strong&gt;&lt;/a&gt;&lt;br&gt;
+        &lt;strong&gt;Author&lt;/strong&gt;&amp;nbsp;&amp;nbsp;#item.author.xmltext#&lt;br&gt;
+        &lt;strong&gt;Applies to these products&lt;/strong&gt;&lt;br&gt;
+        &lt;cfloop index=&quot;i&quot; from=&quot;4&quot; to=&quot;#arraylen(item.xmlChildren)#&quot;&gt;
+            #item.xmlChildren[i].xmlAttributes.Name#&lt;br&gt;
+        &lt;/cfloop&gt;
+        &lt;br&gt;
+    &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p58.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

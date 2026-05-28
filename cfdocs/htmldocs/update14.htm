@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating an update action page with cfquery</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating an update action page with cfquery</h1>
+<p>For more complicated updates, you can use a SQL UPDATE statement in a <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag instead of a <a  href="tags-c19.htm#wp1104662"><code>cfupdate</code></a> tag. The SQL UPDATE statement is more flexible for complicated updates.</p>
+<p>The following procedure assumes that you have created the update_action.cfm page as described in <a  href="update13.htm#wp1110949">Creating an update action page with cfupdate</a>.</p>
+<h4>To create an update page with cfquery:</h4>
+<ol><li>In update_action.cfm, replace the <code>cfupdate</code> tag with the following highlighted <code>cfquery</code> code:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Update Employee&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;cfif not isdefined(&quot;Form.Contract&quot;)&gt;
+   &lt;cfset form.contract = &quot;No&quot;&gt;
+&lt;cfelse&gt;
+   &lt;cfset form.contract = &quot;Yes&quot;&gt;
+&lt;/cfif&gt;
+
+<code><strong>&lt;!--- cfquery requires date formatting when retrieving from </strong></code>
+<code><strong>Access. Use the left function when setting StartDate to trim</strong></code>
+<code><strong>the &quot;.0&quot; from the date when it first appears from the </strong></code>
+<code><strong>Access database ---&gt;</strong></code>
+<code><strong> &lt;cfquery name=&quot;UpdateEmployee&quot; datasource=&quot;CompanyInfo&quot;&gt;</strong></code>
+<code><strong>   UPDATE Employee</strong></code>
+<code><strong>   SET FirstName = &#39;#Form.Firstname#&#39;,</strong></code>
+<code><strong>      LastName = &#39;#Form.LastName#&#39;,</strong></code>
+<code><strong>      Dept_ID = #Form.Dept_ID#,</strong></code>
+<code><strong>      StartDate = &#39;#left(Form.StartDate,19)#&#39;,</strong></code>
+<code><strong>      Salary = #Form.Salary#</strong></code>
+<code><strong>   WHERE Emp_ID = #Form.Emp_ID#</strong></code>
+<code><strong>&lt;/cfquery&gt;</strong></code>
+
+&lt;h1&gt;Employee Updated&lt;/h1&gt;
+&lt;cfoutput&gt;
+You have updated the information for 
+#Form.FirstName# #Form.LastName# 
+in the employee database.
+&lt;/cfoutput&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page.</li><li>View update_form.cfm in your web browser by specifying the page URL and an Employee ID; for example, type the following:</li><p>http://localhost/myapps/update_form.cfm?Emp_ID=3.</p>
+<li>Enter new values in any of the fields, and click Update Information.</li><p>ColdFusion updates the record in the Employee table with your new values and displays a confirmation message.</p>
+</ol><p>When the <code>cfquery</code> tag retrieves date information from a Microsoft Access database, it displays the date with tenths of seconds, as follows:</p>
+<br />
+<img src="images/start_d2.jpg" alt="Date information including tenths of seconds" border="0" hspace="0" vspace="0"/>
+<br />
+<p>This example uses the <a  href="functib2.htm#wp4926453"><code>Left</code></a> function to trim the two final characters. The CompanyInfo data source connects to company.mdb.</p>
+<h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;UpdateEmployee&quot;
+   datasource=&quot;CompanyInfo&quot;&gt;
+   UPDATE Employee
+   SET FirstName = &#39;#Form.Firstname#&#39;,
+      LastName = &#39;#Form.LastName#&#39;,
+      Dept_ID = #Form.Dept_ID#,
+      StartDate = &#39;#left(Form.StartDate,19)#&#39;,
+      Salary = #Form.Salary#
+   WHERE Emp_ID = #Form.Emp_ID#
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Updates the specified columns in the record in the Employee table of the CompanyInfo database that matches the primary key (Emp_ID). </p>
+<p>Because #Form.Dept_ID#, #Form.Salary#, and #Form.Emp_ID# are numeric, they do not need to be enclosed in quotation marks.</p>
+<p>Because of the way <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> gets and displays dates from Access databases, you use the <a  href="functib2.htm#wp4926453"><code>Left</code></a> function to trim the returned value.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/update14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

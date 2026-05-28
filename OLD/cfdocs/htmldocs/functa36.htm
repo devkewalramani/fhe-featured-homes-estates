@@ -1,0 +1,139 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>LSParseDateTime</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>LSParseDateTime</h1>
+<h4></h4>
+<p>Converts a string that is a valid date/time representation in the current locale into a date/time object.</p>
+<h4></h4>
+<p>A date/time object.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a>, <a  href="functio8.htm#wp1099219">Display and formatting functions</a>, <a  href="functi12.htm#wp1099325">International functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>LSParseDateTime</strong></code>(<i>date/time-string</i>)
+</pre><h4></h4>
+<p><a  href="functa28.htm#wp1108693"><code>LSDateFormat</code></a><code>, </code><a  href="functa51.htm#wp1110355"><code>ParseDateTime</code></a><code>, </code><a  href="functa80.htm#wp5042691"><code>SetLocale</code></a><code>, </code><a  href="funct101.htm#wp4552309"><code>GetLocale</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<ul><li>Changed formatting behavior: this function might not parse string formats that worked with earlier releases. This function uses Java standard locale formatting rules on all platforms. </li>
+<li>Changed how the <code>date/time-string</code> parameter value is processed: ColdFusion processes the <code>date/time-string</code> parameter value time zone information differently than in earlier releases, as described in the Usage section.</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>date/time-string</p>
+</td>
+<td><p>A string a variable that contains one, in a format that is readable in the current locale. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This function can parse any date, time, or date/time combination that conforms to Java standard locale formatting rules for the current locale.</p>
+<p>The following table lists some of the date/time values you can pass to this function in the English (US) locale. You can also pass only the date or the time parts of these formats: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Format
+</th>
+<th>Example
+</th>
+</tr>
+<tr valign="top">
+<td><p>m/dd/yy h:mm:ss</p>
+</td>
+<td><p>1/30/02 7:02:33</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>m/dd/yy h:mm tt</p>
+</td>
+<td><p>1/30/02 7:02 AM </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>m/dd/yyyy h:mm</p>
+</td>
+<td><p>1/30/2002 7:02 AM </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>mmm dd, yyyy h:mm:ss tt</p>
+</td>
+<td><p>Jan 30, 2002 7:02:12 AM </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>mmmm dd, yyyy h:mm:ss tt zzz </p>
+</td>
+<td><p>January 30, 2002 7:02:23 AM PST </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ddd, mmm dd, yyyy hh:mm:ss </p>
+</td>
+<td><p>Wed, Jan 30, 2002 07:02:12 </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>dddd, mmmm dd, yyyy h:mm:ss tt zzz </p>
+</td>
+<td><p>Wednesday, January 30, 2002 7:02:12 AM PST </p>
+</td>
+</tr>
+</table>
+<p>Valid dates are in the range 100 AD-9999 AD. Two digit years in the range 00-29 are interpreted as being 2000-2029. Two digit years in the range 30-99 are interpreted as being 1930-1999</p>
+<p>This function corrects for differences between the current time zone and any time zone specified in the input parameter. </p>
+<ul><li>If a time zone specified in the <code>date/time-string</code> parameter is different from the time zone setting of the computer, ColdFusion adjusts the time value to its equivalent in the computer time zone.</li>
+<li>If a time zone is not specified in the <code>date/time-string</code> parameter, ColdFusion does not adjust the time value. </li>
+</ul><p><strong>Note: </strong>This function does not accept POP dates, which include a time zone offset value.</p><h4></h4>
+<pre>&lt;h3&gt;LSParseDateTime Example - returns a locale-specific date/time object&lt;/h3&gt;
+&lt;!--- loop through a list of locales and show date values for Now()---&gt;
+&lt;cfloop LIST = &quot;#Server.Coldfusion.SupportedLocales#&quot;
+index = &quot;locale&quot; delimiters = &quot;,&quot;&gt;
+   &lt;cfset oldlocale = SetLocale(locale)&gt;
+   &lt;cfoutput&gt;&lt;p&gt;&lt;B&gt;&lt;I&gt;#locale#&lt;/I&gt;&lt;/B&gt;&lt;br&gt;
+      &lt;p&gt;Locale-specific formats:
+      &lt;br&gt;#LSDateFormat(Now(), &quot;mmm-dd-yyyy&quot;)# #LSTimeFormat(Now())#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;mmmm d, yyyy&quot;)# #LSTimeFormat(Now())#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;mm/dd/yyyy&quot;)# #LSTimeFormat(Now())#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;d-mmm-yyyy&quot;)# #LSTimeFormat(Now())#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;ddd, mmmm dd, yyyy&quot;)# #LSTimeFormat(Now())#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;d/m/yy&quot;)# #LSTimeFormat(Now())#&lt;br&gt;
+      #LSDateFormat(Now())# #LSTimeFormat(Now())#&lt;br&gt;
+   &lt;p&gt;Standard Date/Time:
+   #<strong>LSParseDateTime(&quot;#LSDateFormat(Now())# #LSTimeFormat(Now())#&quot;)</strong>#&lt;br&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa36.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

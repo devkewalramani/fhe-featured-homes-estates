@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>FirstDayOfMonth</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>FirstDayOfMonth</h1>
+<h4></h4>
+<p>Determines the ordinal (day number, in the year) of the first day of the month in which a given date falls.</p>
+<h4></h4>
+<p>A number corresponding to a day-number in a year.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>FirstDayOfMonth</strong></code>(<i>date</i>)
+</pre><h4></h4>
+<p><a  href="functi61.htm#wp1103422"><code>Day</code></a><code>, </code><a  href="functi62.htm#wp1103491"><code>DayOfWeek</code></a><code>, </code><a  href="functi63.htm#wp1103560"><code>DayOfWeekAsString</code></a><code>, </code><a  href="functi64.htm#wp1103621"><code>DayOfYear</code></a><code>, </code><a  href="functi65.htm#wp1103690"><code>DaysInMonth</code></a><code>, </code><a  href="functi66.htm#wp1103759"><code>DaysInYear</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>date</p>
+</td>
+<td><p>Date/time object, in the range 100 AD-9999 AD.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>When passing a date/time value as a string, you must enclose it in quotation marks. Otherwise, it is interpreted as a number representation of a date/time object.</p>
+<h4></h4>
+<pre>&lt;h3&gt;FirstDayOfMonth Example&lt;/h3&gt;
+
+&lt;cfoutput&gt;
+The first day of #MonthAsString(Month(Now()))#, #Year(Now())# was 
+day #FirstDayOfMonth(Now())# of the year.
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi83.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

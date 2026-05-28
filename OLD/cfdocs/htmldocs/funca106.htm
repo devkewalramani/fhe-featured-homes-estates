@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Tan</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Tan</h1>
+<h4></h4>
+<p>Calculates the tangent of an angle that is entered in radians. </p>
+<h4></h4>
+<p>A number; the tangent of an angle.</p>
+<h4></h4>
+<p><a  href="functi14.htm#wp1099613">Mathematical functions</a></p>
+<h4></h4>
+<pre><code><strong>Tan</strong></code>(<i>number</i>)
+</pre><h4></h4>
+<p><a  href="functa22.htm#wp1101161"><code>Atn</code></a><code>, </code><a  href="functi39.htm#wp1101937"><code>Cos</code></a><code>, </code><a  href="functia2.htm#wp1100157"><code>ACos</code></a><code>,</code> <a  href="functa84.htm#wp1112207"><code>Sin</code></a><code>, </code><a  href="functa21.htm#wp1101093"><code>ASin</code></a><code>, </code><a  href="functa52.htm#wp1110403"><code>Pi</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>number</p>
+</td>
+<td><p>Angle, in radians, for which to calculate the tangent.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>To convert degrees to radians, multiply degrees by p/180. To convert radians to degrees, multiply radians by 180/p.</p>
+<p><strong>Note: </strong>Because the function uses floating point arithmetic, it can return a very small number (such as 6.12323399574E-017) for angles that should produce 0 and can return a very large number (such as 1.63312393532E+016) for infinity or not a number. To test for a 0 value, check whether the value is less than 0.0000000000001. To test for an infinite value, check whether the value is more than 1E15.</p><h4></h4>
+<pre>&lt;h3&gt;Tan Example&lt;/h3&gt;
+&lt;!--- Calculate tangent if form has been submitted ---&gt;
+&lt;cfif IsDefined(&quot;FORM.tanNum&quot;)&gt;
+&lt;!--- Make sure input is a number ---&gt;
+   &lt;cfif IsNumeric(#FORM.tanNum#)&gt;
+&lt;!--- Convert degrees to radians, call the Tan function. ---&gt;
+        &lt;cfset tanValue=#Tan((Form.tanNum * PI()) / 180)#&gt;
+&lt;!--- 0.0000000000001 is the function&#39;s precision limit.
+     If absolute value of returned value is 
+     less, set result to 0 ---&gt;
+        &lt;cfif Abs(tanValue) LT 0.0000000000001&gt;
+           &lt;cfset tanValue=0&gt;
+        &lt;/cfif&gt;
+        &lt;cfoutput&gt;
+          Tan(#FORM.tanNum#) = #tanValue#&lt;br&gt;&lt;br&gt;
+        &lt;/cfoutput&gt;
+   &lt;cfelse&gt;
+&lt;!--- If input is not a number, show an error message ---&gt;
+      &lt;h4&gt;You must enter a numeric angle in degrees.&lt;/h4&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+&lt;form action = &quot;#CGI.script_name#&quot; method=&quot;post&quot;&gt;
+    Enter an angle in degrees to get its tangent:
+    &lt;br&gt;&lt;input type = &quot;Text&quot; name = &quot;tanNum&quot; size = &quot;15&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+    &lt;input type = &quot;Submit&quot; name = &quot;&quot;&gt;&amp;nbsp;&amp;nbsp;
+    &lt;input type = &quot;RESET&quot;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca106.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

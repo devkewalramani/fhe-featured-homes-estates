@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Adding an element</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Adding an element</h1>
+<p>You can add an element by creating a new element or by using an existing element. </p>
+<p>Use the <a  href="funca122.htm#wp4319442">XmlElemNew</a> function to create a new, empty element. This function has the following form:</p>
+<pre>XmlElemNew(<i>docObject</i>, <i>elementName</i>)
+</pre><p>where <i>docObject</i> is the name of the XML document object in which you are creating the element, and <i>elementName</i> is the name you are giving the new element.</p>
+<p>Use an assignment statement with an existing element on the right side to create a new element using an existing element. See <a  href="xml28.htm#wp1152384">Copying an existing element</a> for more information on adding elements using existing elements.</p>
+<h4>Adding an element using a function</h4>
+<p>You can use the <a  href="functia7.htm#wp1100451">ArrayInsertAt</a> or <a  href="functia3.htm#wp1100231">ArrayAppend</a> functions to add an element to an XML document object. For example, the following line adds a phoneNumber element after the last element for employee.name[2]:</p>
+<pre>&lt;cfset ArrayAppend(mydoc.employee.name[2].XmlChildren, XmlElemNew(mydoc,
+         &quot;phoneNumber&quot;))&gt;
+</pre><p>The following line adds a new department element as the first element in employee. The name elements become the second and third elements.</p>
+<pre>&lt;cfset ArrayInsertAt(mydoc.employee.XmlChildren, 1, XmlElemNew(mydoc,
+         &quot;department&quot;))&gt;
+</pre><p>You must use the format <code><i>parentElement</i></code><i>.</i><code>XmlChildren</code> to specify the array of elements to which you are adding the new element. For example, the following line causes an error:</p>
+<pre>&lt;cfset ArrayInsertAt(mydoc.employee.name, 2, XmlElemNew(mydoc, &quot;PhoneNumber&quot;)&gt;
+</pre><p>If you have multiple child elements with the same name, and you want to insert a new element in a specific position, use the <a  href="funca121.htm#wp4279858">XmlChildPos</a> function to determine the location in the <code>XmlChildren</code> array where you want to insert the new element. For example, the following code determines the location of mydoc.employee.name[1] and inserts a new name element as the second name element:</p>
+<pre>&lt;cfscript&gt;
+nameIndex = XmlChildPos(mydoc.employee, &quot;name&quot;, 1);
+ArrayInsertAt(mydoc.employee.XmlChildren, nameIndex + 1, XmlElemNew(mydoc,
+               &quot;name&quot;));
+&lt;/cfscript&gt;
+</pre><h4>Adding an element using direct assignment</h4>
+<p>You can use direct assignment to append a new element to an array of elements. You cannot use direct assignment to insert an element into an array of elements. </p>
+<p>When you use direct assignment, you can specify on the left side an index into the <code>XmlChildren</code> array greater than the last child in the array. For example, if there are two elements in mydoc.employee, you can specify any number greater than two, such as mydoc.employee.XmlChildren[6]. The element is always added as the last (in this case, third) child.</p>
+<p>For example, the following line appends a name element to the end of the child elements of mydoc.employee:</p>
+<pre>&lt;cfset mydoc.employee.XmlChildren[9] = XmlElemNew(mydoc, &quot;name&quot;)&gt;
+</pre><p>If the parent element does not have any children with the same name as the new child, you can specify the name of the new node or the left side of the assignment. For example, the following line appends a phoneNumber element to the children of the first name element in mydoc.employee:</p>
+<pre>&lt;cfset mydoc.employee.name[1].phoneNumber = XmlElemNew(mydoc, &quot;phoneNumber&quot;)&gt;
+</pre><p>You cannot use the node name on the left to add an element with the same name as an existing element in the parent. For example, if mydoc.employee has two name nodes, the following line causes an error:</p>
+<pre>&lt;cfset mydoc.employee.name[3] = XmlElemNew(mydoc, &quot;name&quot;)&gt;
+</pre><p>However, the following line does work:</p>
+<pre>&lt;cfset mydoc.employee.XmlChilren[3] = XmlElemNew(mydoc, &quot;name&quot;)&gt;
+</pre><h4>Copying an existing element</h4>
+<p>You can add a copy of an existing element elsewhere in the document. For example, if there is a mydoc.employee.name[1].phoneNumber element, but no mydoc.employee. name[2].phoneNumber, the following line creates a new mydoc.employee. name[2]. phoneNumber element with the same value as the original element. This assignment copies the original element. Unlike with standard ColdFusion structures, you get a true copy, not a reference to the original structure. You can change the copy without changing the original. </p>
+<pre>&lt;cfset mydoc.employee.name[2].phoneNumber = mydoc.employee.name[1].phoneNumber&gt;
+</pre><p>When you copy an element, the new element must have the same name as the existing element. If you specify the new element by name on the left side of an assignment, the element name must be the same as the name on the right side. For example, the following expression causes an error:</p>
+<pre>&lt;cfset mydoc.employee.name[2].telephne = mydoc.employee.name[1].phoneNumber&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

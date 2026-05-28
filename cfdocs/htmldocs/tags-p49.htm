@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Complex update data (SelectMode = Edit)</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Complex update data (SelectMode = Edit)</h1>
+<p>The grid returns a large amount of data, to inform the action page of inserts, updates or deletes that the user made to the grid. In most cases, you can use the <code>cfgridupdate</code> tag to automatically gather the data from the form variables; the tag collects data, writes SQL calls, and updates the data source. </p>
+<p>If you cannot use <code>cfgridupdate</code> (if, for example, you must distribute the returned data to more than one data source), you must write code to read form variables. In this mode, ColdFusion creates the following array variables in the Form scope for each <code>cfgrid</code>:</p>
+<pre>form.#GridName#.#ColumnName#
+form.#GridName#.original.#ColumnName#
+form.#GridName#.RowStatus.Action
+</pre><p>Each table row that contains an update, insert, or deletion has a parallel entry in each of these arrays. To view all the information for all the changes, you can traverse the arrays, as in this example:</p>
+<pre>&lt;cfloop index=&quot;ColName&quot; list=&quot;#ColNameList#&quot;&gt;
+   &lt;cfif IsDefined(&quot;form.#GridName#.#ColName#&quot;)&gt;   
+      &lt;cfoutput&gt;&lt;br&gt;form.#GridName#.#ColName#:&lt;br&gt;&lt;/cfoutput&gt;
+      
+      &lt;cfset Array_New = evaluate(&quot;form.#GridName#.#ColName#&quot;)&gt;
+      &lt;cfset Array_Orig = evaluate(&quot;form.#GridName#.original.#ColName#&quot;)&gt;
+      &lt;cfset Array_Action = evaluate(&quot;form.#GridName#.RowStatus.Action&quot;)&gt;
+      
+      &lt;cfif NOT IsArray(Array_New)&gt;
+         &lt;b&gt;The form variable is not an array!&lt;/b&gt;&lt;br&gt;
+      &lt;cfelse&gt;
+         &lt;cfset size = ArrayLen(Array_New)&gt;
+         &lt;cfoutput&gt; 
+         Result Array Size is #size#.&lt;br&gt;
+         Contents:&lt;br&gt;
+         &lt;/cfoutput&gt;
+         
+         &lt;cfif size IS 0&gt;
+            &lt;b&gt;The array is empty.&lt;/b&gt;&lt;br&gt;
+         &lt;cfelse&gt;
+            &lt;table BORDER=&quot;yes&quot;&gt;
+               &lt;tr&gt; 
+                  &lt;th&gt;Loop Index&lt;/TH&gt;
+                  &lt;th&gt;Action&lt;/TH&gt; 
+                  &lt;th&gt;Old Value&lt;/TH&gt; 
+                  &lt;th&gt;New Value&lt;/TH&gt;
+               &lt;/tr&gt;
+               &lt;cfloop index=&quot;LoopCount&quot; from=&quot;1&quot; to=#size#&gt;   
+                   &lt;cfset Val_Orig   = Array_Orig[#LoopCount#]&gt;   
+                   &lt;cfset Val_New    = Array_New[#LoopCount#]&gt;   
+               &lt;cfset Val_Action   = Array_Action[#LoopCount#]&gt;
+               &lt;cfoutput&gt;
+               &lt;tr&gt;
+                  &lt;td&gt;#LoopCount#&lt;/td&gt;
+                  &lt;td&gt;#Val_Action#&lt;/td&gt;
+                  &lt;td&gt;#Val_Orig#&lt;/td&gt;
+                  &lt;td&gt;#Val_New#&lt;/td&gt;
+               &lt;/tr&gt;
+               &lt;/cfoutput&gt;
+               &lt;/cfloop&gt;
+            &lt;/table&gt;            
+         &lt;/cfif&gt;         
+      &lt;/cfif&gt;   
+
+   &lt;cfelse&gt;
+      &lt;cfoutput&gt;form.#GridName#.#ColName#: NotSet!&lt;/cfoutput&gt;&lt;br&gt;   
+   &lt;/cfif&gt;   
+&lt;/cfloop&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p49.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

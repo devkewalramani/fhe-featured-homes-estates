@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Sending SMTP e-mail with cfmail</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Sending SMTP e-mail with cfmail</h1>
+<p>The <a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a> tag provides support for sending SMTP e-mail from within ColdFusion applications. The <code>cfmail</code> tag is similar to the <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> tag, except that <code>cfmail</code> outputs the generated text as SMTP mail messages rather than to a page. The <code>cfmail</code> tag supports all the attributes and commands that you use with <code>cfoutput</code>, including <code>query</code>. The following table describes important <code>cfmail</code> tag attributes:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>subject</p>
+</td>
+<td><p>The subject of the message.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>from</p>
+</td>
+<td><p>The e-mail address of the sender.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>to</p>
+</td>
+<td><p>The e-mail address of the recipient. Use a comma-delimited list to specify multiple recipients.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>cc</p>
+</td>
+<td><p>(Optional) The e-mail address of a carbon copy recipient. The recipient's address is visible to other recipients. Use a comma-delimited list to specify multiple cc recipients.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>bcc</p>
+</td>
+<td><p>(Optional) The e-mail address of a blind carbon copy recipient. The recipient's address is not visible to other recipients. Use a comma-delimited list to specify multiple bcc recipients.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>SpoolEnable</p>
+</td>
+<td><p>(Optional) When <code>SpoolEnable=&quot;yes&quot;</code>, saves a copy of the message until the sending operation is complete.</p>
+</td>
+</tr>
+</table>
+<h4>To send a simple e-mail message:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Sending a simple e-mail&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Sample e-mail&lt;/h1&gt;
+&lt;cfmail
+   from=&quot;Sender@Company.com&quot;
+   to=&quot;#URL.email#&quot;
+   subject=&quot;Sample e-mail from ColdFusion MX&quot;&gt;
+
+This is a sample e-mail message to show basic e-mail capability.
+
+&lt;/cfmail&gt;
+The e-mail was sent.
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as send_mail.cfm in the myapps directory under your <i>web_root </i>directory.</li><li>Open your browser and enter the following URL: </li><p>http://localhost:8500/myapps/send_mail.cfm?email=myname@mycompany.com</p>
+<p>(Replace myname@mycompany.com with your e-mail address.)</p>
+<p>The page sends the e-mail message to you, through your SMTP server.</p>
+</ol><p><strong>Note: </strong>If you do not receive an e-mail message, check whether you have configured ColdFusion to work with your SMTP server; for more information, see <a  href="email3.htm#wp1096150">Sending e-mail messages</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/email4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exp</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exp</h1>
+<h4></h4>
+<p>Calculates the exponent whose base is e that represents <i>number.</i> The constant e equals 2.71828182845904, the base of the natural logarithm. This function is the inverse of <code>Log</code>, the natural logarithm of number. </p>
+<h4></h4>
+<p>The constant e, raised to the power of <i>number</i>. </p>
+<h4></h4>
+<p><a  href="functi14.htm#wp1099613">Mathematical functions</a></p>
+<h4></h4>
+<pre><code><strong>Exp</strong></code>(<i>number</i>)
+</pre><h4></h4>
+<p><a  href="functb25.htm#wp1108410"><code>Log</code></a><code>, </code><a  href="functa26.htm#wp1108473"><code>Log10</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>number</p>
+</td>
+<td><p>Exponent to apply to the base e </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>To calculate powers of other bases, use the exponentiation operator (^). </p>
+<h4></h4>
+<pre>&lt;h3&gt;Exp Example&lt;/h3&gt;
+&lt;cfif IsDefined(&quot;FORM.Submit&quot;)&gt;
+   &lt;cfoutput&gt;
+   &lt;p&gt;Your number, #FORM.number#
+   &lt;br&gt;#FORM.number# raised to the E power: #<code><strong>exp(FORM.number)</strong></code>#
+   &lt;cfif FORM.number LTE 0&gt;
+      &lt;br&gt;You must enter a positive real number to see its natural logarithm 
+      &lt;cfelse&gt;&lt;br&gt;
+      The natural logarithm of #FORM.number#: #log(FORM.number)#
+   &lt;/cfif&gt;
+   &lt;cfif FORM.number LTE 0&gt;&lt;br&gt;
+      You must enter a positive real number to see its logarithm to base 10
+      &lt;cfelse&gt;&lt;br&gt;
+         The logarithm of #FORM.number# to base 10: #log10(FORM.number)#
+&lt;/cfif&gt;
+&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;cfform action = &quot;exp.cfm&quot;&gt;
+Enter a number to see its value raised to the E power, its natural logarithm, <br />and the logarithm of number to base 10.
+&lt;cfinput type = &quot;Text&quot; name = &quot;number&quot; message = &quot;You must enter a number&quot; <br />validate = &quot;float&quot; required = &quot;No&quot;&gt;
+&lt;input type = &quot;Submit&quot; name = &quot;Submit&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi77.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

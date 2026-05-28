@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Managing the process</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Managing the process</h1>
+<p>The ColdFusion MX process starts automatically when you start your computer and shuts down automatically when you shut down your computer.</p>
+<p>In the ColdFusion MX Administrator, if you enable or disable security or change any option in the Java and JVM Settings page, you must stop and restart the ColdFusion MX process for your changes to take effect. This applies to the server configuration only; in the J2EE configuration, you use application-server-specific methods to update Java settings.</p>
+<h4>To manage the ColdFusion MX process on UNIX:</h4>
+<ol><li>Log in as root, if you have not already done so.</li><li>Enter the following command:</li><pre>cd <code><i>cf_root</i></code>/bin</pre><li>Enter the appropriate command for what you need to do, as described in the following table:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Task
+</th>
+<th>Command to enter
+</th>
+</tr>
+<tr valign="top">
+<td><p>Start ColdFusion MX</p>
+</td>
+<td><pre>coldfusion start
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Stop ColdFusion MX</p>
+</td>
+<td><pre>coldfusion stop
+</pre></td>
+</tr>
+<tr valign="top">
+<td><p>Restart ColdFusion MX</p>
+</td>
+<td><pre>coldfusion restart
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>View performance information for ColdFusion MX</p>
+</td>
+<td><pre>coldfusion status
+</pre></td>
+</tr>
+<tr valign="top">
+<td><p>Run Web Server Configuration Tool</p>
+</td>
+<td><pre>coldfusion wsconfig
+</pre></td>
+</tr>
+</table>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

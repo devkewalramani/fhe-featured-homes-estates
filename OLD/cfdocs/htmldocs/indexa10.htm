@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Searching for special characters</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Searching for special characters</h1>
+<p>The search engine handles a number of characters in particular ways as the following table describes:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Characters
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>, ( ) [</p>
+</td>
+<td><p>These characters end a text token. </p>
+<p>A <strong>token</strong> is a variable that stores configurable properties. It lets the administrator or user configure various settings and options.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>= &gt; &lt; !</p>
+</td>
+<td><p>These characters also end a text token. They are terminated by an associated end character.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&#39; ` &lt; { [ !</p>
+</td>
+<td><p>These characters signify the start of a delimited token. They are terminated by an associated end character.</p>
+</td>
+</tr>
+</table>
+<p>To search for special characters as literals, precede the following nonalphanumeric characters with a backslash character (\) in a search string: </p>
+<ul><li>comma (,) </li>
+<li>left parenthesis (</li>
+<li>right parenthesis )</li>
+<li>double-quotation mark (&quot;)</li>
+<li>backslash (\)</li>
+<li>left curly brace ({)</li>
+<li>left bracket ([)</li>
+<li>less than sign (&lt;)</li>
+<li>backquote (`)</li>
+</ul><p>In addition to the backslash character, you can use paired backquote characters (` `) to interpret special characters as literals. For example, to search for the wildcard string &quot;a{b&quot; you can surround the string with backquotes, as follows:</p>
+<pre>`a{b`
+</pre><p>To search for a wildcard string that includes the literal backquote character (`) you must use two backquote characters together and surround the entire string in backquotes:</p>
+<pre>`*n``t` 
+</pre><p>You can use paired backquotes or backslashes to escape special characters. There is no functional difference between the two. For example, you can query for the term: &lt;DDA&gt; using <code>\&lt;DDA\&gt;</code> or <code>`&lt;DDA&gt;`</code> as your search term.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexa10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

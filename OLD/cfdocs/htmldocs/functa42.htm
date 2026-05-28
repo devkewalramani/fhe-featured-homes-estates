@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Mid</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Mid</h1>
+<h4></h4>
+<p>Extracts a substring from a string. </p>
+<h4></h4>
+<p>A string; the set of characters from <i>string</i>, beginning at <i>start</i>, of length <i>count</i>.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Mid</strong></code>(<i>string</i>, <i>start</i>, <i>count</i>)
+</pre><h4></h4>
+<p><a  href="functib2.htm#wp4926453"><code>Left</code></a><code>, </code><a  href="functib3.htm#wp1107139"><code>Len</code></a><code>, </code><a  href="functa74.htm#wp1111684"><code>Right</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one. Must be single-quote or double-quote delimited. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>start</p>
+</td>
+<td><p>A positive integer or a variable that contains one. Position at which to start count. Positions start with 1, not 0. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>count</p>
+</td>
+<td><p>A positive integer or a variable that contains one. Number of characters to return. (0 is not valid, but it does not throw an error.) </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;Mid Example&lt;/h3&gt;
+&lt;cfif IsDefined(&quot;Form.MyText&quot;)&gt;
+&lt;!--- if len is 0, then err ---&gt;
+   &lt;cfif Len(FORM.myText) is not 0&gt;
+      &lt;cfif Len(FORM.myText) LTE FORM.RemoveChars&gt;
+      &lt;p&gt;Your string &lt;cfoutput&gt;#FORM.myText#&lt;/cFOUTPUT&gt; only has<br />&lt;cfoutput&gt;#Len(FORM.myText)#&lt;/cfoutput&gt; characters. You cannot output<br />the &lt;cfoutput&gt;#FORM.removeChars# &lt;/cfoutput&gt; middle characters of this<br />string because it is not long enough
+      &lt;cfelse&gt;
+      
+      &lt;p&gt;Your original string: &lt;cfoutput&gt;#FORM.myText#&lt;/cfoutput&gt;
+      &lt;p&gt;Your changed string, showing only the &lt;cfoutput&gt;#FORM.removeChars#<br />&lt;/cfoutput&gt; middle characters:
+      &lt;cfoutput&gt;#Mid(Form.myText, FORM.removeChars, Form.countChars)#&lt;/cfoutput&gt;
+      &lt;/cfif&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa42.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

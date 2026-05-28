@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example file addemployee.cfm</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example file addemployee.cfm</h1>
+<p>The following file is an example of a custom tag used to add employees. Employee information is passed through the employee structure (the empinfo attribute). For databases that do not support automatic key generation, you must also add the Emp_ID.</p>
+<pre>&lt;cfif StructIsEmpty(attributes.empinfo)&gt;
+   &lt;cfoutput&gt;
+      Error. No employee data was passed.&lt;br&gt;
+   &lt;/cfoutput&gt;
+   &lt;cfexit method=&quot;ExitTag&quot;&gt;
+&lt;cfelse&gt;
+   &lt;!--- Add the employee ---&gt;
+   &lt;cfquery name=&quot;AddEmployee&quot; datasource=&quot;cfsnippets&quot;&gt;
+      INSERT INTO Employees
+         (FirstName, LastName, Email, Phone, Department)
+      VALUES (
+      &#39;#attributes.empinfo.firstname#&#39; ,
+      &#39;#attributes.empinfo.lastname#&#39; ,
+      &#39;#attributes.empinfo.email#&#39; ,
+      &#39;#attributes.empinfo.phone#&#39; ,
+      &#39;#attributes.empinfo.department#&#39; )
+   &lt;/cfquery&gt;
+&lt;/cfif&gt;
+&lt;cfoutput&gt;
+   &lt;hr&gt;Employee Add Complete
+&lt;/cfoutput&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif StructIsEmpty(Attributes.empinfo)&gt;
+&#160;&#160;&lt;cfoutput&gt;<br />   Error. No employee data was passed.<br />&#160;&#160;&lt;/cfoutput&gt;
+&#160;&#160;&lt;cfexit method=&quot;ExitTag&quot;&gt;
+</pre></td>
+<td><p>If the custom tag was called without an <code>empinfo</code> attribute, display an error message and exit the tag.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfelse&gt;
+&#160;&#160;&lt;cfquery name=&quot;AddEmployee&quot; datasource=
+   &#160;&#160;&quot;cfsnippets&quot;&gt;
+   INSERT INTO Employees
+   &#160;&#160;(FirstName, LastName, Email, Phone,<br />      Department)
+   VALUES (
+   &#160;&#160;&#39;#attributes.empinfo.firstname#&#39; ,
+   &#160;&#160;&#39;#attributes.empinfo.lastname#&#39; ,
+   &#160;&#160;&#39;#attributes.empinfo.email#&#39; ,
+   &#160;&#160;&#39;#attributes.empinfo.phone#&#39; ,
+   &#160;&#160;&#39;#attributes.empinfo.department#&#39; )
+   &lt;/cfquery&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>Add the employee data passed in the empinfo structure to the Employees table of the cfsnippets database. </p>
+<p>Use direct references to the structure entries, not <a  href="functa94.htm#wp1112935"><code>StructFind</code></a> functions.</p>
+<p>If the database does not support automatic generation of the Emp_ID key, you must add an Emp_ID entry to the form and add it to the query.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput&gt;
+   &lt;hr&gt;Employee Add Complete
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Display a completion message. This code does not have to be inside the <code>cfelse</code> block because the <a  href="tags-p26.htm#wp1098252"><code>cfexit</code></a> tag prevents it from being run if the empinfo structure is empty.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays38.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

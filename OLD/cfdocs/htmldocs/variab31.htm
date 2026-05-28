@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Type conversion considerations</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Type conversion considerations</h1>
+<p>The following sections detail specific rules and considerations for converting between types.</p>
+<h4>The cfoutput tag</h4>
+<p>The <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> tag always displays data as a string. As a result, when you display a variable using the <code>cfoutput</code> tag, ColdFusion applies the type conversion rules to any non-string data before displaying it. For example, the <code>cfoutput</code> tag displays a date-time value as an ODBC timestamp. </p>
+<h4>Case-insensitivity and Boolean conversion</h4>
+<p>Because ColdFusion expression evaluation is not case-sensitive, Yes, YES, and yes are equivalent; False, FALSE, and false are equivalent; No, NO, and no are equivalent; and True, TRUE, and true are equivalent.</p>
+<h4>Converting binary data</h4>
+<p>ColdFusion cannot automatically convert binary data to other data types. To convert binary data, use the <a  href="funca108.htm#wp1113775"><code>ToBase64</code></a> and <a  href="funca110.htm#wp1225944"><code>ToString</code></a> functions. For more information, see <a  href="variab15.htm#wp1101786">Binary data type and Base64 encoding</a>.</p>
+<h4>Converting date and time data</h4>
+<p>To ensure that a date and time value is expressed as a real number, add zero to the variable. The following example shows this:</p>
+<pre>&lt;cfset mynow = now()&gt;
+Use cfoutput to display the result of the now function:&lt;br&gt;
+&lt;cfoutput&gt;#mynow#&lt;/cfoutput&gt;&lt;br&gt;
+Now add 0 to the result and display it again:&lt;br&gt;
+&lt;cfset mynow = mynow + 0&gt;
+&lt;cfoutput&gt;#mynow#&lt;/cfoutput&gt;
+</pre><p>At 1:06 PM on June 6, 2003, its output looked like this:</p>
+<pre>Use cfoutput to display the result of the now function:
+{ts &#39;2003-06-03 13:06:44&#39;}
+Now add 0 to the result and display it again:
+37775.5463426 
+</pre><h4>Converting numeric values</h4>
+<p>When ColdFusion evaluates an expression that includes both integers and real numbers, the result is a real number. To convert a real number to an integer, use a ColdFusion function. The <a  href="funct121.htm#wp1106046"><code>Int</code></a>, <a  href="functa76.htm#wp1111790"><code>Round</code></a>, <a  href="functi84.htm#wp4738711"><code>Fix</code></a>, and <a  href="functi34.htm#wp1101688"><code>Ceiling</code></a> functions convert real numbers to integers, and differ in their treatment of the fractional part of the number.</p>
+<p>If you use a hidden form field with a name that has the suffix <code>_integer</code> or <code>_range</code> to validate a form input field, ColdFusion truncates real numbers entered into the field and passes the resulting integer to the action page.</p>
+<p>If you use a hidden form field with a name that has the suffix<code> _integer</code>,<code> _float</code>, or <code>_range</code> to validate a form input field, and the entered data contains a dollar amount (including a dollar sign) or a numeric value with commas, ColdFusion considers the input to be valid, removes the dollar sign or commas from the value, and passes the resulting integer or real number to the action page.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

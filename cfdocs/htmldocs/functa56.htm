@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>QueryAddRow</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>QueryAddRow</h1>
+<h4></h4>
+<p>Adds a specified number of empty rows to a query. </p>
+<h4></h4>
+<p>The number of rows in the query</p>
+<h4></h4>
+<p><a  href="functi16.htm#wp1099653">Query functions</a></p>
+<h4></h4>
+<pre><code><strong>QueryAddRow</strong></code>(<i>query</i> [, <i>number</i> ])
+</pre><h4></h4>
+<p><a  href="functa55.htm#wp1110533"><code>QueryAddColumn</code></a><code>, </code><a  href="functa56.htm#wp1110633"><code>QueryAddRow</code></a><code>, </code><a  href="functa58.htm#wp1110745"><code>QuerySetCell</code></a><code>, </code><a  href="functa57.htm#wp1110689"><code>QueryNew</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Name of an executed query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>number</p>
+</td>
+<td><p>Number of rows to add to the query. Default: 1.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;QueryAddRow Example&lt;/h3&gt;
+
+&lt;!--- start by making a query ---&gt;
+&lt;cfquery name = &quot;GetCourses&quot; datasource = &quot;cfsnippets&quot;&gt;
+   SELECT Course_ID, Descript 
+   FROM Courses
+&lt;/cfquery&gt;
+&lt;p&gt;The Query &quot;GetCourses&quot; has &lt;cfoutput&gt;#GetCourses.RecordCount#&lt;/cfoutput&gt; rows.
+
+&lt;cfset CountVar = 0&gt;
+&lt;cfloop CONDITION = &quot;CountVar LT 15&quot;&gt;
+   &lt;cfset temp = QueryAddRow(GetCourses)&gt;
+   &lt;cfset CountVar = CountVar + 1&gt;
+   &lt;cfset Temp = QuerySetCell(GetCourses, &quot;Number&quot;, 100*CountVar)&gt;
+   &lt;cfset CountVar = CountVar + 1&gt;
+   &lt;cfset Temp = QuerySetCell(GetCourses, &quot;Descript&quot;, <br />&quot;Description of variable #Countvar#&quot;)&gt;
+&lt;/cfloop&gt;
+
+&lt;P&gt;After the QueryAddRow action, the query has
+   &lt;CFOUTPUT&gt;#GetCourses.RecordCount#&lt;/CFOUTPUT&gt; 
+   records. 
+   &lt;CFOUTPUT query=&quot;GetCourses&quot;&gt; 
+   &lt;PRE&gt;#Course_ID# #Course_Number# #Descript#&lt;/pre&gt; &lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa56.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

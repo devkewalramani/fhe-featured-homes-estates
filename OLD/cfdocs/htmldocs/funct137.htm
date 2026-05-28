@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IsObject</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IsObject</h1>
+<h4></h4>
+<p>Determines whether a value is an object.</p>
+<h4></h4>
+<p>True, if the value represents a ColdFusion object. False if the value is any other type of data, such as an integer, string, date, or struct.</p>
+<h4></h4>
+<p><a  href="functio7.htm#wp3485787">Decision functions</a></p>
+<h4></h4>
+<pre><code><strong>IsObject</strong></code>(<i>value</i>)
+</pre><h4></h4>
+<p><a  href="funct128.htm#wp4758075"><code>IsDate</code></a><code>, </code><a  href="funct135.htm#wp1106573"><code>IsNumeric</code></a><code>, </code><a  href="funct136.htm#wp1106623"><code>IsNumericDate</code></a><code>, </code><a  href="funct139.htm#wp1106805"><code>IsQuery</code></a><code>, </code><a  href="funct140.htm#wp1106859"><code>IsSimpleValue</code></a><code>, </code><a  href="funct141.htm#wp1106910"><code>IsStruct</code></a><code>, </code><a  href="funct143.htm#wp3123485"><code>IsWDDX</code></a><code>, </code><a  href="funct144.htm#wp4046340"><code>IsXmlDoc</code></a><code>, </code><a  href="funct145.htm#wp4391964"><code>IsXmlElem</code></a><code>, </code><a  href="funct146.htm#wp4392056"><code>IsXmlRoot</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Added this function.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>A value, typically the name of a variable.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This function returns False for query and XML objects.</p>
+<h4></h4>
+<pre>&lt;!--- to use this example, create a color.cfc component as follows: ---&gt;
+&lt;!--- 
+&lt;cfcomponent&gt;
+    &lt;cffunction name=&quot;myFunction&quot; access=&quot;public&quot; returntype=&quot;string&quot;&gt;
+        &lt;!--- Create a structure object ---&gt;
+      &lt;cfset myColor = &quot;Blue&quot;&gt;
+      &lt;cfreturn myColor&gt;
+    &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+---&gt;
+
+&lt;!--- Create an instance of the color.cfc component ---&gt;
+&lt;cfobject name=&quot;getColor&quot; component=&quot;color&quot;&gt;
+
+&lt;cfif IsObject(getColor)&gt;
+   &lt;!--- Invoke the myFunction method ---&gt;
+   &lt;cfinvoke
+      component=&quot;#getColor#&quot;
+      method=&quot;myFunction&quot;
+      returnVariable=&quot;myColor&quot;&gt;
+   &lt;/cfinvoke&gt;
+
+   &lt;cfif IsDefined(&quot;myColor&quot;)&gt;
+      &lt;!--- Output the returned variable ---&gt;
+      The value of myColor = &lt;cfoutput&gt;#myColor#&lt;/cfoutput&gt;&lt;p&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct137.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

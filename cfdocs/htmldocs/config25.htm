@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Enabling web services access for Flash Remoting </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Enabling web services access for Flash Remoting </h1>
+<p>By default, Flash Remoting cannot access ColdFusion MX 6.1 through web services.</p>
+<h4>To enable Flash Remoting to access ColdFusion MX 6.1 through web services:</h4>
+<ol><li>Open the <i>cf_root</i>/wwwroot/WEB-INF/web.xml file in a text editor. In the J2EE configuration, open <i>cf_root</i>/WEB-INF/web.xml.</li><li>Locate the servlet definition for FlashGateway and change the DISABLE_CFWS_ADAPTERS init-param from true to false, as follows:</li><pre>&lt;servlet&gt;
+&#160;&#160;&lt;servlet-name&gt;FlashGateway&lt;/servlet-name&gt;
+...
+&#160;&#160;&#160;&#160;&lt;init-param&gt;
+&#160;&#160;&#160;&#160;&#160;&#160;&lt;param-name&gt;DISABLE_CFWS_ADAPTERS&lt;/param-name&gt;
+&#160;&#160;&#160;&#160;&#160;&#160;&lt;param-value&gt;<code><strong>false</strong></code>&lt;/param-value&gt;
+&#160;&#160;&#160;&#160;&#160;&#160;&lt;description&gt;When set to true, this setting disables the 
+&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;ColdFusion WebServices Adapters in the gateway.&lt;/description&gt;
+&#160;&#160;&#160;&#160;&lt;/init-param&gt;
+&lt;/servlet&gt;</pre> 
+<li>Save the file.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

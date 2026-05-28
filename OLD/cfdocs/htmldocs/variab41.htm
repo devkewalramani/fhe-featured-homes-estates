@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the This scope outside CFCs (advanced topic)</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the This scope outside CFCs (advanced topic)</h1>
+<p>The This scope is specifically designed for use with ColdFusion Components (CFCs). For information on CFCs and the This scope, see <a  href="building.htm#wp1170255">Building and Using ColdFusion Components</a>. However, you can also use the This scope without having a CFC if you do the following:</p>
+<ul><li>Create a UDF using the <code>cffunction</code> tag.</li>
+<li>Assign the UDF to a containing object such as a structure or persistent scope.</li>
+<p>In this case, the This scope inside the function is a reference to the containing object, and you can therefore access the same variables. </p>
+<li>Specify This as the prefix, inside the function.</li>
+<li>Specify the containing object name as the prefix, outside the function.</li>
+</ul><p>The following code shows how this works:</p>
+<pre>&lt;cffunction name=&quot;TestFunction&quot; &gt;
+   &lt;cfparam name=&quot;This.foo&quot; default=&quot;Original This.foo&quot;&gt;
+   dumping This inside the function:&lt;br&gt;
+   &lt;cfdump var=&quot;#This#&quot;&gt;
+&lt;/cffunction&gt;
+
+First, just call the function&lt;br&gt;
+&lt;cfset TestFunction()&gt;
+Right now, the This variable is NOT a scope reference, just a structure.
+&lt;br&gt;&lt;br&gt;
+Now put function in a structure and dump the structure&lt;br&gt;
+Note that there is no foo variable in the structure.
+&lt;cfset newStruct.TestFunction=TestFunction&gt;
+&lt;cfdump var=&quot;#newStruct#&quot;&gt;
+&lt;br&gt;
+Now change newStruct.foo and call the function &lt;br&gt;
+&lt;cfset newStruct.foo=&quot;New This.foo&quot;&gt;
+&lt;cfset newStruct.TestFunction()&gt;
+Note that now we&#39;ve changed the foo variable from outside the function,&lt;br&gt;
+And the function itself is part of the This scope!
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab41.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

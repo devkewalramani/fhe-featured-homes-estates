@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfhttp Get method</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfhttp Get method</h1>
+<p>You use Get to retrieve files, including text and binary files, from a specified server. The retrieved information is stored in a special variable, <code>cfhttp.fileContent</code>. The following examples show several common Get operations. </p>
+<h4>To retrieve a file and store it in a variable:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Use Get Method&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;cfhttp 
+   method=&quot;Get&quot;
+   url=&quot;http://www.macromedia.com&quot;
+   resolveurl=&quot;Yes&quot;&gt;
+&lt;cfoutput&gt;
+   #cfhttp.FileContent# &lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>(Optional) Replace the value of the <code>url</code> attribute with another URL. </li><li>Save the file as get_webpage.cfm in the myapps directory under your <i>web_root</i> and view it in the web browser.</li><p>The browser loads the web page specified in the <code>url</code> attribute.</p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfhttp method=&quot;Get&quot;
+&#160;&#160;&#160;url=&quot;http://www.macromedia.com&quot;
+&#160;&#160;&#160;resolveurl=&quot;Yes&quot;&gt;
+</pre></td>
+<td><p>Get the page specified in the URL and make the links absolute instead of relative so that they appear properly.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfoutput&gt;
+   #cfhttp.FileContent# &lt;br&gt;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Display the page, which is stored in the variable <code>cfhttp.fileContent</code>, in the browser.</p>
+</td>
+</tr>
+</table>
+<h4>To get a web page and save it in a file:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Use Get Method&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;cfhttp
+   method = &quot;Get&quot;
+   url=&quot;http://www.macromedia.com/software&quot;
+   path=&quot;c:\temp&quot;
+   file=&quot;macr_software.htm&quot;&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>(Optional) Replace the value of the <code>url</code> attribute with another URL and change the filename.</li><li>(Optional) Change the path from C:\temp to a path on your hard drive.</li><li>Save the page as save_webpage.cfm in the myapps directory under your <i>web_root </i>directory.</li><li>Go to the specified path and view the file that you specified in a text editor (using the values specified in step 1, this is C:\temp\macr_software.htm).</li><p>The saved file does not appear properly in your browser because the Get operation saves only the specified web page HTML. It does not save the frame, image, or other files that the page might include.</p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfhttp
+method = &quot;Get&quot;
+url=&quot;http://www.macromedia.com/software&quot;
+   path=&quot;c:\temp&quot;
+   file=&quot;macr_software.htm&quot;&gt;
+</pre></td>
+<td><p>Get the page specified in the URL and save it in the file specified by the <code>path</code> and <code>file</code> attributes.</p>
+<p>When you use the <code>path</code> and <code>file</code> attributes, ColdFusion ignores any <code>resolveurl</code> attribute. As a result, frames and other included files cannot appear when you view the saved page.</p>
+</td>
+</tr>
+</table>
+<h4>To get a binary file and save it:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;cfhttp
+   method=&quot;Get&quot;
+   url=&quot;http://www.macromedia.com/macromedia/accessibility/images/spotlight.jpg&quot;
+   path=&quot;c:\temp&quot;
+   file=&quot;My_SavedBinary.jpg&quot;&gt;
+&lt;cfoutput&gt;
+   #cfhttp.MimeType#
+&lt;/cfoutput&gt;</pre> 
+<li>(Optional) Replace the value of the <code>url</code> attribute with the URL of a binary file that you want to download.</li><li>(Optional) Change the path from C:\temp to a path on your hard drive.</li><li>Save the file as save_binary.cfm in the myapps directory under your <i>web_root</i> and open it in the web browser to view the MIME type.</li><li>(Optional) Verify that the binary file now exists at the location you specified in the <code>path</code> attribute.</li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfhttp
+method=&quot;Get&quot;
+url=&quot;http://www.macromedia.com/macromedia/accessibility/images/spotlight.jpg&quot;
+   path=&quot;c:\temp&quot;
+   file=&quot;My_SavedBinary.jpg&quot;&gt;
+</pre></td>
+<td><p>Get a binary file and save it in the <code>path</code> and <code>file</code> specified.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfoutput&gt;<br />   #cfhttp.MimeType#<br />&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Display the MIME type of the file.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/remotes4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

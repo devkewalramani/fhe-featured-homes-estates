@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Adding data using SQL INSERT with cfquery approach</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Adding data using SQL INSERT with cfquery approach</h1>
+<p>In previous lessons, you used the SQL SELECT statement to retrieve data and the SQL DELETE statement to delete data from the Trips table in the Compass Travel database. To add new trips to the database using SQL, you must understand the syntax of the SQL INSERT statement.</p>
+<p>The SQL INSERT statement inserts new rows into a relational table. The format of the INSERT statement is as follows:</p>
+<pre>INSERT INTO table_name
+VALUES (value1, value2,....)
+</pre><p>The database table named Clients contains information about people in the following rows:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>LastName
+</th>
+<th>FirstName
+</th>
+<th>Address
+</th>
+<th>City
+</th>
+</tr>
+<tr valign="top">
+<td><p>Tom</p>
+</td>
+<td><p>Jones</p>
+</td>
+<td><p>12 State St</p>
+</td>
+<td><p>Boston</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Peter</p>
+</td>
+<td><p>Green</p>
+</td>
+<td><p>1 Broadway</p>
+</td>
+<td><p>New York</p>
+</td>
+</tr>
+</table></p>
+<p>After the following SQL statement executes:</p>
+<pre>INSERT INTO Clients
+VALUES (&#39;Smith&#39;, &#39;Kaleigh&#39;, &#39;14 Greenway&#39;, &#39;Windham&#39;)
+</pre><p>The table contains the following rows:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>LastName
+</th>
+<th>FirstName
+</th>
+<th>Address
+</th>
+<th>City
+</th>
+</tr>
+<tr valign="top">
+<td><p>Tom</p>
+</td>
+<td><p>Jones</p>
+</td>
+<td><p>12 State St</p>
+</td>
+<td><p>Boston</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Peter</p>
+</td>
+<td><p>Green</p>
+</td>
+<td><p>1 Broadway</p>
+</td>
+<td><p>New York</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Smith</p>
+</td>
+<td><p>Kaleigh</p>
+</td>
+<td><p>14 Greenway</p>
+</td>
+<td><p>Windham</p>
+</td>
+</tr>
+</table></p>
+<p>Notice that the values inserted in the table were surrounded by single quotation marks. In SQL, you must surround any text or date values with single quotation marks but numeric values are not.</p>
+<p>Alternatively, you can specify the columns for which you want to insert data. This approach lets you insert data to some columns while omitting others. The syntax for this approach is as follows:</p>
+<pre>INSERT INTO table_name (column1, column2,...)
+VALUES (value1, value2,....)
+</pre><p>For example, the syntax to add Kaleigh Smith of Windham, with the address unknown, you use the named column approach:</p>
+<pre>INSERT INTO Clients (LastName, FirstName, City)
+VALUES (&#39;Smith&#39;, &#39;Kaleigh&#39;, &#39;Windham&#39;)
+</pre><p>You used the <code>cfquery</code> tag to execute SQL from ColdFusion. The <code>cfquery</code> tag passes SQL statements to your data source. As described in <a  href="config_d.htm#wp1141005">Configuring Your Development Environment</a>, a data source stores information about how to connect to an indicated data provider, such as a relational database management system. The data source you established in that chapter stored information on how to access the Compass Travel database. The data source name was &quot;CompassTravel&quot;. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_upd4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ListLen</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ListLen</h1>
+<h4></h4>
+<p>Determines the number of elements in a list. </p>
+<p>Integer; the number of elements in a list.</p>
+<h4></h4>
+<p><a  href="functi13.htm#wp1099435">List functions</a></p>
+<h4></h4>
+<pre><code><strong>ListLen</strong></code>(list [, <i>delimiters</i> ])
+</pre><h4></h4>
+<p><a  href="functib4.htm#wp1107194"><code>ListAppend</code></a><code>, </code><a  href="functib8.htm#wp5387249"><code>ListDeleteAt</code></a><code>, </code><a  href="functb13.htm#wp1107683"><code>ListInsertAt</code></a><code>, </code><a  href="functb16.htm#wp1107839"><code>ListPrepend</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>list</p>
+</td>
+<td><p>A list or a variable that contains one.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>delimiters</p>
+</td>
+<td><p>A string or a variable that contains one. Character(s) that separate list elements. Default: comma. </p>
+<p>If this parameter contains more than one character, ColdFusion processes each occurrence of each character as a delimiter. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>ColdFusion ignores empty list elements; thus, the list &quot;a,b,c,,,d&quot; has four elements.</p>
+Here are some examples of ListLen processing:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Statement 
+</th>
+<th>Output
+</th>
+<th>Comment
+</th>
+</tr>
+<tr valign="top">
+<td><pre>ListLen(&#39;a,b, c,,,d&#39;)
+</pre></td>
+<td><p>4</p>
+</td>
+<td><p>Third element is<code> </code><code>&quot; c&quot;</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>ListLen(&#39;a,b, c,,,d&#39;,&#39;,&#39;)
+</pre></td>
+<td><p>4</p>
+</td>
+<td><p>Fourth element is<code> </code><code>&quot;d&#39;&quot;</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>ListLen(&#39;elem_1___elem_2___elem_3&#39;)
+</pre></td>
+<td><p>1</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>ListLen(&#39;elem*1***elem*2***elem*3&#39;)
+</pre></td>
+<td><p>1</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>ListLen(&#39;elem_1___elem_2___elem_3&#39;,&#39;_&#39;)
+</pre></td>
+<td><p>6</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;ListLen Example&lt;/h3&gt;
+&lt;!--- Find a list of users who wrote messages ---&gt;
+&lt;cfquery name = &quot;GetMessageUser&quot; datasource = &quot;cfsnippets&quot;&gt;
+   SELECT Username, Subject, Posted
+   FROM  Messages
+&lt;/cfquery&gt;
+&lt;cfset temp = ValueList(GetMessageUser.Username)&gt;
+&lt;!--- loop through the list and show it with ListGetAt ---&gt;
+&lt;h3&gt;This is a list of usernames who have posted messages
+&lt;cfoutput&gt;#<code><strong>ListLen(temp)</strong></code>#&lt;/cfoutput&gt; users.&lt;/h3&gt;
+&lt;ul&gt;
+&lt;cfloop From = &quot;1&quot; TO = &quot;#<code><strong>ListLen(temp)</strong></code>#&quot; INDEX = &quot;Counter&quot;&gt;
+   &lt;cfoutput&gt;&lt;li&gt;Username #Counter#: 
+    #ListGetAt(temp, Counter)#&lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+&lt;/ul&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functb15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfset</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfset</h1>
+<h4></h4>
+<p>Sets a value in ColdFusion. Used to create a variable, if it does not exist, and assign it a value. Also used to call functions.</p>
+<h4></h4>
+<p><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cfset <br />   var variable_name = expression
+   &gt;
+</pre><h4></h4>
+<p><a  href="tags-a18.htm#wp1097825"><code>cfcookie</code></a><code>, </code><a  href="tags-b13.htm#wp1101730"><code>cfparam</code></a><code>, </code><a  href="tags-a21.htm#wp1102654"><code>cfregistry</code></a><code>, </code><a  href="tags-a29.htm#wp1844410"><code>cfsavecontent</code></a><code>, </code><a  href="tags-a30.htm#wp1843993"><code>cfschedule</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>var</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A keyword. Does not take a value. Identifies the variable as being local to a function. The variable only exists for the time of the current invocation of the function.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>variable_name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Variable</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following sections provide detailed descriptions of some of the uses for the <code>cfset</code> tag.</p>
+<h4>Calling Functions</h4>
+<p>When you use the cfset tag to call a function, you do not need to assign the function return value to a variable if the function does not return a value or you do not need to use the value returned by the function. For example, the following line is a valid ColdFusion cfset tag for deleting the MyVariable variable from the Application scope: </p>
+<pre>&lt;cfset StructDelete(Application, &quot;MyVariable&quot;)&gt; 
+</pre><h4>Arrays</h4>
+<p>The following example assigns a new array to the variable <code>months</code>:</p>
+<pre>&lt;cfset months = ArrayNew(1)&gt;
+</pre><p>This example creates a variable <code>Array_Length</code> that resolves to the length of the array <code>Scores</code>:</p>
+<pre>&lt;cfset Array_Length = ArrayLen(Scores)&gt;
+</pre><p>This example assigns, to index position two in the array <code>months,</code> the value <code>February</code>:</p>
+<pre>&lt;cfset months[2] = &quot;February&quot;&gt;
+</pre><h4>Dynamic variable names</h4>
+<p>In this example, the variable name is itself a variable:</p>
+<pre>&lt;cfset myvariable = &quot;current_value&quot;&gt;
+&lt;cfset &quot;#myvariable#&quot; = 5&gt;
+</pre><h4>Function local variables</h4>
+<p>The <code>var</code> keyword specifies that the variable being defined is only available inside the body of a function that you define using the <code>cffunction</code> tag. The variable value that is set in one invocation of the function is not available in any other invocation of the function. The <code>var</code> keyword is the equivalent of the <code>var</code> statement in CFScript. The following rules apply to the <code>var</code> keyword:</p>
+<ul><li>Any <code>cfset</code> tag that uses the <code>var</code> keyword must be inside the body of a <code>cffunction</code> tag. If you use the <code>var</code> keyword in a <code>cfset</code> tag outside a <code>cffunction</code> tag body, ColdFusion displays an error message. </li>
+<li>You must place all <code>cfset</code> tags that use the <code>var</code> keyword at the beginning of the <code>cffunction</code> tag body, before any other ColdFusion tags. </li>
+</ul><p>The following example shows how to use the new keyword:</p>
+<pre>&lt;cffunction name=&quot;myFunct&quot;&gt;
+   &lt;cfset var myVar = &quot;This is a test&quot;&gt;
+   &lt;cfreturn myVar &amp; &quot; Message.&quot;&gt;
+&lt;/cffunction&gt;
+&lt;cfoutput&gt;#myFunct()#&lt;/cfoutput&gt;
+</pre><p>In this example, the variable myVar exists only when the function myFunct executes, and it is not available elsewhere on the ColdFusion page. </p>
+<h4>COM objects</h4>
+<p>In this example, a COM object is created. A <code>cfset</code> defines a value for each method or property in the COM object interface. The last <code>cfset</code> creates a variable to store the return value from the COM object&#39;s <code>SendMail</code> method.</p>
+<pre>&lt;cfobject action = &quot;Create&quot; 
+   name = &quot;Mailer&quot; 
+   class = &quot;SMTPsvg.Mailer&quot;&gt; 
+
+&lt;cfset MAILER.FromName = form.fromname&gt; 
+&lt;cfset MAILER.RemoteHost = RemoteHost&gt; 
+&lt;cfset MAILER.FromAddress = form.fromemail&gt; 
+&lt;cfset MAILER.AddRecipient(&quot;form.fromname&quot;, &quot;form.fromemail&quot;)&gt; 
+&lt;cfset MAILER.Subject = &quot;Testing cfobject&quot;&gt; 
+&lt;cfset MAILER.BodyText = &quot;form.msgbody&quot;&gt; 
+&lt;cfset Mailer.SMTPLog = &quot;logfile&quot;&gt; 
+&lt;cfset success = MAILER.SendMail()&gt; 
+&lt;cfoutput&gt; #success# &lt;/cfoutput&gt;
+</pre><h4></h4>
+<pre>&lt;!--- This example shows how to use cfset ---&gt;
+&lt;cfquery name = &quot;GetMessages&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   SELECT *
+   FROM   Messages
+&lt;/cfquery&gt;
+
+&lt;h3&gt;cfset Example&lt;/h3&gt;
+&lt;p&gt;cfset sets and reassigns values to local or global variables within a page.
+
+&lt;cfset NumRecords = GetMessages.recordCount&gt;
+&lt;p&gt;For example, the variable NumRecords has been declared on this <br />page to hold the number of records returned from query<br />(&lt;cfoutput&gt;#NumRecords#&lt;/cfoutput&gt;).
+
+&lt;p&gt;In addition, cfset can be used to pass variables from other pages, <br />such as this example, which takes the url parameter Test from this link: <br />(&lt;a href = &quot;cfset.cfm?test = &lt;cfoutput&gt;
+                  #URLEncodedFormat(&quot;hey, you, get off of my cloud&quot;)#               &lt;/cfoutput&gt;
+               &quot;&gt;click here&lt;/A&gt;) to display a message: 
+&lt;p&gt;
+&lt;cfif IsDefined (&quot;url.test&quot;) is &quot;True&quot;&gt;
+   &lt;cfoutput&gt;&lt;b&gt;&lt;I&gt;#url.test#&lt;/i&gt;&lt;/b&gt;&lt;/cfoutput&gt;
+&lt;cfelse&gt;
+   &lt;h3&gt;The variable url.test has not been passed from another page.&lt;/h3&gt;
+&lt;/cfif&gt;
+
+&lt;p&gt;cfset can also be used to collect environmental variables, such as the <br />time, the IP address of the user, or another function or expression.
+
+&lt;cfset the_date = #DateFormat(Now())# &amp; &quot; &quot; &amp; #TimeFormat(Now())#&gt;
+&lt;cfset user_ip = CGI.REMOTE_ADDR&gt;
+&lt;cfset complex_expr = (23 MOD 12) * 3&gt;
+&lt;cfset str_example = Reverse(Left(GetMessages.body, 35))&gt;
+
+&lt;cfoutput&gt; 
+   &lt;ul&gt; 
+      &lt;li&gt;The date: #the_date# 
+      &lt;li&gt;User IP Address: #user_ip# 
+      &lt;li&gt;Complex Expression ((23 MOD 12) * 3): #complex_expr# 
+      &lt;li&gt;String Manipulation (the first 35 characters of 
+            the body of the first message in our query) 
+            &lt;br&gt;&lt;b&gt;Reversed&lt;/b&gt;: #str_example# 
+            &lt;br&gt;&lt;b&gt;Normal&lt;/b&gt;: #Reverse(str_example)# 
+   &lt;/ul&gt; 
+&lt;/cfoutput&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pc5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

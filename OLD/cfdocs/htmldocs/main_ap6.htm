@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Protecting your application</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Protecting your application</h1>
+<p>To ensure that your application is protected from such an attack, you can exploit the fact that the ID must be a numeric value. The CFML <code>Val</code> function returns the numeric value at the beginning of a string expression. You can use the <code>Val</code> function as follows:</p>
+<pre>&lt;cfif IsDefined(&quot;URL.ID&quot;)&gt;
+   WHERE tripID = #Val(URL.ID)#
+&lt;/cfif&gt;
+</pre><p>Now if non-numeric data is passed within the URL ID field, the <code>Val</code> statement returns 0, and the trip with ID 0 displays (if one exists). If the user enters the previously cited URL <br />(http://localhost/cfdocs/getting_started/my_app/tripdetail.cfm?ID=24;DROP+trips), the application ignores the non-numeric values and displays the trip information of trip ID 24.</p>
+<p><strong>Warning: </strong>The exercises in this tutorial ignore the dynamic SQL risk from attack. To eliminate this risk, you should use ColdFusion functions (such as <code>Val</code>) to perform type checking on all URL parameters. For queries, you can also use the <code>cfqueryparam</code> tag, which is explained in <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/main_ap6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

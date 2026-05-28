@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Deployment</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Deployment</h1>
+<p>The instructions at www.macromedia.com/go/cfmxj2ee-cert provide detailed, application-server-specific ColdFusion MX deployment instructions. Depending on your application server, the instructions describe deployment of an EAR file or WAR files in either a compressed archive or an expanded directory structure. When deploying ColdFusion MX on an existing version of JRun 4, you must expand the EAR file or WAR files manually before deployment. </p>
+<p>The following procedures describe EAR and WAR deployment on an existing version of JRun 4.</p>
+<p><strong>Tip: </strong>The instructions for expanding cfusion.ear also apply when deploying ColdFusion MX on BEA WebLogic.</p><a name="wp122579"> </a><h3>Expanding and deploying an EAR file on JRun 4</h3>
+<p>When deploying ColdFusion MX as an enterprise application on an existing JRun server, you must expand the EAR and the WARs it contains before deployment.</p>
+<p><strong>Note: </strong>If you are already using the default-ear application and can't delete it, you must use a context root other than / for cfusion-ear. If you specified / when installing ColdFusion MX 6.1, you can change it by opening the cfusion-ear/META-INF/application.xml file in a text editor and modifying the context-root element. After deploying cfusion-ear, you access ColdFusion pages by specifying http://<i>hostname:portnumber</i>/<i>contextroot</i>/<i>pagename</i>.cfm.</p><h4>To deploy ColdFusion MX as an enterprise application on JRun 4:</h4>
+<ol><li>Run the installation wizard for your platform, as described in <a  href="instaa11.htm#wp117629">Installing an EAR file or WAR files</a>. Select the EAR option. When you get to the deployment step, return to these instructions.</li><p>If you are updating an existing deployment of ColdFusion MX for J2EE, you must undeploy ColdFusion MX for J2EE before deploying ColdFusion MX 6.1, as described in <a  href="instal14.htm#wp114170">Updating from ColdFusion MX for J2EE</a>.</p>
+<li>Expand the EAR file by performing the following steps:</li><ol><li>Open a console windows, navigate to the directory that contains the EAR file, and make a new directory named cfusion-ear.</li><pre>&#160;&#160;&#160;&#160;md cfusion-ear (mkdir cfusion-ear on UNIX)</pre><li>Change to the cfusion-ear directory and expand cfusion.ear with the <code>jar</code> command:</li><pre>&#160;&#160;&#160;&#160;cd cfusion-ear
+&#160;&#160;&#160;&#160;<i>java_home</i>/bin/jar -xvf ../cfusion.ear</pre> 
+<p>This expands cfusion.ear into cfusion.war and rds.war (rds.war is not included if you specified a context root of / when running the installation wizard).</p>
+<li>In cfusion-ear, make a new directory named cfusion-war.</li><pre>&#160;&#160;&#160;&#160;md cfusion-war (mkdir cfusion-war on UNIX)</pre><li>Change to the cfusion-war directory and expand cfusion.war with the <code>jar</code> command:</li><pre>&#160;&#160;&#160;&#160;cd cfusion-war
+&#160;&#160;&#160;&#160;<i>java_root</i>/bin/jar -xvf ../cfusion.war</pre> 
+<p>This expands cfusion.war.</p>
+<li>(If rds.war exists) Go up one level to cfusion-ear, make a new directory named rds-war.</li><pre>&#160;&#160;&#160;&#160;cd ..
+&#160;&#160;&#160;&#160;md rds-war (mkdir rds-war on UNIX)</pre> 
+<li>(If rds.war exists) Change to the rds-war directory and expand rds.war with the <code>jar</code> command:</li><pre>&#160;&#160;&#160;&#160;cd rds-war
+&#160;&#160;&#160;&#160;<i>java_root</i>/bin/jar -xvf ../rds.war</pre> 
+<p>This expands rds.war.</p>
+<li>Go up one level to cfusion-ear, and delete the cfusion.war and rds.war files:</li><pre>&#160;&#160;&#160;&#160;cd ..
+&#160;&#160;&#160;&#160;del cfusion.war (rm cfusion.war on UNIX)
+&#160;&#160;&#160;&#160;del rds.war (rm rds.war on UNIX)</pre> 
+<li>Open cfusion-ear/META-INF/application.xml in a text editor.</li><li>Change the <code>web-uri</code> element from cfusion.war to cfusion-war (or the name of the directory that contains the expanded cfusion.war file). Change the <code>web-uri</code> element for rds.war to rds-war. A directory name in the <code>web-uri</code> element cannot contain a dot.</li><li>Save the application.xml file.</li></ol><li>Deploy ColdFusion MX by copying the cfusion-ear directory structure to the <i>jrun_root</i>/servers/<i>servername</i> directory. If auto-deploy is enabled, JRun 4 either deploys the application immediately (if the JRun server is running) or when you start the JRun server.</li><li>Review the server log (<i>jrun_root</i>/logs/<i>servername</i>-event.log) to ensure that ColdFusion MX deployed successfully.</li><li>Continue with the procedure from the Configuration Wizard step, as described in <a  href="instaa11.htm#wp117629">Installing an EAR file or WAR files</a>.</li></ol><a name="wp118426"> </a><h3>Expanding and deploying WAR files on JRun 4</h3>
+<p>Although it is best to deploy ColdFusion MX as an enterprise application, you can also deploy ColdFusion MX as a web application. When deploying ColdFusion MX as a web application on an existing JRun server, you expand the cfusion.war file, deploy it, and optionally modify the context root. For complete information on deploying ColdFusion MX on JRun 4 as a WAR file, see www.macromedia.com/go/cfmxj2ee-cert.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instal16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

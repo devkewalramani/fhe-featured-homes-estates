@@ -1,0 +1,166 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Updating the database with cfquery</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Updating the database with cfquery</h1>
+<p>You can use the <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag to update your database from the <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> changes. This provides you with full control over how the updates are made and lets you handle any errors that arise.</p>
+<h4>To update the data source with cfquery:</h4>
+<ol><li>Create a ColdFusion page with the following content: </li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Catch submitted grid values&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h3&gt;Grid values for Form.employee_grid row updates&lt;/h3&gt;
+
+&lt;cfif isdefined(&quot;Form.employee_grid.rowstatus.action&quot;)&gt;
+
+   &lt;cfloop index = &quot;Counter&quot; from = &quot;1&quot; to =
+      #arraylen(Form.employee_grid.rowstatus.action)#&gt;
+
+      &lt;cfoutput&gt;
+         The row action for #Counter# is:
+         #Form.employee_grid.rowstatus.action[Counter]#
+         &lt;br&gt;
+      &lt;/cfoutput&gt;
+
+      &lt;cfif Form.employee_grid.rowstatus.action[counter] is &quot;D&quot;&gt;
+   
+         &lt;cfquery name=&quot;DeleteExistingEmployee&quot; 
+            datasource=&quot;CompanyInfo&quot;&gt;
+            DELETE FROM Employee
+            WHERE Emp_ID=<br />               &lt;cfqueryparam<br />                  value=&quot;#Form.employee_grid.original.Emp_ID[Counter]#&quot; <br />                  CFSQLType=&quot;CF_SQL_INTEGER&quot; &gt;
+         &lt;/cfquery&gt;
+
+      &lt;cfelseif Form.employee_grid.rowstatus.action[counter] is &quot;U&quot;&gt;
+
+         &lt;cfquery name=&quot;UpdateExistingEmployee&quot;
+            datasource=&quot;CompanyInfo&quot;&gt;
+            UPDATE Employee
+            SET 
+               LastName=<br />                  &lt;cfqueryparam <br />                     value=&quot;#Form.employee_grid.LastName[Counter]#&quot; <br />                     CFSQLType=&quot;CF_SQL_VARCHAR&quot; &gt;,
+               Dept_ID=<br />                  &lt;cfqueryparam <br />                     value=&quot;#Form.employee_grid.Dept_ID[Counter]#&quot; <br />                     CFSQLType=&quot;CF_SQL_INTEGER&quot; &gt;
+            WHERE Emp_ID=<br />            &lt;cfqueryparam value=&quot;#Form.employee_grid.original.Emp_ID[Counter]#&quot; <br />                  CFSQLType=&quot;CF_SQL_INTEGER&quot;&gt;
+         &lt;/cfquery&gt;
+
+      &lt;cfelseif Form.employee_grid.rowstatus.action[counter] is &quot;I&quot;&gt;
+
+         &lt;cfquery name=&quot;InsertNewEmployee&quot;
+            datasource=&quot;CompanyInfo&quot;&gt;
+            INSERT into Employee (LastName, Dept_ID)
+            VALUES <br />               (&lt;cfqueryparam <br />                  value=&quot;#Form.employee_grid.LastName[Counter]#&quot; <br />                  CFSQLType=&quot;CF_SQL_VARCHAR&quot; &gt;,<br />               &lt;cfqueryparam value=&quot;#Form.employee_grid.Dept_ID[Counter]#&quot; <br />                  CFSQLType=&quot;CF_SQL_INTEGER&quot; &gt;)
+         &lt;/cfquery&gt;
+
+      &lt;/cfif&gt;
+   &lt;/cfloop&gt;
+&lt;/cfif&gt;
+
+Click &lt;a href=&quot;grid2.cfm&quot;&gt;here&lt;/a&gt; to display updated grid.   
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Rename your existing handle_grid.cfm file as handle_grid2.cfm to save it, then save this file as handle_grid.cfm.</li><li>View grid2.cfm in your browser, make changes to the grid, and then submit them.</li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif isdefined<br />&#160;&#160;(&quot;Form.employee_grid.rowstatus.action&quot;)&gt;
+&#160;&#160;&lt;cfloop index = &quot;Counter&quot; from = &quot;1&quot; to =
+&#160;&#160;#arraylen(Form.employee_grid.rowstatus.action)#&gt;
+</pre></td>
+<td><p>If there is an array of edit types, then change the table. Otherwise, do nothing. Loops through the remaining code once for each row to be changed. Counter is the common index into the arrays of change information for the row being changed.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfoutput&gt;
+&#160;&#160;The row action for #Counter# is:
+&#160;&#160;#Form.employee_grid.rowstatus.action[Counter]#
+&#160;&#160;&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Displays the action code for this row:<br />U, I, or D.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif Form.employee_grid.rowstatus.action[counter] is &quot;D&quot;&gt;
+&#160;&#160;&lt;cfquery name=&quot;DeleteExistingEmployee&quot; 
+&#160;&#160;&#160;&#160;datasource=&quot;CompanyInfo&quot;&gt;
+&#160;&#160;&#160;&#160;DELETE FROM Employee
+&#160;&#160;&#160;&#160;WHERE Emp_ID=#Form.employee_grid.original.Emp_ID[Counter]#
+&#160;&#160;&lt;/cfquery&gt;
+</pre></td>
+<td><p>If the action is to delete a row, generates a SQL DELETE query specifying the Emp_ID (the primary key) of the row to be deleted.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfelseif Form.employee_grid.rowstatus.action<br />&#160;&#160;&#160;&#160;[counter] is &quot;U&quot;&gt;
+&#160;&#160;&lt;cfquery name=&quot;UpdateExistingEmployee&quot;
+&#160;&#160;&#160;&#160;datasource=&quot;CompanyInfo&quot;&gt;
+&#160;&#160;&#160;&#160;UPDATE Employee
+&#160;&#160;&#160;&#160;SET LastName=&#39;#Form.employee_grid.LastName[Counter]#&#39;,
+&#160;&#160;&#160;&#160;&#160;&#160;Dept_ID=#Form.employee_grid.Dept_ID[Counter]#
+&#160;&#160;WHERE Emp_ID=#Form.employee_grid.original.Emp_ID[Counter]#
+&#160;&#160;&lt;/cfquery&gt;
+</pre></td>
+<td><p>Otherwise, if the action is to update a row, generates a SQL UPDATE query to update the LastName and Dept_ID fields for the row specified by the Emp_ID primary table key. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfelseif Form.employee_grid.rowstatus.action[counter] is &quot;I&quot;&gt;
+
+&#160;&#160;&lt;cfquery name=&quot;InsertNewEmployee&quot;
+&#160;&#160;datasource=&quot;CompanyInfo&quot;&gt;
+&#160;&#160;INSERT into Employee (LastName, Dept_ID)
+&#160;&#160;VALUES
+&#160;&#160;&#160;&#160;(&#39;#Form.employee_grid.LastName[Counter]#&#39;,<br />&#160;&#160;&#160;&#160;&#160;#Form.employee_grid.Dept_ID[Counter]#)
+&#160;&#160;&lt;/cfquery&gt;
+
+</pre></td>
+<td><p>Otherwise, if the action is to insert a row, generates a SQL INSERT query to insert the employee's last name and department ID from the grid row into the database. The INSERT assumes that the DBMS automatically increments the Emp_ID primary key. If you use the Dbase version of the CompanyInfo database that is provided for UNIX installations, the record is inserted without an Emp_ID number.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&#160;&lt;/cfif&gt;
+&#160;&lt;/cfloop&gt;
+&lt;/cfif&gt;
+</pre><p></p>
+</td>
+<td><p>Closes the <a  href="tags-p60.htm#wp1100123"><code>cfif</code></a> tag used to select among deleting, updating, and inserting.</p>
+<p>Closes the loop used for each row to be changed.</p>
+<p>Closes the <code>cfif</code> tag that surrounds all the active code.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

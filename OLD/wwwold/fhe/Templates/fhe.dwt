@@ -1,0 +1,26 @@
+<html>
+<head>
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>.:Featured Homes &amp; Estates</title>
+<!-- TemplateEndEditable -->
+<link rel="stylesheet" href="../main.css" type="text/css">
+<!-- TemplateBeginEditable name="head" -->
+
+<!-- TemplateEndEditable -->
+</head>
+
+<body>
+<div id="pagecell1"> 
+<img src="../images/FHE-Logo-RED-Eurostile.jpg" width="221" height="29">
+<br> 
+<img src="../images/FILLER.png">
+<img alt="" src="../images/tl_curve_white.gif" height="6" width="6" id="tl">
+<img alt="" src="../images/tr_curve_white.gif" height="6" width="6" id="tr"> 
+<!--pagecell1-->
+<!-- TemplateBeginEditable name="body" -->
+body
+<!-- TemplateEndEditable --> 
+<!--end pagecell1-->    
+</div> 
+</body>
+</html>

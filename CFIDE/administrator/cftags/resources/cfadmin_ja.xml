@@ -1,0 +1,2061 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+<cfsilent>
+<!--
+L10N Resource File
+Section: CFAdmin
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="cfadmin_about">ColdFusion Administrator について</cfcase>
+<cfcase value="coldfusionmx">ColdFusion MX</cfcase>
+<cfcase value="version6">バージョン: </cfcase>
+<cfcase value="ssnumabout">シリアル番号: </cfcase>
+<cfcase value="copyright">Copyright (c) 1995-2003 Macromedia, Inc. All rights reserved.<br/>Macromedia、Macromedia ロゴ、Macromedia ColdFusion および ColdFusion は<br/>Macromedia, Inc. の商標または登録商標です。</cfcase>
+<cfcase value="ContributingMembers">寄与メンバー</cfcase>
+<cfcase value="launchmigrationwizard">
+別のウィンドウで、インストール後のセットアップウィザードを起動するようになりました。<br/>それが表示されない場合は、ポップアップウィンドウがソフトウェアをブロックしていると考えられます。<br/>ここをクリックして、セットアップウィザードを起動してください。<a href="setup/index.cfm">ウィザードの起動</a>
+</cfcase>
+<cfcase value="cfadmin_title">ColdFusion Administrator</cfcase>
+<cfcase value="home">ホーム</cfcase>
+<cfcase value="logout">ログアウト</cfcase>
+<cfcase value="productname_ibm_extended"><cfoutput>Macromedia &reg; ColdFusion MX for #CALLER.getEdition()# &reg;、WebSphere Application Server 製品グループの一員</cfoutput></cfcase>
+<cfcase value="productname_extended"><cfoutput>Macromedia &reg; #CALLER.productName# &reg;</cfoutput></cfcase>
+<cfcase value="cfmx">ColdFusion MX</cfcase>
+<cfcase value="daysleft"><cfoutput>お試し期間に、あと <font color="ff6600">#CALLER.days#</font> 日残っています</cfoutput></cfcase>
+<cfcase value="trialtextifedition">
+ColdFusion MX デベロッパー版をトライアルモードで使用しています。トライアルモードには複数の IP アドレスからアクセスでき、30 日のお試し期間中、ColdFusion MX エンタープライズ版のフル機能を評価できます。<br/><br/>
+</cfcase>
+<cfcase value="trialtext"><cfoutput>
+お試し期間に、あと <font color="ff6600">#CALLER.days#</font> 日残っています30 日のお試し期間後、ソフトウェアは自動的にトライアルモードを解除します。その後、単一の IP アドレスからデベロッパー版にアクセスして、スタンドアローンのワークステーション上で ColdFusion アプリケーションを開発できます。<br/><br/>ColdFusion アプリケーションをデプロイするために、ColdFusion MX エディションのいずれかのライセンスをご購入いただくか、ColdFusion ホスティングサービスをご利用いただく必要があります。
+</cfoutput></cfcase>
+<cfcase value="hpdevdescifedition">
+最短時間で Web アプリケーションを構築<br/><br/>ColdFusion MX デベロッパー版をご使用いただいております。この無料版には ColdFusion エンタープライズ版の機能がありますが、ローカルマシンともう 1 つの IP アドレスからのみアクセスできます。<br/><br/>デベロッパー版を使用して、スタンドアローンワークステーション上で ColdFusion アプリケーションを学び、開発できます。ColdFusion アプリケーションをデプロイするために、ColdFusion MX エディションのいずれかのライセンスをご購入いただくか、ColdFusion ホスティングサービスをご利用いただく必要があります。  
+</cfcase>
+<cfcase value="websphrenttxt">Macromedia &reg; ColdFusion MX for IBM WebSphere &reg; は WebSphere Application Server 製品グループの一員です。ColdFusion MX for IBM WebSphere により、ColdFusion アプリケーションは WebSphere のリソースへアクセスできるようになり、より柔軟な開発を実現します。</cfcase>
+<cfcase value="ibmenttext">下のリンクをクリックすると、ColdFusion MX for IBM WebSphere の機能の利用方法が表示されます。 </cfcase>
+<cfcase value="enttextifedition">ColdFusion のライセンスバージョンを使用して、最短時間で ColdFusion アプリケーションの構築、テスト、デプロイを行うことができます。</cfcase>
+<cfcase value="enttext">ColdFusion MX の他のエディションや機能についてお知りになりたい方は、次のリンクをご利用ください。</cfcase>
+<cfcase value="learneditions"><cfoutput>#CALLER.productName# に関する情報</cfoutput></cfcase>
+<cfcase value="learnhosting">ColdFusion MX ホストパートナー情報</cfcase>
+<cfcase value="techsupprtwebsphr">カスタマーテクニカルサポート</cfcase>
+<cfcase value="websphrcsent">
+ColdFusion MX for IBM WebSphere のこのバージョン用の遠隔カスタマーテクニカルサポートの提供者は IBM です。下のリンクから、IBM の提供するサポート、トレーニング、その他の製品情報などの詳細にアクセスしてください。さらに、Macromedia の Web サイトでは、ヒントになるその他の情報への直接リンクがあります。
+</cfcase>
+<cfcase value="learncfmxwebsphrsupport">利用可能なサポートの詳細を入手</cfcase>
+<cfcase value="hpgetstart">はじめに</cfcase>
+<cfcase value="newwebsphr">新利用者のための ColdFusion MX for WebSphere</cfcase>
+<cfcase value="hpgetstartwin">開発のスタート情報</cfcase>
+<cfcase value="hpgetstartwinIBM">開発のスタート情報</cfcase>
+<cfcase value="hpexwin">サンプルアプリケーション</cfcase>
+<cfcase value="hpwelcomewin">ColdFusion MX へようこそ</cfcase>
+<cfcase value="hpprodreg">製品登録</cfcase>
+<cfcase value="prodregtext">今すぐ登録した方には、無料の『ColdFusion MX アプリケーションの開発』および『CFML リファレンス』マニュアルをお送りします。</cfcase>
+<cfcase value="onlineregcfmx">オンライン登録</cfcase>
+<cfcase value="printregcfmx">登録用紙の印刷</cfcase>
+<cfcase value="hpprodpurchase">COLDFUSION MX の購入</cfcase>
+<cfcase value="prodbuytext">今すぐ ColdFusion MX を購入し、ご使用のアプリケーションを扱いやすい本番環境に移動しませんか。</cfcase>
+<cfcase value="hpbuycfmx">ColdFusion MX の購入</cfcase>
+<cfcase value="hpprodup">製品の更新</cfcase>
+<cfcase value="produptext">ColdFusion MX のパフォーマンスを最大限に保つため、最新の製品更新、ホットフィックス、サービスパックを常に入手できます。</cfcase>
+<cfcase value="checkprodup">製品更新のチェック</cfcase>
+<cfcase value="hptechsup">テクニカルサポートとトレーニング</cfcase>
+<cfcase value="cfmxtechdocs">ColdFusion テックドキュメント</cfcase>
+<cfcase value="cfmxtechnotes">ColdFusion テクニカルノート</cfcase>
+<cfcase value="supcenter">ColdFusion サポートセンター</cfcase>
+<cfcase value="cfmxforums">ColdFusion フォーラム</cfcase>
+<cfcase value="hplatedoc">追加のマニュアル</cfcase>
+<cfcase value="hptrainingbooks">オンライン/クラスのトレーニング</cfcase>
+<cfcase value="hpbooks">ColdFusion 書籍</cfcase>
+<cfcase value="hpcommunity">コミュニティ</cfcase>
+<cfcase value="hptechart">ColdFusion 開発センター</cfcase>
+<cfcase value="hpdevex">CF 開発者エクスチェンジ</cfcase>
+<cfcase value="hpnewsletters">ニュースレター</cfcase>
+<cfcase value="hpusergroups">ユーザーグループ</cfcase>
+<cfcase value="hpprodinfo">製品情報</cfcase>
+<cfcase value="prodinfotext">ColdFusion MX 開発ツール、関連製品、セミナー、イベントなどについて調べ、製品の最新情報を入手できます。</cfcase>
+<cfcase value="prodlnews">最新の製品ニュースの表示</cfcase>
+<cfcase value="hpseczone">セキュリティゾーン</cfcase>
+<cfcase value="keepsecure">ご使用のサーバーを安全に保つ方法</cfcase>
+<cfcase value="secemail">セキュリティ情報を受け取る方法</cfcase>
+<cfcase value="hpcontactus">連絡先</cfcase>
+<cfcase value="enhreq">IBM への連絡</cfcase>
+<cfcase value="enhreq2">ご要望</cfcase>
+<cfcase value="lclsalesrp">Macromedia 問い合わせ先</cfcase>
+<cfcase value="copyrightinforhp"><cfoutput>
+Copyright &copy; 1995-2003 Macromedia, Inc. およびそのライセンス所有者。All rights reserved.<hr noshade="true" size="1"/>サードパーティのソフトウェアを入手するための通告、条項と条件は <a href="http://www.macromedia.com/go/thirdparty#CALLER.golocale#" target="extwebsite">http://www.macromedia.com/go/thirdparty/</a> に掲載されており、その内容に制限されます。
+</cfoutput></cfcase>
+<cfcase value="ibmcopyright"> &reg; IBM と WebSphere は、合衆国および諸国における IBM Corp. の商標または登録商標です。</cfcase>
+<cfcase value="frmnavttle">ナビゲーション</cfcase>
+<cfcase value="frmmainttle">メインウィンドウ</cfcase>
+<cfcase value="browser_warning">
+ColdFusion MX Administrator では、フレームをサポートするブラウザが必要です。<br/>HTML 3.0 準拠かそれ以降のブラウザを入手してください。
+</cfcase>
+<cfcase value="frmhomettle">ホームとログアウト</cfcase>
+<cfcase value="documentation">マニュアル</cfcase>
+<cfcase value="default_pagename">ColdFusion Administrator</cfcase>
+<cfcase value="ld_electdoc"><cfoutput><p class="sentance">オンラインマニュアルはこのシステムにインストールされていません。</p> <p class="sentance"><a href="#CALLER.doclink#" target="macromedia website">ここをクリック</a>すると、Macromedia.com のオンラインマニュアルが開きます。
+<br/><br/>
+</p></cfoutput></cfcase>
+<cfcase value="ld_exmples"><cfoutput><p class="sentance">サンプルは現在インストールされていません。</p> <p class="sentance"><a href="http://www.macromedia.com/go/prod_examples#CALLER.golocale#" target="macromedia website">ここをクリック</a>すると、ColdFusion 用のサンプルアプリケーションがダウンロードされます。<br/></p></cfoutput></cfcase>
+<cfcase value="ld_studio"><p class="sentance">ColdFusion Studio Tag Upgrade はインストールされていません。<br/> このアップデートはオンラインマニュアルに含まれています。</p>
+
+<p class="sentance"><a href="http://www.allaire.com/developer/REFERENCEDESK/ProductUpdates.cfm">ここをクリック</a>すると、ColdFusion Studio タグアップグレードがダウンロードされます。<br/></p></cfcase>
+<cfcase value="cfadmin_login">ColdFusion Administrator ログイン</cfcase>
+<cfcase value="enterpasswordlogin">ColdFusion Administrator のパスワードを以下に入力してください</cfcase>
+<cfcase value="required_password">パスワードが必要です</cfcase>
+<cfcase value="password_button">ログイン</cfcase>
+<cfcase value="invalid_password">無効なパスワードです。もう一度入力してください。</cfcase>
+<cfcase value="cfcbrowser_login">コンポーネントブラウザログイン</cfcase>
+<cfcase value="componentbrowser">コンポーネントブラウザ</cfcase>
+<cfcase value="enterrdsoradminpasswordlogin">RDS または Admin のパスワードを以下に入力してください</cfcase>
+<cfcase value="configAndSettingsWizard">移行ウィザードの設定</cfcase>
+<cfcase value="configAndSettingsWizardDesc">
+ColdFusion MX 6.1 のインストールに成功しました。このウィザードは残りのサーバー設定手順を案内します。また、必要に応じて、以前のバージョンの ColdFusion の設定を移行します。</cfcase>
+<cfcase value="configAndSettingsWizardSecurity">サーバーのセキュリティを確保するために、ColdFusion Administrator パスワードを入力してください。</cfcase>
+<cfcase value="l10n_nav_serversettings">サーバーの設定</cfcase>
+<cfcase value="l10n_nav_settings">設定</cfcase>
+<cfcase value="l10n_nav_caching">キャッシュ機能</cfcase>
+<cfcase value="l10n_nav_cvariables">クライアント変数</cfcase>
+<cfcase value="l10n_nav_mvariables">メモリ変数</cfcase>
+<cfcase value="l10n_nav_mappings">マッピング</cfcase>
+<cfcase value="l10n_nav_mailserver">メール</cfcase>
+<cfcase value="l10n_nav_charting">チャート</cfcase>
+<cfcase value="l10n_nav_java">Java と JVM</cfcase>
+<cfcase value="l10n_nav_managearch">アーカイブとデプロイ</cfcase>
+<cfcase value="l10n_nav_serversum">設定要約</cfcase>
+<cfcase value="l10n_nav_dataserv">データとサービス</cfcase>
+<cfcase value="l10n_nav_data">データソース</cfcase>
+<cfcase value="l10n_nav_verity">Verity コレクション</cfcase>
+<cfcase value="l10n_nav_k2">Verity K2 サーバー</cfcase>
+<cfcase value="l10n_nav_webservices">Web サービス</cfcase>
+<cfcase value="l10n_nav_debug">デバッグとロギング</cfcase>
+<cfcase value="l10n_nav_debugset">デバッグの設定</cfcase>
+<cfcase value="l10n_nav_dbugip">デバッグする IP アドレス</cfcase>
+<cfcase value="l10n_nav_logset">ロギングの設定</cfcase>
+<cfcase value="l10n_nav_log">ログファイル</cfcase>
+<cfcase value="l10n_nav_sched">スケジュールされたタスク</cfcase>
+<cfcase value="l10n_nav_sysprobe">システムプローブ</cfcase>
+<cfcase value="l10n_nav_anyzr">コードアナライザ</cfcase>
+<cfcase value="l10n_nav_exten">拡張機能</cfcase>
+<cfcase value="l10n_nav_applets">Java アプレット</cfcase>
+<cfcase value="l10n_nav_cfx">CFX タグ</cfcase>
+<cfcase value="l10n_nav_customtag">カスタムタグのパス</cfcase>
+<cfcase value="l10n_nav_corba">CORBA コネクタ</cfcase>
+<cfcase value="l10n_nav_security">セキュリティ</cfcase>
+<cfcase value="l10n_nav_secset">設定</cfcase>
+<cfcase value="l10n_nav_adminpass">CF Admin パスワード</cfcase>
+<cfcase value="l10n_nav_studiopass">RDS パスワード</cfcase>
+<cfcase value="l10n_nav_ressec">リソースセキュリティ</cfcase>
+<cfcase value="l10n_nav_sandbox">サンドボックスセキュリティ</cfcase>
+<cfcase value="mm_extensions">Macromedia</cfcase>
+<cfcase value="custom_extensions">カスタム拡張機能</cfcase>
+<cfcase value="frmresttle">リソースリンク</cfcase>
+<cfcase value="tabs">タブ</cfcase>
+<cfcase value="knowledge_base">テクニカルノート</cfcase>
+<cfcase value="ibmtechdocs">テックドキュメント</cfcase>
+<cfcase value="release_notes">リリースノート</cfcase>
+<cfcase value="version_information">システム情報</cfcase>
+<cfcase value="help">ヘルプ</cfcase>
+<cfcase value="wlcwelcometitle">ColdFusion MX へようこそ</cfcase>
+<cfcase value="cfmxlogo">ColdFusion MX</cfcase>
+<cfcase value="regcfmxwlc">ColdFusion MX の登録</cfcase>
+<cfcase value="regbonustext">登録した方には、無料の D<font style="font-size:85%;">EVELOPING </font>C<font style="font-size:85%;">OLD</font>F<font style="font-size:85%;">USION </font>A<font style="font-size:85%;">PPLICATIONS</font> および CFML R<font style="font-size:85%;">EFERENCE</font> ドキュメントをお送りします。</cfcase>
+<cfcase value="gswcfmxwlcm">初めての ColdFusion MX</cfcase>
+<cfcase value="usetuttextwlcm">これらの記事、チュートリアル、機能ツアーなどを使用して、ColdFusion MX について学ぶことができます。</cfcase>
+<cfcase value="exapswlcmtttl">サンプルアプリケーション</cfcase>
+<cfcase value="exapwltxt">ColdFusion MX のサンプルアプリケーションには、ColdFusion の基本概念および ColdFusion MX の新機能に関する実際に使用できる簡単なサンプルがあります。</cfcase>
+<cfcase value="dcttlwlcm195">マニュアル</cfcase>
+<cfcase value="495930txtwlc">ColdFusion MX マニュアルは、ColdFusion を使用する際にあらゆる面で助けとなるように、細心の注意を払って作成されています。</cfcase>
+<cfcase value="wlcdctitle1">ColdFusion MX マニュアル</cfcase>
+<cfcase value="wlcdocdoc">マニュアル</cfcase>
+<cfcase value="docdoctext">
+ColdFusion MX マニュアルは、ColdFusion を使用する際にあらゆる面で助けとなるように、細心の注意を払って作成されています。マニュアルはリリースに合わせてあらゆる面で大幅に改訂されました。</cfcase>
+<cfcase value="getdoc">Macromedia.com から ColdFusion MX マニュアルを入手</cfcase>
+<cfcase value="checkdocs">このサーバーにインストールされているマニュアルをご覧ください</cfcase>
+<cfcase value="acslclmchn123">ローカルマシンからのアクセスが必要です。</cfcase>
+<cfcase value="wlcexaptitle">ColdFusion MX サンプルアプリケーション</cfcase>
+<cfcase value="exapplic">サンプルアプリケーション</cfcase>
+<cfcase value="exappltext">
+ColdFusion MX のサンプルアプリケーションでは、ColdFusion の基本概念および ColdFusion MX の新機能についての実例が簡潔に示されています。このサンプルでは、主要な CFML タグと関数が説明され、実際のアプリケーションで使用するためのソースコードが示されます。ColdFusion の以前のバージョンのサンプルアプリケーションも含まれています。</cfcase>
+<cfcase value="getexampleapps">Macromedia.com からサンプルアプリケーションを入手</cfcase>
+<cfcase value="checkexamples">このサーバーにインストールされているサンプルアプリケーションをご覧ください</cfcase>
+<cfcase value="acslclmchn">ローカルマシンからのアクセスが必要です。</cfcase>
+<cfcase value="shwmess">次回開いたときにもこのメッセージを表示</cfcase>
+<cfcase value="wlcgsttitle">初めての ColdFusion MX</cfcase>
+<cfcase value="wlcgetstartcfmx">初めての ColdFusion MX</cfcase>
+<cfcase value="gtsrtdtext">
+動的アプリケーションを構築する方法を初めて学びたい、あるいは、ColdFusion MX の新しい強力な機能を体験してみたい方に、弊社のオンラインリソースセンターがお役に立ちます。最適なカテゴリをお選びください。</cfcase>
+<cfcase value="wlchtmlauth">HTML 開発者</cfcase>
+<cfcase value="htmlauttext">
+Dreamweaver や HomeSite のような製品を使用して、静的 HTML を書きたい</cfcase>
+<cfcase value="getstartlink">開始</cfcase>
+<cfcase value="wlccfdev">COLDFUSION 開発者</cfcase>
+<cfcase value="cfdevtext">
+ColdFusion を既に使用しており、ColdFusion MX の新しい機能を体験したい
+</cfcase>
+<cfcase value="wlcmmflashuse">MACROMEDIA FLASH ユーザー</cfcase>
+<cfcase value="mmflashtext">
+Flash を使用しており、Flash と ColdFusion による動的なリッチインターネットアプリケーションの作成法を学びたい</cfcase>
+<cfcase value="wlcwbappdev">Web アプリケーション開発者</cfcase>
+<cfcase value="wbappdevtext">
+ASP、PHP、Perl、JSP、その他の言語を使用しており、ColdFusion MX が扱いやすく、強力で柔軟である理由を知りたい
+</cfcase>
+<cfcase value="wlcnvtitle1">ナビゲーションの開始</cfcase>
+<cfcase value="wlcnvwelc">ColdFusion MX へようこそ</cfcase>
+<cfcase value="wlcnvgetstrt">初めての CFMX</cfcase>
+<cfcase value="wlcnvexap">サンプルアプリケーション</cfcase>
+<cfcase value="wlcnvdoc">マニュアル</cfcase>
+<cfcase value="wlctitle">ColdFusion MX へようこそ</cfcase>
+<cfcase value="welcomecontent">目次</cfcase>
+<cfcase value="welcomenav">ナビゲーション</cfcase>
+<cfcase value="weclomefooter">フッター</cfcase>
+<cfcase value="doc_addCFSnippets">サンプルデータソース 'cfsnippets' の追加に成功しました。</cfcase>
+<cfcase value="doc_addCompanyInfo">サンプルデータソース 'CompanyInfo' の追加に成功しました。</cfcase>
+<cfcase value="doc_addExampleApp">サンプルデータソース 'exampleapps' の追加に成功しました。</cfcase>
+<cfcase value="doc_title">サンプルアプリケーション</cfcase>
+<cfcase value="back">戻る</cfcase>
+<cfcase value="next">次へ</cfcase>
+<cfcase value="language_select">
+ColdFusion MX Administrator のオンラインヘルプ用とサンプルアプリケーション用 (必要な場合) の言語を選択してください。
+</cfcase>
+<cfcase value="language">言語</cfcase>
+<cfcase value="install_examples">
+サンプルアプリケーションをインストールしますか。[はい] を選択すると、サンプルアプリケーションおよび『アプリケーション構築の基礎』マニュアルのチュートリアル関連ファイルがインストールされます。セキュリティ上の理由で、サンプルアプリケーションを本番サーバー上にインストールしないようにしてください。
+</cfcase>
+<cfcase value="odbc_inst">
+選択し、それから [次へ] をクリックしてください。
+</cfcase>
+<cfcase value="examples_yes"><b>はい</b>、サンプルアプリケーションをインストールします。</cfcase>
+<cfcase value="examples_no"><b>いいえ</b>、サンプルアプリケーションをインストールしません。</cfcase>
+<cfcase value="cant_install_examples">
+サンプルアプリケーションを ODBC サポートのない Windows 上にインストールすることはできません。
+</cfcase>
+<cfcase value="jvmLibraryPath_description">
+ColdFusion の機能によっては、たとえば J2EE サーバーのライブラリパスの修正など、追加の設定手順を必要とするものがあります。ご使用のアプリケーションサーバーに必要な手順については、『ColdFusion MX のインストールと使用』、または、Macromedia Web サイトの<a href="http://www.macromedia.com/go/cf_j2ee/" target="_blank">「ColdFusion J2EE サポートセンター」</a>を参照してください。
+</cfcase>
+<cfcase value="envVar_checksystem32">cfregisty.dll または CFXNeo.dll がフォルダ内に存在するかどうかを調べるために、winnt/system32 ファイルへアクセスする際のエラー。どちらかが存在する場合は、そのファイルを削除してください。</cfcase>
+<cfcase value="finish_creatingfolders">フォルダを作成する際のエラー: '/cfusion/cache', '/cfusion/cfx', and '/cfusion/verity/collections'</cfcase>
+<cfcase value="finish_veritysymboliclink">Verity 用のシンボルのリンクを作成できませんでした。</cfcase>
+<cfcase value="finish_changefilepermissions">cfusion\lib ファイルのアクセス許可を変更する際のエラー。</cfcase>
+<cfcase value="finish_deployadminhelp">cfadmin ヘルプの解凍とデプロイができませんでした。</cfcase>
+<cfcase value="finish_registerdll">TypeViewer.dll を登録できませんでした。</cfcase>
+<cfcase value="finish_deletedbfiles"><cfoutput>ファイル '#CALLER.accessSamples#' または '#CALLER.pbSamples#' を削除できませんでした。</cfoutput></cfcase>
+<cfcase value="finish_deletefile"><cfoutput>ファイル '#CALLER.fname#' を削除できませんでした。</cfoutput></cfcase>
+<cfcase value="finish_deleteZips"><cfoutput>'#CALLER.zips#' からの ZIP ファイルを削除できませんでした。</cfoutput></cfcase>
+<cfcase value="export_applets">アプレットのエクスポート中</cfcase>
+<cfcase value="mig_skip">スキップ</cfcase>
+<cfcase value="mig_back">戻る</cfcase>
+<cfcase value="mig_continue">次へ</cfcase>
+<cfcase value="mig_skip_warn">移行をスキップしてよろしいですか。</cfcase>
+<cfcase value="mig_intro">
+データソース、カスタムタグ、Verity コレクションなど、以前に使用された ColdFusion 4.5/5 の設定とリソースをこれから移行します。メモ:   この移行をスキップすると、これらのリソースを必要とするアプリケーションは、ColdFusion MX 上で正しく実行されません。<br/><br/> この移行の途中で、追加データが必要になったり、Verity Asian/European Search Pack のインストールが必要になった場合は、このウィザードを閉じることができます。その後、続行する準備ができたら、ウィザードは停止した場所から続行します。 <br/><br/> 
+</cfcase>
+<cfcase value="checkClientVarmigration_title">CFMX 移行: クライアント変数移行の確認</cfcase>
+<cfcase value="back_title">戻る</cfcase>
+<cfcase value="skip_title">移行しない</cfcase>
+<cfcase value="continue_title">次へ</cfcase>
+<cfcase value="corba_desc">
+クライアント変数がレジストリ内にストアされていることが判明しました。この移行に時間がかかる可能性があります。保存すべきクライアントデータをストアしていないかぎり、これらの変数を移行しないほうが良いでしょう。<br/>クライアント変数を移行してよろしいですか。
+</cfcase>
+<cfcase value="MigrateClientVariables">クライアント変数の移行</cfcase>
+<cfcase value="checkCorbamigration_title">CFMX 移行: Verity CORBA 設定</cfcase>
+<cfcase value="l10n_corbaconnector">CORBA コネクタ</cfcase>
+<cfcase value="corba_orb_name">ORB 名</cfcase>
+<cfcase value="corba_class_name">ORB クラス名</cfcase>
+<cfcase value="corba_class_path">クラスパス</cfcase>
+<cfcase value="corba_ptoperty_file">ORB プロパティファイル</cfcase>
+<cfcase value="mig_typeviinformixwarning">Type VI JDBC Driver for Informix は、バージョン 9.0 と 2000 (9.2) のみをサポートします。Informix 7.3 接続は、ODBC Socket ドライバまたは代わりの JDBC ドライバを介して行われる必要があります。</cfcase>
+<cfcase value="mig_sqlserverversionwarningodbc">Type VI JDBC Driver for Microsoft SQL Server は、バージョン 7.0 と 2000 SP1、またはそれ以上のみをサポートします。SQL Server 6.5 接続は、ODBC Socket ドライバまたは代わりの JDBC ドライバを介して行われる必要があります。</cfcase>
+<cfcase value="MissingTemplateHandlerLabel">見つからないテンプレートハンドラ</cfcase>
+<cfcase value="checkvertiymigration_title">CFMX 移行: Verity コレクション</cfcase>
+<cfcase value="export_clientvar">クライアント変数</cfcase>
+<cfcase value="export_corba">CORBA 設定</cfcase>
+<cfcase value="export_customTag">カスタムタグのパス</cfcase>
+<cfcase value="export_cfxtags">CFX タグ</cfcase>
+<cfcase value="export_datasources">データソース</cfcase>
+<cfcase value="export_debugging">デバッグの設定</cfcase>
+<cfcase value="export_logsettings">ロギングの設定</cfcase>
+<cfcase value="export_general">一般設定</cfcase>
+<cfcase value="export_cfmappings">CF マッピング</cfcase>
+<cfcase value="export_mailsettings">メール設定</cfcase>
+<cfcase value="export_scheduledtasks">スケジュールされたタスク</cfcase>
+<cfcase value="export_restrictedtags">制限されたタグ</cfcase>
+<cfcase value="export_verity">Verity コレクション</cfcase>
+<cfcase value="miglog_export_rootdir">ColdFusion rootdir を判断できませんでした。</cfcase>
+<cfcase value="miglog_export_applets">ColdFusion アプレットをエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_clientvars">ColdFusion クライアント変数と設定をエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_corba">ColdFusion CORBA 設定をエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_customtagpaths">ColdFusion カスタムタグパスをエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_CFXTags">ColdFusion CFX タグをエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_datasources">ColdFusion データソースをエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_debugsettings">ColdFusion デバッグ設定をエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_logsettings">ColdFusion ロギング設定をエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_generalsettings">ColdFusion 一般設定をエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_mappings">ColdFusion マッピングをエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_mailsettings">ColdFusion メール設定をエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_scheduledtasks">ColdFusion スケジュールされたタスクをエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_restrictedtags">ColdFusion 制限されたタグ設定をエクスポートできませんでした。</cfcase>
+<cfcase value="miglog_export_verity">ColdFusion Verity コレクションをエクスポートできませんでした。</cfcase>
+<cfcase value="mig_exportStatus">
+以前の ColdFusion インストールから、以下の項目のエクスポートに成功しました。</cfcase>
+<cfcase value="mig_exportFailStatus">
+以下の項目のエクスポートに失敗しました。詳細は、cfusion\log フォルダにある migration.log ファイルを参照してください。
+</cfcase>
+<cfcase value="mig_import">
+[次へ] をクリックして続行してください
+</cfcase>
+<cfcase value="finish_title">移行が完了しました</cfcase>
+<cfcase value="ok">OK</cfcase>
+<cfcase value="finish_migration">移行が完了しました</cfcase>
+<cfcase value="mig_uninstallCF">
+移行ウィザードは ColdFusion 4.5/5 の設定の移行にすべて成功しました。以前のバージョンの ColdFusion はまだ削除されていません。アンインストーラを使用して、旧バージョンを削除してください。
+</cfcase>
+<cfcase value="mig_restart">
+メモ: 以下の変更を有効にするために、ColdFusion MX を再起動する必要があります。
+</cfcase>
+<cfcase value="mig_restartK2">
+<li>Verity K2 サーバーアドレスを移行しました。</li>
+</cfcase>
+<cfcase value="mig_restartForSandbox">
+<li>制限されたタグをデフォルトのサンドボックス内に移行しました。</li>
+</cfcase>
+<cfcase value="mig_filesnote">
+メモ: Verity コレクションが以前のインストールディレクトリからコピーされ、それに対応する設定が更新されました。しかし、データソース、カスタムタグ、CFX タグのような以前のディレクトリの下にあるその他のデータファイルは何もコピーされておらず、対応する設定はまだ元の位置を指しています。このようなファイルがある場合は、以前のインストールディレクトリを削除する前に、必ずそれらを削除し、設定を更新してください。
+</cfcase>
+<cfcase value="mig_clickok">
+[OK] をクリックすると、ColdFusion MX Administrator が開きます。
+</cfcase>
+<cfcase value="finish_setup">セットアップが完了しました</cfcase>
+<cfcase value="mig_importapplets">アプレット</cfcase>
+<cfcase value="mig_importclientvars">クライアント変数</cfcase>
+<cfcase value="mig_importcorba">CORBA コネクタ</cfcase>
+<cfcase value="mig_importcustomtags">カスタムタグのパス</cfcase>
+<cfcase value="mig_importcfxtags">CFX タグ</cfcase>
+<cfcase value="mig_importdebug">デバッグ設定</cfcase>
+<cfcase value="mig_importdsn">データソース</cfcase>
+<cfcase value="mig_importgeneral">一般設定</cfcase>
+<cfcase value="mig_importlog">ロギングの設定</cfcase>
+<cfcase value="mig_importmappings">CF マッピング</cfcase>
+<cfcase value="mig_importmail">メール設定</cfcase>
+<cfcase value="mig_importscheduledtasks">スケジュールされたタスク</cfcase>
+<cfcase value="mig_importrestrictedTags">制限されたタグ</cfcase>
+<cfcase value="mig_importverity">Verity コレクション</cfcase>
+<cfcase value="miglog_import_applets">ColdFusion アプレットをインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_clientvars">ColdFusion クライアント変数と設定をインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_corba">CORBA 設定をインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_customtagpaths">ColdFusion カスタムタグパスをインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_CFXtags">ColdFusion CFX タグをインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_debugsettings">ColdFusion デバッグ設定をインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_datasources">ColdFusion データソースをインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_generalsettings">ColdFusion 一般設定をインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_logsettings">ColdFusion ロギング設定をインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_mappings">ColdFusion マッピングをインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_mailsettings">メール設定をインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_scheduledtasks">スケジュールされたタスクをインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_restrictedtags">制限されたタグをデフォルトのサンドボックスへインポートできませんでした。</cfcase>
+<cfcase value="miglog_import_veritycollections">Verity コレクションをインポートできませんでした。</cfcase>
+<cfcase value="mig_importStatus">
+以下の項目の移行に成功しました。</cfcase>
+<cfcase value="mig_importFailStatus">
+以下の項目のエクスポートに失敗しました。詳細は、cfusion\log フォルダにある migration.log ファイルを参照してください。
+</cfcase>
+<cfcase value="migrationImport_inst">
+ColdFusion MX の移行を続行する場合は、[次へ] をクリックしてください。
+</cfcase>
+<cfcase value="importingSettings">
+ColdFusion 設定のインポート中。この移行には数分かかります。
+</cfcase>
+<cfcase value="odbc_uninstall">ODBC サービスを削除できませんでした。サービスが存在しないようです。</cfcase>
+<cfcase value="mxmigration_updatedsn">CFMX データソースをエクスポートできませんでした。</cfcase>
+<cfcase value="updatingSettings">
+ColdFusion MX 設定を更新中。この移行には数分かかります。
+</cfcase>
+<cfcase value="odbc_install">ODBC サービスをインストールできませんでした。</cfcase>
+<cfcase value="odbc_title">ODBC サービス</cfcase>
+<cfcase value="installODBCwarning">
+ODBC サービスのインストールこの操作は数分かかります。
+</cfcase>
+<cfcase value="odbc_yes"><b>はい</b>、ODBC サービスをインストールします。</cfcase>
+<cfcase value="odbc_no"><b>いいえ</b>、ODBC サービスをインストールしません。</cfcase>
+<cfcase value="odbc_desc">
+ColdFusion には MDAC バージョン 2.6 sp2 かそれ以降が必要です。古いバージョンがインストールされていることが検出されました。 <br/><br/>
+ Microsoft の Web サイト <a href="http://www.microsoft.com/data" target="_blank">www.microsoft.com/data</a><br/>で最新のバージョンをダウンロードし、インストールするようにしてください。 <br/><br/> また、Windows の更新を行い、必ず Microsoft Jet ドライバの最新バージョンを入手してください。</cfcase>
+<cfcase value="rds_pw_required">RDS を有効にする場合は、パスワードを入力する必要があります。</cfcase>
+<cfcase value="rds_pw_mismatch">RDS パスワードとその確認が一致する必要があります。</cfcase>
+<cfcase value="security_title">RDS 設定</cfcase>
+<cfcase value="security_nords">Remote Development Service はインストールされなかったか、無効化されています。[次へ] をクリックして続行してください。</cfcase>
+<cfcase value="Rds_desc">
+ColdFusion Remote Development Service (RDS) により、Macromedia のツールを使用する開発者は、リモートでこのサーバーへ接続し、開発作業を行うことができます。<br/><br/>これが本番サーバーの場合は、RDS を無効にすることをお勧めします。<br/><br/>メモ: RDS を無効化すると、ColdFusion MX Administrator でディレクトリをブラウズするアプレットも無効化されます。
+</cfcase>
+<cfcase value="Rds_desc2">
+ColdFusion Remote Development Service (RDS) により、Macromedia のツールを使用する開発者は、リモートでこのサーバーへ接続し、開発作業を行うことができます。<br/><br/>これが本番サーバーの場合は、RDS を無効にすることをお勧めします。RDS を無効にする方法は、『ColdFusion MX のインストールと使用』を参照してください。<br/><br/>メモ: RDS を無効化すると、ColdFusion MX Administrator でディレクトリをブラウズするアプレットも無効化されます。
+</cfcase>
+<cfcase value="RdsInstallInstruction">
+RDS 設定手順については、<a href="http://www.macromedia.com/go/proddoc_getdoc">『ColdFusion MX のインストールと使用』</a>を参照してください。
+</cfcase>
+<cfcase value="disableRds_desc">
+RDS サービスの無効化
+</cfcase>
+<cfcase value="rdspassword_desc">
+Remote Development Service (RDS) 用のパスワードを入力し、それから [次へ] をクリックしてください。
+</cfcase>
+<cfcase value="password">パスワード</cfcase>
+<cfcase value="confirm">確認</cfcase>
+<cfcase value="serial_invalid">無効なシリアル番号が入力されました。</cfcase>
+<cfcase value="serial_title">シリアル番号</cfcase>
+<cfcase value="submit">送信</cfcase>
+<cfcase value="trial">トライアルモードで継続</cfcase>
+<cfcase value="serial_desc">
+ColdFusion MX へようこそ。このウィザードは、インストールを完了するために必要な手順をガイドします。
+</cfcase>
+<cfcase value="serial_enter">
+ColdFusion MX のライセンスを購入された場合は、そのシリアル番号を入力してください。
+</cfcase>
+<cfcase value="serial_number">シリアル番号</cfcase>
+<cfcase value="trial_desc">ライセンスを購入していない場合は、トライアル版を 30 日間使用できます。</cfcase>
+<cfcase value="tryagain">ウィザードの再実行</cfcase>
+<cfcase value="endWizard">ウィザードの終了</cfcase>
+<cfcase value="wrapper_rdssetup">RDS セットアップ</cfcase>
+<cfcase value="wrapper_odbcsetup">ODBC セットアップ</cfcase>
+<cfcase value="wrapper_exampleapps">サンプルアプリケーション</cfcase>
+<cfcase value="wrapper_envsettings">システム設定</cfcase>
+<cfcase value="wrapper_migration">移行</cfcase>
+<cfcase value="wrapper_exportsettings">エクスポート設定</cfcase>
+<cfcase value="wrapper_validatesettings">検証設定</cfcase>
+<cfcase value="wrapper_clientvars">クライアント変数</cfcase>
+<cfcase value="wrapper_corba">Corba</cfcase>
+<cfcase value="wrapper_verity">Verity</cfcase>
+<cfcase value="wrapper_datasources">データソース</cfcase>
+<cfcase value="wrapper_importsettings">インポート設定</cfcase>
+<cfcase value="wrapper_mxmigration">MX 移行</cfcase>
+<cfcase value="wrapper_finish">終了</cfcase>
+<cfcase value="mig_db2NeedMoreInfo">
+太字の情報は、このデータソースの移行に必要です。この情報をすべて入力し、[次へ] をクリックすると続行します。[移行しない] をクリックすると、このデータソースの移行がスキップされます。<br/><br/>初期化引数と接続引数の必要条件についての追加情報は、次にリンクにある Macromedia テクニカルノートを参照してください: <a href="http://www.macromedia.com/support/coldfusion/ts/documents/tn18337.htm" target="_blank">www.macromedia.com/support/coldfusion/ts/documents/tn18337.htm</a>
+</cfcase>
+<cfcase value="database">データベース</cfcase>
+<cfcase value="database_title">データソースに対応するデータベース名を入力してください。</cfcase>
+<cfcase value="server">サーバー</cfcase>
+<cfcase value="server_title">データベースが置かれているサーバーの IP アドレスまたはホスト名を入力してください。</cfcase>
+<cfcase value="port">ポート</cfcase>
+<cfcase value="port_title">データベースサーバーにアクセスするために使用されるポートを入力してください。</cfcase>
+<cfcase value="username">ユーザー名</cfcase>
+<cfcase value="username_title">データベースが認証を必要とする場合は、ユーザー名を入力してください。</cfcase>
+<cfcase value="password_title">データベースが認証を必要とする場合は、ユーザー名に対応するパスワードを入力してください。</cfcase>
+<cfcase value="initArgs">初期化引数</cfcase>
+<cfcase value="args">接続引数</cfcase>
+<cfcase value="mig_informix73OtherWarning"><cfoutput>
+データソース <b>#CALLER.item.name#</b> を移行できません。このデータソースを引き続き使用する場合は、移行ウィザードの完了後、ColdFusion MX Administrator でそれをデータソースとして追加する必要があります。これには、サードパーティのドライバが必要である可能性があります。
+</cfoutput></cfcase>
+<cfcase value="skipOK_title">OK</cfcase>
+<cfcase value="mig_informixNeedMoreInfo">
+ColdFusion MX では、Informix バージョン 9 のデータソースのみがサポートされます。 
+</cfcase>
+<cfcase value="mig_informixNeedMoreInfoWin">
+Informix の他のバージョンの場合は、Windows 上の ODBC ソケットドライバを使用して、データソースが登録されます。
+</cfcase>
+<cfcase value="mig_informixNeedMoreInfoUnix">
+Informix 7 のデータソースは移行されません。Informix 7 のデータソースを使用するために、Informix 7 をサポートするサードパーティの JDBC ドライバを入手する必要があります。
+</cfcase>
+<cfcase value="mig_informixdbinstructions">
+この Informix データソースのバージョンを指示してください。[移行しない] をクリックすると、このデータソースの移行がスキップされます。
+</cfcase>
+<cfcase value="dbversion">Informix バージョン</cfcase>
+<cfcase value="mig_mssqlNeedMoreInfo">
+このデータソースは、現在、Microsoft SQL Server へアクセスするための「信頼できる接続」を使用しています。ColdFusion MX では「信頼できる接続」はサポートされません。データソース用のユーザー名とパスワードを入力し、[次へ] をクリックしてください。[移行しない] をクリックすると、このデータソースの移行がスキップされます。
+</cfcase>
+<cfcase value="mig_oleMSAccessNeedMoreInfo">
+ColdFusion MX では OLE データソースはサポートされませんが、この Microsoft Access データソースを JDBC データソースとして移行することができます。OLE 特有のシンタックスによっては正しく機能しないものがありますので、ご注意ください。
+</cfcase>
+<cfcase value="mig_oldDbSQLInstruction">
+[次へ] をクリックして続行してください。[移行しない] をクリックすると、このデータソースの移行がスキップされます。
+</cfcase>
+<cfcase value="datasourcename">CF データソース名</cfcase>
+<cfcase value="datasourcename_title">ColdFusion データソース名</cfcase>
+<cfcase value="DatabaseFile">データベースファイル</cfcase>
+<cfcase value="UseDefaultUsername">デフォルトのユーザー名を使用</cfcase>
+<cfcase value="UseTrustedConnection_title"></cfcase>
+<cfcase value="CFusername">ColdFusion ユーザー名</cfcase>
+<cfcase value="CFpassword">ColdFusion パスワード</cfcase>
+<cfcase value="description">説明</cfcase>
+<cfcase value="mig_oledbOtherWarning"><cfoutput>
+タイプ '#CALLER.item.provider#' の '#CALLER.item.name#' という名前の OleDb をサポートできません。
+</cfoutput></cfcase>
+<cfcase value="mig_olemssqlNeedMoreInfo">
+ColdFusion MX では OLE データソースはサポートされません。これが Microsoft SQL Server 7 またはそれ以降のデータソースである場合、ColdFusion MX では、このデータソースを通常の JDBC データソースとして登録できます。OLE 特有のシンタックスによっては機能しないものがありますので、ご注意ください。
+</cfcase>
+<cfcase value="mig_oracleNeedMoreInfo">
+太字の情報は、このデータソースの移行に必要です。この情報をすべて入力し、[次へ] をクリックすると続行します。[移行しない] をクリックすると、このデータソースの移行がスキップされます。<br/><br/>メモ: tnsnames.ora ファイル内で SID 値を見つけることができます。
+</cfcase>
+<cfcase value="SID">SID 名</cfcase>
+<cfcase value="sid_title">データソースに対応するシステム識別子を入力してください。</cfcase>
+<cfcase value="mig_sybaseNeedMoreInfo">
+この db を適切に移行するために、追加情報が必要です。以下の空欄に入力するか、「データソースのスキップ」を押すと、このデータソースは移行されません。
+</cfcase>
+<cfcase value="mig_portwarning"><cfoutput>
+このデータソース [#CALLER.dsn#] 用の SID 設定が不適切である可能性があります。  <br/>
+</cfoutput></cfcase>
+<cfcase value="mig_dbinstructions">
+このデータソースの移行をスキップする場合は、[移行しない] をクリックしてください。
+</cfcase>
+<cfcase value="export_exportclientvarsettings">エクスポートされたクライアント変数ストレージ設定</cfcase>
+<cfcase value="export_exportregistryclientvars">エクスポートされたレジストリ内にストアされたクライアント変数</cfcase>
+<cfcase value="export_dsnverificationchecks">DO 確認が DSN プロパティを調べる際のエラー</cfcase>
+<cfcase value="export_debugsettingsexported">エクスポートされたデバッグ設定</cfcase>
+<cfcase value="export_generalsettingsexported">エクスポートされた一般設定</cfcase>
+<cfcase value="export_cachesettingsexported">エクスポートされたキャッシュ設定</cfcase>
+<cfcase value="export_memoryvariablesexported">エクスポートされたメモリ変数設定</cfcase>
+<cfcase value="export_logdirsystemdefault">ログディレクトリはシステムデフォルトです。エクスポートされませんでした</cfcase>
+<cfcase value="export_logdirexported">エクスポートされたログディレクトリ</cfcase>
+<cfcase value="export_tagrestrictions">エクスポートされたタグ制限</cfcase>
+<cfcase value="import_clientregvars">クライアントレジストリ変数が移行されました。</cfcase>
+<cfcase value="import_generalSettings">インポートされた一般設定。</cfcase>
+<cfcase value="import_sessionVars">インポートされたセッション変数設定。</cfcase>
+<cfcase value="import_appliationVars">インポートされたアプリケーション変数設定。</cfcase>
+<cfcase value="import_tasks_importtask"><cfoutput>インポートされたスケジュールされたタスク '#CALLER.task#'。</cfoutput></cfcase>
+<cfcase value="import_verity_copyK2ini"><cfoutput>k2server.ini を '#CALLER.cf5ini#' から '#CALLER.cf6ini#' へコピーしました。</cfoutput></cfcase>
+<cfcase value="import_verity_updateVDKHome"><cfoutput>k2server.ini vdkHome を '#CALLER.vdkHome#' へ更新しました。</cfoutput></cfcase>
+<cfcase value="import_verity_collectionExists"><cfoutput>'#CALLER.collection#': コレクションは既に存在します。修正されませんでした。</cfoutput></cfcase>
+<cfcase value="import_verity_collectionCopied"><cfoutput>'#CALLER.collection#' は '#CALLER.newdir#\#CALLER.collection#' へコピーされました。</cfoutput></cfcase>
+<cfcase value="import_verity_updatek2server_ini"><cfoutput>k2server.ini セッション #CALLER.section# パスを '#CALLER.newK2Path#' へ更新しました。</cfoutput></cfcase>
+<cfcase value="import_verity_collectionMapped"><cfoutput>'#CALLER.collection#' は '#CALLER.arguments.collections[collection].TopLevelDirectory#' へマップされました。</cfoutput></cfcase>
+<cfcase value="import_verity_collectionMapped2"><cfoutput>'#CALLER.collection#' は '#CALLER.arguments.collections[collection].TopLevelDirectory#' へマップされました。</cfoutput></cfcase>
+<cfcase value="baddir">無効なディレクトリ名が入力されました。</cfcase>
+<cfcase value="map_no_name">マッピング用の有効な名前を入力してください。</cfcase>
+<cfcase value="map_invalid_path">マッピング用の有効なパスを入力してください。</cfcase>
+<cfcase value="security_invalidTag">このタグを制限されたタグリストに追加できません。</cfcase>
+<cfcase value="detail_report_by_feature">詳細レポート -- 機能別</cfcase>
+<cfcase value="session_expired">
+<p class="sentance">分析情報の期限が切れました。このウィンドウを閉じ、レポートへ戻ってください。</p>
+</cfcase>
+<cfcase value="feat_sv_er">エラー</cfcase>
+<cfcase value="feat_sv_inf">情報</cfcase>
+<cfcase value="how_to_fix">修復方法</cfcase>
+<cfcase value="line">行</cfcase>
+<cfcase value="mainwindowfr">メインコンテント</cfcase>
+<cfcase value="topwindowfr">コントロール</cfcase>
+<cfcase value="compat_report_listed_by_features">互換性レポート: 機能別にリスト</cfcase>
+<cfcase value="return_to_feature">機能へ戻る:</cfcase>
+<cfcase value="print_report">レポートのプリント</cfcase>
+<cfcase value="close_window">ウィンドウを閉じる</cfcase>
+<cfcase value="detail_report_by_file">詳細レポート -- ファイル別</cfcase>
+<cfcase value="feat_sv_er_f">エラー</cfcase>
+<cfcase value="feat_sv_inf_f">情報</cfcase>
+<cfcase value="code_except">コード引用</cfcase>
+<cfcase value="compat_report_listed_by_files">互換性レポート: ファイル別にリスト</cfcase>
+<cfcase value="return_to_file">ファイルへ戻る:</cfcase>
+<cfcase value="code_analyzer">CFML コードアナライザ</cfcase>
+<cfcase value="must_have_app_vars">
+このアプリケーションを使用する場合は、「メモリ変数」ページでセッション変数を有効にする必要があります。
+</cfcase>
+<cfcase value="anal_slct">分析するための機能を、少なくとも 1 つは選択してください。</cfcase>
+<cfcase value="welcone_code_analyzer">
+コード互換性アナライザを利用して、ColdFusion の以前のバージョンから ColdFusion MX へ移行できます。 
+</cfcase>
+<cfcase value="code_analyzer_review">
+このコード互換性アナライザは、指定された CFML ページを調べ、重大な互換性の問題があれば、それを報告します。サポートされない抑制された CFML 機能を検出し、スムーズな移行を確実にするために必要な実装の変更を概略します。 
+</cfcase>
+<cfcase value="l10n_codecomp">コード互換性アナライザ</cfcase>
+<cfcase value="directory_to_analyze">分析するディレクトリ</cfcase>
+<cfcase value="browse_server">サーバーのブラウズ</cfcase>
+<cfcase value="subdir">サブディレクトリの分析</cfcase>
+<cfcase value="fitype">ファイルタイプの分析</cfcase>
+<cfcase value="slctall">すべて</cfcase>
+<cfcase value="slcterr">エラー</cfcase>
+<cfcase value="slctinf">情報</cfcase>
+<cfcase value="flsev">厳格度によるフィルタ</cfcase>
+<cfcase value="valcfm">CFML の検証</cfcase>
+<cfcase value="fitfet">製品機能によるフィルタ</cfcase>
+<cfcase value="selct">すべてを選択</cfcase>
+<cfcase value="clear">すべてをクリア</cfcase>
+<cfcase value="runan">アナライザの実行</cfcase>
+<cfcase value="basicop">基本ビュー</cfcase>
+<cfcase value="tag">タグ</cfcase>
+<cfcase value="func">関数</cfcase>
+<cfcase value="other">演算子、変数、その他の連想配列</cfcase>
+<cfcase value="run_analyzer">アナライザの実行</cfcase>
+<cfcase value="advanced_options">拡張オプション</cfcase>
+<cfcase value="basic_options">基本オプション</cfcase>
+<cfcase value="jsplzspctmp">テンプレートディレクトリを指定してください。</cfcase>
+<cfcase value="coult_not_find_dir">互換性コードアナライザは、ディレクトリまたはファイルを見つけることができませんでした:</cfcase>
+<cfcase value="codecapantitle">CFMX コード互換性レポート</cfcase>
+<cfcase value="reanlyzethis">MX 互換性用の CFML コードを再分析</cfcase>
+<cfcase value="err">エラー</cfcase>
+<cfcase value="inf">情報</cfcase>
+<cfcase value="ttl">合計</cfcase>
+<cfcase value="total">合計</cfcase>
+<cfcase value="resultssummaryblurb">結果の要約</cfcase>
+<cfcase value="actions">アクション</cfcase>
+<cfcase value="fet">機能</cfcase>
+<cfcase value="sev">厳格度</cfcase>
+<cfcase value="doc">ドキュメント</cfcase>
+<cfcase value="featdetail">機能別の詳細</cfcase>
+<cfcase value="pagedeatil">ファイル別の詳細</cfcase>
+<cfcase value="archive_wizard">アーカイブウィザード</cfcase>
+<cfcase value="buildarchive">CAR ファイルアーカイブの構築</cfcase>
+<cfcase value="archive_and_deploy">アーカイブとデプロイ</cfcase>
+<cfcase value="must_have_session_vars">申し訳ありませんが、このアプリケーションを使用するために、セッション変数を有効にする必要があります。「メモリ変数」ページでセッション変数を有効にして、これを行うことができます。</cfcase>
+<cfcase value="previous_cf_archive_files">
+以前作成された ColdFusion アーカイブファイルを、このサーバーにリデプロイできます。適切な *.car ファイルへのパスを入力するかブラウズして、ファイルをこのサーバーへデプロイし、関連のあるサーバー設定を更新してください。 
+</cfcase>
+<cfcase value="l10n_deployarchive">既存のアーカイブのデプロイ</cfcase>
+<cfcase value="archiveNameRequired">有効なアーカイブ名が必要です</cfcase>
+<cfcase value="CreateArchive">作成</cfcase>
+<cfcase value="browswServer">サーバーのブラウズ</cfcase>
+<cfcase value="deployeArchive">デプロイ </cfcase>
+<cfcase value="archive_header">
+ColdFusion MX により、開発者は、作業の整理、ファイルのアーカイブ、サイトの移行とデプロイなどを行うためのアプリケーションを定義できます。ColdFusion アーカイブ定義を作成してストアし、後日、アプリケーションのアーカイブ、移行、リデプロイなどを行うことができます。 
+</cfcase>
+<cfcase value="l10n_createarchive">新規アーカイブの作成</cfcase>
+<cfcase value="l10n_archivename">アーカイブ名</cfcase>
+<cfcase value="l10n_crntarchives">現在のアーカイブ定義リスト</cfcase>
+<cfcase value="ct_mapping">マッピング</cfcase>
+<cfcase value="archivename">アーカイブ名</cfcase>
+<cfcase value="edit_archive_def">アーカイブ定義の編集</cfcase>
+<cfcase value="build_archive">アーカイブの構築</cfcase>
+<cfcase value="delete_archive">アーカイブの削除</cfcase>
+<cfcase value="delete_archive_confirmation">このアーカイブを削除してもよろしいですか。</cfcase>
+<cfcase value="arch_noarch">アーカイブは定義されていません</cfcase>
+<cfcase value="archive_summary">アーカイブ情報</cfcase>
+<cfcase value="application_name">アプリケーション名</cfcase>
+<cfcase value="files_and_directories">ファイルとディレクトリ</cfcase>
+<cfcase value="dirfiles_to_include">含めるディレクトリ/ファイル</cfcase>
+<cfcase value="dirfiles_to_exclude">除外するディレクトリ/ファイル</cfcase>
+<cfcase value="cfx_tags">CFX タグ</cfcase>
+<cfcase value="directory_mappings">ディレクトリマッピング</cfcase>
+<cfcase value="data_sources">データソース</cfcase>
+<cfcase value="collections">コレクション</cfcase>
+<cfcase value="applets">アプレット</cfcase>
+<cfcase value="scheduled_tasks">スケジュールされたタスク</cfcase>
+<cfcase value="settings">設定</cfcase>
+<cfcase value="pre_restore_to_do_list">復元前の作業メモ</cfcase>
+<cfcase value="post_restore_to_do_list">復元後の作業メモ</cfcase>
+<cfcase value="archive_information">アーカイブ情報</cfcase>
+<cfcase value="name_and_file_location">関連ファイル/ディレクトリ</cfcase>
+<cfcase value="server_settings">サーバーの設定</cfcase>
+<cfcase value="cf_mappings">CF マッピング</cfcase>
+<cfcase value="verity_collections">Verity コレクション</cfcase>
+<cfcase value="java_applets">Java アプレット</cfcase>
+<cfcase value="archive_to_do_list">アーカイブの作業メモ</cfcase>
+<cfcase value="archive_app">アーカイブアプレット</cfcase>
+<cfcase value="l10n_archjavaapp">登録された Java アプレット</cfcase>
+<cfcase value="name">名前</cfcase>
+<cfcase value="code">コード</cfcase>
+<cfcase value="path">パス</cfcase>
+<cfcase value="l10n_archsum">アーカイブの要約</cfcase>
+<cfcase value="category">カテゴリ</cfcase>
+<cfcase value="details">詳細</cfcase>
+<cfcase value="archive_dirmap">アーカイブ ColdFusion ディレクトリマッピング</cfcase>
+<cfcase value="l10n_archinclude">アーカイブに含まれるファイルとディレクトリ</cfcase>
+<cfcase value="logical_path">論理パス</cfcase>
+<cfcase value="directory_path">ディレクトリパス</cfcase>
+<cfcase value="archive_cfx">アーカイブ CFX</cfcase>
+<cfcase value="l10n_archcfx">登録された CFX タグ</cfcase>
+<cfcase value="class_path_or_library_path">クラスパスまたはライブラリパス</cfcase>
+<cfcase value="archive_ds">アーカイブデータソース</cfcase>
+<cfcase value="l10n_archdata1z1">DSN とデータソースの設定</cfcase>
+<cfcase value="driver">ドライバ</cfcase>
+<cfcase value="button_cancel">キャンセル</cfcase>
+<cfcase value="button_apply">適用</cfcase>
+<cfcase value="Archive_File_Browser_pagename">アーカイブファイルブラウザ</cfcase>
+<cfcase value="include_exclude_assoc_files_folders">関連ファイルとディレクトリの包含/除外</cfcase>
+<cfcase value="add_path">パスの追加</cfcase>
+<cfcase value="browse">ブラウズ</cfcase>
+<cfcase value="included_paths">含まれるパス</cfcase>
+<cfcase value="remove_path_from_archive">アーカイブからのパスの削除</cfcase>
+<cfcase value="no_files_have_beed_added_to_this_archive">このアーカイブに追加されたファイルはありません</cfcase>
+<cfcase value="l10n_archexclude">アーカイブから除外されるファイルとディレクトリ</cfcase>
+<cfcase value="excluded_paths">除外されるパス</cfcase>
+<cfcase value="remove_path_from_archive_seclusion_list">アーカイブ隔離リストからのパスの削除</cfcase>
+<cfcase value="no_files_have_been_excluded_from_this_archive">このアーカイブから除外されたファイルはありません</cfcase>
+<cfcase value="select_all">すべてを選択</cfcase>
+<cfcase value="deselect_all">すべてを選択解除</cfcase>
+<cfcase value="description_page_information">
+ColdFusion サーバー上のすべてのオブジェクトをバックアップするアーカイブ定義を作成する場合は、[すべてを選択] をクリックします。オブジェクトを何もバックアップしないアーカイブ定義を作成する場合は、[すべてを選択解除] をクリックします。
+</cfcase>
+<cfcase value="archive_set">アーカイブ設定</cfcase>
+<cfcase value="ychbsaarch">変更はアーカイブとして保存されました。</cfcase>
+<cfcase value="archive_asb">スケジュールビルドのアーカイブ</cfcase>
+<cfcase value="archive_ast">スケジュールされたタスクのアーカイブ</cfcase>
+<cfcase value="l10n_archssched">登録されているスケジュールされたタスク</cfcase>
+<cfcase value="date">日付</cfcase>
+<cfcase value="url">URL</cfcase>
+<cfcase value="archive_arset">アーカイブ設定</cfcase>
+<cfcase value="l10n_archset">一般サーバー設定</cfcase>
+<cfcase value="server_settings_examples">例: 同時に処置されるリクエストの数の制限、X 秒後にリクエストをタイムアウト。詳細は ColdFusion Administrator の「設定」セクションを参照。</cfcase>
+<cfcase value="caching">キャッシュ機能</cfcase>
+<cfcase value="caching_examples">例: テンプレートキャッシュサイズの設定、キャッシュされるクエリの最大数の制限。詳細は「キャッシュ機能」セクションを参照。</cfcase>
+<cfcase value="basic_security">基本的セキュリティ</cfcase>
+<cfcase value="basic_security_examples">例: ColdFusion Administrator/Studio パスワードの有効化と指定、特定のタグの使用制限。詳細は「基本セキュリティ」セクションを参照。</cfcase>
+<cfcase value="variables">変数</cfcase>
+<cfcase value="variables_examples">例: クライアントとメモリ変数の有効化。詳細は「変数」セクションを参照。</cfcase>
+<cfcase value="java_jvm">Java と JVM</cfcase>
+<cfcase value="java_examples">例: JVM の位置の指定。JVM 引数の指定。詳細は、Java &amp; JVM ページのオンラインヘルプを参照。</cfcase>
+<cfcase value="java_warning"><b>警告: </b> Java 設定には、ColdFusion を開始するために使用されるシステム特有のパスがあります。これらの設定を他のマシンにデプロイし、パスが無効である場合は、ColdFusion を開始できません。</cfcase>
+<cfcase value="locking">ロック</cfcase>
+<cfcase value="locking_examples">例: 変数への同時アクセスを許可するかどうかの指定、変数スコープロックの設定。詳細は「ロック」セクションを参照。</cfcase>
+<cfcase value="logging">ロギング</cfcase>
+<cfcase value="logging_examples">例: サーバー administrator 電子メールアドレスの設定、指定の長さの返し時間を引き継ぐページの名前のログ。詳細は「ロギング」セクションを参照。</cfcase>
+<cfcase value="mail">メール</cfcase>
+<cfcase value="mail_examples">例: メールサーバーの指定、ColdFusion の送信するすべての電子メールメッセージのログ。詳細は「メール」セクションを参照。</cfcase>
+<cfcase value="debugging1">デバッグ</cfcase>
+<cfcase value="debugging_examples">例: すべての CGI、URL、フォーム、および Cookie 変数の名前と値の表示、詳細な処理時間の表示。詳細は「デバッグ」セクションを参照。</cfcase>
+<cfcase value="debugging">チャート</cfcase>
+<cfcase value="charting_examples">例: キャッシュするチャート数、チャートを処理するスレッドの最大数、キャッシュ位置、キャッシュのタイプ</cfcase>
+<cfcase value="customtagpaths">カスタムタグのパス</cfcase>
+<cfcase value="customtagpaths_examples">例: カスタムタグのパス設定</cfcase>
+<cfcase value="archive_tdlist">アーカイブの作業メモ</cfcase>
+<cfcase value="l10n_archpre">復元前の作業メモ</cfcase>
+<cfcase value="l10n_archpost">復元後の作業メモ</cfcase>
+<cfcase value="archive_avc">アーカイブ Verity コレクション</cfcase>
+<cfcase value="l10n_archdata">登録された Verity コレクション</cfcase>
+<cfcase value="collection_directory">コレクションディレクトリ</cfcase>
+<cfcase value="close">閉じる</cfcase>
+<cfcase value="pick_archive_file">アーカイブの位置</cfcase>
+<cfcase value="build_status">ビルドステータス</cfcase>
+<cfcase value="buildWizard_status_pagetitle">ビルドステータスログ</cfcase>
+<cfcase value="buildSuccessful">ビルドに成功しました</cfcase>
+<cfcase value="buildReadLogTimeout">ログの読み込みがタイムアウトしました。\nこれはエラーが発生したという意味ではありません。\nアーカイブログファイルを調べ、ビルド処理が終了したことを確認してください。</cfcase>
+<cfcase value="buildWizard_pickfile_pagetitle">アーカイブファイルの位置</cfcase>
+<cfcase value="pickcarLocation">アーカイブファイルの位置の選択</cfcase>
+<cfcase value="buildarchive_pickfile_description">
+このアーカイブを使用する場合は、パスとファイル名 (.car 拡張子付き) を選択するか入力してください。<br/>メモ: このファイルが既に存在する場合は、上書きされます。
+</cfcase>
+<cfcase value="buildWizard_summary_pagetitle">アーカイブの要約</cfcase>
+<cfcase value="bkbtndw">戻る</cfcase>
+<cfcase value="nxbtndw">次へ</cfcase>
+<cfcase value="clsbtndw">閉じる</cfcase>
+<cfcase value="l10n_deploysum">アーカイブの要約</cfcase>
+<cfcase value="l10n_deployloc">デプロイの位置</cfcase>
+<cfcase value="l10n_deploystat">デプロイのステータス</cfcase>
+<cfcase value="deployWizard_status_pagetitle">デプロイステータスログ</cfcase>
+<cfcase value="DeploySuccessful">デプロイに成功しました</cfcase>
+<cfcase value="Deploy_Archive">アーカイブのデプロイ</cfcase>
+<cfcase value="l10n_deplfiletitle">このサーバー上でデプロイするアーカイブの選択</cfcase>
+<cfcase value="l10n_deplfile">
+アーカイブを復元する場合は、取り出すメソッド (Local、HTTP、または FTP)、現在のアーカイブ (.car) ファイルの位置、.car ファイルのデスティネーションを指定してください。 </cfcase>
+<cfcase value="pageName">デプロイの位置</cfcase>
+<cfcase value="pickLocationInstructions">デプロイの位置 (複数)</cfcase>
+<cfcase value="l10n_depldirpath">ディレクトリパス変換</cfcase>
+<cfcase value="deploy">デプロイ</cfcase>
+<cfcase value="ar_sev">厳格度</cfcase>
+<cfcase value="ar_dat">日付</cfcase>
+<cfcase value="ar_tim">時間</cfcase>
+<cfcase value="ar_mes">メッセージ</cfcase>
+<cfcase value="yes">はい</cfcase>
+<cfcase value="no">いいえ</cfcase>
+<cfcase value="years">年</cfcase>
+<cfcase value="months">月</cfcase>
+<cfcase value="days">日</cfcase>
+<cfcase value="hours">時間</cfcase>
+<cfcase value="minutes">分</cfcase>
+<cfcase value="seconds">秒</cfcase>
+<cfcase value="milliseconds">ミリ秒</cfcase>
+<cfcase value="milliseconds_abbrev">ミリ秒</cfcase>
+<cfcase value="kilobytes_abbrev">KB</cfcase>
+<cfcase value="megabytes_abbreb">MB</cfcase>
+<cfcase value="severity_debug">デバッグ</cfcase>
+<cfcase value="severity_information">情報</cfcase>
+<cfcase value="severity_warning">警告</cfcase>
+<cfcase value="once">1 回</cfcase>
+<cfcase value="daily">毎日</cfcase>
+<cfcase value="weekly">毎週</cfcase>
+<cfcase value="monthly">毎月</cfcase>
+<cfcase value="custom">カスタム</cfcase>
+<cfcase value="memory_cache">メモリキャッシュ</cfcase>
+<cfcase value="disk_cache">ディスクキャッシュ</cfcase>
+<cfcase value="db2">DB2 Universal Database</cfcase>
+<cfcase value="passwordCharLimit">(16 文字まで)</cfcase>
+<cfcase value="hideAdvancedSettings">詳細設定を閉じる</cfcase>
+<cfcase value="showAdvancedSettings">詳細設定の表示</cfcase>
+<cfcase value="Cancel">キャンセル</cfcase>
+<cfcase value="ConnectionString">接続文字列</cfcase>
+<cfcase value="ConnectionString_title">ベンダ特有の接続文字列引数用の名前/値ペアを入力してください。形式は一般的に name=value です。</cfcase>
+<cfcase value="maxConnections_limit">接続数の制限</cfcase>
+<cfcase value="enablemaxconnections_title">最大接続数の制限を有効化する場合は、チェックボックスをオンにしてください。</cfcase>
+<cfcase value="maxConnections_enable">制限数</cfcase>
+<cfcase value="maintainConnections">接続の維持</cfcase>
+<cfcase value="maintainConnections_title">データソース用のサーバー接続プーリングを有効にする場合は、チェックソックスをオンにしてください。有効にすると、パフォーマンスが向上します。</cfcase>
+<cfcase value="maintainConnectionsAcrossRequests">クライアントのリクエスト全体にわたり、接続を維持します。</cfcase>
+<cfcase value="sendStringParametersAsUnicodelabel">文字列形式</cfcase>
+<cfcase value="sendStringParametersAsUnicode_title">デフォルトで、ColdFusion MX は ASCII を使用して文字列を形式化します。そのため、ラテン語ベースのアルファベットを使用する言語で、最良のパフォーマンスが引き出されます。</cfcase>
+<cfcase value="sendStringParametersAsUnicode">非 Latin 文字用に設定されたデータソース用に Unicode を有効化してください</cfcase>
+<cfcase value="MaxPooledStatements">プールされるステートメントの最大数</cfcase>
+<cfcase value="timeout">タイムアウト (分)</cfcase>
+<cfcase value="timeout_title">サーバーが接続を閉じるまで、データソース接続がアクティブではない状態で待つ時間を、分単位で入力してください。</cfcase>
+<cfcase value="Interval">間隔 (分)</cfcase>
+<cfcase value="interval_title">サーバーが期限切れのデータソース接続を閉じるまで待つ時間を、分単位で入力してください。</cfcase>
+<cfcase value="defaultdriver">デフォルトのドライバ</cfcase>
+<cfcase value="JDBCURL">JDBC URL</cfcase>
+<cfcase value="jdbcurl_title">このデータソース用の JDBC 接続 URL を入力してください。</cfcase>
+<cfcase value="DriverClass">ドライバクラス</cfcase>
+<cfcase value="class_title">JDBC クラスを入力してください。</cfcase>
+<cfcase value="Driver Name">ドライバ名</cfcase>
+<cfcase value="driver_title">JDBC ドライバを入力してください。</cfcase>
+<cfcase value="othermeomy">その他</cfcase>
+<cfcase value="updatedSuccessfully">
+データソースの更新に成功しました。
+</cfcase>
+<cfcase value="welcome">
+データソース接続とデータソース名 (DSN) を追加して、管理してください。<br/>DSN を使用して、ColdFusion をさまざまなデータソースに接続します。
+</cfcase>
+<cfcase value="add_new_dsn">新規のデータソースの追加</cfcase>
+<cfcase value="dsn">データソース名</cfcase>
+<cfcase value="button_add"> 追加 </cfcase>
+<cfcase value="connected">接続済みデータソース</cfcase>
+<cfcase value="sort_dsn">データソース名で並べ替え</cfcase>
+<cfcase value="sort_driver">ドライバで並べ替え</cfcase>
+<cfcase value="status">ステータス</cfcase>
+<cfcase value="ds_stat_ok">OK</cfcase>
+<cfcase value="button_edit">編集</cfcase>
+<cfcase value="button_verify">確認</cfcase>
+<cfcase value="button_delete">削除</cfcase>
+<cfcase value="delete_datasource_confirmation">このデータソースを削除してもよろしいですか。</cfcase>
+<cfcase value="defaultClientStore_cantdelete">このデータソースは現在デフォルトのクライアント変数データベースです。\nこのデータソースを削除する前に、新規のデフォルトクライアントストアを選択してください。</cfcase>
+<cfcase value="button_verifyall">すべての接続の確認</cfcase>
+<cfcase value="informixdriver">Informix</cfcase>
+<cfcase value="informixServer">Informix サーバー</cfcase>
+<cfcase value="informixServer_title">データソースに対応する Informix サーバー名を入力してください。</cfcase>
+<cfcase value="bridge">JDBC to ODBC Bridge</cfcase>
+<cfcase value="odbc_dsn">ODBC DSN</cfcase>
+<cfcase value="odbc_dsn_tip">
+ブリッジが接続する ODBC データソース名を入力してください。
+</cfcase>
+<cfcase value="msaccessdrvr">Microsoft Access</cfcase>
+<cfcase value="sequelLinkDisabled">
+ColdFusion MX ODBC サーバーサービスは起動していないか、インストールされていません。
+</cfcase>
+<cfcase value="BrowseServer">サーバーのブラウズ</cfcase>
+<cfcase value="SystemDatabaseFile">システムデータベースファイル</cfcase>
+<cfcase value="PageTimeout">ページタイムアウト</cfcase>
+<cfcase value="MaxBufferSize">最大バッファサイズ</cfcase>
+<cfcase value="DefaultUsername">デフォルトのユーザー名</cfcase>
+<cfcase value="defaultusername_title">データベースが認証を必要とする場合は、デフォルトのユーザー名を入力してください。</cfcase>
+<cfcase value="DefaultPassword">デフォルトのパスワード</cfcase>
+<cfcase value="DefaultPassword_title">デフォルトのユーザー名に対応するデフォルトのパスワードを入力してください。</cfcase>
+<cfcase value="returnTimeStamp">TimeStamp を String に戻す</cfcase>
+<cfcase value="returnTimeStamp_title">最大接続数の制限を有効化する場合は、チェックボックスをオンにしてください。</cfcase>
+<cfcase value="mysqldriver">MySQL</cfcase>
+<cfcase value="socketdrvr">ODBC Socket</cfcase>
+<cfcase value="UseTrustedConnection">信頼できる接続</cfcase>
+<cfcase value="oracledrvr">Oracle</cfcase>
+<cfcase value="sqlserverdrvr">Microsoft SQL Server</cfcase>
+<cfcase value="selectmethod">メソッドの選択</cfcase>
+<cfcase value="sybasedrvr">Sybase</cfcase>
+<cfcase value="disableConnections">接続の無効化</cfcase>
+<cfcase value="disableConnections_title">データソースへの接続を無効にする場合は、このチェックボックスをオンにします。</cfcase>
+<cfcase value="suspendAllConnections">すべてのクライアント接続を一時停止</cfcase>
+<cfcase value="LoginTimeout">ログインタイムアウト (秒)</cfcase>
+<cfcase value="longTextRetrieval_clob">CLOB</cfcase>
+<cfcase value="longTextRetrieval_clob_title">長いテキストの取り出しを有効にする場合は、このチェックボックスをオンにします。</cfcase>
+<cfcase value="enableLongTextRetrieval_clob">長いテキストの取り出し (CLOB) を有効にします。</cfcase>
+<cfcase value="largeObjectRetrieval_blob">BLOB</cfcase>
+<cfcase value="largeObjectRetrieval_blob_title">バイナリの大きなオブジェクトの取り出しを有効にする場合は、このチェックボックスをオンにします。</cfcase>
+<cfcase value="enbaleLargeObjectRetrieval_blob">バイナリの大きなオブジェクトの取り出し (BLOB) を有効にします。</cfcase>
+<cfcase value="LongTextBuffer">長いテキストのバッファ (chr)</cfcase>
+<cfcase value="blobBuffer">Blob バッファ (バイト)</cfcase>
+<cfcase value="AllowedSQL">使用可能な SQL</cfcase>
+<cfcase value="select">SELECT</cfcase>
+<cfcase value="Create">CREATE</cfcase>
+<cfcase value="GRANT">GRANT</cfcase>
+<cfcase value="INSERT">INSERT</cfcase>
+<cfcase value="DROP">DROP</cfcase>
+<cfcase value="REVOKE">REVOKE</cfcase>
+<cfcase value="UPDATE">UPDATE</cfcase>
+<cfcase value="ALTER">ALTER</cfcase>
+<cfcase value="StoredProcedures">STORED PROCEDURES</cfcase>
+<cfcase value="DELETE">DELETE</cfcase>
+<cfcase value="options_pagename">デバッグの設定</cfcase>
+<cfcase value="enable_robust">Robust 例外情報の有効化</cfcase>
+<cfcase value="enable_robust_desc">
+例外ページで、訪問者は次の情報を見ることができます。<li>テンプレートの物理パス</li> <li>テンプレートの URI</li> <li>行番号と行スニペット</li> <li>使用される SQL ステートメント (ある場合のみ)</li> <li>データソース名 (ある場合のみ)</li> <li>Java スタックトレース</li>
+</cfcase>
+<cfcase value="enable">デバッグの有効化</cfcase>
+<cfcase value="enable_tip">
+デバッグサービスを有効にする場合は、このチェックボックスをオンにします。このチェックボックスがオフである場合、この設定は以下の設定のすべてを上書きします。メモ: デバッグ情報は各リクエストの最後に追加されます。 
+</cfcase>
+<cfcase value="selectIP">デバッグ出力の設定</cfcase>
+<cfcase value="debug_template_output">デバッグ出力形式の選択</cfcase>
+<cfcase value="debug_template_tip">
+ColdFusion MX にはいくつかのデバッグ形式があります。<br/> <b>classic.cfm</b> - この形式は ColdFusion 5 とそれ以前のバージョンで使用されます。これは基本的なビューを提供し、ブラウザの制限はほとんどありません。<br/> <b>dockable.cfm</b> - どこにでも配置できるツリーベースのデバッグパネルです。パネルとブラウザの制限の詳細は、オンラインヘルプを参照。<br/></cfcase>
+<cfcase value="template">実行時間のレポート</cfcase>
+<cfcase value="debugslowtemplathighlight">以下の時間 (ミリ秒) を超過したテンプレートを強調表示</cfcase>
+<cfcase value="template_using">以下の出力モードの使用</cfcase>
+<cfcase value="template_mode_summary">summary</cfcase>
+<cfcase value="template_mode_tree">tree</cfcase>
+<cfcase value="template_tip">
+テンプレート、インクルード、モジュール、カスタムタグ、コンポーネントメソッド呼び出し用の実行時間。<br/>この最小強調表示時間を越えたテンプレート実行時間は、赤で表示されます。デフォルトは 250 ミリ秒です。<br/>ColdFusion MX には以下のテンプレートモードがあります。<br/> <b>summary</b> - 呼び出された各ページの要約。合計時間、平均時間、カウント、テンプレートがカラムに含まれます。合計時間の大きい順に並び替えられます。<br/> <b>tree</b> - ページ実行ごとの階層ツリー表示。<i>メモ: 処理時間と出力は summary より長くなります。</i><br/>
+</cfcase>
+<cfcase value="general">一般デバッグ情報</cfcase>
+<cfcase value="general_tip">
+このリクエストについての一般情報を表示する場合は、このチェックボックスを選択してください。一般項目は、ColdFusion のサーバーバージョン、テンプレート、タイムスタンプ、ユーザーロケール、ユーザーエージェント、ユーザー IP、ホスト名です。
+</cfcase>
+<cfcase value="da">データベースアクティビティ</cfcase>
+<cfcase value="da_tip">
+デバッグ出力に SQL クエリイベントとストアードプロシージャイベント用のデータベースアクティビティを表示します。
+</cfcase>
+<cfcase value="exception">例外情報</cfcase>
+<cfcase value="exception_tip">
+リクエストで発生した ColdFusion 例外をデバッグ出力に記録します。 
+</cfcase>
+<cfcase value="trace">トレース情報</cfcase>
+<cfcase value="trace_tip">
+トレースイベント情報をデバッグ出力に表示する場合は、このチェックボックスをオンにします。トレース操作により、開発者は CFTRACE タグを使用して、プログラムフローと効率を追跡できます。 
+</cfcase>
+<cfcase value="vars">変数</cfcase>
+<cfcase value="vars_tip">
+変数レポートを有効にする場合は、このチェックボックスをオンにします。以下の変数を選択してください。
+</cfcase>
+<cfcase value="applicationvar">アプリケーション</cfcase>
+<cfcase value="cookievar">Cookie</cfcase>
+<cfcase value="servervar">サーバー</cfcase>
+<cfcase value="cgivar">CGI</cfcase>
+<cfcase value="formvar">フォーム</cfcase>
+<cfcase value="sessionvar">セッション</cfcase>
+<cfcase value="clientvar">クライアント</cfcase>
+<cfcase value="requestvar">リクエスト</cfcase>
+<cfcase value="urlvar">URL</cfcase>
+<cfcase value="enable_perfmon">パフォーマンス監視の有効化</cfcase>
+<cfcase value="enable_perfmon_desc">
+このチェックボックスを選択すると、標準の NT パフォーマンスモニタアプリケーションは、実行中の ColdFusion アプリケーションサーバーに関する情報を表示します。
+</cfcase>
+<cfcase value="enable_cfstat">CFSTAT の有効化</cfcase>
+<cfcase value="enable_cfstat_desc">
+cfstat コマンドラインユーティリティは、ColdFusion 用リアルタイムのパフォーマンス測定値を提供します。cfstat はソケット接続を使用して測定値データを取得し、ColdFusion が実際にシステムモニタアプリケーションを使用せずにシステムモニタに書き込む情報を表示します。
+</cfcase>
+<cfcase value="ip_pagename">デバッグする IP アドレス</cfcase>
+<cfcase value="ip_welcometext">
+デバッグメッセージを受け取る IP アドレスを選択してください。リスト内に IP アドレスを追加する場合は、アドレスを入力して [追加] をクリックしてください。リストから IP アドレスを削除する場合は、アドレスを選択して [削除] をクリックしてください。IP アドレスが選択されない場合は、すべてのユーザーがデバッグ情報を受け取ります。 
+</cfcase>
+<cfcase value="ip_address">IP アドレス</cfcase>
+<cfcase value="add_button">追加</cfcase>
+<cfcase value="add_current_button">現在のものを追加</cfcase>
+<cfcase value="viewdeleteIP">デバッグ出力用に選択した IP アドレスの表示/削除</cfcase>
+<cfcase value="remove_button">選択の削除</cfcase>
+<cfcase value="applets_edit_pagename">登録された Java アプレットの追加/編集</cfcase>
+<cfcase value="l10n_editjavaapplet">登録された Java アプレットの追加/編集</cfcase>
+<cfcase value="applets_name">アプレット名</cfcase>
+<cfcase value="applet_name_Required">アプレット名が必要です</cfcase>
+<cfcase value="applets_code">コード</cfcase>
+<cfcase value="applet_code_Required">アプレットコードが必要です</cfcase>
+<cfcase value="applets_codebase">コードベース</cfcase>
+<cfcase value="applet_codebase_Required">アプレットコードベースが必要です</cfcase>
+<cfcase value="applets_archive">アーカイブファイル</cfcase>
+<cfcase value="applets_method">メソッド</cfcase>
+<cfcase value="applets_height">高さ</cfcase>
+<cfcase value="applets_width">幅</cfcase>
+<cfcase value="applets_vspace">垂直方向の余白</cfcase>
+<cfcase value="applets_hspace">水平方向の余白</cfcase>
+<cfcase value="applets_align">行揃え</cfcase>
+<cfcase value="applets_nsmessage">サポートされないときのメッセージ</cfcase>
+<cfcase value="applets_parameters">アプレットパラメータ</cfcase>
+<cfcase value="applets_parameter_name">パラメータ名</cfcase>
+<cfcase value="applets_value">値</cfcase>
+<cfcase value="delete_param">パラメータの削除</cfcase>
+<cfcase value="add">追加</cfcase>
+<cfcase value="applets_pagename">Java アプレット</cfcase>
+<cfcase value="applets_welcome">
+ColdFusion には、CFFORM タグを使用してアクセスする Java アプレットがいくつかあります。独自のアプレットを登録し、CFAPPLET タグを使用してそのアプレットを CFFORM フォームに追加できます。CFAPPLET を使用して CFFORM に Java アプレットを配置する前に、ColdFusion Administrator にそのアプレットを登録する必要があります。
+</cfcase>
+<cfcase value="delete_applet_confirmation">このアプレットを削除してもよろしいですか。</cfcase>
+<cfcase value="applet_register_button">新規アプレットの登録</cfcase>
+<cfcase value="applet_registered">登録された Java アプレット</cfcase>
+<cfcase value="applet_actions">アクション</cfcase>
+<cfcase value="applet_applet">アプレット</cfcase>
+<cfcase value="applet_code">コード</cfcase>
+<cfcase value="applet_method">メソッド</cfcase>
+<cfcase value="applet_codebase">コードベース</cfcase>
+<cfcase value="edit_applet">アプレットの編集</cfcase>
+<cfcase value="delete_applet">アプレットの削除</cfcase>
+<cfcase value="noappletsfound">アプレットが見つかりません。</cfcase>
+<cfcase value="pagenameq1">CFX タグ</cfcase>
+<cfcase value="cfx_welcome">
+CFX タグは、CFML を拡張して強化するために ColdFusion アプリケーションプログラミングインターフェイス (API) に対して書かれたカスタムタグです。C++ を使用して、Windows プラットフォーム上では dll として、Unix プラットフォーム上では共有オブジェクト .so/sl として、CFX タグを構築します。cfx.jar ファイル内で定義されている Java インターフェイスを拡張することにより、Java CFX は構築されます。
+</cfcase>
+<cfcase value="javacfx_register_button">Java CFX の登録</cfcase>
+<cfcase value="cppcfx_register_button">C++ CFX の登録</cfcase>
+<cfcase value="delete_cfx_confirmation">この CFX タグを削除してもよろしいですか。</cfcase>
+<cfcase value="cfx_registered_tags">登録された CFX タグ</cfcase>
+<cfcase value="tag_name">タグ名</cfcase>
+<cfcase value="type">タイプ</cfcase>
+<cfcase value="edit_cfx">CFX の編集</cfcase>
+<cfcase value="delete_cfx">CFX の削除</cfcase>
+<cfcase value="nocfxsfound">CFX が見つかりません。</cfcase>
+<cfcase value="l10n_blurb_cpp">タグ名 (cfx_ 接頭辞の後) と、.dll、.so、または .sl サーバーライブラリへのパスを入力してください。<br/>詳細はオンラインヘルプを参照してください。</cfcase>
+<cfcase value="l10n_editjavacfx">C++ CFX タグの追加/編集</cfcase>
+<cfcase value="server_library">サーバーライブラリ</cfcase>
+<cfcase value="button_browse">サーバーのブラウズ</cfcase>
+<cfcase value="procedure">プロシージャ</cfcase>
+<cfcase value="keep_library_loaded">ロードしたライブラリの維持</cfcase>
+<cfcase value="check_box_library_ram">ライブラリを RAM で維持する場合は、このボックスをオンにします。</cfcase>
+<cfcase value="javapagetitle">Java CFX タグの追加/編集</cfcase>
+<cfcase value="l10n_blurb_java">
+cfx_ 接頭辞の後にタグ名と、インターフェイスを実装するクラス名を .class 拡張子なしで入力してください。クラスファイルは、サーバークラスパスからアクセス可能である必要があります。
+</cfcase>
+<cfcase value="l10n_editjava_cfx">Java CFX タグの追加/編集</cfcase>
+<cfcase value="class_name">クラス名</cfcase>
+<cfcase value="corba_pagename">CORBA コネクタ</cfcase>
+<cfcase value="corba_welcome">
+ColdFusion では、コネクタを使用して、ORB Java ライブラリが動的にロードされます。コネクタを追加し、ライブラリの位置を指定することができます。各コネクタは、ベンダのランタイムライブラリに依存します。また、適切なファイルを介して、ORB 初期化オプションを指定することもできます。 
+</cfcase>
+<cfcase value="corba_changes_tip">
+<b>メモ: </b>コネクタの設定に加えられた変更は、サーバーを再起動した後で有効になります。 
+</cfcase>
+<cfcase value="corba_buttons_register">
+CORBA コネクタの登録
+</cfcase>
+<cfcase value="delete_corba_confirmation">
+この CORBA オブジェクトを削除してもよろしいですか。
+</cfcase>
+<cfcase value="corba_registered">登録された CORBA コネクタ</cfcase>
+<cfcase value="l0n_actions">アクション</cfcase>
+<cfcase value="corba_name">名前</cfcase>
+<cfcase value="l10n_dllpath">クラスパス</cfcase>
+<cfcase value="edit">編集</cfcase>
+<cfcase value="corba_buttons_submit">ORB コネクタの選択</cfcase>
+<cfcase value="noorbsregistered">ORB は登録されていません。</cfcase>
+<cfcase value="corba_no_name">
+ORB 名を入力してください。
+</cfcase>
+<cfcase value="corba_invalid_name">
+ORB 名は英数文字に制限されます。
+</cfcase>
+<cfcase value="corba_edit_pagename">CORBA コネクタ</cfcase>
+<cfcase value="corba_edit">CORBA コネクタの編集:</cfcase>
+<cfcase value="corba_new">新規 CORBA コネクタ</cfcase>
+<cfcase value="corba_button_browse">サーバーのブラウズ</cfcase>
+<cfcase value="sbzmet">送信</cfcase>
+<cfcase value="cazlbtn">キャンセル</cfcase>
+<cfcase value="ct_pagename">カスタムタグのパス</cfcase>
+<cfcase value="ct_path">
+カスタムタグによって、ColdFusion Markup Language (CFML) の機能が拡張されます。デフォルトのカスタムタグのパスは、インストールディレクトリ内にあります。カスタムタグに他のパスを指定することもできます。</cfcase>
+<cfcase value="ct_register">新規カスタムタグのパスの登録</cfcase>
+<cfcase value="ct_newpath">新規パス</cfcase>
+<cfcase value="button_add_path">パスの追加</cfcase>
+<cfcase value="button_edit_path">パスの編集</cfcase>
+<cfcase value="delete_customtagpath_confirmation">
+このカスタムタグのパスを削除してもよろしいですか。
+</cfcase>
+<cfcase value="tagpaths">現在のカスタムタグのパス</cfcase>
+<cfcase value="cf_path">パス</cfcase>
+<cfcase value="ct_nopathsfound">カスタムタグのパスが見つかりません。</cfcase>
+<cfcase value="webservice_pagename">Web サービス</cfcase>
+<cfcase value="webservice_welcome">
+ColdFusion では、名前を Web サービス URL にマッピングできます。
+</cfcase>
+<cfcase value="l10n_aewebservices">ColdFusion Web サービスの追加/編集</cfcase>
+<cfcase value="webservice_logical_path">Web サービス名</cfcase>
+<cfcase value="webservice_name_required">Web サービスの名前を入力してください。</cfcase>
+<cfcase value="webservice_dir_path">WSDL URL</cfcase>
+<cfcase value="webservice_dir_path_required">wsdl ファイルへの有効な URL を 入力してください。</cfcase>
+<cfcase value="webservice_username">ユーザー名</cfcase>
+<cfcase value="webservice_username_optional">ユーザー名を入力してください [オプション]</cfcase>
+<cfcase value="webservice_password">パスワード</cfcase>
+<cfcase value="webservice_password_optional">パスワードを入力してください [オプション]</cfcase>
+<cfcase value="button_webservice_update">Web サービスの更新</cfcase>
+<cfcase value="button_webservice_delete">Web サービスの削除</cfcase>
+<cfcase value="button_webservice_add">Web サービスの追加</cfcase>
+<cfcase value="l10n_awservices">アクティブな ColdFusion Web サービス</cfcase>
+<cfcase value="webservice_path">Web サービス名</cfcase>
+<cfcase value="webservice_wsdl_url">WSDL URL</cfcase>
+<cfcase value="webservice_edit">編集</cfcase>
+<cfcase value="webservice_refresh">更新</cfcase>
+<cfcase value="webservice_delete">削除</cfcase>
+<cfcase value="no_webservice">Web サービスを使用できません。</cfcase>
+<cfcase value="fd_selectdir">サーバーのディレクトリの選択</cfcase>
+<cfcase value="fs_selectfile">サーバーのファイルの選択</cfcase>
+<cfcase value="fd_caption">ColdFusion サーバー</cfcase>
+<cfcase value="fd_applet_tip">
+このアプレットによりサーバーのファイルツリーが表示されるため、ユーザーはそのコンテンツをブラウズできます。ご使用のブラウザは、Java アプレットを使用するように正しく設定されていません。Java Runtime Environment (JRE) をインストールし、ブラウザプラグインがインストールされていることを確認してください。
+</cfcase>
+<cfcase value="fd_pagename">サーバーのブラウズ</cfcase>
+<cfcase value="statmess">サーバーの更新に成功しました</cfcase>
+<cfcase value="click_normal">更新する場合は、右側のボタンをクリックします:</cfcase>
+<cfcase value="alert">警告: </cfcase>
+<cfcase value="important_notice">最後の送信に関する重要な通知</cfcase>
+<cfcase value="click_return">変更を送信しないで戻る場合は、左側の矢印をクリックします</cfcase>
+<cfcase value="lic_dev">デベロッパー</cfcase>
+<cfcase value="lic_eva">評価</cfcase>
+<cfcase value="lic_pro">プロフェッショナル</cfcase>
+<cfcase value="lic_standard">スタンダード</cfcase>
+<cfcase value="lic_ent">エンタープライズ</cfcase>
+<cfcase value="productname_ibm">ColdFusion MX for IBM WebSphere</cfcase>
+<cfcase value="productname_j2ee">ColdFusion MX</cfcase>
+<cfcase value="productname_standalone">ColdFusion MX</cfcase>
+<cfcase value="cfmxtrial"><cfoutput>#CALLER.productName# トライアル版</cfoutput></cfcase>
+<cfcase value="cfmxdeved"><cfoutput>#CALLER.productName# デベロッパー版</cfoutput></cfcase>
+<cfcase value="cfmxedued"><cfoutput>#CALLER.productName# #CALLER.getEdition()#</cfoutput></cfcase>
+<cfcase value="cfmxcomed"><cfoutput>#CALLER.productName# #CALLER.getEdition()#</cfoutput></cfcase>
+<cfcase value="are_you_sure_delete">削除してよろしいですか。</cfcase>
+<cfcase value="pagenameq2">ログファイル</cfcase>
+<cfcase value="logblurb">
+ColdFusion により、アプリケーションのトラブルシューティングやイベントの追跡に役立つログファイルがいくつか作成されます。このページを使用して、ログファイルの検索、表示、ダウンロード、アーカイブ、削除ができます。
+</cfcase>
+<cfcase value="needappvars">
+ログビューアが機能するためには、有効にされたアプリケーション変数が必要です。アプリケーション変数が無効にされているため、ログビューアを使用して、ログファイルを表示し、検索することができません。
+</cfcase>
+<cfcase value="available_log_files">使用可能なログファイル</cfcase>
+<cfcase value="filename">ファイル名</cfcase>
+<cfcase value="size">サイズ</cfcase>
+<cfcase value="lastmodified">最終更新日</cfcase>
+<cfcase value="search_view_log_file">ログファイルの検索/表示</cfcase>
+<cfcase value="download_log_file">ログファイルのダウンロード</cfcase>
+<cfcase value="store_log_file">ログファイルのアーカイブ</cfcase>
+<cfcase value="delete_log_file">ログファイルの削除</cfcase>
+<cfcase value="delete_logfile_confirmation">このログファイルを削除してもよろしいですか。</cfcase>
+<cfcase value="view_log_files">ログファイルの表示</cfcase>
+<cfcase value="nologsfound">ログファイルが見つかりません。</cfcase>
+<cfcase value="log_directory">ログディレクトリ</cfcase>
+<cfcase value="logfilepath_instructions">エラーログファイルが書き込まれるディレクトリを入力するか、[サーバーのブラウズ] をクリックして、ディレクトリツリーから選択してください。指定するドライブには、十分なディスク容量と、ColdFusion システムサービスに対するセキュリティ権限が必要です。この変更を有効にするために、ColdFusion サービスをシャットダウンして再開する必要があります。
+</cfcase>
+<cfcase value="max_file_size">最大ファイルサイズ (kb)</cfcase>
+<cfcase value="maxfilesize_instructions">ColdFusion MX がログファイル用に使用する最大ファイルサイズを入力してください。ファイルがこのサイズに達すると、自動的にアーカイブされます。
+</cfcase>
+<cfcase value="max_archives">アーカイブの最大数</cfcase>
+<cfcase value="maxfilebackups_instructions">ColdFusion MX が作成するログアーカイブの最大数を入力してください。この限界に達すると、ファイルは古い順に削除されます。
+</cfcase>
+<cfcase value="use_os_fac">オペレーティングシステムのロギング機能の使用</cfcase>
+<cfcase value="use_os_fac_instructions">有効化された ColdFusion ログメッセージのいくつかは、オペレーティングシステムのロギング機能を使用して、書き込まれます。この設定に関係なく、すべての ColdFusion ログメッセージも、常に標準の ColdFusion ログファイルに書き込まれます。
+</cfcase>
+<cfcase value="log_slow_pages">処理時間の遅いページのロギング</cfcase>
+<cfcase value="log_slow_pages_instructions">
+サイトにおける潜在的問題やボトルネックを診断するために、ColdFusion では、指定した時間を過ぎて返されるページの名前をロギングできます。これを有効にすると、すべての出力が "server.log" に書き込まれます。 
+</cfcase>
+<cfcase value="log_corba">すべての CORBA 呼び出しをロギング</cfcase>
+<cfcase value="log_corba_instructions">
+すべての CORBA 呼び出しがロギングされ、設定の診断に役立ちます。これを有効にすると、すべての出力が "server.log" に書き込まれます。
+</cfcase>
+<cfcase value="enable_logging_tasks">スケジュールされたタスクのロギングを有効化</cfcase>
+<cfcase value="log_tasks_instructions">
+ColdFusion Executive スケジュールされたタスクをロギングします。
+</cfcase>
+<cfcase value="coldfusion_log_viewer">ColdFusion ログビューア</cfcase>
+<cfcase value="dont_commit">変更を加えずに、前のページへ戻ってください。</cfcase>
+<cfcase value="click_array_to_return">左の矢印をクリックすると、ログファイルのリストへ戻ります。</cfcase>
+<cfcase value="Launch Filter">フィルタの開始</cfcase>
+<cfcase value="search_limit">制限内の検索に達しました。</cfcase>
+<cfcase value="show_severity">厳格度の表示</cfcase>
+<cfcase value="fatlgvw">重大</cfcase>
+<cfcase value="erlgvw">エラー</cfcase>
+<cfcase value="wrlgvw">警告</cfcase>
+<cfcase value="inflgvw">情報</cfcase>
+<cfcase value="keywords">キーワード</cfcase>
+<cfcase value="find">検索</cfcase>
+<cfcase value="exact_phrase">語句に完全に一致</cfcase>
+<cfcase value="any_word">いずれかの語句に一致</cfcase>
+<cfcase value="all_words">すべての語句に一致</cfcase>
+<cfcase value="applications">アプリケーション</cfcase>
+<cfcase value="threadids">スレッド ID</cfcase>
+<cfcase value="most_recent">最近のログ</cfcase>
+<cfcase value="anytime">すべて</cfcase>
+<cfcase value="last_6_hours">6 時間以内</cfcase>
+<cfcase value="last_12_hours">12 時間以内</cfcase>
+<cfcase value="last_24_hours">24 時間以内</cfcase>
+<cfcase value="last_2_days">2 日間以内</cfcase>
+<cfcase value="last_3_days">3 日間以内</cfcase>
+<cfcase value="last_1_week">1 週間以内</cfcase>
+<cfcase value="last_2_weeks">2 週間以内</cfcase>
+<cfcase value="last_1_month">1 か月以内</cfcase>
+<cfcase value="last_3_months">3 か月以内</cfcase>
+<cfcase value="specify_date_range">(または、以下に指定の時刻/日付の範囲)</cfcase>
+<cfcase value="date_range">日にちの範囲</cfcase>
+<cfcase value="to">終了</cfcase>
+<cfcase value="time_span">時間の範囲</cfcase>
+<cfcase value="search_within">絞り込み:</cfcase>
+<cfcase value="show_matches">一致を表示</cfcase>
+<cfcase value="hide_matches">一致を隠す</cfcase>
+<cfcase value="select_no_more">一連の 3 つ以内のログファイルを選択してください。</cfcase>
+<cfcase value="bad_log_file_name">ログファイルの名前に、スペースなどの不正な文字が含まれています。</cfcase>
+<cfcase value="could_not_combine">なんらかの原因で、これらのログファイルを結合できませんでした。それぞれを個別に検索してください。</cfcase>
+<cfcase value="searching_files">ファイルの検索中</cfcase>
+<cfcase value="searching_file">ファイルの検索中</cfcase>
+<cfcase value="view_raw_data">生データの表示</cfcase>
+<cfcase value="compact_view">コンパクト表示</cfcase>
+<cfcase value="Previous">前</cfcase>
+<cfcase value="of">of</cfcase>
+<cfcase value="Time">時間</cfcase>
+<cfcase value="Severity">厳格度</cfcase>
+<cfcase value="ThreadID">スレッド ID</cfcase>
+<cfcase value="l10n_znext">次へ</cfcase>
+<cfcase value="l10n_zprevious">前</cfcase>
+<cfcase value="logvw_searchfiles">ファイルの検索中</cfcase>
+<cfcase value="conn_ok">接続の確認に成功しました。</cfcase>
+<cfcase value="conn_fail">接続の確認に失敗しました。</cfcase>
+<cfcase value="connection">メールサーバーの設定</cfcase>
+<cfcase value="server_tip"> SMTP メールメッセージを送信するためのサーバーを指定してください。インターネットアドレス （mail.company.com など） やメールサーバーの IP アドレス （127.0.0.1 など） を指定できます。ご使用のメールサーバーに認証が必要な場合は、<tt>user:password@mail.company.com</tt> の形式で、ユーザー名とパスワードを指定できます。 
+    </cfcase>
+<cfcase value="verify">メールサーバーの接続の確認</cfcase>
+<cfcase value="verify_tip"> このフォームを送信するときに、このメールサーバーに接続できることを ColdFusion で確認する場合は、このチェックボックスを選択してください。 </cfcase>
+<cfcase value="port_tip"> メールサーバーのデフォルトポート番号です。標準の SMTP メールサーバーポートは 25 です。 </cfcase>
+<cfcase value="BackupMailServers">バックアップメールサーバー</cfcase>
+<cfcase value="BackupMailServers_tip"> SMTP メールメッセージを送信するためのバックアップサーバーを指定してください。複数のサーバーの場合は、名前をカンマで区切ります。デフォルト以外のポート番号を指定する場合は、コロンを使用します (たとえば、mail.company.com:123)。ご使用のメールサーバーに認証が必要な場合は、<tt>user:password@mail.company.com</tt> の形式で、ユーザー名とパスワードを指定できます。 
+      </cfcase>
+<cfcase value="MaintainConnections_tip"> メッセージの配達後、メールサーバーへの接続を閉じずに再利用する場合は、このチェックボックスを選択してください (推奨)。</cfcase>
+<cfcase value="timeout_tip"> ColdFusion がメールサーバーからの応答を待つ時間を指定してください。</cfcase>
+<cfcase value="spoolsettings">メールスプールの設定</cfcase>
+<cfcase value="scheduler">スプール間隔 (秒)</cfcase>
+<cfcase value="scheduler_tip"> スプールされたメールをメールスプーラが処理するために待つ時間を指定してください。 </cfcase>
+<cfcase value="MaxDeliveryThreads">メール配達スレッド</cfcase>
+<cfcase value="MaxDeliveryThreads_tip"> 
+スプールされたメールを ColdFusion が配達するために使用する同時スレッドの最大数を指定してください。数字が大きいほど、配達するメールメッセージの量が増加することを意味します。 
+  </cfcase>
+<cfcase value="SpoolEnable">配達されるメールメッセージをスプールします</cfcase>
+<cfcase value="SpoolToMemory">スプール先</cfcase>
+<cfcase value="spoolto_disk">ディスク</cfcase>
+<cfcase value="spoolto_memory">メモリ</cfcase>
+<cfcase value="SpoolEnable_tip"> 配達するメッセージをメールスプーラにスプールさせる場合は、このチェックボックスを選択します (推奨)。選択しない場合は、メールスプーラはページの処理中にメッセージを配達しようとします。</cfcase>
+<cfcase value="SpoolToMemory_tip"> ディスクへのスプールはより安全です。メッセージがディスクに書き込まれ、ColdFusion MX が再起動されても配達されるからです。 メモリへのスプールはパフォーマンスを大きく向上させますが、追加メモリを必要とし、メッセージの保管は安全ではありません。 </cfcase>
+<cfcase value="MaxMessagesInMemory">メモリにスプールされるメッセージの最大数</cfcase>
+<cfcase value="MaxMessagesInMemory_tip"> 
+ColdFusion がディスクへのスプールへ切り替える前に、メモリ内に保つメッセージの最大数を指定してください。 </cfcase>
+<cfcase value="severity_tip">
+ロギングする SMTP 関連のエラーメッセージのタイプを選択してください。
+</cfcase>
+<cfcase value="logsent">ColdFusion から送信されるメールメッセージをすべてロギング</cfcase>
+<cfcase value="logsent_tip"> メッセージの送信者、受信者、件名をログファイルに保存する場合は、このチェックボックスを選択してください。 </cfcase>
+<cfcase value="charsetsetting">メール文字セット設定</cfcase>
+<cfcase value="charset"><strong>デフォルト CFMail 文字設定</strong></cfcase>
+<cfcase value="Settings_Summary">設定要約</cfcase>
+<cfcase value="report_generated">生成されたレポート</cfcase>
+<cfcase value="settings_description">
+このレポートは、すべての ColdFusion 設定のステータスを示します。各項目についての設定を編集することができる ColdFusion Administrator のページを表示する場合は、レポート内の任意のグループ名をクリックしてください。
+</cfcase>
+<cfcase value="rendering">表示中</cfcase>
+<cfcase value="report_process">レポートを作成している間お待ちください。</cfcase>
+<cfcase value="status_pagename">システムステータス</cfcase>
+<cfcase value="status_description">このページで、さまざまな ColdFusion MX 機能の操作ステータスを確認できます。詳細は、ColdFusion MX のインストールマニュアルを参照してください。</cfcase>
+<cfcase value="sqllink">ODBC サポート</cfcase>
+<cfcase value="nativeregistry">Windows レジストリアクセス</cfcase>
+<cfcase value="verity">Verity フルテキスト検索</cfcase>
+<cfcase value="graph">チャートとグラフ作成</cfcase>
+<cfcase value="cfx">CFX サポート</cfcase>
+<cfcase value="com">COM</cfcase>
+<cfcase value="feature">機能</cfcase>
+<cfcase value="enabled">有効?</cfcase>
+<cfcase value="max_requests">同時リクエスト制限</cfcase>
+<cfcase value="timeoutrequests">タイムアウトリクエスト</cfcase>
+<cfcase value="requesttimelimit">時間制限のリクエスト</cfcase>
+<cfcase value="default_store">デフォルトのクライアント変数ストア</cfcase>
+<cfcase value="clientstores">クライアントストア</cfcase>
+<cfcase value="purgedata">時間制限後データを破棄</cfcase>
+<cfcase value="timelimit">時間制限</cfcase>
+<cfcase value="appvars">アプリケーション変数</cfcase>
+<cfcase value="sessvars">セッション変数</cfcase>
+<cfcase value="restricted_sql">制限された SQL オペレーション</cfcase>
+<cfcase value="k2_address">K2 サーバーアドレス</cfcase>
+<cfcase value="DocCountExceeded">ドキュメント数が制限を越えました</cfcase>
+<cfcase value="debug_format">形式の表示</cfcase>
+<cfcase value="execution_times">実行時間</cfcase>
+<cfcase value="times_format">実行時間形式</cfcase>
+<cfcase value="times_highlight">実行時間強調表示限度</cfcase>
+<cfcase value="log_slow">遅いページのロギング</cfcase>
+<cfcase value="log_slow_limit">遅いページの時間制限</cfcase>
+<cfcase value="proxy_port">プロキシポート</cfcase>
+<cfcase value="pub_path">パスのパブリッシュ</cfcase>
+<cfcase value="pub_filename">ファイル名のパブリッシュ</cfcase>
+<cfcase value="corba_selected">選択されたコネクタ</cfcase>
+<cfcase value="passwordsecurity">パスワードセキュリティ</cfcase>
+<cfcase value="securitysandboxes">セキュリティサンドボックス</cfcase>
+<cfcase value="read">読み込み</cfcase>
+<cfcase value="write">書き込み</cfcase>
+<cfcase value="execute">実行</cfcase>
+<cfcase value="enabledDS">有効化されたデータソース</cfcase>
+<cfcase value="disabledTags">無効化されたタグ</cfcase>
+<cfcase value="disabledFuncs">無効化された関数</cfcase>
+<cfcase value="filedir">ファイル/ディレクトリアクセス権</cfcase>
+<cfcase value="severport">サーバー/ポートアクセス権</cfcase>
+<cfcase value="none">なし</cfcase>
+<cfcase value="all">すべて</cfcase>
+<cfcase value="allfiledir">すべてのファイル/ディレクトリ</cfcase>
+<cfcase value="allserverport">すべてのサーバー/ポート</cfcase>
+<cfcase value="pagename_runprobe">システムプローブの実行</cfcase>
+<cfcase value="proberun_ok">このプローブは成功しました。</cfcase>
+<cfcase value="proberun_fail">このプローブは失敗しました。</cfcase>
+<cfcase value="proberun_disabled">このプローブは無効であり、実行できません。</cfcase>
+<cfcase value="proberun_unknown">プローブステータスは不明です。</cfcase>
+<cfcase value="proberun_bad">プローブを実行する際に、問題がありました。</cfcase>
+<cfcase value="pagename_probes">システムプローブ</cfcase>
+<cfcase value="define_new_probe">新規のプローブの定義</cfcase>
+<cfcase value="probes_blurb">システムプローブは、規則的な間隔で URL のコンテンツを調べることにより、Web アプリケーションの状態を監視できます。コンテンツが予期されたものではない場合、プローブは失敗を通知する電子メールを送信するか、スクリプトを実行できます。</cfcase>
+<cfcase value="system_probes">システムプローブ</cfcase>
+<cfcase value="probe_name">プローブ名</cfcase>
+<cfcase value="l10n_noprobes">プローブは定義されていません。</cfcase>
+<cfcase value="delete_probe_confirmation">このシステムプローブを削除してもよろしいですか。</cfcase>
+<cfcase value="run_probe">プローブの実行</cfcase>
+<cfcase value="edit_probe">プローブの編集</cfcase>
+<cfcase value="delete_probe">プローブの削除</cfcase>
+<cfcase value="disable_probe">プローブの無効化</cfcase>
+<cfcase value="enable_probe">プローブの有効化</cfcase>
+<cfcase value="status_ok">OK</cfcase>
+<cfcase value="status_failed">失敗</cfcase>
+<cfcase value="status_disabled">無効</cfcase>
+<cfcase value="status_unknown">不明</cfcase>
+<cfcase value="every">頻度</cfcase>
+<cfcase value="mins">分</cfcase>
+<cfcase value="secs">秒</cfcase>
+<cfcase value="from">開始</cfcase>
+<cfcase value="probe_email_settings">プローブ障害通知の設定</cfcase>
+<cfcase value="probe_email_recip">通知電子メールの受信者</cfcase>
+<cfcase value="probe_email_from">通知送信者</cfcase>
+<cfcase value="probe_cfm_settings">probe.cfm 設定</cfcase>
+<cfcase value="probecfm_url">probe.cfm URL</cfcase>
+<cfcase value="probe_username">probe.cfm ユーザー名</cfcase>
+<cfcase value="probe_password">probe.cfm パスワード</cfcase>
+<cfcase value="pagename_addeditprobe">システムプローブの追加/編集</cfcase>
+<cfcase value="pagename_addedit">スケジュールされたタスクの追加/編集</cfcase>
+<cfcase value="need_valid_task_name">続行するには、有効なタスク名を入力する必要があります。</cfcase>
+<cfcase value="need_valid_start_date">続行するには、有効な開始日を入力する必要があります。</cfcase>
+<cfcase value="need_valid_start_time">続行するには、有効な開始時刻を入力する必要があります。有効時間は 24 時間形式または AM/PM を含む必要があります。</cfcase>
+<cfcase value="need_numeric_interval">続行するには、0 より大きい数値で時間の間隔を入力する必要があります。</cfcase>
+<cfcase value="interval_60second_minimum">タスクの感覚は 61 秒以上である必要があります。</cfcase>
+<cfcase value="need_valid_end_date">有効な終了日を入力する必要があります。</cfcase>
+<cfcase value="need_valid_end_time">続行するには、有効な終了時刻を入力する必要があります。有効時間は 24 時間形式または AM/PM を含む必要があります。</cfcase>
+<cfcase value="need_valid_request_timeout">タイムアウトリクエスト用に指定する値は 0 より大きい必要があります。</cfcase>
+<cfcase value="need_file_path">このタスクの結果をパブリッシュする場合は、有効なファイルパスを指定する必要があります。</cfcase>
+<cfcase value="need_valid_file_path">このタスクの結果をパブリッシュする場合は、既存の有効なディレクトリ名を使用する必要があります。</cfcase>
+<cfcase value="need_valid_proxy_port">ポート用に指定する値の範囲は 1 ～ 65535 である必要があります。</cfcase>
+<cfcase value="need_scheduled_url">アクセスする URL を指定する必要があります。</cfcase>
+<cfcase value="end_date_after_start">終了日は開始日の後である必要があります。</cfcase>
+<cfcase value="interval_one_day">間隔は 1 日以内である必要があります。</cfcase>
+<cfcase value="proxy_server_name">プロキシサーバー名には、文字、数字、ピリオドのみを使用できます。</cfcase>
+<cfcase value="proxy_port_and_server">プロキシポートを指定する場合は、プロキシサーバーを定義する必要があります。</cfcase>
+<cfcase value="task_name">タスク名</cfcase>
+<cfcase value="duration">期間</cfcase>
+<cfcase value="start_date">開始日</cfcase>
+<cfcase value="end_date">終了日</cfcase>
+<cfcase value="optional">(オプション)</cfcase>
+<cfcase value="l10n_frequency">頻度</cfcase>
+<cfcase value="one_time">1 回のみ</cfcase>
+<cfcase value="at">時刻</cfcase>
+<cfcase value="recurring">繰り返し</cfcase>
+<cfcase value="daily_every">指定間隔</cfcase>
+<cfcase value="l10n_dailystart">開始時刻</cfcase>
+<cfcase value="l10n_dailystop">終了時刻</cfcase>
+<cfcase value="l10n_ipschedule">URL</cfcase>
+<cfcase value="request_timeout">タイムアウト (秒)</cfcase>
+<cfcase value="proxy_sever">プロキシサーバー</cfcase>
+<cfcase value="pfailure">プローブの失敗</cfcase>
+<cfcase value="fail if the response">レスポンスに以下が</cfcase>
+<cfcase value="contains">含まれる場合に失敗</cfcase>
+<cfcase value="does_not_contain">含まれない場合に失敗</cfcase>
+<cfcase value="the">その</cfcase>
+<cfcase value="string">文字列</cfcase>
+<cfcase value="regex">正規表現</cfcase>
+<cfcase value="faction">失敗時のアクション</cfcase>
+<cfcase value="sned_an_email_notification">電子メールによる通知の送信</cfcase>
+<cfcase value="execute_the_program">プログラムの実行</cfcase>
+<cfcase value="publish">パブリッシュ</cfcase>
+<cfcase value="save_output">出力をファイルに保存</cfcase>
+<cfcase value="file">ファイル</cfcase>
+<cfcase value="resolve_url">URL の変換</cfcase>
+<cfcase value="resolve_url_ins">リンクが変更されないように、内部 URL を変換</cfcase>
+<cfcase value="l10n_cancel">キャンセル</cfcase>
+<cfcase value="l10n_submit">送信</cfcase>
+<cfcase value="taskrun_ok">このスケジュールされたタスクの完了に成功しました。</cfcase>
+<cfcase value="taskrun_bad">
+スケジュールされたタスクを実行する際に、エラーが発生しました。スケジュールされたタスクが失敗する原因には、以下が考えられます。<br/><ul><li>URL が転送 URL である。</li> <li>Microsoft IIS の Challenge/Response または Apache の .htaccess パスワードによって、URL が保護されている。スケジュールされたタスクを編集するための [ユーザー名] と [パスワード] のテキストフィールドでは、基本認証のみがサポートされます。</li><li>ドメイン名のルックアップに失敗した。可能なかぎり、ドメインの IP アドレスを使用するようにしてください。</li><li>URL は SSL サイトだが、SSL ポートが正しく指定されていなかった。</li> <li>Web サイトが反応していない。</li> <li>パブリッシュされる結果用に指定されたディレクトリが存在しない。</li></ul>
+</cfcase>
+<cfcase value="pagename_tasks">スケジュールされたタスク</cfcase>
+<cfcase value="schedule_new_task">新規タスクのスケジューリング</cfcase>
+<cfcase value="tasks_blurb">スケジュールされたタスクにより、動的データソースから静的 Web ページを作成できます。また、タスクをスケジューリングして、Verity 検索を更新し、報告を作成することもできます。</cfcase>
+<cfcase value="operation">操作</cfcase>
+<cfcase value="l10n_notasks">タスクはスケジューリングされていません。</cfcase>
+<cfcase value="delete_task_confirmation">この ColdFusion サーバータスクを削除してもよろしいですか。</cfcase>
+<cfcase value="run_scheduled_task">スケジュールされたタスクの実行</cfcase>
+<cfcase value="edit_scheduled_task">スケジュールされたタスクの編集</cfcase>
+<cfcase value="delete_scheduled_task">スケジュールされたタスクの削除</cfcase>
+<cfcase value="indefinitely">無期限</cfcase>
+<cfcase value="daily_at"><cfoutput>#CALLER.taskTime_l10n# で毎日</cfoutput></cfcase>
+<cfcase value="monthly_at"><cfoutput>#CALLER.taskTime_l10n# で毎月</cfoutput></cfcase>
+<cfcase value="weekly_at"><cfoutput>#CALLER.taskTime_l10n# で毎週</cfoutput></cfcase>
+<cfcase value="probeSettings">設定のプローブ</cfcase>
+<cfcase value="probes">プローブ</cfcase>
+<cfcase value="adminpasswordpagename">ColdFusion Administrator パスワード</cfcase>
+<cfcase value="cfadmin_password">ColdFusion Administrator パスワードを使用</cfcase>
+<cfcase value="cfadmin_password_explanation">
+ColdFusion Administrator は、信頼できるユーザーのみに限定する必要があります。デフォルトでは、これらのページにアクセスするために管理パスワードが必要です。これらのページへのアクセスを制限するように Web サーバーを設定する場合は、この管理パスワードを無効にして、代わりに Web サーバーのセキュリティに頼ることもできます。(ページのセキュリティ設定に関する詳細は、Web サーバーのマニュアルを参照)。ColdFusion の管理者のパスワードを変更する場合は、以下に新規のパスワードを入力し、確認してください。
+</cfcase>
+<cfcase value="cfadmin_Newpassword">新規のパスワード</cfcase>
+<cfcase value="cfadmin_NewpasswordConfirm">パスワードの確認</cfcase>
+<cfcase value="cfadmin_passwordlength">(50 文字まで)</cfcase>
+<cfcase value="RDSpagename">RDS パスワード</cfcase>
+<cfcase value="disableRDSLabel">RDS サービスの有効化</cfcase>
+<cfcase value="enableRDS_desc">
+ColdFusion RDS サービスにより、以下で定義する RDS Password を使用するこのサーバーへ接続できます。これは、開発用のみを意図しています。本番マシンの場合は、RDS を無効にするチェックボックスを選択してください。
+</cfcase>
+<cfcase value="cfrds_password">Dreamweaver MX または ColdFusion Studio 用の RDS パスワードを使用</cfcase>
+<cfcase value="rds_password_explanation">
+Dreamweaver MX、HomeSite+、または ColdFusion Studio を介する ColdFusion サーバーへのアクセスは、信頼できるユーザのみに限定してください。デフォルトでは、ColdFusion サーバーにアクセスするために RDS パスワードが必要です。RDS パスワードを変更する場合は、以下で新規のパスワードを入力し、確認してください。
+</cfcase>
+<cfcase value="rdsN_Newpassword">新規のパスワード</cfcase>
+<cfcase value="rdsN_NewpasswordConfirm">パスワードの確認</cfcase>
+<cfcase value="pagename1">サンドボックスセキュリティ許可</cfcase>
+<cfcase value="delete_sandbox_confirmation">
+このセキュリティサンドボックスを削除してもよろしいですか。
+</cfcase>
+<cfcase value="pagename2">セキュリティ設定</cfcase>
+<cfcase value="enable_switch">ColdFusion セキュリティの有効化</cfcase>
+<cfcase value="jrun_turn_off_security">
+サンドボックスセキュリティを無効化する場合は、『リリースノート』の JRun セクションを参照してください。
+</cfcase>
+<cfcase value="jrun_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の JRun セクションを参照してください。
+</cfcase>
+<cfcase value="sunone_turn_off_security">
+サンドセキュリティを無効化する場合は、<a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">『リリースノート』</a>の Sun ONE セクションを参照してください。
+</cfcase>
+<cfcase value="sunone_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の Sun ONE セクションを参照してください。
+</cfcase>
+<cfcase value="oracle_turn_off_security">
+サンドセキュリティを無効化する場合は、『リリースノート』の Oracle セクションを参照してください。
+</cfcase>
+<cfcase value="oracle_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の Oracle セクションを参照してください。
+</cfcase>
+<cfcase value="weblogic_turn_off_security">
+サンドボックスセキュリティを無効化する場合は、『リリースノート』の BEA WebLogic セクションを参照してください。
+</cfcase>
+<cfcase value="weblogic_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の BEA WebLogic セクションを参照してください。
+</cfcase>
+<cfcase value="l10n_addsandbox">セキュリティサンドボックスの追加</cfcase>
+<cfcase value="browse_button">サーバーのブラウズ</cfcase>
+<cfcase value="new_sandbox">新規のサンドボックス、または以下からコピーして 1 つを選択</cfcase>
+<cfcase value="defined_dirs">定義されたディレクトリ権限</cfcase>
+<cfcase value="dirpat">ディレクトリ</cfcase>
+<cfcase value="default">ルートセキュリティコンテキスト</cfcase>
+<cfcase value="cfide_dir">(ColdFusion CFIDE システムディレクトリ)</cfcase>
+<cfcase value="webinf_dir">(ColdFusion WEB-INF システムディレクトリ)</cfcase>
+<cfcase value="no_dir_perm">ディレクトリ権限が存在しません。</cfcase>
+<cfcase value="pagename3">リソースセキュリティ</cfcase>
+<cfcase value="directory">ディレクトリ</cfcase>
+<cfcase value="webapp">Web アプリケーション</cfcase>
+<cfcase value="pagename5">セキュリティ設定</cfcase>
+<cfcase value="l10n_secdsource">データソース</cfcase>
+<cfcase value="l10n_cftags">CF タグ</cfcase>
+<cfcase value="l10n_cffunctions">CF 関数</cfcase>
+<cfcase value="l10n_cfilesdir">ファイル/ディレクトリ</cfcase>
+<cfcase value="ipports">サーバー/ポート</cfcase>
+<cfcase value="l10n_enfunc">有効化された関数</cfcase>
+<cfcase value="l10n_disfunc">無効化された関数</cfcase>
+<cfcase value="finish">終了</cfcase>
+<cfcase value="step_functions">
+無効化する ColdFusion 関数を選択してください。このサンドボックス内の ColdFusion ページでは、[無効化された関数] ボックス内にリストされている関数を使用できません。 
+</cfcase>
+<cfcase value="l10nentags">有効化されたタグ</cfcase>
+<cfcase value="l10n_distags">無効化されたタグ</cfcase>
+<cfcase value="step_tags">
+無効化する ColdFusion タグを選択してください。サンドボックス内の ColdFusion ページでは、[無効化されたタグ] ボックス内にリストされているタグを使用できません。 
+</cfcase>
+<cfcase value="allDatasources">
+&lt;&lt;すべてのデータソース&gt;&gt;
+</cfcase>
+<cfcase value="l10n_endata">有効化されたデータソース</cfcase>
+<cfcase value="l10n_disdata">無効化されたデータソース</cfcase>
+<cfcase value="step_ds">
+このディレクトリ内の ColdFusion ページで使用できるデータソースを選択してください。複数のデータソースを選択する場合は、Ctrl キーを押しながら、データソースの名前をクリックします。ディレクトリ内の ColdFusion ページでは、[無効化されたデータソース] ボックス内にリストされているデータソースを使用できません。<br/> <br/> <b>メモ: </b>ALL DATASOURCES オプションには、有効化または無効化を指定されたデータソースだけではなく、ColdFusion MX Administrator の「データソース」セクションで将来作成されるすべてのデータソースも含まれます。</cfcase>
+<cfcase value="map_dir_path">権限</cfcase>
+<cfcase value="addFile">ファイル/パスの追加</cfcase>
+<cfcase value="editFile">ファイル/パスの編集</cfcase>
+<cfcase value="file_active">保護されたファイルとディレクトリ</cfcase>
+<cfcase value="permissions">権限</cfcase>
+<cfcase value="map_nomappings">マッピングはアクティブではありません。</cfcase>
+<cfcase value="step_files">
+このディレクトリでのテンプレート操作用にアクセスを<b>許可</b>するファイルを入力してください。
+</cfcase>
+<cfcase value="step_files_tip">
+ファイル権限は、パス名とそのパス名に有効な一連のアクションから構成されます。パス名は、指定のアクションに許可されたファイルまたはディレクトリのパス名です。"/*" で終了するパス名は、そのディレクトリに存在するすべてのファイルとディレクトリを指します。"/-" で終了するパス名は、そのディレクトリに存在するすべてのサブディレクトリとファイル (再帰的) を指します。特殊トークン &quot;&lt;&lt;ALL FILES&gt;&gt;&quot; があるパス名はすべてのファイルを指します。
+</cfcase>
+<cfcase value="ip">サーバー/IP アドレス</cfcase>
+<cfcase value="l10n_secip_sport">1 つのポート</cfcase>
+<cfcase value="l10n_secip_portheigh">このポートとそれ以上</cfcase>
+<cfcase value="l10n_secip_portlow">このポートとそれ以下</cfcase>
+<cfcase value="l10n_secip_portrange">ポート範囲 (xxxx-xxxx)</cfcase>
+<cfcase value="enabled_ipport">有効化された IP/ポート</cfcase>
+<cfcase value="ipport">IP: ポート</cfcase>
+<cfcase value="no_ipports">すべての IP: ポートが開いています。現在、制限はありません。</cfcase>
+<cfcase value="ip_port_explanation1">
+これらの設定は、たとえば、cfmail、cfpop、cfldap、cfhttp など、サードパーティのリソースを呼び出すタグで ColdFusion がアクセスできる IP アドレスとポートを制限します。 
+</cfcase>
+<cfcase value="caching_pagename">キャッシュ機能</cfcase>
+<cfcase value="template_cache_size">キャッシュされるテンプレートの最大数</cfcase>
+<cfcase value="caching_template_cacheSize_desc">
+テンプレートキャッシングを使用して、キャッシュされるテンプレートの数を制限します。キャッシュが小さい値に設定されていると、ColdFusion サーバーでは、テンプレートが再処理される場合があります。サーバーに十分なメモリ容量がある場合、この値を ColdFusion のすべてのテンプレートの合計数に設定することによって、最適なパフォーマンスを得ることができます。キャッシュを大きい値に設定しても、利用可能なメモリが自動的に減少するわけではありません。これは ColdFusion はテンプレートを増分的にキャッシュするためです。
+</cfcase>
+<cfcase value="caching_trusted_cache">信頼できるキャッシュ</cfcase>
+<cfcase value="caching_trusted_cache_desc">
+これをオンにすると、テンプレートキャッシュに現在常駐させるために検出されたリクエストファイルは、潜在的な更新に対して検査されません。サーバーの有効期間中にテンプレートが更新されないサイトに対しては、これによってファイルシステムのオーバーヘッドを最小限に抑えることができます。この設定では、サーバーを再起動する必要はありません。
+</cfcase>
+<cfcase value="save_class_files">クラスファイルの保存</cfcase>
+<cfcase value="save_class_files_desc">
+このオプションを選択すると、ColdFusion により生成されるクラスファイルはディスクに保存され、サーバーの再起動後に再使用されます。本番システムにこのオプションを使用すると良いでしょう。開発中は、このオプションを選択しないようにしてください。</cfcase>
+<cfcase value="cacheRealPath">Web サーバーパスのキャッシュ</cfcase>
+<cfcase value="cacheRealPath_desc">
+単一サイトの Web サーバーインストール上で、ページパスをキャッシュします。パフォーマンスが向上します。この変更を有効にするために、サーバーを再起動する必要があります。<br/><br/>メモ: 複数の Web サイトシステムを持つ ColdFusion を使用する場合は、このオプションを選択してはいけません。  
+</cfcase>
+<cfcase value="caching_Max_cachedQueries">キャッシュされるクエリの最大数</cfcase>
+<cfcase value="caching_Max_cachedQueries_desc">
+サーバーで維持するキャッシュクエリの最大数を制限します。キャッシュクエリでは、データベーストランザクションからではなくメモリから結果セットを取り出すことができます。クエリはメモリ内に常駐しており、クエリ結果セットのサイズは異なるため、キャッシュされるクエリの数に対してユーザーが指定した制限が必要となります。この値を越えると、最も古いクエリがキャッシュから削除され、指定されたクエリと置き換えられます。
+</cfcase>
+<cfcase value="provide_cache_path">キャッシュパスを指定する必要があります。</cfcase>
+<cfcase value="maxEngineRange">チャートするスレッド数として、1 ～ 5 の整数を入力してください。</cfcase>
+<cfcase value="max_cache_size">キャッシュ内のイメージ数として、1 ～ 250 の整数を入力してください。</cfcase>
+<cfcase value="charting_pagename">チャートの設定</cfcase>
+<cfcase value="l10n_graphmem">メモリキャッシュ</cfcase>
+<cfcase value="l10n_graphdisk">ディスクキャッシュ</cfcase>
+<cfcase value="l10n_graphct">キャッシュタイプ</cfcase>
+<cfcase value="l10n_graphcache">チャートをメモリまたはディスクにキャッシュできます。メモリ内では、キャッシュ機能は迅速ですが、メモリを大量に使用します。</cfcase>
+<cfcase value="l10n_graphmax">キャッシュされるイメージの最大数</cfcase>
+<cfcase value="l10n_graphmaxtext">
+キャッシュ内にストアするチャートの最大数を指定できます。キャッシュがいっぱいになると、新規のチャートが生成されるたびに、最も古いチャートがキャッシュから削除されます。チャートのキャッシュ機能により、同じグラフの生成が一度ですむため、そのチャートへの複数のリクエストがより迅速になります。 
+</cfcase>
+<cfcase value="l10n_graphthread">チャートを処理するスレッドの最大数</cfcase>
+<cfcase value="l10n_graphthreadtext">同時処理が可能なチャートリクエストの最大数を指定します。最少数は 1 で、最大数は 5 です。数が大きいほどメモリを必要とします。</cfcase>
+<cfcase value="l10n_cachelocation">ディスクキャッシュの位置</cfcase>
+<cfcase value="l10n_cachelocationtext">ディスクにキャッシュする場合、生成されたチャートを保管するディレクトリを指定します。</cfcase>
+<cfcase value="registry_label">レジストリ</cfcase>
+<cfcase value="registry_desc">システムレジストリ</cfcase>
+<cfcase value="cookie_label">Cookie</cfcase>
+<cfcase value="cookie_desc">クライアントベースのテキストファイル。</cfcase>
+<cfcase value="cv_edit_pagename"><cfoutput>クライアントストアの追加/編集:#CALLER.thisStore#</cfoutput></cfcase>
+<cfcase value="cv_pagename">クライアント変数</cfcase>
+<cfcase value="cv_desc">説明</cfcase>
+<cfcase value="cv_create_tables_manual_instructions.">
+データソースでは、クライアント変数をストアするために必要なデータベーステーブルを手動で作成する必要があります。詳細はオンラインヘルプを参照してください。
+</cfcase>
+<cfcase value="cv_create_tables">クライアントデータベーステーブルの作成</cfcase>
+<cfcase value="cv_create_tables_tip">
+クライアント変数ストレージに対して現在のデータソースを初めて設定する場合にのみ、このオプションを有効にします。クライアント変数ストレージに対して現在のデータソースが既に設定されている場合は、このオプションを有効にしてはいけません。
+</cfcase>
+<cfcase value="cv_purge">アクセスされなかったクライアントのデータを破棄</cfcase>
+<cfcase value="cv_purge_tip">
+指定日数の間アクセスされなかったクライアントのデータを ColdFusion で定期的に破棄する場合は、このオプションを有効にします。 
+</cfcase>
+<cfcase value="cv_edit_cluster_warn">
+クラスタ化されたサーバーのように、このデータソースが複数の ColdFusion サーバーによって使用されている場合は、クラスタ内の 1 つのサーバーだけがクライアントデータを破棄するよう設定されていることを確認してください。
+</cfcase>
+<cfcase value="cv_disable_globals">グローバルクライアント変数更新の無効化</cfcase>
+<cfcase value="cf_disable_globals_tip">
+このオプションによって、HITCOUNT や LASTVISIT などのグローバルクライアント変数を ColdFusion で更新する方法を制御します。更新を無効にすると、変数は、設定または修正された場合にのみ更新されます。更新を有効にすると、各ページのリクエストに対してグローバルクライアント変数が更新されます。
+</cfcase>
+<cfcase value="configure_datasources">
+クライアント変数ストレージのデータソースを設定する場合は、まずデータソースを設定した後、以下のドロップダウンリストからそれを選択します。それから、クライアント変数ストレージ用の、システム全体のデフォルト値を選択してください。この設定は、ClientStorage 属性が CFAPPLICATION タグで指定されていない場合に使用されます。 
+</cfcase>
+<cfcase value="selectDS">クライアントストアとして追加するためのデータソースの選択</cfcase>
+<cfcase value="activateCS">クライアントセッション用のデフォルトのストレージメカニズムを選択</cfcase>
+<cfcase value="storage_name">ストレージ名</cfcase>
+<cfcase value="delete_client_confirmation">このクライアント変数ストアを削除してもよろしいですか。</cfcase>
+<cfcase value="button_submit">適用</cfcase>
+<cfcase value="no_stores">クライアントストアが定義されていません。</cfcase>
+<cfcase value="cant_read_file">JVM 設定と Java 設定を含むファイルを読み込めません。</cfcase>
+<cfcase value="invalid_jvm_path">入力された JVM パスは有効な JVM パスではありません。JVM パスは、bin ディレクトリがあり、その中に JVM 実行可能ファイルがある必要があります。</cfcase>
+<cfcase value="cant_update_settings">設定更新を保存できません。これは、しばしば jvm.config ファイルのパーミッションや、jvm.config が読み込み専用であることが原因です。</cfcase>
+<cfcase value="vm_pagename">Java と JVM の設定</cfcase>
+<cfcase value="jvm_header">
+Java 設定と JVM 設定により、ColdFusion が Java 仮想マシンを起動する方法を制御できます。この設定で、使用するクラスパスや割り当てるメモリサイズを制御し、また、任意の JVM 引数を設定できます。この設定を変更した場合は、ColdFusion を再起動する必要があります。不適切な設定を行うと、ColdFusion が正しく起動しなくなる場合があります。
+</cfcase>
+<cfcase value="jvm_backups">
+[送信] ボタンを押すと、jvm.config ファイルのバックアップが作成されます。このバックアップを使用して、重大な変更から復元できます。
+</cfcase>
+<cfcase value="jvm_virtual_path">Java 仮想マシンのパス</cfcase>
+<cfcase value="specify_location_jvm">Java 仮想マシン (JVM) の位置を指定してください。</cfcase>
+<cfcase value="megabyte">MB</cfcase>
+<cfcase value="initial_memory_size">初期メモリサイズ</cfcase>
+<cfcase value="max_memory_size">最大メモリサイズ</cfcase>
+<cfcase value="max_min_mem_desc">メモリサイズの設定により、ColdFusion サーバーが使用するメモリの範囲が決まります。</cfcase>
+<cfcase value="class_path">クラスパス</cfcase>
+<cfcase value="specify_class_paths_jvm">JVM 用の追加クラスパスを指定してください。複数のディレクトリをカンマで区切ってください。</cfcase>
+<cfcase value="jvm_args">JVM 引数</cfcase>
+<cfcase value="jvm_args_desc">特定の JVM 初期化オプションを、スペースで区切って指定してください。</cfcase>
+<cfcase value="jvm_alert">これらの変更を有効にするために、ColdFusion MX サービスを再起動する必要があります。</cfcase>
+<cfcase value="not_valid_license">入力されたライセンスは有効ではありません。</cfcase>
+<cfcase value="license_pagename">ライセンス設定</cfcase>
+<cfcase value="enter_license">ライセンス番号の入力</cfcase>
+<cfcase value="license_intro">
+下のフォームを使用して、新規のシリアル番号を追加してください。入力するシリアル番号によって、さまざまな機能がオンにもオフになります。現在のエディション:
+</cfcase>
+<cfcase value="new_license">新規のライセンス</cfcase>
+<cfcase value="map_pagename">ColdFusion マッピング</cfcase>
+<cfcase value="map_welcome">
+ColdFusion マッピングは、cfinclude タグおよび cfmodule タグを使用して ColdFusion サーバーによって処理されるページのみに適用されます。Web ルート ("/" にマップされるディレクトリ) 以外に CFML ページを保存する場合は、マッピングをサーバー上のそれらのファイルの位置に追加する必要があります。<br/> <br/> <b>メモ: </b>このマッピングは、Web サーバー仮想ディレクトリとは無関係です。仮想ディレクトリを作成して、URL を介して該当するディレクトリにアクセスする場合は、Web サーバーのマニュアルを参照してください。 
+</cfcase>
+<cfcase value="add_edit_mapping">ColdFusion マッピングの追加/編集</cfcase>
+<cfcase value="map_logical_path">論理パス</cfcase>
+<cfcase value="button_map_update">マッピングの更新</cfcase>
+<cfcase value="button_map_delete">マッピングの削除</cfcase>
+<cfcase value="button_add_map">マッピングの追加</cfcase>
+<cfcase value="map_active">アクティブな ColdFusion マッピング</cfcase>
+<cfcase value="sort_lpath">ロジカルパスによる並び替え</cfcase>
+<cfcase value="sort_dpath">ドライブパスによる並び替え</cfcase>
+<cfcase value="delete_mapping_confirmation">この ColdFusion マッピングを削除してもよろしいですか。</cfcase>
+<cfcase value="numeric_value">タイムアウト値は、0 以上の数値である必要があります。</cfcase>
+<cfcase value="mem_pagename">メモリ変数</cfcase>
+<cfcase value="mem_welcome">
+アプリケーション変数は、Application.cfm でタイムアウト値を定義しない場合、ColdFusion サーバーを再起動したときにかぎり失われます。セッション変数はユーザーのセッションが終了するとタイムアウトとなります。これらの動作を変更する場合は、デフォルトまたは以下のタイムアウト最大値を入力してください。
+</cfcase>
+<cfcase value="mem_useJ2eeSession">J2EE セッション変数の使用</cfcase>
+<cfcase value="mem_appenable">アプリケーション変数の有効化</cfcase>
+<cfcase value="mem_sessenable">セッション変数の有効化</cfcase>
+<cfcase value="maxtime">最大タイムアウト</cfcase>
+<cfcase value="mem_appvars">アプリケーション変数</cfcase>
+<cfcase value="mem_days">日</cfcase>
+<cfcase value="mem_hours">時間</cfcase>
+<cfcase value="mem_mins">分</cfcase>
+<cfcase value="mem_secs">秒</cfcase>
+<cfcase value="mem_sessvars">セッション変数</cfcase>
+<cfcase value="defaultime">デフォルトのタイムアウト</cfcase>
+<cfcase value="cant_find_template_handler">
+サイト全体のエラーハンドラとして指定されているファイルは存在しません。欠けているテンプレートハンドラの代わりが作成されるまで、デフォルトのものが使用されます。
+</cfcase>
+<cfcase value="ss_pagename">サーバーの設定</cfcase>
+<cfcase value="ss_max_req">同時リクエストの最大数</cfcase>
+<cfcase value="ss_max_req_tip">
+同時に処理されるリクエストの数を制限します。この設定を使用して、負荷の大きいアプリケーションのシステムパフォーマンスを全体的に向上させてください。指定の制限数を越えるリクエストはキューに入れられます。この設定を有効にするために、ColdFusion アプリケーションサーバーを再起動する必要があります。
+</cfcase>
+<cfcase value="ss_timeout">リクエストタイムアウト</cfcase>
+<cfcase value="ss_timeout_tip">
+チェックボックスをオンにすると、指定の時間を越えたリクエストは終了されます。これにより、非常に長いリクエストがサーバーリソースを占有したり、ほかのリクエストのパフォーマンスに悪影響を与えないようにすることができます。
+</cfcase>
+<cfcase value="ws_enable">cftoken 用の UUID の使用</cfcase>
+<cfcase value="ws_welcome">
+cftoken Cookie がトークン識別子として乱数ではなく UUID を使用するよう設定します。UUID では、トークン用に固有の識別子が生成されます。
+</cfcase>
+<cfcase value="enablehttpst">HTTP ステータスコードの有効化</cfcase>
+<cfcase value="enablehttpsttext">
+処理されないページが発生した際の、ColdFusion MX によるステータスコードの設定を有効化。
+</cfcase>
+<cfcase value="enablewhite">空白抑制の有効化</cfcase>
+<cfcase value="enablewhitetext">
+ColdFusion が CFML ソースファイルによって出力するかもしれない多くの余分な空白、タブ、改行を取り除いて ColdFusin サーバーからブラウザに返されるページのサイズを減少させます。
+</cfcase>
+<cfcase value="ss_missing_template">見つからないテンプレートハンドラ</cfcase>
+<cfcase value="ss_missing_template_tip">
+リクエストされたテンプレートが cfinclude タグで見つからない場合に実行するテンプレートへの相対パスを指定してください。<br/>
+</cfcase>
+<cfcase value="ss_err_handler">サイト全体のエラーハンドラ</cfcase>
+<cfcase value="ss_err_handler_tip">
+リクエストの処理中に ColdFusion アプリケーションサーバーでエラーが発生した場合、実行するテンプレートへの相対パスを指定してください。
+</cfcase>
+<cfcase value="not_valid_pair">
+このライセンスキーの組み合わせは、アップグレードには有効ではありません。</cfcase>
+<cfcase value="l10n_version">システム情報</cfcase>
+<cfcase value="need_upgrade"><cfoutput>アップグレードライセンスキー <b style="color:669966;">(#FORM.new_license#)</b> が入力されました。これは、以前の ColdFusion のバージョンのライセンスキーを入力する必要があります。</cfoutput></cfcase>
+<cfcase value="cancel_upg">アップグレードのキャンセル</cfcase>
+<cfcase value="old_license">元のライセンスキー</cfcase>
+<cfcase value="l10n_versioninformation">システム情報</cfcase>
+<cfcase value="l10n_serverdetails">サーバーの詳細</cfcase>
+<cfcase value="serverprdvrsinf">サーバー製品</cfcase>
+<cfcase value="vrsvrsinf">バージョン</cfcase>
+<cfcase value="editionvrsinf">エディション</cfcase>
+<cfcase value="sernlnumbervrsinf">シリアル番号</cfcase>
+<cfcase value="opsysiam">オペレーティングシステム</cfcase>
+<cfcase value="osversionxyz">OS バージョン</cfcase>
+<cfcase value="l10n_jvmdetails">JVM 詳細</cfcase>
+<cfcase value="javaversionvrs">Java バージョン</cfcase>
+<cfcase value="jvavendvrsninf">Java ベンダ</cfcase>
+<cfcase value="javavendurl">Java ベンダ URL</cfcase>
+<cfcase value="javahomeverioninfo">Java ホーム</cfcase>
+<cfcase value="filesepjava">ファイルセパレータ</cfcase>
+<cfcase value="pathsepjvainfo">パスセパレータ</cfcase>
+<cfcase value="linesepjavainfo">行セパレータ</cfcase>
+<cfcase value="usenamejavainfo">ユーザー名</cfcase>
+<cfcase value="userhomejavainfo">ユーザーホ－ム</cfcase>
+<cfcase value="userdirjavainfo">ユーザーディレクトリ</cfcase>
+<cfcase value="vmjavaspecversion">Java VM 仕様バージョン</cfcase>
+<cfcase value="sweetmaryjvmvendor">Java VM 仕様ベンダ</cfcase>
+<cfcase value="specvmjavaname">Java VM 仕様名</cfcase>
+<cfcase value="javavmversionyeah">Java VM バージョン</cfcase>
+<cfcase value="jvavend">Java VM ベンダ</cfcase>
+<cfcase value="javavmname">Java VM 名</cfcase>
+<cfcase value="versionjavaspec">Java 仕様バージョン</cfcase>
+<cfcase value="specfvendjaca">Java 仕様ベンダ</cfcase>
+<cfcase value="javaspecnam">Java 仕様名</cfcase>
+<cfcase value="jvaclsssvers">Java クラスバージョン</cfcase>
+<cfcase value="javaclspth">Java クラスパス</cfcase>
+<cfcase value="javaextdirs">Java 拡張ディレクトリ</cfcase>
+<cfcase value="pagenameq8">Verity コレクション</cfcase>
+<cfcase value="verity_welcome">
+Verity インデックス作成エンジンにより、簡単に ColdFusion アプリケーションの検索機能を開発できます。Verity コレクションは、セットになったインデックス作成と検索のできる一連の情報です。このフォームを使用して、Verity コレクションの作成、マッピング、管理ができます。 
+</cfcase>
+<cfcase value="l10n_add">新規 Verity コレクションの追加</cfcase>
+<cfcase value="verity_name_required">Verity コレクションの名前が必要です。</cfcase>
+<cfcase value="lang">言語</cfcase>
+<cfcase value="arabic">アラビア語</cfcase>
+<cfcase value="simplified_chinese">中国語 (Simplified)</cfcase>
+<cfcase value="traditional_chinese">中国語 (Traditional)</cfcase>
+<cfcase value="czech">チェコ語</cfcase>
+<cfcase value="danish">デンマーク語</cfcase>
+<cfcase value="dutch">オランダ語</cfcase>
+<cfcase value="english">英語</cfcase>
+<cfcase value="finnish">フィンランド語</cfcase>
+<cfcase value="french">フランス語</cfcase>
+<cfcase value="german">ドイツ語</cfcase>
+<cfcase value="greek">ギリシャ語</cfcase>
+<cfcase value="hebrew">ヘブライ語</cfcase>
+<cfcase value="hungarian">ハンガリー語</cfcase>
+<cfcase value="italian">イタリア語</cfcase>
+<cfcase value="japanese">日本語</cfcase>
+<cfcase value="korean">韓国語</cfcase>
+<cfcase value="norwegian">ノルウェー語</cfcase>
+<cfcase value="bokmal">ノルウェー語 (Bokmal)</cfcase>
+<cfcase value="nynorsk">ノルウェー語 (Nynorsk)</cfcase>
+<cfcase value="polish">ポーランド語</cfcase>
+<cfcase value="portuguese">ポルトガル語</cfcase>
+<cfcase value="russian">ロシア語</cfcase>
+<cfcase value="spanish">スペイン語</cfcase>
+<cfcase value="swedish">スウェーデン語</cfcase>
+<cfcase value="turkish">トルコ語</cfcase>
+<cfcase value="l10n_addcol">コレクションの作成</cfcase>
+<cfcase value="verity_repair_warn"><cfoutput>
+コレクションの修復に数分かかる場合があります。#CALLER.nl# 修復が完了するまで、コレクションに対して他のアクションを行ってはいけません。#CALLER.nl# 続行しますか。
+</cfoutput></cfcase>
+<cfcase value="verity_optimize_warn"><cfoutput>コレクションの最適化に数分かかる場合があります。#CALLER.nl# 続行しますか。</cfoutput></cfcase>
+<cfcase value="verity_purge_warn"><cfoutput>コレクションを破棄すると、元に戻せません。#CALLER.nl# このコレクションのすべてのインデックスを削除しますか。</cfoutput></cfcase>
+<cfcase value="verity_delete_warn"><cfoutput>コレクションを削除すると、元に戻せません。#CALLER.nl# このコレクションを破棄しますか。</cfoutput></cfcase>
+<cfcase value="l10n_irepair3">コレクションの修復</cfcase>
+<cfcase value="l10n_ioptimize3">コレクションの最適化</cfcase>
+<cfcase value="l10n_ipurge3">コレクションの破棄</cfcase>
+<cfcase value="l10n_idelete3">コレクションの削除</cfcase>
+<cfcase value="l10n_iindex3">コレクションのインデックス作成</cfcase>
+<cfcase value="conn1z2">接続されたローカル Verity コレクション</cfcase>
+<cfcase value="aliasname">名前</cfcase>
+<cfcase value="Mapped">マップ済み</cfcase>
+<cfcase value="onlineStatus">オンライン</cfcase>
+<cfcase value="k2server">K2 Server</cfcase>
+<cfcase value="no_collections">
+現在、使用可能なコレクションはありません。<br/>上のフォームを使用して、コレクションの作成またはマッピングを行ってください。
+</cfcase>
+<cfcase value="conn">接続された K2 Verity コレクション</cfcase>
+<cfcase value="no_k2_collections">
+現在、使用可能な k2 コレクションはありません。<br/>
+</cfcase>
+<cfcase value="valid_collection_name">このコレクションの有効な名前を入力してください。</cfcase>
+<cfcase value="valid_collection_path">このコレクションの有効なディレクトリパスを入力してください。</cfcase>
+<cfcase value="collection_indexed"><cfoutput>コレクション<cfoutput>#CALLER.collectionname#</cfoutput> インデックス済み</cfoutput></cfcase>
+<cfcase value="l10n_indexcollection">コレクションのインデックス作成:</cfcase>
+<cfcase value="l10n_indexextensions">ファイル拡張子</cfcase>
+<cfcase value="l10n_indexdirpath">ディレクトリパス</cfcase>
+<cfcase value="browser_server">サーバーのブラウズ</cfcase>
+<cfcase value="recurse_index_sub_dirs">サブディレクトリを再帰的にインデックス</cfcase>
+<cfcase value="l10n_indexreturnurl">返信先 URL</cfcase>
+<cfcase value="10n_indexlanguage">言語</cfcase>
+<cfcase value="k2updated"><cfoutput>
+Verity サーバーの位置は #CALLER.K2ServerAddress# へ更新されました。
+</cfoutput></cfcase>
+<cfcase value="k2_pagename">Verity K2 サーバー</cfcase>
+<cfcase value="k2_delete">K2 サーバーリンクの削除</cfcase>
+<cfcase value="k2_edit">K2 サーバーリンクの編集</cfcase>
+<cfcase value="l10n_addk2">Verity K2 サーバーの追加</cfcase>
+<cfcase value="k2_host">K2 サーバーホスト名</cfcase>
+<cfcase value="k2_port">K2 サーバーポート</cfcase>
+<cfcase value="k2sumbit">接続</cfcase>
+<cfcase value="connvconnections">接続された Verity コレクション</cfcase>
+<cfcase value="Broker">ブローカー</cfcase>
+<cfcase value="DocCountLimit">ドキュメントカウント制限</cfcase>
+<cfcase value="max_doccount_exceeded"><cfoutput>
+警告: #CALLER.docCount_l10n# のインデックスカウントは、この ColdFusion サーバー製品エディションでライセンスされている最大ドキュメントまたはデータベース行制限 (#CALLER.docCount_l10n#) を越えました。ColdFusion エディションに関連するインデックス制限についての追加情報は、<a target="_top" href="http://www.macromedia.com/software/coldfusion/">http://www.macromedia.com/software/coldfusion/</a> に記載されています。
+</cfoutput></cfcase>
+<cfcase value="no_k2collections"><cfoutput>
+#CALLER.K2ServerName#:#CALLER.K2ServerPort# で使用可能な K2 コレクションは、現在ありません。k2server.ini ファイルを手動で編集し、コレクションを登録して、K2 サーバーを検索するために、サーバーを起動する必要があります。詳細はオンラインヘルプを参照してください。
+</cfoutput></cfcase>
+<cfcase value="conn020">接続された Verity K2 コレクション</cfcase>
+<cfcase value="closewindowbttn">このウィンドウを閉じる</cfcase>
+<cfcase value="welcomewlcmtextzwv">
+完了しました。リッチインターネットアプリケーションをすばやく作成するためのサーバー記述環境である ColdFusion MX のインストールに成功しました。<br/><br/> 「初めてのリソースセンター」を参照して、ドキュメント、チュートリアル、機能ツアーなどで ColdFusion MX の性能を学んでください。<br/> <br/>「初めてのリソースセンター」へのリンクは、ColdFusion Administrator 内にあります。このウィンドウを閉じ、インストールの際に入力したパスワードを使用して、ColdFusion Administrator にログインしてください。<br/>
+</cfcase>
+<cfcase value="probe_local">プローブリクエストは、127.0.0.1 から送られる必要があります。</cfcase>
+<cfcase value="probe_enterprise">プローブには、ColdFusion のエンタープライズ版が必要です。</cfcase>
+<cfcase value="probe_non200">HTTP リクエストは非 200 ステータスコードを返しました。</cfcase>
+<cfcase value="probe_stringnotfound">必要な文字列が見つかりません</cfcase>
+<cfcase value="probe_foundstring">文字列が見つかりました</cfcase>
+<cfcase value="probe_regexnotmatched">必要な正規表現が一致しません</cfcase>
+<cfcase value="probe_matchedregex">正規表現が一致しました</cfcase>
+<cfcase value="probe_cfprobefailure">ColdFusion プローブが失敗しました</cfcase>
+<cfcase value="fail_12341">失敗</cfcase>
+<cfcase value="0k_64564">OK</cfcase>
+<cfcase value="execution_time">実行時間</cfcase>
+<cfcase value="response_contents">レスポンス内容</cfcase>
+<cfcase value="probe_notfound">プローブが見つかりません</cfcase>
+<cfcase value="doc_errorUnzippingExampleApp"><cfoutput>サンプルアプリケーションコードを解凍する際のエラーです - ファイル #CALLER.fp1# をディレクトリ #SERVER.coldfusion.rootdir# に、ファイル #CALLER.fp2# をディレクトリ #CALLER.wwwroot# に解凍してください。</cfoutput></cfcase>
+<cfcase value="doc_addCFSnippetsError">サンプルデータソース 'cfsnippets' を追加する際のエラー。</cfcase>
+<cfcase value="doc_addCompanyInfoError">サンプルデータソース 'CompanyInfo' を追加する際のエラー。</cfcase>
+<cfcase value="doc_addExampleAppError">サンプルデータソース 'exampleapps' を追加する際のエラー。</cfcase>
+<cfcase value="doc_errorCreatingExampleDsns">サンプルデータソースを作成する際のエラー</cfcase>
+<cfcase value="checkErrorPathsmigration_title">CFMX 移行: エラーマッピングの確認</cfcase>
+<cfcase value="errorPathDesc">
+以下のパスを、Web ルートへの絶対パスから相対パスへ変更する必要があります。たとえば、c:\inetpub\wwwroot\errors\error.cfm を /errors/error.cfm へ変更します。パスを更新し、[次へ] をクリックすると続行します。
+</cfcase>
+<cfcase value="SiteWideErrorLabel">サイト全体のエラーハンドラ</cfcase>
+<cfcase value="rds_enable_error"><cfoutput>
+RDS を有効化できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="rds_pw_error"><cfoutput>
+RDS パスワードを設定できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="license_error"><cfoutput>
+シリアル番号を設定できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="fatalWizarderror">
+セットアップウィザードのエラーが発生しました。多くの問題が原因のようです。詳細は、migration.log ファイルを参照してください。次のいずれかの手順を実行して、作業を続行します。<ul><li>セットアップウィザードを再実行し、エラーの原因となった手順をスキップしてください。</li> <li>セットアップウィザードを直ちに停止し、ColdFusion MX Administrator を開いてください。</li></ul>
+</cfcase>
+<cfcase value="wrapper_errorhandlers">エラーハンドラ</cfcase>
+<cfcase value="error_verify"><cfoutput>
+データソース用の接続確認に失敗しました: #CALLER.dsn#<br/> #CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="doc_ErrorOpeningRegBranch"><cfoutput>レジストリブランチ #CALLER.arguments.branch#\#CALLER.arguments.key# を開く際のエラー。こられの項目は移行されません。</cfoutput></cfcase>
+<cfcase value="export_errorGettingProps">この DSN 用のプロパティを取り出す際のエラー</cfcase>
+<cfcase value="export_passworddecrypterror">パスワードを解読する際のエラーです。移行用に空のパスワードにリセットされました。 cfadmin のこの DSN を編集して、パスワードを再設定してください。</cfcase>
+<cfcase value="import_cfxcplusError">C++ CFX タグをインポートできません</cfcase>
+<cfcase value="import_cfxjavaError">Java CFX タグをインポートできません</cfcase>
+<cfcase value="import_clientregvarsettings_error">クライアント変数設定をインポートできませんでした。</cfcase>
+<cfcase value="import_clientregvars_error">クライアント登録設定をインポートできませんでした。</cfcase>
+<cfcase value="import_generalSettings_error">一般設定の一部を移行できません</cfcase>
+<cfcase value="import_sessionVars_error">一般設定の一部を移行できません。</cfcase>
+<cfcase value="import_appliationVars_error">一般設定の一部を移行できません。</cfcase>
+<cfcase value="import_requiresessionvars_error">このセットアップウィザードではセッション変数を使用する必要があるため、無効化されたセッション変数設定を移行できません。</cfcase>
+<cfcase value="import_logSlowPages_error">処理時間の遅いページのロギング設定をインポートする際に、エラーがありました。</cfcase>
+<cfcase value="import_logdir_error">ログディレクトリをインポートする際に、エラーがありました</cfcase>
+<cfcase value="import_logscheduledtasks_error">スケジュールされたタスクのロギングを有効化する際に、エラーがありました</cfcase>
+<cfcase value="import_mail_error">メール設定をインポートする際に、エラーがありました。</cfcase>
+<cfcase value="import_tasks_importtaskerror"><cfoutput>スケジュールされたタスク '#CALLER.task#' をインポートできません。</cfoutput></cfcase>
+<cfcase value="cfx_invalid_tagname_error">
+CFX 名は無効です。
+</cfcase>
+<cfcase value="error_invalidseverity">
+無効な厳格度タイプです。有効なタイプは 'warning,error,information,debug' です
+</cfcase>
+<cfcase value="access_registry_error"><cfoutput>
+NT レジストリを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="file_filter_error">ファイルフィルタは “*.” で開始し、その後にセミコロンで区切られた有効なファイル拡張子が続く必要があります。</cfcase>
+<cfcase value="archive_error_deploy">
+アーカイブファイルは有効なアーカイブ (.car 拡張子) である必要があります<br/>
+</cfcase>
+<cfcase value="buildWithErrors">ビルドは完了しましたが、エラーがあります。\n詳細は、ログを調べてください。 </cfcase>
+<cfcase value="carFileName_error">
+無効なアーカイブ名です。.car 拡張子を持つファイルが定義されていることを確認してください。<br/>
+</cfcase>
+<cfcase value="DeployWithErrors">デプロイは完了しましたが、エラーがあります。\n詳細は、ログを調べてください。 </cfcase>
+<cfcase value="severity_error">エラー</cfcase>
+<cfcase value="edit_error"><cfoutput>
+この DSN (#CALLER.dsn#) を編集/作成する際のエラー。<br/> #CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="uniqueName_error">
+既存のデータソースと同じ名前のデータソースを作成しようとしています。<br/>固有のデータソース名を入力するか、既存のデータソースを編集してください。
+</cfcase>
+<cfcase value="invalidName_error">
+無効な名前を持つデータソースを作成しようとしています。データソース名は、ColdFusion 変数の命名規則に従う必要があります
+</cfcase>
+<cfcase value="driverType_error">
+有効なドライバタイプを選択してください。
+</cfcase>
+<cfcase value="dsn_error">
+有効な DSN 名を入力してください。
+</cfcase>
+<cfcase value="driver_error">
+有効なドライバタイプを選択してください。
+</cfcase>
+<cfcase value="error_driver_not_specified">指定されていません</cfcase>
+<cfcase value="ds_stat_error">エラー</cfcase>
+<cfcase value="no_dsn_selected_error">
+ODBC データソース名が必要です。<br/>
+</cfcase>
+<cfcase value="pageTimeout_error">
+ページのタイムアウト値は 0 より大きい必要があります。<br/>
+</cfcase>
+<cfcase value="access_sqlexecutive_error"><cfoutput>
+ColdFusion MX ODBC サーバーを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="errorAccessingODBCDatasource"><cfoutput>
+使用可能な ODBC データソースにアクセスする際のエラー。- #CALLER.cfcatch.message#<br/>
+</cfoutput></cfcase>
+<cfcase value="debug_error_update"><cfoutput>
+デバッグ設定を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="debug_error_get"><cfoutput>
+デバッグ設定を取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="ip_error_invalid"><cfoutput>
+追加しようとした IP (#FORM.IPtoBeAdded#) は有効ではありません。IP はピリオドで区切られた 0 から 255 までの 4 つの数字です (例：127.0.0.1)。
+</cfoutput></cfcase>
+<cfcase value="ip_error_add"><cfoutput>
+追加しようとした IP (#FORM.IPtoBeAdded#) は有効ではありません。IP はピリオドで区切られた 0 から 255 までの 4 つの数字です (例：127.0.0.1)。<br/> #CALLER.CFCATCH.Message# <br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="ip_error_add_current"><cfoutput>
+現在の IP (#CGI.Remote_Addr#) をデバッグサービスに追加しようとする際に、エラーが発生しました。<br/> #CALLER.CFCATCH.Message# <br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="ip_error_remove"><cfoutput>
+リクエストされた IP をデバッグサービスから削除しようとする際に、エラーが発生しました。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="ip_error_get"><cfoutput>
+制限された IP をデバッグサービスから取り出そうとする際に、エラーが発生しました。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="applets_error_noname">
+アプレットに名前を付ける必要があります。
+</cfcase>
+<cfcase value="applets_error_nocodebase">
+続行するためには、有効なコードベースを指定する必要があります。
+</cfcase>
+<cfcase value="applets_error_nocode_or_archive">
+続行するには、有効なコード属性またはアーカイブ属性を指定する必要があります。
+</cfcase>
+<cfcase value="applet_error_delete_old"><cfoutput>
+古いエントリを削除できないため、リクエストされたアプレットを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="applet_error_edit"><cfoutput>
+リクエストされたアプレットを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="applet_error_delete"><cfoutput>
+アプレット '#CALLER.applet#' を削除できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="applet_error_get"><cfoutput>
+登録されたアプレットのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="cfx_error_get"><cfoutput>
+CFX タグのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="nativecfxiniterror">
+ネイティブ CFX サポートを有効にするために、ご使用のアプリケーションサーバーを設定する必要があります。設定手順については、アプリケーションサーバー用のマニュアル『ColdFusion MX のインストールと使用』の「ColdFusion MX の設定」を参照してください。
+</cfcase>
+<cfcase value="corba_error_delete"><cfoutput>
+リクエストされた ORB #URL.orb# を削除できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="corba_error_apply"><cfoutput>
+デフォルトの ORB 設定を適用できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="corba_error_get"><cfoutput>
+登録された ORB コネクタのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="corba_error_edit"><cfoutput>
+リクエストされた ORB #FORM.name# を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="corba_error_orbget"><cfoutput>
+リクエストされた ORB #CALLER.name# を取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="ct_error_add"><cfoutput>
+カスタムタグのパス #CALLER.newPath# を追加できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="map_error_update">
+Web サービスを作成する際のエラーです。正しい URL を入力したことを確認してください。
+</cfcase>
+<cfcase value="errormsg_goback">戻る</cfcase>
+<cfcase value="error_maxflesizemsg">最大ログファイルサイズは、999999 KB 未満の正数である必要があります。</cfcase>
+<cfcase value="logging_setting_error"><cfoutput>
+変更を保存する際のエラーです。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="logdir_jserror">ログディレクトリを空白にすることはできません。ディレクトリを入力してください。</cfcase>
+<cfcase value="file_exceeded_error">このファイルはログビューアの制限を越えました。</cfcase>
+<cfcase value="error_accessing">ログファイルへアクセスする際に、エラーがありました。これはおそらく、ログファイル名が不正であるか、既にログファイルが存在しないためです。また、ODBC ログファイルドライバ設定に問題がある可能性もあります。</cfcase>
+<cfcase value="error_displaying">選択したログファイルを表示する際に、エラーがありました。これはおそらく、異なるタイプのログファイルを選択して、ColdFusion ログと ColdFusion ではないログを混合したためです。複数のログファイルを表示する場合は、前へ<a href="javascript:history.back()">戻り</a>、同じタイプのログファイルを選択してください。</cfcase>
+<cfcase value="error_reading_log_file">このログファイルをアクセスする際に、エラーがありました。このファイルがまだ存在し、他のアプリケーションによりロックされていないことを確認してください。</cfcase>
+<cfcase value="error_update"><cfoutput>
+メール設定を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="error_notest">
+メールサーバーの接続はテストされませんでした。<br/>
+</cfcase>
+<cfcase value="error_get"><cfoutput>
+メール設定を取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="password_confirm_error">新規のパスワードと確認パスワードが一致しなかったため、パスワードを変更できません。</cfcase>
+<cfcase value="error_toggle"><cfoutput>
+admin パスワードを設定できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="error_invalidDirectory">
+無効なディレクトリです。ディレクトリを調べて、再試行してください。<br/>
+</cfcase>
+<cfcase value="error_InvalidFilePermissions">
+無効なパスエラー、または許可のないパスエラーです。<br/>ファイルまたはディレクトリが存在し、許可のレベルが有効化されているすることを確認してください。この更新を完了できませんでした。
+</cfcase>
+<cfcase value="map_error_badip">
+不適切な IP/ポート 形式です。他の形式を試してください。
+</cfcase>
+<cfcase value="template_cache_size_error">テンプレートキャッシュサイズは、0 以上である必要があります。</cfcase>
+<cfcase value="max_cached_queries_error">最大キャッシュクエリ数は、0 以上である必要があります。</cfcase>
+<cfcase value="update_caching_error"><cfoutput>
+キャッシュ設定を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="cache_too_big_error">キャッシュサイズは、0 以上で 250 以下の整数値である必要があります。</cfcase>
+<cfcase value="engines_too_big_error">スレッドの最大数は、0 以上で 5 以下の整数値である必要があります。</cfcase>
+<cfcase value="cache_path_error">有効なキャッシュパスを指定する必要があります。これは既存のディレクトリである必要があります。</cfcase>
+<cfcase value="cv_error_tables">
+クライアントテーブルを作成できません。<br/>既に存在している場合は、[クライアントテーブルの作成] のチェックボックスをオフにする必要があります。
+</cfcase>
+<cfcase value="cv_error_timeout">
+クライアント変数を削除するためのタイムアウト間隔は、数値である必要があります。
+</cfcase>
+<cfcase value="max_memory_size_error"><cfoutput>最大メモリサイズは有効な数字 (MB) で、以下と同じかそれよりも大きい必要があります:<cfoutput>#CALLER.MIN_MAX_SIZE#</cfoutput>.</cfoutput></cfcase>
+<cfcase value="min_memory_size_error">最小メモリサイズは有効な数字 (MB) である必要があります。</cfcase>
+<cfcase value="min_max_size_error">初期メモリサイズは最大メモリサイズ以下である必要があります。</cfcase>
+<cfcase value="invalid_classpath_error">入力されたクラスパスは有効なクラスパスではありません。</cfcase>
+<cfcase value="cfide_error_update">
+CFIDE システムマッピングを更新できません。<br/>
+</cfcase>
+<cfcase value="map_error_get"><cfoutput>
+マッピングを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="hours_error">時間の値は、0 ～ 23 の数字である必要があります。</cfcase>
+<cfcase value="mins_error">分の値は、0 ～ 59 の数字である必要があります。</cfcase>
+<cfcase value="secs_error">秒の値は、0 ～ 59 の数字である必要があります。</cfcase>
+<cfcase value="def_bigger_than_max_error">デフォルト値を最大値より大きくできません。</cfcase>
+<cfcase value="mem_error_update"><cfoutput>
+メモリ変数を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="mem_error_get"><cfoutput>
+メモリ変数設定を取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="ss_error_limit">
+同時リクエストの制限は、0 より大きな数値である必要があります。
+</cfcase>
+<cfcase value="ss_error_timeout">
+タイムアウトリクエストの長さは、1 秒より大きな数値である必要があります。
+</cfcase>
+<cfcase value="cant_find_error_handler">
+サイト全体のエラーハンドラとして指定されているファイルは存在しません。代わりが作成されるまで、デフォルトのエラーハンドラが使用されます。
+</cfcase>
+<cfcase value="ss_error_tmpupd"><cfoutput>
+テンプレートハンドラ情報を更新できません。#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="ErrorUpdatingJrunSN"><cfoutput>JRun OEM ライセンスを更新する際のエラー。- #CALLER.cfcatch.message#</cfoutput></cfcase>
+<cfcase value="error_create"><cfoutput>
+コレクション #FORM.NewCollectionName# を作成できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+  </cfoutput></cfcase>
+<cfcase value="error_repair"><cfoutput>
+コレクション #URL.CollectionName# を修復できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="col_repaired"><cfoutput>#URL.CollectionName# は修復されました</cfoutput></cfcase>
+<cfcase value="error_optimize"><cfoutput>
+コレクション #URL.CollectionName# を最適化できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="col_optimized"><cfoutput>#URL.CollectionName# は最適化されました</cfoutput></cfcase>
+<cfcase value="error_purge"><cfoutput>
+コレクション #URL.CollectionName# を廃棄できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="col_purged"><cfoutput>#URL.CollectionName# は廃棄されました。</cfoutput></cfcase>
+<cfcase value="error_delete"><cfoutput>
+コレクション #URL.CollectionName# を削除できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="col_deleted"><cfoutput>#URL.CollectionName# は Verity コレクションリストから削除されました。</cfoutput></cfcase>
+<cfcase value="verityiniterror">
+Verity を有効にするために、ご使用のアプリケーションサーバーを設定する必要があります。手順については、『Macromedia ColdFusion MX のインストール』を参照してください。
+</cfcase>
+<cfcase value="errors_get"><cfoutput>
+コレクションのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+<cfcase value="error_indexing_collection"><cfoutput>
+このコレクションのインデックスを作成する際に、エラーが発生しました。<br/> #CALLER.cfcatch.message#<br/> #CALLER.cfcatch.detail#
+</cfoutput></cfcase>
+<cfcase value="error_host">有効なホスト名または IP アドレス (xxx.xxx.xxx.xxx) を入力してください。</cfcase>
+<cfcase value="error_port">有効なポートを入力してください。デフォルトポートは 9901 です。</cfcase>
+<cfcase value="error_k2update">
+変更を保存しようとする際に、エラーが発生しました。システム管理者に連絡してください。
+</cfcase>
+<cfcase value="error_k2connect">Verity K2 サーバーに接続しようとする際に、エラーが発生しました。</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

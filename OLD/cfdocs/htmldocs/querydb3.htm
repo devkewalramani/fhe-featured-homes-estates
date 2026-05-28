@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Retrieving data</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Retrieving data</h1>
+<p>You can query databases to retrieve data at runtime. The retrieved data, called the <i>record set</i>, is stored on that page as a query object. A<i> query object</i> is a special entity that contains the record set values, plus RecordCount, CurrentRow, and ColumnList query variables. You specify the query object's name in the <code>name</code> attribute of the <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag. The query object is often called simply <i>the query</i>.</p>
+<p>The following is a simple <code>cfquery</code> tag:</p>
+<pre>&lt;cfquery name = &quot;GetSals&quot; datasource = &quot;CompanyInfo&quot;&gt;
+   SELECT * FROM Employee
+   ORDER BY LastName
+&lt;/cfquery&gt;
+</pre><p><strong>Note: </strong>The terms &quot;record set&quot; and &quot;query object&quot; are often used synonymously when discussing record sets for queries. For more information, see <a  href="using_re.htm#wp1181595">Using Query of Queries</a>.</p><p>When retrieving data from a database, perform the following tasks:</p>
+<ul><li>To tell ColdFusion how to connect to a database, use the <code>cfquery</code> tag on a page.</li>
+<li>To specify the data that you want to retrieve from the database, write SQL commands inside the <code>cfquery</code> block.</li>
+<li>Later on the page, reference the query object and use its data values in any tag that presents data, such as <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a>, <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a>, <a  href="tags-c11.htm#wp1103885"><code>cftable</code></a>, <a  href="tags-p44.htm#wp2031302"><code>cfgraph</code></a>, or <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a>.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/querydb3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

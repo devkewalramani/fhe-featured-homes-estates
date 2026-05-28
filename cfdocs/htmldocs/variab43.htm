@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Testing for a variable's existence </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Testing for a variable's existence </h1>
+<p>Before relying on a variable's existence in an application page, you can test to see if it exists by using the <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function.</p>
+<p>For example, if you submit a form with an unsettled check box, the action page does not get a variable for the check box. The following example from a form action page makes sure the Contractor check box Form variable exists before using it:</p>
+<pre>&lt;cfif IsDefined(&quot;Form.Contractor&quot;)&gt;
+   &lt;cfoutput&gt;Contractor: #Form.Contractor#&lt;/cfoutput&gt;
+   &lt;/cfif&gt;
+</pre><p>You must always enclose the argument passed to the <code>IsDefined</code> function in double-quotation marks. For more information on the <code>IsDefined</code> function, see <i>CFML Reference</i>.</p>
+<p>If you attempt to evaluate a variable that you did not define, ColdFusion cannot process the page and displays an error message. To help diagnose such problems, turn on debugging in the ColdFusion MX Administrator or use the debugger in your editor. The Administrator debugging information shows which variables are being passed to your application pages.</p>
+<h4>Variable existence considerations</h4>
+<p>If a variable is part of a scope that is available as a structure, you might get a minor performance increase by testing the variable's existence using the <a  href="funca101.htm#wp1113317"><code>StructKeyExists</code></a> function instead of the <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function.<code> </code></p>
+<p>You can also determine which Form variables exist by inspecting the contents of the <code>Form.fieldnames</code> built-in variable. This variable contains a list of all the fields submitted by the form. Remember, however, that form text fields are always submitted to the action page, and might contain an empty string if the user did not enter data.</p>
+<p>The <code>IsDefined</code> function always returns False if you specify an array or structure element using bracket notation. For example, <code>IsDefined(&quot;myArray[3]&quot;)</code> always returns False, even if the array element <code>myArray[3]</code> has a value. To check for the existence of an array element, copy the element to a simple variable and use the <code>IsDefined</code> function to test whether the simple variable exists.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab43.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

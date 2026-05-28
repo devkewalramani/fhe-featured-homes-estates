@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Connecting to the Flash Remoting service</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Connecting to the Flash Remoting service</h1>
+<p>Before you can use functions defined in your server-side ActionScript files, you must connect the Macromedia Flash MX movie to the server-side Flash Remoting service. </p>
+<h4>To create a Flash Remoting service connection:</h4>
+<ol><li>Include the necessary ActionScript classes in the first frame of the Flash movie that will be using server-side ActionScript functions. </li><ol><li>Use the following command to include the <code>NetServices</code> class: </li><pre>#include &quot;NetServices.as&quot;</pre><li>(Optional) Use the following command to include the <code>NetDebug</code> class:</li><pre>#include &quot;NetDebug.as&quot;</pre><p>For more information about the <code>NetDebug</code> and <code>RecordSet</code> classes, see <i>Using Flash Remoting MX</i>.</p>
+</ol><li>Since the Flash Remoting service serves as a broker for calls to server-side ActionScript functions, you must identify the Flash Remoting service URL as an argument in the <code>NetServices.setDefaultGatewayUrl</code> function. For example:</li><pre>NetServices.setDefaultGatewayURL(&quot;http://localhost:8500/flashservices&quot;)</pre><p>You must specify a server hostname. The default port number for the Flash Remoting service is 8500. </p>
+<li>Create the gateway connection using the <code>NetServices.createGatewayConnection</code> function; for example:</li><pre>gatewayConnection = NetServices.createGatewayConnection();</pre></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssactio9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Support for international languages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Support for international languages</h1>
+<p>ColdFusion supports Verity Locales in European and Asian languages. For European languages, ColdFusion uses LinguistX technology from Inxight; for Asian languages, ColdFusion uses ICU (IBM Classes for Unicode) technology. For more information about installing Verity Locales, see <i>Installing and Using ColdFusion MX</i>.</p>
+<p>The default language for Verity collections is English. To index data in another supported language, select it from the drop-down list when you create a collection with the ColdFusion MX Administrator. In CFML, the <a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a>, <a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a>, and <a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a> tags have an optional <code>language</code> attribute that you use to specify the language of the collection that you are searching. If you do not specify a language in these tags, ColdFusion checks the neo-verity.xml file for the collection's language. If this is defined, ColdFusion uses that language.</p>
+<p>Use the following table to find the correct value for the <code>language</code> attribute for your collection; for example, the following code creates a collection for simplified Chinese:</p>
+<pre>&lt;cfcollection action = &quot;create&quot; collection = &quot;lei_01&quot;
+  path = &quot;c:\cfusionmx\verity\collections&quot;
+  <code><strong>language = &quot;simplified_chinese&quot;</strong></code>&gt; 
+</pre><p>The following table lists the languages names and attributes that ColdFusion supports:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Language
+</th>
+<th>Language attribute
+</th>
+<th>Localization technology
+</th>
+</tr>
+<tr valign="top">
+<td><p>Arabic</p>
+</td>
+<td><p>arabic</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Chinese (simplified)		</p>
+</td>
+<td><p>simplified_chinese</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Chinese (traditional)</p>
+</td>
+<td><p>traditional_chinese</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Czech				</p>
+</td>
+<td><p>czech</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Danish</p>
+</td>
+<td><p>danish</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Dutch				</p>
+</td>
+<td><p>dutch</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>English				</p>
+</td>
+<td><p>english</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Finnish</p>
+</td>
+<td><p>finnish</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>French</p>
+</td>
+<td><p>french</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>German</p>
+</td>
+<td><p>german</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Greek</p>
+</td>
+<td><p>greek</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Hebrew</p>
+</td>
+<td><p>hebrew</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Hungarian</p>
+</td>
+<td><p>hungarian</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Italian</p>
+</td>
+<td><p>italian</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Japanese</p>
+</td>
+<td><p>japanese</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Korean</p>
+</td>
+<td><p>korean</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Norwegian			</p>
+</td>
+<td><p>norwegian</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Norwegian (Bokmal)		</p>
+</td>
+<td><p>bokmal</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Norwegian (Nynorsk)</p>
+</td>
+<td><p>nynorsk</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Polish</p>
+</td>
+<td><p>polish</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Portuguese			</p>
+</td>
+<td><p>portuguese</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Russian</p>
+</td>
+<td><p>russian</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Spanish</p>
+</td>
+<td><p>spanish</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Swedish			</p>
+</td>
+<td><p>swedish</p>
+</td>
+<td><p>LinguistX</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Turkish				</p>
+</td>
+<td><p>turkish</p>
+</td>
+<td><p>ICU</p>
+</td>
+</tr>
+</table>
+<p>You can register collections in the Administrator or by creating a collection with the <code>cfcollection</code> tag. If you register a given collection with ColdFusion and you specify a <code>language</code> attribute, then you do not have to specify the <code>language</code> attribute when using <code>cfindex</code> and <code>cfsearch</code> for that collection. If you do not register a given collection with ColdFusion, the language defaults to English, unless you specify it in the <code>language</code> attribute for the <code>cfindex</code> and <code>cfsearch</code> tags for that collection.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexse6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

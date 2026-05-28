@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>getAttributeList</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>getAttributeList</h1>
+<h4></h4>
+<p>Retrieves a list of attributes passed to the tag. To retrieve the value of one attribute, use the <code>getAttribute</code> member function. </p>
+<p>Returns an array of strings containing the names of the attributes passed to the tag. </p>
+<h4></h4>
+<p><a  href="cfxrea15.htm#wp1097098">Request interface</a></p>
+<h4></h4>
+<pre>public String[] getAttributeList()
+</pre><h4></h4>
+<p><a  href="cfxrea17.htm#wp1097157"><code>attributeExists</code></a>, <a  href="cfxrea20.htm#wp1115865"><code>getAttributeList</code></a></p>
+<h4></h4>
+<p>The following example retrieves the list of attributes, then iterates over the list, writing each attribute and its value back to the user: </p>
+<pre>String[] attribs = request.getAttributeList() ;
+int nNumAttribs = attribs.length ;               
+
+for( int i = 0; i &lt; nNumAttribs; i++ )
+{
+   String strName = attribs[i] ;
+   String strValue = request.getAttribute( strName ) ;
+   response.write( strName + &quot;=&quot; + strValue + &quot;&lt;BR&gt;&quot; ) ;
+} 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxrea20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

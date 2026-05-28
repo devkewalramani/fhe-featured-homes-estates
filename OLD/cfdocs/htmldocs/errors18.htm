@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling compiler exceptions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling compiler exceptions</h1>
+<p>You cannot handle compiler exceptions directly on the page where they occur, because the exception is caught before ColdFusion starts running the page code. You should fix all compiler exceptions as part of the development process. Use the reported error message and the code debugging techniques discussed in <a  href="debug.htm#wp1096654">Debugging and Troubleshooting Applications</a> to identify and correct the cause of the error.</p>
+<p>Compiler exceptions that occur on pages you access by using the <a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a> or <a  href="tags-pb4.htm#wp1810047"><code>cfmodule</code></a> tags can actually be handled as runtime errors by surrounding the <code>cfinclude</code> or <code>cfmodule</code> tag in a <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a> block. The compiler exception on the accessed page gets caught as a runtime error on the base page. However, you should avoid this &quot;solution&quot; to the problem, as the correct method for handling compiler errors is to remove them before you deploy the application.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

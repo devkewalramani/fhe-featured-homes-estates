@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring IIS in Windows</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring IIS in Windows</h1>
+<p>This section describes how to configure IIS for ColdFusion MX in Windows, and how to verify your configuration. You configure IIS using the Web Server Configuration Tool in either GUI or command-line mode. This discussion describes how to use GUI mode. To use the command line, open the batch files located in <i>cf_root</i>\bin\connectors. For more information, see the Web Server Management chapter of <i>Configuring and Administering ColdFusion MX</i>.</p>
+<h4>To configure IIS for ColdFusion MX in Windows:</h4>
+<ol><li>Start the Web Server Configuration Tool by selecting <strong>Start &gt; Programs &gt; Macromedia ColdFusion MX &gt; Web Server Configuration Tool</strong> from the Start menu.</li><li>Click Add.</li><li>In the Server drop-down list box, select the host name and the server or cluster name that you want to configure. In the ColdFusion MX server configuration, the server name is always default. Clustering support is only available on the JRun J2EE configuration.</li><p><strong>Note: </strong>The server or cluster does not have to reside on the web server computer.</p><li>In the Web Server Properties area, select IIS and specify the website. For IIS, you typically specify All.</li><li>Select <strong>Configure web server for ColdFusion MX applications</strong>. </li><p><strong>Caution: </strong>Omitting the previous step causes your web server to serve ColdFusion MX source code.</p><li>Click OK.</li><li>Copy the CFIDE and cfdocs directories from <i>cf_root</i>\wwwroot to your web server root directory. In addition, copy your application's CFM pages from <i>cf_root</i>\wwwroot to your web server root directory.</li></ol><h4>To verify your IIS configuration:</h4>
+<ol><li>Verify that the following file was created: <i>cf_root</i>\runtime\lib\wsconfig\jrun.dll (server configuration) or <i>jrun_root</i>/lib/wsconfig/jrun.dll (JRun J2EE configuration). On IIS6, this file is named jrun_iis6.dll.</li><li>For each of your IIS websites, verify that application mappings for .cfm, .cfml, .cfc, .jsp, and .jws were added, as follows:</li><ol><li>In IIS, right-click an IIS website and select Properties. </li><li>In the Properties dialog box, on the Home Directory tab, click Configuration. </li><li>In the Application Configuration dialog box, click the App Mappings tab.</li><p>You should see mappings for .cfm, .cfml, .cfc, .jsp, and .jws in the Extension column.</p>
+</ol><li>Verify that each of your IIS websites has a virtual directory called JRunScripts.</li><p>The following figure shows a sample JRunScripts virtual directory:</p>
+<br />
+<img src="images/iis_virt.jpg" border="0" hspace="0" vspace="0"/>
+<br />
+<li>Verify that the JRunScripts directory in each of your IIS websites points to the correct location, as follows:</li><ol><li>Right-click the JRunScripts directory and select Properties. </li><li>In the Properties dialog box, on the Virtual Directories tab, verify that the Local Path text box contains the following path:</li><p><i>path</i>/wsconfig/<i>number</i> (typically 1)</p>
+</ol></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

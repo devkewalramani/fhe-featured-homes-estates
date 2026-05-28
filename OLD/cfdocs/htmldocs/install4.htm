@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Installing ColdFusion MX 6.1 on UNIX</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Installing ColdFusion MX 6.1 on UNIX</h1>
+<p>This section explains how to install ColdFusion MX 6.1 on UNIX.</p>
+<p>By default, ColdFusion MX 6.1 installs into the /opt/coldfusionmx directory. To install it into a different directory, you must create that directory before running the installation.</p>
+<p><strong>Note: </strong>The UNIX installer defaults to running ColdFusion MX 6.1 as user <i>nobody</i>. However, this is not allowed on HP-UX, so you must change the default value. On HP-UX, it is best to run as the same user as the web server runs under.</p><h4>To install ColdFusion MX 6.1 on UNIX:</h4>
+<ol><li>Read the online version of the Release Notes for any late-breaking information or updates. For more information, see <a href="www.macromedia.com/go/proddoc_releasenotes" target="_blank">www.macromedia.com/go/proddoc_releasenotes</a>.</li><li>Make sure that your operating system meets the system requirements described in <a  href="intro6.htm#wp1211830">System requirements for UNIX</a>. </li><li>Review the <a  href="intro12.htm#wp1217505">Installation considerations for UNIX</a>. </li><li>If you plan to configure an external web server, ensure that the web server is running.</li><li>(Upgrade install only) Shut down the ColdFusion server.</li><li>Log in as root.</li><li>(HP-UX only) Follow the instructions in <a  href="install4.htm#wp1151171">Mounting the CD drive on HP-UX</a>.</li><li>Copy the installation file that is appropriate for your platform and locale from the CD or Macromedia website, and save it to a directory on your local disk.</li><p>The installation files for supported server configuration platforms are as follows:</p>
+<ul><li>coldfusion-61-lin.bin</li>
+<li>coldfusion-61-sol.bin</li>
+<li>coldfusion-61-hpux.bin</li>
+</ul><li>Using the <code>cd</code> command, go to the directory with the installation file.</li><li>Start the installation with the following command:</li><pre>./&lt;<i>filename</i>&gt;</pre><p>The installation program starts.</p>
+<p><strong>Note: </strong>To run the UNIX installer in GUI mode, type ./<i>&lt;filename&gt;</i> -i gui</p><li>Follow the prompts, and let the installation program run to completion. </li><p><strong>Caution: </strong>For security reasons, it is crucial that you do not use <i>root</i> for the runtime user.</p><li>(Update from ColdFusion MX) Copy the files in the backup directory that you specified when running the installer back into your ColdFusion MX directory structure. Ensure that files from the backup directory tree overwrite any files with the same name in the ColdFusion MX directory structure.</li><li>Start ColdFusion MX 6.1 with the following command:</li><pre>/<i>cf_root</i>/bin<code>/coldfusion start</code></pre><p>If you specified the use of an external web server when running the installer, ColdFusion MX automatically runs the <i>cf_root</i>/bin/cfmx-connectors.sh script when starting for the first time. This shell script runs the Web Server Configuration Tool using the settings you specified during the installation. If there are problems running this script, review the configuration and bin directory specifications, modify as necessary and rerun the script. You can also configure your web server using the scripts in <i>cf_root</i>/bin/connectors, as appropriate.</p>
+<p>To stop ColdFusion MX 6.1, use the following command:</p>
+<pre>/cf_root/bin/coldfusion stop</pre><p>For more information on managing processes, see <a  href="configu8.htm#wp1129900">Managing the ColdFusion MX process on UNIX</a>.</p>
+<li>Open the ColdFusion MX Administrator in a browser, using http://localhost/CFIDE/administrator/index.cfm if you configured an external web server and http://localhost:8500/CFIDE/administrator/index.cfm if you are using the built-in web server. Because opening the ColdFusion MX Administrator for the first time automatically invokes the Configuration Wizard, it is best to open the Administrator at this time.</li><p><strong>Note: </strong>If you are accessing ColdFusion MX 6.1 from a remote computer, use the previous URL with the host name or IP address of the remote computer instead of <i>localhost</i>.</p><li>Run the Configuration Wizard.</li><p>If you are upgrading from ColdFusion 4.5 or 5, you can optionally migrate settings later. To migrate later:</p>
+<ol><li>Close the ColdFusion MX Administrator, if it is not already closed.</li><li>Open <i>cf_root</i>/lib/adminconfig.xml in a text editor , change <code>runmigrationwizard</code> (migrate ColdFusion 5 settings) and <code>runmxmigrationwizard</code> (migrate the ColdFusion MX ODBC services to ColdFusion MX 6.1) to true, as necessary, and save the file.</li><li>Restart the ColdFusion MX Administrator.</li><p>You are prompted again to migrate your settings.</p>
+<p><strong>Caution: </strong>If you migrate your ColdFusion&#160;5 settings later, you might overwrite new ColdFusion MX settings.</p></ol><li>Configure and manage your system, as described in <a  href="configur.htm#wp1112861">Configuring Your System</a>. </li><li>To learn about ColdFusion MX 6.1, read the documentation, which is accessible through the Documentation link at the top of the ColdFusion MX Administrator. </li></ol><h4>Mounting the CD drive on HP-UX</h4>
+<p>To accommodate long filenames, Macromedia writes ColdFusion MX 6.1 to the CD using the RockRidge format. This format is supported by HP-UX using the Portable File System (PFS) commands, not the standard HP-UX mount/umount commands. For more information on PFS commands, enter the following command: <code>man pfs_mount</code>.</p>
+<h4>To mount the CD drive on HP-UX using the HP PFS extensions:</h4>
+<ol><li>Create a mount point for the CD drive; for example: </li><pre>mkdir    /SD_CDROM</pre><li>Create an entry in the PFS mount file, as follows: </li><ol><li>Create or edit the file /etc/pfs_fstab, adding an entry like the following:</li><pre>    /dev/dsk/c1t2d0  /SD_CDROM      pfs-rrip    xlat=unix  0</pre><p>(In this example, /dev/dsk/c1t2d0 is the &lt;device_file&gt;, /SD_CDROM is the &lt;mount_point&gt;, pfs-rrip is the &lt;fs_type&gt;, and xlat=unix  0 is the &lt;translation_method&gt;.)</p>
+<li>In your entry, ensure that the path that you set in the device_file field is the device name of your CD drive, and that your mount_point is the name that you selected for the mount point in step 1.</li></ol><li>Start the PFS processes, as follows:</li><pre>nohup /usr/sbin/pfs_mountd &amp;
+nohup /usr/sbin/pfsd &amp;</pre> 
+<li>Mount the CD drive, as follows:</li><pre>/usr/sbin/pfs_mount /SD_CDROM</pre><p>The CD appears under /SD_CDROM. </p>
+<li>When you finish using the CD, you can unmount it using the following command:</li><pre>/usr/sbin/pfs_umount /SD_CDROM</pre></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/install4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

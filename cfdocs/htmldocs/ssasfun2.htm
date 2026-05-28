@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CF.query</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CF.query</h1>
+<h4></h4>
+<p>Performs queries against ColdFusion data sources. </p>
+<h4></h4>
+<p>Returns a RecordSet object.W</p>
+<h4></h4>
+<pre>CF.query<br />   ({<br />      datasource:&quot;data source name&quot;, <br />      sql:&quot;SQL stmts&quot;, <br />      username:&quot;username&quot;, <br />      password:&quot;password&quot;,<br />      maxrows:number, <br />      timeout:milliseconds<br />   })
+</pre><h4>Arguments</h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Arguments
+</th>
+<th>Req/Opt
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>datasource</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>Name of the data source from which the query retrieves data.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sql</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>SQL statement.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>username</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Username. Overrides the username specified in the data source setup.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>password</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Password. Overrides the password specified in the data source setup.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>maxrows</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Maximum number of rows to return in the record set.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>timeout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Maximum number of seconds for the query to execute before returning an error indicating that the query has timed out. Can only be used in named arguments.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You can code the <code>CF.query</code> function using named or positional arguments. You can invoke all supported arguments using the named argument style, as follows:</p>
+<pre>CF.query({datasource:&quot;datasource&quot;, sql:&quot;sql stmt&quot;,
+   username:&quot;username&quot;, password:&quot;password&quot;, maxrows:&quot;maxrows&quot;,
+   timeout:&quot;timeout&quot;});
+</pre><p><strong>Note: </strong>The named argument style uses curly braces {} to surround the function arguments.</p><p>Positional argument style, which is a shorthand coding style, does not support all arguments. Use the following syntax to code the <code>CF.query</code> function using positional arguments:</p>
+<pre>CF.query(datasource, sql);
+CF.query(datasource, sql, maxrows);
+CF.query(datasource, sql, username, password);
+CF.query(datasource, sql, username, password, maxrows);
+</pre><p><strong>Note: </strong>Do not use curly braces {} with positional arguments.</p><p>You can manipulate the record set returned by the <code>CF.query</code> function using methods in the RecordSet ActionScript class. The following are some of the methods available in the RecordSet class:</p>
+<ul><li><code>RecordSet.getColumnnames</code> </li>
+<li><code>RecordSet.getLength</code> </li>
+<li><code>RecordSet.getItemAt</code> </li>
+<li><code>RecordSet.getItemID</code> </li>
+<li><code>RecordSet.sortItemsBy</code> </li>
+<li><code>RecordSet.getNumberAvailable</code> </li>
+<li><code>RecordSet.filter</code> </li>
+<li><code>RecordSet.sort</code> </li>
+</ul><p>For more information on using server-side ActionScript, see <a  href="ssaction.htm#wp998941">Using Server-Side ActionScript</a> of <i>Developing ColdFusion MX Applications</i>. For more detailed information about the RecordSet ActionScript class, see <i>Using Flash Remoting</i>.</p>
+<h4></h4>
+<pre>// Define a function to do a basic query
+// Note use of positional arguments
+function basicQuery()
+{
+   result = CF.query(&quot;myquery&quot;, &quot;cust_data&quot;, &quot;SELECT * from tblParks&quot;);
+   return result;
+}
+
+// Example function declaration using named arguments
+function basicQuery()
+{
+   result = CF.query({datasource:&quot;cust_data&quot;, sql:&quot;SELECT * from tblParks&quot;});
+   return result;
+}
+
+// Example of the CF.query function using maxrows argument
+function basicQueryWithMaxRows()
+{
+   result = CF.query(&quot;cust_data&quot;, &quot;SELECT * from tblParks&quot;, 25);
+   return result;
+}
+
+// Example of the CF.query function with username and password
+function basicQueryWithUser()
+{
+   result = CF.query(&quot;cust_data&quot;, &quot;SELECT * from tblParks&quot;, 
+      &quot;wsburroughs&quot;, &quot;migraine1&quot;);
+   return result;
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssasfun2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Passing arrays</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Passing arrays</h1>
+<p>If you want your function to modify the caller's copy of the array, the simplest solution is to pass the array to the function and return the changed array to the caller in the function <code>return</code> statement. In the caller, use same variable name in the function argument and return variable. </p>
+<p>The following example shows how to directly pass and return arrays. In this example, the <code>doubleOneDArray</code> function doubles the value of each element in a one-dimensional array. </p>
+<pre>&lt;cfscript&gt;
+//Initialize some variables
+//This creates a simple array.
+a=ArrayNew(1);
+a[1]=2;
+a[2]=22;
+//Define the function.
+function doubleOneDArray(OneDArray)&#160;{
+   var i = 0;
+   for ( i = 1; i LE arrayLen(OneDArray); i = i + 1)
+      { OneDArray[i] = OneDArray[i] * 2; }
+   return OneDArray;
+}
+//Call the function.
+a = doubleOneDArray(a);
+&lt;/cfscript&gt;
+&lt;cfdump var=&quot;#a#&quot;&gt;
+</pre><p>This solution is simple, but it is not always optimal:</p>
+<ul><li>This technique requires ColdFusion to copy the entire array twice, once when you call the function and once when the function returns. This is inefficient for large arrays and can reduce performance, particularly if the function is called frequently.</li>
+<li>You can use the return value of other purposes, such as a status variable.</li>
+</ul><p>If you do not use the <code>return</code> statement to return the array to the caller, you can pass the array as an element in a structure and change the array values inside the structure. Then the calling page can access the changed data by using the structure variable it passed to the UDF.</p>
+<p>The following code shows how to rewrite the previous example using an array in a structure. It returns True as a status indicator to the calling page and uses the structure to pass the array data back to the calling page.</p>
+<pre>&lt;cfscript&gt;
+//Initialize some variables.
+//This creates an simple array as an element in a structure.
+arrayStruct=StructNew();
+arrayStruct.Array=ArrayNew(1);
+arrayStruct.Array[1]=2;
+arrayStruct.Array[2]=22;
+//Define the function.
+function doubleOneDArrayS(OneDArrayStruct)&#160;{
+   var i = 0;
+   for ( i = 1; i LE arrayLen(OneDArrayStruct.Array); i = i + 1)
+      { OneDArrayStruct.Array[i] = OneDArrayStruct.Array[i] * 2; }
+   return True;
+}
+//Call the function.
+Status = doubleOneDArrayS(arrayStruct);
+WriteOutput(&quot;Status: &quot; &amp; Status);
+&lt;/cfscript&gt;
+&lt;/br&gt;
+&lt;cfdump var=&quot;#arrayStruct#&quot;&gt;
+</pre><p>You must use the same structure element name for the array (in this case Array) in the calling page and the function.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs40.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

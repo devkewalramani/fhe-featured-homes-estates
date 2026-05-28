@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Including pages with the cfinclude tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Including pages with the cfinclude tag</h1>
+<p>The <a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a> tag adds the contents of a ColdFusion page to another ColdFusion page, as if the code on the included page were part of the page that uses the <code>cfinclude</code> tag. It lets you pursue a &quot;write once use multiple times&quot; strategy for ColdFusion elements that you incorporate in multiple pages. Instead of copying and maintaining the same code on multiple pages, you can store the code in one page and then refer to it in many pages. For example, the <code>cfinclude</code> tag is commonly used to put a header and footer on multiple pages. This way, if you change the header or footer design, you only change the contents of a single file. </p>
+<p>The model of an included page is that it is part of your page; it just resides in a separate file. The <code>cfinclude</code> tag cannot pass parameters to the included page, but the included page has access to all the variables on the page that includes it. The following figure shows this model:</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusein3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

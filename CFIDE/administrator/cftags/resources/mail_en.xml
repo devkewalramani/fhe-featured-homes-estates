@@ -1,0 +1,106 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="ISO-8859-1">
+<cfsilent>
+<!--
+L10N Resource File
+Section: Mail
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="pagename">Mail Settings</cfcase>
+<cfcase value="conn_ok">Connection Verification Successful.</cfcase>
+<cfcase value="conn_fail">Connection Verification Failed!</cfcase>
+<cfcase value="connection">Mail Server Settings</cfcase>
+<cfcase value="server">Mail Server</cfcase>
+<cfcase value="server_tip"> Specify the server for 
+    sending SMTP mail messages. You can specify an Internet address (for 
+    example, mail.company.com) or the IP address of the mail server (for example, 
+    127.0.0.1). If your mail server requires authentication, you can specify a 
+    user name and password in the format <tt>user:password@mail.company.com.</tt> 
+    </cfcase>
+<cfcase value="verify">Verify mail server connection</cfcase>
+<cfcase value="verify_tip"> Select this check box 
+      to have ColdFusion verify that it can connect to this mail server when you 
+      submit this form. </cfcase>
+<cfcase value="port">Server Port</cfcase>
+<cfcase value="port_tip"> The default port number for 
+    mail servers. The standard SMTP mail server port is 25. </cfcase>
+<cfcase value="BackupMailServers">Backup Mail Servers</cfcase>
+<cfcase value="BackupMailServers_tip"> Specify 
+      backup servers for sending SMTP mail messages. Use a comma to separate 
+      the names of multiple servers. To specify a port number other than the default, 
+      use a colon (for example, mail.company.com:123). If your mail server requires 
+      authentication, you can specify a user name and password in the format <tt>user:password@mail.company.com</tt>. 
+      </cfcase>
+<cfcase value="MaintainConnections">Maintain connection to mail server</cfcase>
+<cfcase value="MaintainConnections_tip"> Select 
+        this check box to keep the connection to a mail server open for reuse
+after delivering a message (recommended).</cfcase>
+<cfcase value="timeout">Connection Timeout (seconds)</cfcase>
+<cfcase value="timeout_tip"> Specify the time that 
+    ColdFusion should wait for a response from the mail server.</cfcase>
+<cfcase value="spoolsettings">Mail Spool Settings</cfcase>
+<cfcase value="scheduler">Spool Interval (seconds)</cfcase>
+<cfcase value="scheduler_tip"> Specify the time the 
+    mail spooler waits to process spooled mail. </cfcase>
+<cfcase value="MaxDeliveryThreads">Mail 
+            Delivery Threads</cfcase>
+<cfcase value="MaxDeliveryThreads_tip"> 
+  Specify the maximum number of simultaneous threads that ColdFusion uses to deliver 
+      spooled mail. A higher number indicates an increase in the volume of mail 
+      messages that are delivered. 
+  </cfcase>
+<cfcase value="SpoolEnable">Spool mail messages 
+      for delivery</cfcase>
+<cfcase value="SpoolToMemory">to</cfcase>
+<cfcase value="spoolto_disk">Disk</cfcase>
+<cfcase value="spoolto_memory">Memory</cfcase>
+<cfcase value="SpoolEnable_tip"> Select this check 
+      box to spool messages for delivery by the mail spooler (recommended). When 
+      not selected, the mail spooler attempts to deliver messages during page 
+      processing.</cfcase>
+<cfcase value="SpoolToMemory_tip"> Spooling to disk is more robust, because 
+        the messages are written to disk and are delivered even if you restart 
+        ColdFusion MX. Spooling to memory substantially increases performance, 
+        but it requires additional memory and places the messages in volatile 
+        storage. </cfcase>
+<cfcase value="MaxMessagesInMemory">Maximum 
+            number of messages spooled to memory</cfcase>
+<cfcase value="MaxMessagesInMemory_tip"> 
+  Specify the maximum number of messages that ColdFusion holds in memory before switching 
+      to spooling messages to disk. </cfcase>
+<cfcase value="logging">Mail Logging Settings</cfcase>
+<cfcase value="severity">Error Log Severity</cfcase>
+<cfcase value="severity_debug">Debug</cfcase>
+<cfcase value="severity_information">Information</cfcase>
+<cfcase value="severity_warning">Warning</cfcase>
+<cfcase value="severity_tip">
+Select the type of SMTP-related error messages to log.
+</cfcase>
+<cfcase value="logsent">Log all mail messages sent 
+      by ColdFusion</cfcase>
+<cfcase value="logsent_tip"> Select this check box 
+      to save the To, From, and Subject fields of messages to a log file. </cfcase>
+<cfcase value="charsetsetting">Mail Charset Setting</cfcase>
+<cfcase value="charset">Default CFMail Charset</cfcase>
+<cfcase value="error_update"><cfoutput>
+Unable to update mail settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="error_notest">
+The mail server connection was not tested.<br />
+</cfcase>
+<cfcase value="error_get"><cfoutput>
+Unable to retrieve mail settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="severity_error">Error</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

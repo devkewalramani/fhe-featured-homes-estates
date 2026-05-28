@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Evaluating whether business rules fail</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Evaluating whether business rules fail</h1>
+<p>The purpose of the tripeditaction.cfm action page is to update the Compass Travel database, so it is important to make certain that all the business rules are passed successfully before the database insert is executed. Failure of any one of the rules negates the insert. </p>
+<p>One approach to ensuring that the action page considers each business rule is to create a local variable with a <code>cfset</code> tag within the action page that tests to see if any of the business rules failed. </p>
+<p>The <code>cfset</code> tag lets you manipulate the value of a variable. For example, the following pseudocode initializes a variable to a specific value and checks the value using the <code>cfif</code> statement:</p>
+<pre>&lt;cfset isOk = &quot;Yes&quot;&gt;
+if rule 1 fails then
+&lt;cfset isOK = &quot;No&quot;
+...
+if Rule n fails then
+&lt;cfset isOk = &quot;No&quot;&gt;
+...
+&lt;cfif isOk = &quot;Yes&quot;&gt;
+update the database
+&lt;/cfif&gt;
+</pre><p>In the previous example, <code>cfset</code> initializes the local variable <code>isOk</code> to Yes<code>.</code> If any rule fails, the variable <code>isOK</code> is set to No. The code then tests if <code>isOk</code> equals Yes, before executing the SQL insert logic. </p>
+<p>For more information about using the <code>cfset</code> and <code>cfif</code> tags and the <code>IsDefined</code> function, see <i>Developing ColdFusion MX Applications</i> or <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_rul9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

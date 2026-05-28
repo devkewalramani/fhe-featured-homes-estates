@@ -1,0 +1,141 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cffile action = &quot;move&quot;</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cffile action = &quot;move&quot;</h1>
+<h4></h4>
+<p>Moves a file from one location to another on the server. </p>
+<h4></h4>
+<pre>&lt;cffile <br />   action = &quot;move&quot;<br />   source = &quot;full_path_name&quot;<br />   destination = &quot;full_path_name&quot; <br />   mode = &quot;mode&quot;<br />   attributes = &quot;file_attributes_list&quot;<br />   charset = &quot;charset_option&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a></p>
+<h4></h4>
+<p>See the History section of the main <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> tag page.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action </p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Type of file manipulation that the tag performs. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>source</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Pathname of the file to move. </p>
+<p>If not an absolute path (starting a with a drive letter and a colon, or a forward or backward slash), it is relative to the ColdFusion temporary directory, which is returned by the <code>GetTempDirectory</code> function.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>destination</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Pathname of the destination directory or file. If not an absolute path, it is relative to the source directory. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>mode</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Applies only to UNIX and Linux. Permissions. Octal values of UNIX chmod command. Assigned to owner, group, and other, respectively. For example:</p>
+<ul><li>644: Assigns read/write permission to owner; read permission to group and other</li>
+<li>777: Assigns read/write/execute permission to all</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>attributes</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Applies to Windows. A comma-delimited list of attributes to set on the file.</p>
+<p>If omitted, the file&#39;s attributes are maintained.</p>
+<p>Each value must be specified explicitly. For example, if you specify <code>attributes = &quot;readOnly&quot;</code>, all other attributes are overwritten. </p>
+<ul><li>readOnly</li>
+<li>hidden</li>
+<li>normal</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>charset</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>JVM default file character set.</p>
+</td>
+<td><p>The character encoding in which the file contents is encoded. The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>For more information character encodings, see:<br />www.w3.org/International/O-charset.html. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example moves the keymemo.doc file from the c:\files\upload\ directory to the c:\files\memo\ directory in Windows:</p>
+<pre>&lt;cffile 
+   action = &quot;move&quot; 
+   source = &quot;c:\files\upload\keymemo.doc&quot; 
+   destination = &quot;c:\files\memo\&quot;&gt;
+</pre><p>In this example, the destination directory is &quot;memo.&quot; </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

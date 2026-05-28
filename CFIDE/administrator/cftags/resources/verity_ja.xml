@@ -1,0 +1,261 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: Verity
+
+Locale: Japanese (ja)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="pagenameq8">Verity コレクション</cfcase>
+
+<cfcase value="verity_welcome">
+Verity インデックス作成エンジンにより、簡単に ColdFusion アプリケーションの検索機能を開発できます。Verity コレクションは、セットになったインデックス作成と検索のできる一連の情報です。このフォームを使用して、Verity コレクションの作成、マッピング、管理ができます。
+</cfcase>
+
+<cfcase value="l10n_add">新規 Verity コレクションの追加</cfcase>
+
+<cfcase value="name">名前</cfcase>
+
+<cfcase value="verity_name_required">Verity コレクションの名前が必要です。</cfcase>
+
+<cfcase value="path">パス</cfcase>
+
+<cfcase value="browse_button">サーバーのブラウズ</cfcase>
+
+<cfcase value="lang">言語</cfcase>
+
+<cfcase value="arabic">アラビア語</cfcase>
+
+<cfcase value="simplified_chinese">中国語 (Simplified)</cfcase>
+
+<cfcase value="traditional_chinese">中国語 (Traditional)</cfcase>
+
+<cfcase value="czech">チェコ語</cfcase>
+
+<cfcase value="danish">デンマーク語</cfcase>
+
+<cfcase value="dutch">オランダ語</cfcase>
+
+<cfcase value="english">英語</cfcase>
+
+<cfcase value="finnish">フィンランド語</cfcase>
+
+<cfcase value="french">フランス語</cfcase>
+
+<cfcase value="german">ドイツ語</cfcase>
+
+<cfcase value="greek">ギリシャ語</cfcase>
+
+<cfcase value="hebrew">ヘブライ語</cfcase>
+
+<cfcase value="hungarian">ハンガリー語</cfcase>
+
+<cfcase value="italian">イタリア語</cfcase>
+
+<cfcase value="japanese">日本語</cfcase>
+
+<cfcase value="korean">韓国語</cfcase>
+
+<cfcase value="norwegian">ノルウェー語</cfcase>
+
+<cfcase value="bokmal">ノルウェー語 (Bokmal)</cfcase>
+
+<cfcase value="nynorsk">ノルウェー語 (Nynorsk)</cfcase>
+
+<cfcase value="polish">ポーランド語</cfcase>
+
+<cfcase value="portuguese">ポルトガル語</cfcase>
+
+<cfcase value="russian">ロシア語</cfcase>
+
+<cfcase value="spanish">スペイン語</cfcase>
+
+<cfcase value="swedish">スウェーデン語</cfcase>
+
+<cfcase value="turkish">トルコ語</cfcase>
+
+<cfcase value="l10n_addcol">コレクションの作成</cfcase>
+
+<cfcase value="verity_repair_warn"><cfoutput>
+コレクションの修復に数分かかる場合があります。#CALLER.nl# 修復が完了するまで、コレクションに対して他のアクションを行ってはいけません。#CALLER.nl# 続行しますか。
+</cfoutput></cfcase>
+
+<cfcase value="verity_optimize_warn"><cfoutput>コレクションの最適化に数分かかる場合があります。#CALLER.nl# 続行しますか。</cfoutput></cfcase>
+
+<cfcase value="verity_purge_warn"><cfoutput>コレクションを破棄すると、元に戻せません。#CALLER.nl# このコレクションのすべてのインデックスを削除しますか。</cfoutput></cfcase>
+
+<cfcase value="verity_delete_warn"><cfoutput>コレクションを削除すると、元に戻せません。#CALLER.nl# このコレクションを破棄しますか。</cfoutput></cfcase>
+
+<cfcase value="l10n_irepair3">コレクションの修復</cfcase>
+
+<cfcase value="l10n_ioptimize3">コレクションの最適化</cfcase>
+
+<cfcase value="l10n_ipurge3">コレクションの破棄</cfcase>
+
+<cfcase value="l10n_idelete3">コレクションの削除</cfcase>
+
+<cfcase value="l10n_iindex3">コレクションのインデックス作成</cfcase>
+
+<cfcase value="conn1z2">接続されたローカル Verity コレクション</cfcase>
+
+<cfcase value="actions">アクション</cfcase>
+
+<cfcase value="aliasname">名前</cfcase>
+
+<cfcase value="Mapped">マップ済み</cfcase>
+
+<cfcase value="onlineStatus">オンライン</cfcase>
+
+<cfcase value="type">外部</cfcase>
+
+<cfcase value="language">言語</cfcase>
+
+<cfcase value="k2server">K2 Server</cfcase>
+
+<cfcase value="yes">はい</cfcase>
+
+<cfcase value="no">いいえ</cfcase>
+
+<cfcase value="no_collections">
+現在、使用可能なコレクションはありません。<br/>上のフォームを使用して、コレクションの作成またはマッピングを行ってください。
+</cfcase>
+
+<cfcase value="conn">接続された K2 Verity コレクション</cfcase>
+
+<cfcase value="no_k2_collections">
+現在、使用可能な k2 コレクションはありません。<br/>
+</cfcase>
+
+<cfcase value="valid_collection_name">このコレクションの有効な名前を入力してください。</cfcase>
+
+<cfcase value="valid_collection_path">このコレクションの有効なディレクトリパスを入力してください。</cfcase>
+
+<cfcase value="collection_indexed"><cfoutput>コレクション<cfoutput>#CALLER.collectionname#</cfoutput> インデックス済み</cfoutput></cfcase>
+
+<cfcase value="pagename">インデックス Verity コレクション</cfcase>
+
+<cfcase value="l10n_indexcollection">コレクションのインデックス作成:</cfcase>
+
+<cfcase value="l10n_indexextensions">ファイル拡張子</cfcase>
+
+<cfcase value="l10n_indexdirpath">ディレクトリパス</cfcase>
+
+<cfcase value="browser_server">サーバーのブラウズ</cfcase>
+
+<cfcase value="recurse_index_sub_dirs">サブディレクトリを再帰的にインデックス</cfcase>
+
+<cfcase value="l10n_indexreturnurl">返信先 URL</cfcase>
+
+<cfcase value="10n_indexlanguage">言語</cfcase>
+
+<cfcase value="cancel">キャンセル</cfcase>
+
+<cfcase value="submit">送信</cfcase>
+
+<cfcase value="k2updated"><cfoutput>
+Verity サーバーの位置は #CALLER.K2ServerAddress# へ更新されました。
+</cfoutput></cfcase>
+
+<cfcase value="k2_pagename">Verity K2 サーバー</cfcase>
+
+<cfcase value="k2_delete">K2 サーバーリンクの削除</cfcase>
+
+<cfcase value="k2_edit">K2 サーバーリンクの編集</cfcase>
+
+<cfcase value="l10n_addk2">Verity K2 サーバーの追加</cfcase>
+
+<cfcase value="k2_host">K2 サーバーホスト名</cfcase>
+
+<cfcase value="k2_port">K2 サーバーポート</cfcase>
+
+<cfcase value="k2sumbit">接続</cfcase>
+
+<cfcase value="connvconnections">接続された Verity コレクション</cfcase>
+
+<cfcase value="Port">ポート</cfcase>
+
+<cfcase value="Broker">ブローカー</cfcase>
+
+<cfcase value="DocCountLimit">ドキュメントカウント制限</cfcase>
+
+<cfcase value="max_doccount_exceeded"><cfoutput>
+警告: #CALLER.docCount_l10n# のインデックスカウントは、この ColdFusion サーバー製品エディションでライセンスされている最大ドキュメントまたはデータベース行制限 (#CALLER.docCount_l10n#) を越えました。ColdFusion エディションに関連するインデックス制限についての追加情報は、<a target="_top" href="http://www.macromedia.com/software/coldfusion/">http://www.macromedia.com/software/coldfusion/</a> に記載されています。
+</cfoutput></cfcase>
+
+<cfcase value="no_k2collections"><cfoutput>
+#CALLER.K2ServerName#:#CALLER.K2ServerPort# で使用可能な K2 コレクションは、現在ありません。k2server.ini ファイルを手動で編集し、コレクションを登録して、K2 サーバーを検索するために、サーバーを起動する必要があります。詳細はオンラインヘルプを参照してください。
+</cfoutput></cfcase>
+
+<cfcase value="conn020">接続された Verity K2 コレクション</cfcase>
+
+<cfcase value="error_create"><cfoutput>
+コレクション #FORM.NewCollectionName# を作成できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+  </cfoutput></cfcase>
+
+<cfcase value="error_repair"><cfoutput>
+コレクション #URL.CollectionName# を修復できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="col_repaired"><cfoutput>#URL.CollectionName# は修復されました</cfoutput></cfcase>
+
+<cfcase value="error_optimize"><cfoutput>
+コレクション #URL.CollectionName# を最適化できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="col_optimized"><cfoutput>#URL.CollectionName# は最適化されました</cfoutput></cfcase>
+
+<cfcase value="error_purge"><cfoutput>
+コレクション #URL.CollectionName# を廃棄できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="col_purged"><cfoutput>#URL.CollectionName# は廃棄されました。</cfoutput></cfcase>
+
+<cfcase value="error_delete"><cfoutput>
+コレクション #URL.CollectionName# を削除できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="col_deleted"><cfoutput>#URL.CollectionName# は Verity コレクションリストから削除されました。</cfoutput></cfcase>
+
+<cfcase value="verityiniterror">
+Verity を有効にするために、ご使用のアプリケーションサーバーを設定する必要があります。手順については、『Macromedia ColdFusion MX のインストール』を参照してください。
+</cfcase>
+
+<cfcase value="errors_get"><cfoutput>
+コレクションのリストを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="error_indexing_collection"><cfoutput>
+このコレクションのインデックスを作成する際に、エラーが発生しました。<br/> #CALLER.cfcatch.message#<br/> #CALLER.cfcatch.detail#
+</cfoutput></cfcase>
+
+<cfcase value="error_host">有効なホスト名または IP アドレス (xxx.xxx.xxx.xxx) を入力してください。</cfcase>
+
+<cfcase value="error_port">有効なポートを入力してください。デフォルトポートは 9901 です。</cfcase>
+
+<cfcase value="error_k2update">
+変更を保存しようとする際に、エラーが発生しました。システム管理者に連絡してください。
+</cfcase>
+
+<cfcase value="error_k2connect">Verity K2 サーバーに接続しようとする際に、エラーが発生しました。</cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

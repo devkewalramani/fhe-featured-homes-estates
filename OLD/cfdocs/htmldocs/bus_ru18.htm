@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using other client-side script to reduce edits on the server</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using other client-side script to reduce edits on the server</h1>
+<p>If you were interested in moving as much of the business rule logic to the client as possible, you might use other client-side scripting languages, such as JavaScript. By exploiting ColdFusion form tags, you moved most of the responsibility for the business rule checking from the server to the client. This section explains how to migrate cross-field business rules to the client using JavaScript. </p>
+<p>Web browsers can execute scripts based on events triggered on the current page. One of the most popular scripting languages is JavaScript. ColdFusion Form tags include an <code>onValidate </code>attribute that lets you specify your own JavaScript function for custom validation. </p>
+<p>The JavaScript form object, input object, and input object value are passed to the specified JavaScript function. The function returns True if validation succeeds and False otherwise. The <code>onValidate</code> and <code>validate</code> attributes are mutually exclusive. </p>
+<p>Recall the Compass Travel New Trip business rule 6:</p>
+<p><strong>Business rule 6:</strong> The trip departure and return dates must be specified for each trip. All trip dates must be valid future dates. Departure date must precede return date.</p>
+<p>One reason this rule is a good candidate for a JavaScript function is that the test for a future date cannot be done using the ColdFusion form tags attributes such as <code>validate</code> and <code>range</code>. The following JavaScript function (<code>isitFutureDate</code>) tests whether a date is a valid future date: </p>
+<pre>function isitFutureDate(oForm, oTag, dateString) {
+/*
+   function isitFutureDate 
+   parameters: oForm, oTag, dateString 
+   returns: boolean
+
+   oForm is the CFForm object. All onvalidate calls pass this argument. <br />This function ignores it.
+   oTag is the CFForm current tag object. All onvalidate calls pass this<br />argument. This function ignores it.
+   dateString is the value of the current tag object. It should be a date passed<br />as a string in the following
+   format: MM/DD/YYYY. This means that months and days require leading zeros!!
+   Returns True if the date passed is greater than today&#39;s date
+   Returns False if the date passed is NOT greater than today&#39;s
+   date.
+*/
+   // Check to make sure the date is zero filled with 4 digit year and 
+   //therefore 10 characters long. 
+   if (dateString.length != 10)
+      return false;
+var now = new Date();
+   var today = new Date(now.getYear(),now.getMonth(),now.getDate());
+var testdate = new Date(dateString.substring(6,10),
+               dateString.substring(0,2)-1,
+               dateString.substring(3,5));
+      if (testdate &gt; now) 
+         return true;
+      else
+         return false;
+}
+</pre><p>Another reason that rule 6 requires JavaScript scripting is that it tests the values of more than one field in a single edit. You must ensure that the return date field is greater than departure date field. To do this, you add a JavaScript function to validate the trip date range entered, and specify the function on the <code>onValidate</code> attribute of the <code>returnDate</code> <code>cfinput</code> tag:</p>
+<pre>function validateTripDateRange(oForm, oTag, dateString)
+{
+   /*
+   parameters: oForm, oTag, dateString 
+   returns: boolean
+   
+   oForm is the CFForm object. All onvalidate calls pass this argument. 
+      This function ignores it.
+   oTag is the CFForm current tag object. All onvalidate calls pass this argument.
+      This function ignores it.
+   dateString is the value of the current tag object. It should be a date 
+      passed as a string in the following
+   format: MM/DD/YYYY. This means that months and days require leading zeros!!
+ 
+   Returns True if the date passed is a future date greater than the departure date
+   Returns False if the date passed is NOT a future date greater than departure
+      date.
+*/
+
+//Edit to make sure that Return date is Later than departure date.
+   var returnDateString;
+   
+   //First check to see if the departure Date is a valid future date
+   if (isitFutureDate(oForm, oTag, dateString) == false)
+      return false;
+      
+   var departureDate = new Date(dateString.substring(6,10),
+            dateString.substring(0,2)-1,
+            dateString.substring(3,5));
+                      
+   returnDateString = document.forms(0).item(&quot;returnDate&quot;).value;
+                      
+   var returnDate = new Date(returnDateString.substring(6,10),
+            returnDateString.substring(0,2)-1,
+            returnDateString.substring(3,5));
+   
+   if (departureDate &lt; returnDate) 
+      return true;
+   else
+      return false;
+}
+</pre><p>The important point about the preceding JavaScript is that you can use two functions, <code>isitFutureDate</code><strong> </strong>and<code> validateTripDateRange</code>, to verify whether a date is in the future and the trip date range is valid, respectively. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

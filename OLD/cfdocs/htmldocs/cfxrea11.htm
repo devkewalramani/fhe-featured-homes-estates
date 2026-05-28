@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>getData</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>getData</h1>
+<h4></h4>
+<p>Retrieves a data element from a row and column of a query. Row and column indexes begin with&#160;1. You can find the number of rows in a query by calling <code>getRowCount</code>. You can find the number of columns in a query by calling <code>getColumns</code>. </p>
+<p>Returns the value of the requested data element. </p>
+<h4></h4>
+<p><a  href="cfxrefa6.htm#wp1096914">Query interface</a></p>
+<h4></h4>
+<pre>public String getData(int <code><i>iRow</i></code>, int <code><i>iCol</i></code>)
+</pre><h4></h4>
+<p><code>IndexOutOfBoundsException</code>&#160;If an invalid index is passed to the method.</p>
+<h4></h4>
+<p><a  href="cfxrea14.htm#wp1097068"><code>setData</code></a>, <a  href="cfxrefa8.htm#wp1112694"><code>addRow</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>iRow</p>
+</td>
+<td><p>Row to retrieve data from (1-based) </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>iCol</p>
+</td>
+<td><p>Column to retrieve data from (1-based) </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example iterates over the rows of a query and writes the data back to the user in a simple, space-delimited format: </p>
+<pre>int iRow, iCol ;
+int nNumCols = query.getColumns().length ;
+int nNumRows = query.getRowCount() ;
+for ( iRow = 1; iRow &lt;= nNumRows; iRow++ )
+{
+   for ( iCol = 1; iCol &lt;= nNumCols; iCol++ )
+   {
+      response.write( query.getData( iRow, iCol ) + &quot; &quot; ) ;
+   }
+   response.write( &quot;&lt;BR&gt;&quot; ) ;
+} 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxrea11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

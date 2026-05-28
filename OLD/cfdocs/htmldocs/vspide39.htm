@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-regexp</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-regexp</h1>
+<p>Specifies the use of regular expressions rather than the default wildcard expressions for the following options: <code>-exclude</code>, <code>-indexclude</code>, <code>-include</code>, <code>-indinclude</code>, <code>-skip</code>, <code>-indskip</code>, <br /><code>-preferred</code>, and <code>-nofollow</code>.</p>
+<p>Wildcard expressions allow the use of the asterisk (*) for text strings, and the question mark (?) for single characters, as the following table shows:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Wildcard expression
+</th>
+<th>Text string
+</th>
+</tr>
+<tr valign="top">
+<td><p>a*t </p>
+</td>
+<td><p>although, attitude, audit </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>a?t </p>
+</td>
+<td><p>ant, art</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>file?.htm </p>
+</td>
+<td><p>files.htm, file1.htm, filer.htm </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name?.* </p>
+</td>
+<td><p>names.txt, named.blank, names.ext </p>
+</td>
+</tr>
+</table>
+<p>Regular expressions allow for more powerful and flexible matching of alphanumeric strings; for example, to match &quot;ab11&quot; or &quot;ab34&quot; but not &quot;abcd&quot; or &quot;ab11cd,&quot; you could use the following regular expression:</p>
+<pre>^ab[0-9][0-9]$
+</pre><p>The full extent to which regular expressions can be employed is beyond the scope of this description. For more information on regular expressions, refer to a book devoted to the subject.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide39.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

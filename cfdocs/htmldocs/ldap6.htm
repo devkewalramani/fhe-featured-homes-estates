@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Distinguished name (DN)</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Distinguished name (DN)</h1>
+<p>An entry's <i>distinguished name</i> uniquely identifies it in the directory. A DN is made up of <i>relative distinguished names</i> (RDNs). An RDN identifies the entry among the children of its parent entry. For example, in the first figure in <a  href="ldap2.htm#wp1096135">About LDAP</a>, the RDN for the Ferrari entry is &quot;o=Ferrari&quot;. </p>
+<p>An entry's DN consists of an entry's RDN followed by the DN of its parent. In other words, it consists of the RDNs for the entry and each of the entry's parent entries, up to the root of the directory tree. The RDNs are separated by commas and optional spaces. For example, in the first figure, the DN for the Ferrari entry is &quot;o=Ferrari, c=Italy&quot;. </p>
+<p>As with file system pathnames and URLs, entering the correct LDAP name format is essential to successful search operations.</p>
+<p><strong>Note: </strong>The RDN is an attribute of a directory entry. The full DN is not. However, you can output the full DN by specifying &quot;dn&quot; in a query's <code>attributes</code> list. For more information, see <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> in <i>CFML Reference</i>. ColdFusion always returns DNs with spaces after the commas.</p><p>A <i>multivalued RDN</i> is made up of more than one attribute-value pair. In multivalued RDNs, the attribute-value pairs are separated by plus signs (+). In the sample directories, individuals could have complex RDNs consisting of their common name and their e-mail address; for example, &quot;cn=Robert Boyd + mail=rjboyd@macromedia.com&quot;. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ldap6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

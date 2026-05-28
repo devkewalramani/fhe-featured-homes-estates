@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Client identifiers and security</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Client identifiers and security</h1>
+<p>The following client identifier issues can have security implications:</p>
+<ul><li>Ensuring the uniqueness and complexity of the <code>CFToken</code> identifier</li>
+<li>Limiting the availability of Session identifiers</li>
+</ul><p>The next sections discuss these issues.</p>
+<h4>Ensuring CFToken uniqueness and security</h4>
+<p>By default, ColdFusion uses an eight-digit random number in the <code>CFToken</code> identifier. This <code>CFToken</code> format provides a unique, secure identifier for users under most circumstances. (In ColdFusion MX, the method for generating this number uses a cryptographic-strength random number generator that is seeded only when the server starts.)</p>
+<p>However, in the ColdFusion MX Administrator, you can enable the Settings page to produce a more complex <code>CFToken</code> identifier. If you enable the Use UUID for cftoken option, ColdFusion creates the <code>CFToken</code> value by prepending a 16-digit random hexadecimal number to a ColdFusion UUID. The resulting <code>CFToken</code> identifier looks similar to the following:</p>
+<pre><code>3ee6c307a7278c7b-5278BEA6-1030-C351-3E33390F2EAD02B9</code>
+</pre><h4>Providing Session security</h4>
+<p>ColdFusion uses the same client identifiers for the Client scope and the standard Session scope. Because the <code>CFToken</code> and <code>CFID</code> values are used to identify a client over a period of time, they are normally saved as cookies on the user's browser. These cookies persist until the client's browser deletes them, which can be a considerable length of time. As a result, hackers could have more access to these variables than if ColdFusion used different user identifiers for each session.</p>
+<p>A hacker who has the user's <code>CFToken</code> and <code>CFID</code> cookies could gain access to user data by accessing a web page during the user's session using the stolen <code>CFToken</code> and <code>CFID</code> cookies. While this scenario is unlikely, it is theoretically possible.</p>
+<p>You can remove this vulnerability by selecting the Use J2EE Session Variables option on the ColdFusion MX Administrator Memory Variables page. The J2EE session management mechanism creates a new session identifier for each session, and does not use either the <code>CFToken</code> or the <code>CFID</code> cookie value.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

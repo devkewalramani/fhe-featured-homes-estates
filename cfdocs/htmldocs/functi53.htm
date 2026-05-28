@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CreateTimeSpan</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CreateTimeSpan</h1>
+<h4></h4>
+<p>Creates a date/time object that defines a time period. You can add or subtract it from other date/time objects and use it with the <code>cachedWithin</code> attribute of <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a>.</p>
+<h4></h4>
+<p>A date/time object.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>CreateTimeSpan</strong></code>(<i>days</i>, <i>hours</i>, <i>minutes</i>, <i>seconds</i>)
+</pre><h4></h4>
+<p><a  href="functi41.htm#wp1224498"><code>CreateDateTime</code></a><code>, </code><a  href="functi55.htm#wp1102869"><code>DateAdd</code></a><code>, </code><a  href="functi57.htm#wp1103075"><code>DateConvert</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>days</p>
+</td>
+<td><p>Integer in the range 0-32768; number of days in time period</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hours</p>
+</td>
+<td><p>Number of hours in time period</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>minutes</p>
+</td>
+<td><p>Number of minutes in time period</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>seconds</p>
+</td>
+<td><p>Number of seconds in time period</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Creates a special date/time object that should be used only to add and subtract from other date/time objects or with the <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a><code> cachedWithin</code> attribute.</p>
+<p>If you use the <code>cachedWithin</code> attribute of <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a>, and the original query date falls within the time span you define, cached query data is used. In this case, the <code>CreateTimeSpan</code> function is used to define a period of time from the present backwards. The <code>cachedWithin</code> attribute takes effect only if you enable query caching in the ColdFusion Administrator. For more information, see <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a>.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of CreateTimeSpan with cfquery ---&gt;
+&lt;h3&gt;CreateTimeSpan Example&lt;/h3&gt;
+&lt;!--- define startrow and maxrows to facilitate &#39;next N&#39; style browsing ---&gt;
+&lt;CFPARAM name = &quot;MaxRows&quot; default = &quot;10&quot;&gt;
+&lt;CFPARAM name = &quot;StartRow&quot; default = &quot;1&quot;&gt;
+&lt;!--- Query database for information, if cached database information has not been<br />updated in the last six hours. --------&gt;
+&lt;cfoutput&gt;
+&lt;cfquery name = &quot;GetParks&quot; datasource = &quot;cfsnippets&quot; 
+   cachedWithin = &quot;#<strong>CreateTimeSpan(0, 6, 0, 0)</strong>#&quot;&gt;
+SELECT   PARKNAME, REGION, STATE
+FROM     Parks 
+ORDER by ParkName, State
+&lt;/cfquery&gt;
+&lt;/cfoutput&gt;
+&lt;!--- build HTML table to display query ---&gt;
+&lt;TABLE cellpadding = 1 cellspacing = 1&gt;
+&lt;TR&gt;
+   &lt;TD colspan = 2 bgcolor = f0f0f0&gt;
+   &lt;B&gt;&lt;I&gt;Park Name&lt;/I&gt;&lt;/B&gt;
+   &lt;/TD&gt;
+   &lt;TD bgcolor = f0f0f0&gt;
+   &lt;B&gt;&lt;i&gt;Region&lt;/I&gt;&lt;/B&gt;
+   &lt;/TD&gt;
+   &lt;TD bgcolor = f0f0f0&gt;
+   &lt;B&gt;&lt;I&gt;State&lt;/I&gt;&lt;/B&gt;
+   &lt;/TD&gt;
+&lt;/TR&gt;
+&lt;!--- Output query, define startrow and maxrows. Use query variable CurrentCount to<br />track the row you are displaying. ---&gt;
+&lt;cfoutput query = &quot;GetParks&quot; StartRow = &quot;#StartRow#&quot; <br />MAXROWS = &quot;#MaxRows#&quot;&gt;
+&lt;TR&gt;
+   &lt;TD valign = top bgcolor = ffffed&gt;
+   &lt;B&gt;#GetParks.CurrentRow#&lt;/B&gt;
+   &lt;/TD&gt;
+   &lt;TD valign = top&gt;
+   &lt;FONT SIZE = &quot;-1&quot;&gt;#ParkName#&lt;/FONT&gt;
+   &lt;/TD&gt;
+   &lt;TD valign = top&gt;
+   &lt;FONT SIZE = &quot;-1&quot;&gt;#Region#&lt;/FONT&gt;
+   &lt;/TD&gt;
+   &lt;TD valign = top&gt;
+   &lt;FONT SIZE = &quot;-1&quot;&gt;#State#&lt;/FONT&gt;
+   &lt;/TD&gt;
+&lt;/TR&gt;
+&lt;/cfoutput&gt;
+&lt;!--- If number of records is less than or equal to number of rows, offer link to<br />same page, with startrow value incremented by maxrows (in this example,<br />incremented by 10) ---&gt;
+&lt;TR&gt;
+   &lt;TD colspan = 4&gt;
+   &lt;cfif (StartRow + MaxRows) LTE GetParks.RecordCount&gt;
+      &lt;a href = &quot;cfquery.cfm?startrow = &lt;cfoutput&gt;
+      #Evaluate(StartRow + MaxRows)#&lt;/cfoutput&gt;&quot;&gt;
+      See next &lt;cfoutput&gt;#MaxRows#&lt;/cfoutput&gt; rows&lt;/A&gt;
+   &lt;/cfif&gt;
+   &lt;/TD&gt;
+&lt;/TR&gt;
+&lt;/TABLE&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi53.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Attribute</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Attribute</h1>
+<p>An LDAP directory entry consists of one or more attributes. Attributes have <i>types</i> and <i>values</i>. The type determines the information that the values can contain. The type also specifies how the value is processed. For example, the type determines whether an attribute can have multiple values. The mail attribute type, which contains an e-mail address, is multivalued so you can store multiple e-mail addresses for one person.</p>
+<p>Some commonly-used attribute types have short keyword type names. Often these correspond to longer type names, and the two names can be used interchangeably. The following table lists common attribute type keywords used in LDAP directories:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Keyword
+</th>
+<th>Long name
+</th>
+<th>Comment
+</th>
+</tr>
+<tr valign="top">
+<td><p>c</p>
+</td>
+<td><p>CountryName</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>st</p>
+</td>
+<td><p>stateOrProvinceName</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>l</p>
+</td>
+<td><p>LocalityName</p>
+</td>
+<td><p>typically, city, but can be any geographical unit</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>street</p>
+</td>
+<td><p>StreetAddress</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>o</p>
+</td>
+<td><p>OrganizationName</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ou</p>
+</td>
+<td><p>OrganizationalUnitName</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>cn</p>
+</td>
+<td><p>CommonName</p>
+</td>
+<td><p>typically, first and last name</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sn</p>
+</td>
+<td><p>SurName</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>dc</p>
+</td>
+<td><p>domaincomponent </p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>mail</p>
+</td>
+<td><p>mail</p>
+</td>
+<td><p>e-mail address</p>
+</td>
+</tr>
+</table>
+<p>At the time this chapter was written, Netscape provided a list of standard Attribute names on its website, at:</p>
+<p>http://developer.netscape.com/docs/manuals/directory/schema2/41/contents.htm</p>
+<p>For more information, see <a  href="ldap9.htm#wp1116156">Attribute type</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ldap5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

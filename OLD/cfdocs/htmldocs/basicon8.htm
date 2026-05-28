@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating client variable tables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating client variable tables</h1>
+<p>Use the following sample ColdFusion page as a model for creating client variable database tables in your own database. However, keep in mind that not all databases support the same column data type names. For the proper data type, see your database documentation. </p>
+<p><strong>Tip: </strong>The ColdFusion MX Administrator can create client variable tables for data sources that use bundled JDBC drivers. For more information, see the online Help.</p><h4>Sample table creation page</h4>
+<pre>&lt;!---- Create the Client variable storage tables in a datasource. 
+This example applies to Microsoft Access databases ---&gt;
+
+&lt;cfquery name=&quot;data1&quot; datasource=&quot;#DSN#&quot;&gt;
+CREATE TABLE CDATA
+(
+    cfid char(20),
+    app char(64),
+    data memo
+)
+&lt;/cfquery&gt;
+
+&lt;cfquery name=&quot;data2&quot; datasource=&quot;#DSN#&quot;&gt; 
+   CREATE UNIQUE INDEX id1 
+   ON CDATA (cfid,app)
+&lt;/cfquery&gt;
+   
+&lt;cfquery name=&quot;global1&quot; datasource=&quot;#DSN#&quot;&gt;
+CREATE TABLE CGLOBAL
+(
+    cfid char(20),
+    data memo,
+   lvisit date
+)
+&lt;/cfquery&gt;
+
+&lt;cfquery name=&quot;global2&quot; datasource=&quot;#DSN#&quot;&gt; 
+   CREATE INDEX id2 
+   ON CGLOBAL (cfid)
+&lt;/cfquery&gt;
+
+&lt;cfquery name=&quot;global2&quot; datasource=&quot;#DSN#&quot;&gt; 
+   CREATE INDEX id3 
+   ON CGLOBAL (lvisit)
+&lt;/cfquery&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basicon8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

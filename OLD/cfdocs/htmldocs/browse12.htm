@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: handle search and delete in maintenance action page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: handle search and delete in maintenance action page</h1>
+<p>In this exercise, you will link the search function developed in <a  href="build_1s.htm#wp1141005">Lesson 2: Writing Your First ColdFusion Application</a> to the main page. Further, you will provide code to support the trip delete function. Then you will test this functionality by deleting a trip, then searching for it to ensure it was deleted successfully.</p>
+<p>Follow these steps to create the maintenance action page that implements the search and delete functionality.</p>
+<h4>To create the maintenance action page:</h4>
+<ol><li>In your editor, create a CFM page. </li><li>Delete any default lines of code if your editor automatically adds them. </li><li>To handle the Search and Delete buttons from the Trip Detail page, enter the following code:</li><pre>&lt;!---         SEARCH BUTTON            ---&gt;
+&lt;cfif IsDefined(&quot;Form.btnSearch&quot;)&gt;
+      &lt;cflocation url=&quot;tripsearch.cfm&quot;&gt;
+&lt;!---         DELETE BUTTON          ---&gt;
+&lt;cfelseif IsDefined(&quot;Form.btnDelete&quot;)&gt;
+   &lt;cfquery name=&quot;DeleteRecord&quot; dataSource=&quot;CompassTravel&quot;&gt;
+      DELETE FROM trips WHERE tripID = #Form.RecordID#
+   &lt;/cfquery&gt;
+   &lt;cflocation url=&quot;tripdetail.cfm&quot;&gt;
+&lt;/cfif&gt;</pre> 
+<li>Save the page as maintenanceaction.cfm in the my_app directory.</li><li>View the tripdetail.cfm page in a browser. </li><p>The current trip is Nepal. Notice that the destination for Nepal Summit Challenge<strong> </strong>trip is Imji Himal, Nepal. </p>
+<li>Click Search. </li><p>The Trip Search page appears. </p>
+<li>In the Trip Search page, select Begins With in the selection box for Trip Location. Then enter Imji in the trip location value field. </li><li>Click Search. Verify that only a single trip is found whose location<strong> </strong><i>begins with</i> Imji. </li><li>To return to the Trip Detail page for this trip, click the hyperlink. </li><li>In the Trip Detail page, click Delete to remove this record from the Trip database file. </li><li>Verify that the trip record was removed from the Trips database by repeating the search in <a  href="browse12.htm#wp1157965">step 7</a>. </li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/browse12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

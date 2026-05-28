@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using GUI mode</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using GUI mode</h1>
+<p>The Web Server Configuration Tool includes a GUI mode, which you can use to specify external web server configuration settings through a graphical interface. </p>
+<p><strong>Note: </strong>When using the Web Server Configuration Tool in GUI mode, it is critical that you select the Configure web server for ColdFusion MX applications checkbox.</p><h4>To run the Web Server Configuration Tool in GUI mode:</h4>
+<ol><li>Open a console window.</li><p><strong>Tip: </strong>In Windows, you can start the Web Server Configuration Tool by selecting Start &gt; Programs &gt; Macromedia ColdFusion MX &gt; Web Server Configuration Tool.</p><li>Change to the <i>cf_root</i>/runtime/lib (server configuration) or <i>jrun_root</i>/lib (JRun J2EE configuration) directory. </li><li>Start the Web Server Configuration Tool using the following command: </li><pre><code><i>java_home</i></code>/bin/java -jar wsconfig.jar</pre><p>The Web Server Configuration Tool window appears.</p>
+<li>Click the Add button.</li><li>Select the Configure web server for ColdFusion MX applications option.</li><li>In the Server drop-down list box, select the server or cluster name that you want to configure. Individual server names in a cluster do not appear. Clustering support is only available on the JRun J2EE configuration.</li><p><strong>Note: </strong>The server or cluster does not have to reside on the web server computer. In this case, enter the IP address or server name of the remote computer in the JRun Host field.</p><li>In the Web Server Properties area, enter web-server-specific information, and click OK.</li><li>Move the CFIDE and cfdocs directories from <i>cf_root</i>\wwwroot to your web server root directory. In addition, copy your application's CFM pages from <i>cf_root</i>\wwwroot to your web server root directory.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websera6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

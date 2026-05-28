@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>XmlFormat</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>XmlFormat</h1>
+<h4></h4>
+<p>Escapes special XML characters in a string, so that the string is safe to use with XML. </p>
+<h4></h4>
+<p>A copy of <i>string</i> that is safe to use with XML.</p>
+<h4></h4>
+<p><a  href="functi10.htm#wp3490127">Extensibility functions</a>, <a  href="functi17.htm#wp1099887">String functions</a>, <a  href="functi20.htm#wp3468770">XML functions</a></p>
+<h4></h4>
+<pre><code><strong>XmlFormat</strong></code>(<i>string</i>)
+</pre><h4></h4>
+<p><a  href="tags-b21.htm#wp2497244"><code>cfxml</code></a><code>, </code><a  href="funct144.htm#wp4046340"><code>IsXmlDoc</code></a><code>, </code><a  href="funca121.htm#wp4279858"><code>XmlChildPos</code></a><code>, </code><a  href="funca121.htm#wp4279858"><code>XmlChildPos</code></a><code>, </code><a  href="funca124.htm#wp4279953"><code>XmlNew</code></a><code>, </code><a  href="funca125.htm#wp4280051"><code>XmlParse</code></a><code>, </code><a  href="funca126.htm#wp4279636"><code>XmlSearch</code></a><code>, </code><a  href="funca127.htm#wp4280345"><code>XmlTransform</code></a> </p>
+<h4></h4>
+<p>ColdFusion MX: Added this function.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The characters that this function escapes include the following: </p>
+<ul><li>Greater than symbol (&gt;)</li>
+<li>Less than symbol (&lt;)</li>
+<li>Single quotation mark (&#39;)</li>
+<li>Double quotation mark (&quot;)</li>
+<li>Ampersand symbol (&amp;)</li>
+</ul><h4></h4>
+<pre>&lt;h3&gt;XMLFormat&lt;/h3&gt;
+&lt;p&gt;This example shows how XMLFormat is used to escape special <br />XML characters and make the use of XML with ColdFusion easy.&lt;/p&gt;
+&lt;XMP&gt;
+&lt;?xml version = &quot;1.0&quot;?&gt; 
+&lt;cfoutput&gt;
+&lt;someXML&gt;
+   &lt;someElement someAttribute = &quot;#XMLFormat(&quot;&#39;a quoted value&#39;&quot;)#&gt; 
+      #<strong>XMLFormat(   &quot;Body of element to be passed here.&quot;)</strong>#
+   &lt;/someElement&gt;
+&lt;/someXML&gt;   
+&lt;/cfoutput&gt;
+&lt;/XMP&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca123.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Encoding custom tags </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Encoding custom tags </h1>
+<p>You can use the command-line utility <code>cfencode</code> to encode any ColdFusion application page. By default, the utility is installed in the <i>cf_root</i>/bin directory. It is especially useful for securing custom tag code before distributing it.</p>
+<p>The <code>cfencode</code> tag uses the following syntax:</p>
+<pre>cfencode infile outfile [/r /q] [/h &quot;message&quot;] /v&quot;2&quot;
+</pre><p>The following table describes the options:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>infile</p>
+</td>
+<td><p>The file you want to encode. The <code>cfencode</code> tag does not process an encoded file.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>outfile</p>
+</td>
+<td><p>Path and filename of the output file. </p>
+<p>Warning: If you do not specify an output filename, a warning message asks if you want to continue, and the encoded file will overwrite the source file.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>/r</p>
+</td>
+<td><p>Recursive, when used with wildcards, recurses through subdirectories to encode files. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>/q</p>
+</td>
+<td><p>Suppresses warning messages.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>/h</p>
+</td>
+<td><p>Header, allows custom header to be written to the top of the encoded file(s). </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>/v</p>
+</td>
+<td><p>Required parameter that allows encoding using a specified version number. Use &quot;1&quot; for pages you want to run on ColdFusion 3.x. Use &quot;2&quot; for pages you want to run strictly on ColdFusion 4.0 and later. </p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Although it is possible to encode binary files with <code>cfencode</code>, it is not recommended.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusec16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

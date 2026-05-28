@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Consuming web services that use complex data types</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Consuming web services that use complex data types</h1>
+<p>The following table shows how WSDL data types are converted to ColdFusion data types:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>ColdFusion data type
+</th>
+<th>WSDL data type
+</th>
+</tr>
+<tr valign="top">
+<td><p>numeric</p>
+</td>
+<td><p>SOAP-ENC:double</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>boolean</p>
+</td>
+<td><p>SOAP-ENC:boolean</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>SOAP-ENC:string</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>array</p>
+</td>
+<td><p>SOAP-ENC:Array</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>binary</p>
+</td>
+<td><p>xsd:base64Binary</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>date</p>
+</td>
+<td><p>xsd:dateTime</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>void (operation returns nothing)</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>struct*</p>
+</td>
+<td><p>complex type</p>
+</td>
+</tr>
+</table>
+<p>This table shows that complex data types map to ColdFusion structures. ColdFusion structures offer a flexible way to represent data. You can create structures that contain single-dimension arrays, multi-dimensional arrays, and other structures. </p>
+<p>The ColdFusion mapping of complex types to structures is not automatic. You have to perform some processing on the data in order to access it as a structure. The next sections describe how to pass complex types to web services, and how to handle complex types returned from web services. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser38.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

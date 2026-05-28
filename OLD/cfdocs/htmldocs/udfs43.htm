@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Displaying error messages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Displaying error messages</h1>
+<p>Your function can test for errors and use the <a  href="funca120.htm#wp1114329"><code>WriteOutput</code></a> function to display an error message directly to the user. This method is particularly useful for providing immediate feedback to users for simple input errors. You can use it independently or in conjunction with either of the other two error-handling methods.</p>
+<p>For example, the following variation on a &quot;Hello world&quot; function displays an error message if you do not enter a name in the form:</p>
+<pre>&lt;cfform method=&quot;POST&quot; action=&quot;#CGI.script_name#&quot;&gt;
+   &lt;p&gt;Enter your Name:&amp;nbsp;
+   &lt;input name=&quot;name&quot; type=&quot;text&quot; hspace=&quot;30&quot; maxlength=&quot;30&quot;&gt;
+   &lt;input type=&quot;Submit&quot; name=&quot;submit&quot; value=&quot;OK&quot;&gt;
+&lt;/cfform&gt;
+&lt;cfscript&gt;
+   function HelloFriend(Name)&#160;{
+      if (Name is &quot;&quot;) WriteOutput(&quot;You forgot your name!&quot;);
+      else WriteOutput(&quot;Hello &quot; &amp; name &amp;&quot;!&quot;);
+      return &quot;&quot;;
+   }
+  if (IsDefined(&quot;Form.submit&quot;)) HelloFriend(Form.name);
+&lt;/cfscript&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfform method=&quot;POST&quot; action=&quot;#CGI.script_name#&quot;&gt;
+   &lt;p&gt;Enter your Name:&amp;nbsp;
+   &lt;input name=&quot;name&quot; type=&quot;text&quot; hspace=&quot;30&quot;<br />      maxlength=&quot;30&quot;&gt;
+   &lt;input type=&quot;Submit&quot; name=&quot;submit&quot; value=&quot;OK&quot;&gt;
+&lt;/cfform&gt;
+</pre></td>
+<td><p>Creates a simple form requesting you to enter your name.</p>
+<p>Uses the script_name CGI variable to post to this page without specifying a URL. </p>
+<p>If you do not enter a name, the form posts an empty string as the name field.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfscript&gt;
+   function HelloFriend(Name)&#160;{ 
+      if (Name is &quot;&quot;) WriteOutput(&quot;You forgot your<br />         name!&quot;);
+      else WriteOutput(&quot;Hello &quot; &amp; name &amp;&quot;!&quot;);
+      return &quot;&quot;;
+   }
+   if (IsDefined(&quot;Form.submit&quot;))<br />      HelloFriend(Form.name);
+&lt;/cfscript&gt;
+</pre></td>
+<td><p>Defines a function to display &quot;Hello <i>name</i>!&quot; First, checks whether the argument is an empty string. If so, displays an error message. </p>
+<p>Otherwise displays the hello message. </p>
+<p>Returns the empty string. (The caller does not use the return value). It is not necessary to use curly braces around the if or else statement bodies because they are single statements.</p>
+<p>If this page has been called by submitting the form, calls the HelloFriend function. Otherwise, the page just displays the form.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs43.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

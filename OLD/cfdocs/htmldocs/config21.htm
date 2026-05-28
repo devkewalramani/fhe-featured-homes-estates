@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Installing Visibroker for CORBA connections</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Installing Visibroker for CORBA connections</h1>
+<h4>To install Visibroker for CORBA connections:</h4>
+<ol><li>Install Visibroker on the CORBA server side. </li><p>For more information, see the Borland Visibroker documentation.</p>
+<li>Add the vbjorb.jar file to the ColdFusion MX classpath, as follows:</li><ol><li>In the ColdFusion MX Administrator, select <strong>Server Settings &gt; Java and JVM</strong>. When using the J2EE configuration, you add the vbjorb.jar file to the J2EE application server classpath, using the server-specific method.</li><li>On the Java and JVM Settings page, in the Class Path text box, enter the path to your vbjorb.jar file (for example, C:\Inprise\vbroker\lib\vbjorb.jar). If you are using JVM version 1.4 or later, you must add <code>-Xbootclasspath/a:&quot;C:/Inprise/vbroker/lib/vbjorb.jar&quot;</code>, to the JVM Args text box.</li><p>You only need the JAR file on the computer that is running ColdFusion MX; you do not need the full Visibroker installation.</p>
+<li>Click Submit Changes.</li></ol><li>Configure a Visibroker connector in ColdFusion MX, as follows: </li><ol><li>In the ColdFusion MX Administrator, select <strong>Extensions &gt; CORBA Connectors</strong>.</li><li>In the CORBA Connectors page, click Register CORBA Connector.</li><li>In the CORBA Connector page, enter information for the connector.</li><p>The following is an example of a correctly configured connector:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Value
+</th>
+</tr>
+<tr valign="top">
+<td><p>ORB Name</p>
+</td>
+<td><p>visibroker</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ORB Class Name</p>
+</td>
+<td><p>coldfusion.runtime.corba.VisibrokerConnector</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Classpath</p>
+</td>
+<td><p>(none)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ORB Property File</p>
+</td>
+<td><p>C:\CFusionMX\lib\vbjorb.properties</p>
+</td>
+</tr>
+</table>
+<p>The ORB Property File points to a Java properties file that contains the correct ORB settings for Visibroker. </p>
+<p>The contents of the vbjorb.properties file look like the following: </p>
+<pre>   org.omg.CORBA.ORBClass=com.inprise.vbroker.orb.ORB
+   org.omg.CORBA.ORBSingletonClass=com.inprise.vbroker.orb.ORB
+   SVCnameroot=namingroot </pre> 
+<li>When you finish editing the page, click Submit.</li><p>The CORBA Connectors page appears. </p>
+<li>Select the radio button to the left of your new CORBA connector and click Select ORB Connector.</li><p>This sets the new connector to be the default. </p>
+</ol><li>Prepare your CORBA server side, as follows: </li><ol><li>Start your Visibroker osagent service or process, if it is not already running, by entering the following command: </li><pre>   osagent</pre><p><strong>Note: </strong>If you must connect to an osagent in another subnetwork, include the following lines in the vbjorb.properties file:</p><pre>   vbroker.agent.addr=&lt;IP address of machine running OSAGENT&gt;
+   vbroker.agent.port=&lt;port&gt;</pre> 
+<li>Start the Interface Repository and load it with the IDL file that you plan to use, by entering an <code>irep</code> command, as in the following example: </li><pre>   irep myir MyIDLFile.idl </pre><li>(Optional) Start the Naming Service by entering a command like the following: </li><pre>   nameserv namingroot </pre><p><strong>Note: </strong>The name of the Naming Service (<i>namingroot</i> in the previous example) must match the value for SVCnameroot in the vbjorb.properties file. </p><li>Start Visibroker on your CORBA server.</li><p>For more information, see the Borland Visibroker documentation.</p>
+</ol><li>Restart ColdFusion MX for your changes to take effect.</li><p>For more information, see <a  href="configu3.htm#wp1127488">Managing ColdFusion MX</a>.</p>
+</ol><p>You can now make CORBA invocations from ColdFusion MX. For more information about integrating CORBA objects into ColdFusion MX, see <i>Developing ColdFusion MX Applications</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

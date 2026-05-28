@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CFScript functional equivalents to ColdFusion tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CFScript functional equivalents to ColdFusion tags</h1>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Tag
+</th>
+<th>CFScript equivalent
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pc5.htm#wp1103445">cfset</a></p>
+</td>
+<td><p>Direct assignment, such as Myvar=1;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-b12.htm#wp1101659">cfoutput</a></p>
+</td>
+<td><p><a  href="funca120.htm#wp1114329"><code>WriteOutput</code></a> function</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p60.htm#wp1100123">cfif</a>, <a  href="tags-p23.htm#wp2647667">cfelseif</a>, <a  href="tags-p22.htm#wp3138301">cfelse</a></p>
+</td>
+<td><p><code>if</code> and <code>else</code> statements</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-c10.htm#wp1103819">cfswitch</a>, <a  href="tags-pa9.htm#wp2664410">cfcase</a>, <a  href="tags-a19.htm#wp2664493">cfdefaultcase</a></p>
+</td>
+<td><p><code>switch</code>, <code>case</code>, and <code>default</code> statements</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Indexed <a  href="tags-p76.htm#wp3301338">cfloop</a></p>
+</td>
+<td><p><code>for</code> loops</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Conditional <code>cfloop</code></p>
+</td>
+<td><p><code>while</code> loops and <code>do while</code> loops</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Structure <code>cfloop</code></p>
+</td>
+<td><p><code>for</code> <code>in</code> loop. (There is no equivalent for queries, lists, or objects.)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pa7.htm#wp1097484">cfbreak</a></p>
+</td>
+<td><p><code>break</code> statement. CFScript also has a <code>continue</code> statement that has no equivalent CFML tag.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-c18.htm#wp1104557">cftry</a>, <a  href="tags-a10.htm#wp3395038">cfcatch</a></p>
+</td>
+<td><p><code>try</code> and <code>catch</code> statements</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a18.htm#wp1097825">cfcookie</a></p>
+</td>
+<td><p>Direct assignment of Cookie scope memory-only variables. You cannot use direct assignment to set persistent cookies that are stored on the user's system.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pb5.htm#wp1810139">cfobject</a></p>
+</td>
+<td><p><a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> function</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfscri14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

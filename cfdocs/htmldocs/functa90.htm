@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructClear</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructClear</h1>
+<h4></h4>
+<p>Removes all data from a structure. </p>
+<h4></h4>
+<p>True, on successful execution; False, otherwise.</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructClear</strong></code>(<i>structure</i>)
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: this function can be used on XML objects.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>structure</p>
+</td>
+<td><p>Structure to clear</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Do not call this function on a session variable. For more information, see TechNote 14143, &quot;<i>ColdFusion 4.5 and the StructClear(Session) function</i>,&quot; at www.coldfusion.com/Support/KnowledgeBase/SearchForm.cfm. (The article applies to ColdFusion 4.5, 5.x, and ColdFusion MX.)</p>
+<h4></h4>
+<pre>&lt;!--- Shows StructClear function. Calls cf_addemployee custom tag which 
+   uses the addemployee.cfm file. ---&gt;
+&lt;body&gt;
+&lt;h1&gt;Add New Employees&lt;/h1&gt;
+&lt;!--- Establish params for first time through ---&gt;
+&lt;cfparam name = &quot;Form.firstname&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;Form.lastname&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;Form.email&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;Form.phone&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;Form.department&quot; default = &quot;&quot;&gt; 
+&lt;cfif form.firstname eq &quot;&quot;&gt;
+ &lt;p&gt;Please fill out the form.
+&lt;cfelse&gt;
+ &lt;cfoutput&gt;
+  &lt;cfscript&gt;
+   employee = StructNew();
+   StructInsert(employee, &quot;firstname&quot;, Form.firstname);
+   StructInsert(employee, &quot;lastname&quot;, Form.lastname);
+   StructInsert(employee, &quot;email&quot;, Form.email);
+   StructInsert(employee, &quot;phone&quot;, Form.phone);
+   StructInsert(employee, &quot;department&quot;, Form.department); 
+  &lt;/cfscript&gt; 
+ &lt;/cfoutput&gt;
+&lt;!--- Call the custom tag that adds employees ---&gt;
+ &lt;cf_addemployee empinfo = &quot;#employee#&quot;&gt;
+ &lt;cfscript&gt;StructClear(employee);&lt;/cfscript&gt; 
+ &lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa90.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

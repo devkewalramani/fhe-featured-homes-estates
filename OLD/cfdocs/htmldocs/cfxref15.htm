@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CCFXQuery::SetData</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CCFXQuery::SetData</h1>
+<h4></h4>
+<pre>void CCFXQuery::SetData(int iRow, int iColumn, LPCSTR lpszData)
+</pre><h4></h4>
+<p>Sets a data element within a row and column of a query. Row and column indexes begin with 1. Before calling <code>SetData</code> for a given row, call <a  href="cfxref10.htm#wp1098084">CCFXQuery::AddRow</a> and use the return value as the row index for your call to <code>SetData</code>.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>iRow</p>
+</td>
+<td><p>Row of data element to set (1-based)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>iColumn</p>
+</td>
+<td><p>Column of data element to set (1-based)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>lpszData</p>
+</td>
+<td><p>New value for data element</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example shows the addition of two rows to a three-column (&#39;City&#39;, &#39;State&#39;, and &#39;Zip&#39;) query:</p>
+<pre>// First row<br />int iRow ;<br />iRow = pQuery-&gt;AddRow() ;<br />pQuery-&gt;SetData( iCity, iRow, &quot;Minneapolis&quot; ) ;<br />pQuery-&gt;SetData( iState, iRow, &quot;MN&quot; ) ;<br />pQuery-&gt;SetData( iZip, iRow, &quot;55345&quot; ) ;<br />&#160;<br />// Second row<br />iRow = pQuery-&gt;AddRow() ;<br />pQuery-&gt;SetData( iCity, iRow, &quot;St. Paul&quot; ) ;<br />pQuery-&gt;SetData( iState, iRow, &quot;MN&quot; ) ;<br />pQuery-&gt;SetData( iZip, iRow, &quot;55105&quot; ) ;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxref15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

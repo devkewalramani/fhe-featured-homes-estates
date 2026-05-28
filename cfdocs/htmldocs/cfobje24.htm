@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Understanding common COM-related error messages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Understanding common COM-related error messages</h1>
+<p>The following table described some error messages you might encounter when using COM objects:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Error
+</th>
+<th>Cause
+</th>
+</tr>
+<tr valign="top">
+<td><p>Error Diagnostic Information</p>
+<p>Error trying to create object specified in the tag. </p>
+<p>COM error 0x800401F3. Invalid class string.</p>
+</td>
+<td><p>The COM object is not registered or does not exist.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Error Diagnostic Information</p>
+<p>Error trying to create object specified in the tag. </p>
+<p>COM error 0x80040154. Class not registered.</p>
+</td>
+<td><p>The COM object is not registered or does not exist. This error usually occurs when an object existed previously, but was uninstalled.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Error Diagnostic Information</p>
+<p>Failed attempting to find &quot;SOMEMETHOD&quot; <br />property/method on the object COM error 0x80020006.</p>
+<p>Unknown name. </p>
+</td>
+<td><p>The COM object was instantiated correctly, but the method you specified does not exist.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfobje24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

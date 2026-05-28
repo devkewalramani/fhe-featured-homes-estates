@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Determining the character encoding of a ColdFusion page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Determining the character encoding of a ColdFusion page</h1>
+<p>When a request for a ColdFusion page occurs, ColdFusion opens the page, processes the content, and returns the results back to the browser of the requestor. In order to process the ColdFusion page, though, ColdFusion has to interpret the page content. </p>
+<p>One piece of information used by ColdFusion is the Byte Order Mark (BOM) in a ColdFusion page. The BOM is a special character at the beginning of a text stream that specifies the order of bytes in multibyte characters used by the page. The following table lists the common BOM values:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Encoding
+</th>
+<th>BOM signature
+</th>
+</tr>
+<tr valign="top">
+<td><p>UTF-8</p>
+</td>
+<td><p>EF BB BF</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>UTF-16 Big Endian</p>
+</td>
+<td><p>FE FF</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>UTF-16 Little Endian</p>
+</td>
+<td><p>FF FE</p>
+</td>
+</tr>
+</table>
+<p>To insert a BOM character in a CFML page easily, your editor must support BOM characters. Many web page development tools support insertion of these characters, including Macromedia Dreamweaver MX, which automatically sets the BOM based on the Page Properties Document Encoding selection. </p>
+<p>If your page does not contain a BOM, you can use the <a  href="tags-b15.htm#wp1102085"><code>cfprocessingdirective</code></a> tag to set the character encoding of the page. If you insert the <code>cfprocessingdirective</code> tag on a page that has a BOM, the information specified by the <code>cfprocessingdirective</code> tag must be the same as for the BOM; otherwise, ColdFusion issues an error. </p>
+<p>The following procedure describes how ColdFusion recognizes the encoding format of a ColdFusion page. </p>
+<h4>To determine the page encoding (performed by ColdFusion): </h4>
+<ol><li>Use the BOM, if specified on the page.</li><p>Macromedia recommends that you use BOM characters in your files. </p>
+<li>Use the <code>pageEncoding</code> attribute of the <code>cfprocessingdirective</code> tag, if specified. For detailed information on how to use this attribute, see the <a  href="tags-b15.htm#wp1102085"><code>cfprocessingdirective</code></a> tag in <i>CFML Reference</i>.</li><li>Default to the JVM default file character encoding. By default, this is the operating system default character encoding. To specify the JVM default file character encoding, use the <br /><code>-Dfile.encoding= switch</code> in the JVM Arguments field of the ColdFusion MX Administrator Java and JVM Settings page.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

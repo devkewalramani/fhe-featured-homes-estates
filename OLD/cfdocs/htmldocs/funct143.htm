@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IsWDDX</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IsWDDX</h1>
+<h4></h4>
+<p>Determines whether a value is a well-formed WDDX packet.</p>
+<h4></h4>
+<p>True, if the value is a well-formed WDDX packet; False, otherwise.</p>
+<h4></h4>
+<p><a  href="functio7.htm#wp3485787">Decision functions</a>, <a  href="functi20.htm#wp3468770">XML functions</a></p>
+<h4></h4>
+<pre><code><strong>IsWDDX</strong></code>(<code><i>value</i></code>)
+</pre><h4></h4>
+<p>ColdFusion MX: Changed behavior: if the <code>value</code> parameter is not a WDDX packet, ColdFusion returns False. (In earlier releases, ColdFusion threw an error.) </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>A WDDX packet</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This function processes a WDDX packet with a validating XML parser, which uses the WDDX Document Type Definition (DTD). </p>
+<p>To prevent CFWDDX deserialization errors, you can use this function to validate WDDX packets from unknown sources.</p>
+<h4></h4>
+<pre>&lt;cfset packet=&quot;
+   &lt;wddxPacket version='1.0'&gt;
+   &lt;header&gt;&lt;/header&gt;
+   &lt;data&gt;
+      &lt;struct&gt;
+      &lt;var name='ARRAY'&gt;
+         &lt;array length='3'&gt;
+            &lt;string&gt;one&lt;/string&gt;
+         &lt;string&gt;two&lt;/string&gt;
+         &lt;/array&gt;
+      &lt;/var&gt;
+      &lt;var name='NUMBER'&gt;
+         &lt;string&gt;5&lt;/string&gt;
+      &lt;/var&gt;
+      &lt;var name='STRING'&gt;
+         &lt;string&gt;hello&lt;/string&gt;
+      &lt;/var&gt;
+      &lt;/struct&gt;
+   &lt;/data&gt;
+   &lt;/wddxPacket&gt;&quot;
+   &gt;
+&lt;hr&gt;
+&lt;xmp&gt;
+&lt;cfoutput&gt;#packet#
+&lt;/xmp&gt;
+IsWDDX() returns #<strong>IsWDDX(packet)</strong>#&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct143.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

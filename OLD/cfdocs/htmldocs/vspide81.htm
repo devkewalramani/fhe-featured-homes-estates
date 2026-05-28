@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-metafile</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-metafile</h1>
+<p><strong>Type</strong>: Web crawling only</p>
+<p><strong>Syntax</strong>: <code>-metafile path_and_filename</code></p>
+<p>Allows you to use a text file to map custom meta tags to valid HTTP header fields. If you use backslashes, you must double them so that they are properly escaped; for example:</p>
+<pre>C:\\test\\docs\\path
+</pre><p>This means that you can use your own meta tag, in the document, to replace what is returned by the web server, or to insert it if nothing is returned. Currently, the only header fields of real value are &quot;Last-Modified&quot; and &quot;Content-Length.&quot; Future enhancements could allow for greater variety.</p>
+<p>The following is the syntax for entries in the text file:</p>
+<pre>name Last-Modified y|n
+</pre><p>or</p>
+<pre>name Content-Length y|n
+</pre><p>Where <code>y|n</code> is an override flag, which can be yes or no.</p>
+<h4>Example</h4>
+<p>A mapping file for the <code>-metafile</code> option might include the following:</p>
+<pre>Doc_Last_Touched Last-Modified n
+Doc_Size Content-Length y
+</pre><p>If you use the y override flag, the value for the custom meta tag overrides the value for the valid field, even if both values are present and differ. This can be useful when the valid field value is always sent, but you want to specify your own value with a custom meta tag.</p>
+<p>If you use the n override flag, the value for the custom meta tag is used only if there is no value for the valid field returned by the server. If a value for the valid field exists, it is given precedence.</p>
+<p><strong>Note: </strong>If you have several entries mapping to the same valid field, only the last entry takes effect.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide81.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

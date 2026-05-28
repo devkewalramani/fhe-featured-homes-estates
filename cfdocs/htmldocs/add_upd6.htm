@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Adding data using the simpler, cfinsert approach</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Adding data using the simpler, cfinsert approach</h1>
+<p>For those who would prefer not to have to remember SQL syntax to add information to SQL databases, ColdFusion simplifies the coding for inserting SQL rows through the use of the <code>cfinsert</code> tag. As you might expect, the <code>cfinsert</code> tag has <code>datasource</code> and <code>tablename </code>attributes to specify where the data is inserted. The tag also has a <code>formfields</code> attribute to identify which fields to insert. <code>Formfields</code> is a comma-separated list of form fields to insert. If this attribute is not specified, all fields in the form are included in the operation. The following example uses the <code>cfinsert</code> with these attributes:</p>
+<pre>&lt;cfinsert datasource=&quot;CompassTravel&quot; tablename=&quot;Trips&quot; 
+formfields=&quot;tripName, eventType, tripDescription, tripLocation, departureDate,<br />returnDate, price, tripLeader, photo, baseCost, numberPeople,<br />depositRequired&quot;&gt;
+</pre><p>The <code>cfinsert</code> tag used in the previous code snippet uses the following attributes:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>datasource</p>
+</td>
+<td><p>The data source name associated with the database where the data is inserted.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>tablename</p>
+</td>
+<td><p>The name of the SQL table within the database where the data are inserted.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>formfields</p>
+</td>
+<td><p> A comma-separated list of form fields to insert.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_upd6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

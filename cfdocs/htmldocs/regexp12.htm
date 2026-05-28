@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using escape sequences</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using escape sequences</h1>
+<p>Escape sequences are special characters in regular expressions preceded by a backslash (\). You typically use escape sequences to represent special characters within a regular expression. For example, the escape sequence \t represents a tab character within the regular expression, and the \d escape sequence specifies any digit, similar to [0-9]. In ColdFusion the escape sequences are case-sensitive.</p>
+<p>The following table lists the escape sequences supported in ColdFusion:</p>
+
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Escape 
+Sequence
+</th>
+<th>
+Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>\b</p>
+</td>
+<td><p>Specifies a boundary defined by a transition from an alphanumeric character to a nonalphanumeric character, or from a nonalphanumeric character to an alphanumeric character.</p>
+<p>For example, the string &quot; Big&quot; contains boundary defined by the space (nonalphanumeric character) and the &quot;B&quot; (alphanumeric character). </p>
+<p>The following example uses the \b escape sequence in a regular expression to locate the string &quot;Big&quot; at the end of the search string and not the fragment &quot;big&quot; inside the word &quot;ambiguous&quot;.</p>
+<p>reFindNoCase(&quot;\bBig\b&quot;, 	&quot;Don't be ambiguous about Big.&quot;)</p>
+<pre>&lt;!--- The value of IndexOfOccurrence is 26 ---&gt;
+</pre><p>When used inside of a character set (e.g. [\b]), it specifies a backspace</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\B</p>
+</td>
+<td><p>Specifies a boundary defined by no transition of character type. For example, two alphanumeric character in a row or two nonalphanumeric character in a row; opposite of \b.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\A</p>
+</td>
+<td><p>Specifies a beginning of string anchor, much like the ^ special character.</p>
+<p>However, unlike ^, you cannot combine \A with (?m) to specify the start of newlines in the search string.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\Z</p>
+</td>
+<td><p>Specifies an end of string anchor, much like the $ special character.</p>
+<p>However, unlike $, you cannot combine \Z with (?m) to specify the end of newlines in the search string.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\n</p>
+</td>
+<td><p>Newline character</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\r</p>
+</td>
+<td><p>Carriage return </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\t</p>
+</td>
+<td><p>Tab </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\f</p>
+</td>
+<td><p>Form feed </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\d</p>
+</td>
+<td><p>Any digit, similar to [0-9]</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\D</p>
+</td>
+<td><p>Any nondigit character, similar to [^0-9]</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\w</p>
+</td>
+<td><p>Any alphanumeric character, similar to [[:alnum:]]</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\W</p>
+</td>
+<td><p>Any nonalphanumeric character, similar to [^[:alnum:]] </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\s</p>
+</td>
+<td><p>Any whitespace character including tab, space, newline, carriage return, and form feed. Similar to [ \t\n\r\f]. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\S</p>
+</td>
+<td><p>Any nonwhitespace character, similar to [^ \t\n\r\f] </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\xdd</p>
+</td>
+<td><p>A hexadecimal representation of character, where d is a hexadecimal digit</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\ddd</p>
+</td>
+<td><p>An octal representation of a character, where d is an octal digit, in the form \000 to \377</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

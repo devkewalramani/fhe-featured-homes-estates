@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Multihoming</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Multihoming</h1>
+<p>In a multihomed environment, you have multiple virtual hosts (also known as virtual sites) connected to a single ColdFusion server. You might use these virtual hosts for separate applications, such as HR, payroll, and marketing or for separate users in a hosting environment.</p>
+<p><strong>Note: </strong>You use web-server-specific methods to create separate virtual websites for each use.</p><p>Two important multihoming configuration tasks are copying the cfform.js file and disabling the <code>cacheRealPath</code> attribute:</p>
+<ul><li><strong>Copying the cfform.js file</strong>&#160;If any of the applications under a virtual host use the <code>cfform</code> tag, you must enable the virtual website to find the JavaScript files under the CFIDE/scripts directory. You can either copy the <i>original_web_root</i>/CFIDE/scripts directory to a CFIDE/scripts directory on your virtual website or modify the <code>cfform</code> tags to use the <code>scriptsrc</code> attribute to specify the location of the cfform.js file.</li>
+<li><strong>Disabling cacheRealPath</strong>&#160;To ensure that ColdFusion MX always returns pages from the correct server, ensure that Cache Web Server Paths is disabled in the Caching page of the ColdFusion MX Administrator (when using the J2EE configuration on JRun, set the <code>cacheRealPath</code> attribute to false for the ProxyService in the jrun.xml file).</li>
+</ul><p>The procedures you perform to enable multihoming differ for each web server:</p>
+<ul><li><a  href="websea11.htm#wp107539">IIS</a></li>
+<li><a  href="websea12.htm#wp107547">Apache</a></li>
+<li><a  href="websea13.htm#wp107549">Sun ONE Web Server (iPlanet)</a></li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websea10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

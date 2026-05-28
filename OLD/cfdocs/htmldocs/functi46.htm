@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CreateObject: CORBA object</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CreateObject: CORBA object</h1>
+<h4></h4>
+<p>The <code>CreateObject</code> function can call a method on a CORBA object. The object must be defined and registered for use. </p>
+<h4></h4>
+<p>A handle to a CORBA interface.</p>
+<h4></h4>
+<pre><code><strong>CreateObject</strong></code>(<i>type, </i>context, class, locale)
+</pre><h4></h4>
+<p>See the History section of the main <a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> function page.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Type of object to create.</p>
+<ul><li>com</li>
+<li>corba</li>
+<li>java</li>
+<li>component</li>
+<li>webservice</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>context</p>
+</td>
+<td><ul><li>IOR: ColdFusion uses IOR to access CORBA server</li>
+<li>NameService: ColdFusion uses naming service to access server. Valid only with the InitialContext of a VisiBroker ORB.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>class</p>
+</td>
+<td><ul><li>If <code>context = &quot;ior&quot;</code>: absolute path of file that contains string version of the Interoperable Object Reference (IOR). ColdFusion must be able to read file; it should be local to ColdFusion server or accessible on network</li>
+<li>If <code>context = &quot;nameservice&quot;</code>: forward slash-delimited naming context for naming service. For example: <code>Allaire//Doc/empobject</code></li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>locale</p>
+</td>
+<td><p>The name of the Java config that holds the properties file. For more information, see <i>Configuring and Administering ColdFusion MX</i>.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>In the <code>class</code> attribute, if &quot;<code>context=NameService</code>&quot;, use a dot separator for the first part of the string. Use either of the following formats:</p>
+<ul><li>&quot;<code>Macromedia/Eng/CF</code>&quot;</li>
+<li>&quot;<code>Macromedia.current/Eng.current/CF</code>&quot;</li>
+</ul><p>ColdFusion Enterprise supports CORBA through the Dynamic Invocation Interface (DII). To use this function with CORBA objects, you must provide the name of the file that contains a string version of the IOR, or the object's naming context in the naming service. You must provide the object's attributes, method names and method signatures.</p>
+<p>This function supports user-defined types (structures, arrays, and sequences).</p>
+<h4></h4>
+<pre>myobj = CreateObject(&quot;corba&quot;, &quot;d:\temp\tester.ior&quot;, &quot;ior&quot;, <br />&quot;visibroker&quot;) //&#160;&#160;&#160;&#160;uses IOR
+
+myobj =    CreateObject(&quot;corba&quot;, &quot;Macromedia/Eng/CF&quot;, <br />&quot;nameservice&quot;, &quot;visibroker&quot;)&#160;&#160;&#160;&#160;// uses nameservice
+
+myobj =    CreateObject(&quot;corba&quot;, &quot;d:\temp\tester.ior&quot;, <br />&quot;nameservice&quot;) &#160;&#160;&#160;// uses nameservice and default configuration
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi46.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

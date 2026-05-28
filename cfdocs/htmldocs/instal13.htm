@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Installing an EAR file or WAR files on UNIX</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Installing an EAR file or WAR files on UNIX</h1>
+<p>This section explains how to install the ColdFusion MX 6.1 J2EE configuration on UNIX. If you are updating an existing deployment of ColdFusion MX for J2EE, see <a  href="instal14.htm#wp114170">Updating from ColdFusion MX for J2EE</a> before continuing.</p>
+<p>By default, the ColdFusion MX 6.1 J2EE install places files into the /opt/cfmx directory. To install it into a different directory, you must create that directory before running the installation.</p>
+<h4>To install ColdFusion MX 6.1 on UNIX (J2EE configuration):</h4>
+<ol><li>Read the online version of the Release Notes for any late-breaking information or updates. For more information, see <a href="http://www.macromedia.com/go/proddoc_releasenotes" target="_blank">www.macromedia.com/go/proddoc_releasenotes</a></li><li>Make sure that your operating system meets the system requirements described in <a  href="intro6.htm#wp1211830">System requirements for UNIX</a>. </li><li>Review the <a  href="intro12.htm#wp1217505">Installation considerations for UNIX</a>. </li><li>Determine and record environment information, as described in <a  href="instala7.htm#wp112618">Preparing to install using the J2EE configuration</a>.</li><li>Log in as root.</li><li>Copy the installation file that is appropriate for your platform and locale from the CD or Macromedia website, and save it to a directory on your local disk.</li><p>The installation files for supported server configuration platforms are as follows:</p>
+<ul><li>coldfusion-61-lin.bin</li>
+<li>coldfusion-61-sol.bin</li>
+<li>coldfusion-61-other.jar</li>
+</ul><li>Using the <code>cd</code> command, go to the directory with the installation file.</li><li>Start the installation with the following command:</li><pre>./&lt;<i>filename</i>&gt;</pre><p>The installation program starts.</p>
+<p>To use coldfusion-61-other.jar to install on a UNIX platform other than Solaris or Linux, enter the following command (for more information, see <a  href="intro12.htm#wp1217505">Installation considerations for UNIX</a>):</p>
+<pre><i>java_home</i>/bin/java -jar coldfusion-61-other.jar</pre><p><strong>Note: </strong>To run the UNIX installer in GUI mode, type ./<i>&lt;filename&gt;</i> -i gui</p><li>Follow the prompts, and let the installation program run to completion. </li><p><strong>Caution: </strong>For security reasons, it is crucial that you do not use <i>root</i> for the runtime user. </p><p>After the Pre-Installation Summary, the files are copied to your computer.</p>
+<li>Deploy ColdFusion MX 6.1 and configure Java settings, as required by your application server. For more information, see <a  href="instal15.htm#wp122188">ColdFusion MX J2EE deployment and configuration</a>.</li><li>Open the ColdFusion MX Administrator in a browser (http://<i>hostname</i>:<i>portnumber</i>/<i>context-root</i>/CFIDE/administrator/index.cfm). Because opening the ColdFusion MX Administrator for the first time automatically invokes the Configuration Wizard, it is best to open the Administrator at this time.</li><li>Answer the questions asked by the Configuration Wizard.</li><p>Completion of the Configuration Wizard and display of the ColdFusion MX Administrator indicate a successful install of ColdFusion MX.</p>
+<p><strong>Note: </strong>If you deployed the rds.war file, and a Configuration Wizard error message indicates that RDS is not installed or not enabled, edit the rds.properties file to match the ColdFusion context root, restart the application server, and re-open the ColdFusion MX Administrator.</p><li>Configure and manage your system, as described in <a  href="configur.htm#wp1112861">Configuring Your System</a>. </li><li>Code and test ColdFusion MX CFM pages. Store CFM pages under the web application root (either cfusion-ear/cfusion-war or cfusion-war) and access these pages using a URL of the form http://<i>hostname</i>:<i>portnumber</i>/<i>context-root</i>/filename.cfm, as follows: </li><ul><li><i>hostname</i>&#160;The machine name, IP address, localhost, or 127.0.0.1.</li>
+<li><i>portnumber</i>&#160;The port number used by your application server's web server.</li>
+<li><i>contextroot</i>&#160;The context root for the ColdFusion MX web application. For more information, see <a  href="instala4.htm#wp114577">Context root</a>. </li>
+<li><i>filename</i>&#160;The directory path and file to display. The path is relative to the cfusion-war directory. </li>
+<p>For example, to display a CFM file located at /opt/jrun4/servers/default/cfusion-ear/cfusion-war/eisapp/index.cfm using the built-in JRun web server and a context root of cfmx, you specify the URL as http://127.0.0.1:8100/cfmx/eisapp/index.cfm.</p>
+</ul></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instal13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

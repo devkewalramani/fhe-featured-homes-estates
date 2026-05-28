@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>LSParseEuroCurrency</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>LSParseEuroCurrency</h1>
+<h4></h4>
+<p>Formats a locale-specific currency string as a number. Attempts conversion through each of the default currency formats (none, local, international). Ensures correct handling of euro currency for Euro zone countries.</p>
+<h4></h4>
+<p>A formatted number that matches the value of the string.</p>
+<h4></h4>
+<p><a  href="functi12.htm#wp1099325">International functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>LSParseEuroCurrency</strong></code>(currency-<i>string</i>)
+</pre><h4></h4>
+<p><a  href="functa35.htm#wp1109235"><code>LSParseCurrency</code></a><code>, </code><a  href="functa29.htm#wp1108755"><code>LSEuroCurrencyFormat</code></a><code>, </code><a  href="functa80.htm#wp5042691"><code>SetLocale</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<p>Changed formatting behavior: this function might return different formatting than in earlier releases. This function uses Java locale formatting rules on all platforms, except that it uses the rule detailed in the Usage section for countries in the Euro currency zone.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>currency-string</p>
+</td>
+<td><p>Locale-specific string or a variable that contains one.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This function determines whether the current locale's country belongs to the Euro Zone, whose members have converted to the euro; if so, the <code>currency-string</code> parameter must be formatted in euros on all JVMs, including Sun JVM 1.3.1. If the country is not in the Euro zone, the string must follow the locale formatting rules of the JVM. For examples of valid currency formats in all supported locales, see <a  href="functa29.htm#wp1108755">LSEuroCurrencyFormat</a><code>.</code></p>
+<p>For a list of the locale options that ColdFusion supports, and information on setting the default display format of date, time, number, and currency values, see <a  href="functa80.htm#wp5042691">SetLocale</a><code>.</code></p>
+<h4></h4>
+<pre>&lt;h3&gt;LSParseEuroCurrency Example&lt;/h3&gt;
+&lt;p&gt;Loop through all available locales. Create string representations of the value
+   123,456 in the three supported currency formats, 
+   and parse the results back to numbers.&lt;p&gt;
+&lt;cfloop list=&quot;#Server.Coldfusion.SupportedLocales#&quot; index=&quot;locale&quot; delimiters=&quot;,&quot;&gt;
+   &lt;cfset oldlocale = SetLocale(locale)&gt;
+   &lt;cfoutput&gt;&lt;p&gt;Current Locale: &lt;b&gt;&lt;i&gt;#locale#&lt;/i&gt;&lt;/b&gt;&lt;br&gt;
+   &lt;cfset localCurrency = LSEuroCurrencyFormat(123456, &quot;local&quot;)&gt;
+      Value in local currency: #localCurrency#&lt;br&gt;
+      Parsed using LSParseEuroCurrency: 
+      #LSParseEuroCurrency(localCurrency)#&lt;br&gt;
+   &lt;cfset IntlCurrency = LSEuroCurrencyFormat(123456, &quot;international&quot;)&gt;
+      Value with International currency formatting: #IntlCurrency#&lt;br&gt;
+      Parsed using LSParseEuroCurrency: 
+      #LSParseEuroCurrency(IntlCurrency)#&lt;br&gt;
+   &lt;cfset Currency = LSEuroCurrencyFormat(123456, &quot;none&quot;)&gt;
+      Value with no currency formatting: #currency#&lt;br&gt;
+      Parsed using LSParseEuroCurrency: 
+      #LSParseEuroCurrency(Currency)#&lt;br&gt;
+      &lt;hr noshade&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa37.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

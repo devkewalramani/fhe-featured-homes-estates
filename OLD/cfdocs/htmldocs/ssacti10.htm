@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using server-side ActionScript functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using server-side ActionScript functions</h1>
+<p>After you connect to the Flash Remoting service, you call functions that are defined in your server-side ActionScript files, and return results. </p>
+<h4>To call a function:</h4>
+<ol><li>Create an instance of the server-side ActionScript file using the <code>getService</code> function. This function instantiates the server-side ActionScript file as an object to be used on the client side. For example:</li><pre>albumService = gatewayConnection.getService(&quot;recordsettest&quot;, this) </pre><p>Where <code>recordsettest</code> represents the name of the server-side ActionScript file, without the file extension <code>.asr</code>. </p>
+<li>Call a function defined in your server-side ActionScript object. Use dot notation to specify the object name followed by the function name; for example:</li><pre>albumService.getAlbum(&quot;The Color And The Shape&quot;, &quot;1999&quot;);</pre><p>Where <code>albumService</code> is the instance of the server-side ActionScript file and <code>getAlbum</code> is a function that passes two arguments, <code>&quot;The Color and The Shape&quot;</code> and <code>&quot;1999&quot;</code>. </p>
+<p><strong>Note: </strong>Arguments must occur in the order defined in the function declaration. </p><li>Handle the function results in ActionScript. See <a  href="ssacti11.htm#wp1005737">Using the function results in ActionScript</a>.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Functions</h1>
+<p>The only function that developers typically call is <code>serialize</code>.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Function syntax
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><code><i>object</i></code><code>.serialize(</code><code><i>rootobj</i></code><code>)</code></p>
+</td>
+<td><p>Creates a WDDX packet for a passed WddxRecordset instance.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><code><i>object</i></code><code>.serializeVariable(</code><code><i>name</i></code><code>, </code><code><i>obj</i></code><code>)</code></p>
+</td>
+<td><p>Serializes a property of a structure. If an object is not a string, number, array, Boolean, or a date, WddxSerializer treats it as a structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><code><i>object</i></code><code>.serializeValue(</code><code><i>obj</i></code><code>)</code></p>
+</td>
+<td><p>Recursively serializes eligible data in a passed instance.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><code><i>object</i></code><code>.write(</code><code><i>str</i></code><code>)</code></p>
+</td>
+<td><p>Appends data to the serialized data stream.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/wddx4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

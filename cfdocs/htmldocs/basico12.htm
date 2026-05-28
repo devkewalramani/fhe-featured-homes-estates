@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Mail Connection Settings area</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Mail Connection Settings area</h1>
+<p>Select preferences for handling mail logs, as described in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Setting
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Mail Server</p>
+</td>
+<td><p>Lets you enter a valid mail server for sending dynamic SMTP mail messages in the text box. You can enter an Internet address, such as mail.company.com or the IP address of the mail server, such as 127.0.0.1.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server Port</p>
+</td>
+<td><p>Enter the number of the port on which the mail server is running. Contact your server administrator if you are unsure of the appropriate port number.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Verify Mail Server Connection</p>
+</td>
+<td><p>Select this option to verify that ColdFusion MX can connect to your specified mail server after you submit this form.</p>
+<p>Whether or not you use this option, you should verify that your mail server connection works by sending a test message. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Backup Mail Servers (Enterprise Edition only)</p>
+</td>
+<td><p>Enter zero or more backup servers for sending SMTP mail messages. You can enter an Internet address, such as mail.company.com, or the IP address of the mail server, such as 127.0.0.1. Separate multiple servers with a comma. </p>
+<p>If the mail server requires authentication, prefix the mail server with the username and password, as follows: <i>username</i>:<i>password</i>@<i>mailserveraddress</i>.</p>
+<p>To use a port number other than the default (25), specify <i>mailserveraddress</i>:<i>portnumber</i>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Maintain Connection to Mail Server</p>
+<p>(Enterprise Edition only)</p>
+</td>
+<td><p>Select this option to keep mail server connections open after sending a mail message. Enabling this option can enhance performance when delivering multiple messages.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Connection Timeout (seconds)</p>
+</td>
+<td><p>Enter the number of seconds that ColdFusion MX should wait for a response from the mail server. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Spool Interval (seconds)</p>
+</td>
+<td><p>Enter the number of seconds at which you want the mail server to process spooled mail. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Mail Delivery Threads</p>
+<p>(Enterprise Edition only)</p>
+</td>
+<td><p>The maximum number of simultaneous threads used to deliver spooled mail.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Spool mail messages for delivery </p>
+<p>(Memory spooling available for Enterprise Edition only)</p>
+</td>
+<td><p>Select this option to route outgoing mail messages to the mail spooler. If you disable this option, ColdFusion MX delivers outgoing mail messages immediately. In ColdFusion MX Enterprise Edition, you can spool messages either to disk (slower, but messages persist across shutdowns) or to memory (faster, but messages do not persist). </p>
+<p>You can override this setting in the <code>cfmail</code> tag.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Maximum number of messages spooled to memory</p>
+<p>(Enterprise Edition only)</p>
+</td>
+<td><p>Enter the maximum number of messages ColdFusion MX will spool to memory before switching to disk spooling.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basico12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

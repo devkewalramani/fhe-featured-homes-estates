@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Examples: processing documents</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Examples: processing documents</h1>
+<h4>The following examples show the commands for processing documents.</h4>
+<h4>Using the default options</h4>
+<p>By default, the mkvdk command submits and indexes documents specified in the command, and services the specified collection. The following command executes the default options:</p>
+<pre>mkvdk -collection path filespec
+</pre><h4>Servicing only</h4>
+<p>The following command performs servicing only. Use this command to only index submitted documents and service the collection:</p>
+<pre>mkvdk -collection path
+</pre><h4>Deleting documents from a collection</h4>
+<p>The following command deletes documents from a collection:</p>
+<pre>mkvdk -delete -collection path filespec
+</pre><h4>Bulk inserting or deleting</h4>
+<p>The following command specifies bulk insertion of a list of documents:</p>
+<pre>mkvdk -collection coll -bulk -insert filespec
+</pre><p>Where filespec is the list of files to insert. Since insert is the default, the following command is equivalent to the preceding command:</p>
+<pre>mkvdk -collection coll -bulk filespec
+</pre><p>The following command specifies bulk deletion of a list of documents:</p>
+<pre>mkvdk -collection coll -bulk -delete filespec
+</pre><p>Where filespec is the list of files to delete. It can be the same file used to insert documents; the only difference is that <code>-delete</code> is specified instead of <code>-insert</code> (or no specification).</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/mkvdk10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

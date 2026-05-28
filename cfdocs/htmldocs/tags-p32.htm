@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cffile action = &quot;read&quot;</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cffile action = &quot;read&quot;</h1>
+<h4></h4>
+<p>Reads a text file on the server. The file is read into a dynamic, local variable that you can use in the page. For example:</p>
+<ul><li>Read a text file; insert the file's contents into a database</li>
+<li>Read a text file; use the find and replace function to modify the file's contents</li>
+</ul><p><strong>Note: </strong>This action reads the file into a variable in the local Variables scope. It is not intended for use with large files, such as logs, because this can bring down the server.</p><h4></h4>
+<pre>&lt;cffile <br />   action = &quot;read&quot; <br />   file = &quot;full_path_name&quot;<br />   variable = &quot;var_name&quot;<br />   charset = &quot;charset_option&quot; &gt;
+</pre><h4></h4>
+<p><a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a></p>
+<h4></h4>
+<p>See the History section of the main <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> tag page.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action </p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Type of file manipulation that the tag performs. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>file</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Pathname of the file to read.</p>
+<p>If not an absolute path (starting a with a drive letter and a colon, or a forward or backward slash), it is relative to the ColdFusion temporary directory, which is returned by the <code>GetTempDirectory</code> function.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>variable</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of variable to contain contents of text file. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>charset</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Character encoding identified by the file's byte order mark, if any; otherwise, JVM default file character set.</p>
+</td>
+<td><p>The character encoding in which the file contents is encoded. The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>If the file starts with a byte order mark and you set this attribute to a conflicting character encoding, ColdFusion generates an error.</p>
+<p>For more information character encodings, see:<br />www.w3.org/International/O-charset.html.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example creates a variable named Message for the contents of the file message.txt:</p>
+<pre>&lt;cffile          action = &quot;read&quot; <br />file = &quot;c:\web\message.txt&quot; <br />variable = &quot;Message&quot;&gt;</pre><p>The variable <code>Message</code> can be used in the page. For example, you could display the contents of the message.txt file in the final web page as follows: </p>
+<pre>&lt;cfoutput&gt;#Message#&lt;/cfoutput&gt;
+</pre><p>ColdFusion supports functions for manipulating the contents of text files. You can also use the variable that is created by a <code>cffile action = &quot;read&quot;</code> operation in the <a  href="functa19.htm#wp1101000">ArrayToList</a> and <a  href="functb21.htm#wp1108162">ListToArray</a> functions. </p>
+<p><strong>Note: </strong>If you use this tag to read a file that is encoded using the Windows Cp1252 (windows-1252) encoding of the Latin-1 character set on a system whose default character encoding is Cp1252, and the files has characters encoded in the Hex 8x or 9x range, you must specify <code>charset=&quot;windows-1252&quot;</code> attribute, even though this is the default encoding. Otherwise, some characters in the Hex8x and 9x ranges that do not map correctly and display incorrectly.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

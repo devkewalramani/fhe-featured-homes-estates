@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Viewing the zone list with the didump utility</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Viewing the zone list with the didump utility</h1>
+<p>The zone list contains a list of the zones identified by the zone filter. You can search the zones listed using the Verity IN operator in a query. To view the contents of the zone list, use the didump utility with the <code>-zones</code> flag plus the pathname to a partition, like the following:</p>
+<pre>didump -zones /z/collbldg/html/parts/00000003.did
+</pre><p>This partition is for a collection containing the Verity Collection Building Guide in HTML format. The Verity universal filter invoked the HTML filter by default, and indexed the documents using these zones.</p>
+<pre>didump - Verity, Inc. Version 2.5.0 (_solaris, Jul 07 1999)
+
+ZoneName    Fmt    Size   Doc   Regions
+A           Wct    10239  85    5016
+ADDRESS     Array  34     1     1
+BODY        Array  197    85    85
+CAPTION     Wct    298    31    85
+CODE        Wct    3868   66    1829
+H1          Array  80     83    83
+H2          Wct    646    53    212
+H3          Wct    517    49    171
+H4          Wct    128    8     47
+HEAD        Array  70     85    85
+HTML        Array  165    85    85
+TITLE       Array  70     85    85
+</pre><p>The columns in the display indicate the following:</p>
+<ul><li><strong>Fmt</strong>&#160;The internal data format used to store the zone information.</li>
+<li><strong>Size</strong>&#160;The number of bytes used by the Verity engine to store information about the zone.</li>
+<li><strong>Doc</strong>&#160;The number of unique documents in which the zone appears</li>
+<li><strong>Region</strong>&#160;The total number of instances of a zone for the partition</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/verityu5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ArrayIsEmpty</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ArrayIsEmpty</h1>
+<h4></h4>
+<p>Determines whether an array is empty of data elements. </p>
+<h4></h4>
+<p>True, if the array is empty; otherwise, False.</p>
+<h4></h4>
+<p><a  href="functio3.htm#wp3473387">Array functions</a></p>
+<h4></h4>
+<pre><code><strong>ArrayIsEmpty</strong></code>(<i>array</i>)
+</pre><h4></h4>
+<p><a  href="functia9.htm#wp1100537"><code>ArrayLen</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: this function can be used on XML objects.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>array</p>
+</td>
+<td><p>Name of an array</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;ArrayIsEmpty Example&lt;/h3&gt;
+&lt;!--- create a new array ---&gt;
+&lt;cfset MyArray = ArrayNew(1)&gt;
+&lt;!--- populate an element or two ---&gt;
+&lt;cfset MyArray[1] = &quot;Test&quot;&gt;
+&lt;cfset MyArray[2] = &quot;Other Test&quot;&gt;
+&lt;!--- output the contents of the array ---&gt;
+&lt;p&gt;Your array contents are:
+&lt;cfoutput&gt;#ArrayToList(MyArray)#&lt;/cfoutput&gt;
+&lt;!--- check if the array is empty ---&gt;
+&lt;p&gt;Is the array empty?:
+&lt;cfoutput&gt;#ArrayIsEmpty(MyArray)#&lt;/cfoutput&gt;
+&lt;p&gt;Now, clear the array:
+&lt;!--- now clear the array ---&gt;
+&lt;cfset Temp = ArrayClear(MyArray)&gt;
+&lt;!--- check if the array is empty ---&gt;
+&lt;p&gt;Is the array empty?:
+&lt;cfoutput&gt;#ArrayIsEmpty(MyArray)#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functia8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

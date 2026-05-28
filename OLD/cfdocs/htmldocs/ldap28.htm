@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Server security</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Server security</h1>
+<p>The <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> tag supports secure socket layer (SSL) v2 security. This security provides certificate-based validation of the LDAP server. It also encrypts data transferred between the ColdFusion server and the LDAP server, including the user password, and ensures the integrity of data passed between the servers. To specify SSL v2 security, set the <code>cfladap</code> tag <code>secure=&quot;cfssl_basic&quot;</code> attribute.</p>
+<h4>About LDAP Server Security</h4>
+<p>ColdFusion MX uses Java Native Directory Interface (JNDI), the LDAP provider, and an SSL package to create the client side of an SSL communication. The LDAP server provides the server side. The LDAP server that the <code>cfldap</code> tag connects to using SSL holds an SSL server certificate, a certificate that is securely &quot;signed&quot; by a trusted authority and identifies (authenticates) the sender. During the initial SSL connection, the LDAP server presents its server certificate to the client. If the client trusts this certificate, the SSL connection is established and secure LDAP communication can begin. </p>
+<p>ColdFusion determines whether to trust the server by comparing the server's certificate with the information in the jre/lib/security/cacerts keystore of the JRE used by ColdFusion MX. The ColdFusion MX default cacerts file contains information about many certificate granting authorities. If you must update the file with additional information, you can use the keytool utility in the ColdFusion jre/bin directory to import certificates that are in X.509 format. For example, enter the following: </p>
+<pre>keytool -import -keystore cacerts -alias ldap -file ldap.crt -keypass bl19mq
+</pre><p>The keytool utility initial keypass password is &quot;change it&quot;. For more infomration on using the keytool utility, see the Sun JDK documentation. </p>
+<p>Once ColdFusion establishes secure communication with the server, it must provide the server with login credentials. You specify the login credentials in the <code>cfldap</code> tag <code>username</code> and <code>password</code> attributes. When the server determines that the login credentials are valid, ColdFusion can access the directory.</p>
+<h4>Using LDAP security</h4>
+<p>To use security, first ensure that the LDAP server supports SSL v2 security. </p>
+<p>Specify the <code>cfldap</code> tag <code>secure</code> attribute as follows:</p>
+<pre>secure = &quot;cfssl_basic&quot;
+</pre><p>For example:</p>
+<pre>&lt;cfldap action=&quot;modify&quot;
+   modifyType=&quot;add&quot;
+   atributes=&quot;cn=Lizzie&quot;
+   dn=&quot;uid=lborden, ou=People, o=Airius.com&quot;
+   server=#myServer#
+   username=#myUserName#
+   password=#myPassword#
+   secure=&quot;cfssl_basic&quot;
+   port=636&gt;
+</pre><p>The <code>port</code> attribute specifies the server port used for secure LDAP communications, which is 636 by default. If you do not specify a port, ColdFusion attempts to connect to the default, nonsecure, LDAP port 389.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ldap28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

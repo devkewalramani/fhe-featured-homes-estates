@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Moving, renaming, copying, and deleting server files</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Moving, renaming, copying, and deleting server files</h1>
+<p>With <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a>, you can create application pages to manage files on your web server. You can use the tag to move files from one directory to another, rename files, copy a file, or delete a file.</p>
+<p>The examples in the following table show static values for many of the attributes. However, the value of all or part of any attribute in a cffile tag can be a dynamic parameter.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Action
+</th>
+<th>Example code
+</th>
+</tr>
+<tr valign="top">
+<td><p>Move a file</p>
+</td>
+<td><pre>&lt;<code>cffile</code> action=&quot;move&quot;<br />   source=&quot;c:\files\upload\KeyMemo.doc&quot;<br />   destination=&quot;c:\files\memo\&quot;&gt;
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Rename a file</p>
+</td>
+<td><pre>&lt;<code>cffile</code> action=&quot;rename&quot;<br />   source=&quot;c:\files\memo\KeyMemo.doc&quot;<br />   destination=&quot;c:\files\memo\OldMemo.doc&quot;&gt;
+</pre></td>
+</tr>
+<tr valign="top">
+<td><p>Copy a file</p>
+</td>
+<td><pre>&lt;<code>cffile</code> action=&quot;copy&quot;<br />   source=&quot;c:\files\upload\KeyMemo.doc&quot;<br />   destination=&quot;c:\files\backup\&quot;&gt;
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Delete a file</p>
+</td>
+<td><pre>&lt;<code>cffile</code> action=&quot;delete&quot;<br />   file=&quot;c:\files\upload\oldfile.txt&quot;&gt;
+</pre></td>
+</tr>
+</table>
+<p>This example sets the ReadOnly flag bit for the uploaded file:</p>
+<pre>&lt;cffile action=&quot;Copy&quot;
+   source=&quot;c:\files\upload\keymemo.doc&quot;
+   destination=&quot;c:\files\backup\&quot;
+   attributes=&quot;ReadOnly&quot;&gt;
+</pre><p><strong>Note: </strong>Ensure you include the trailing slash (\) when you specify the destination directory. Otherwise, ColdFusion treats the last element in the pathname as a filename. This only applies to copy actions.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/managef9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

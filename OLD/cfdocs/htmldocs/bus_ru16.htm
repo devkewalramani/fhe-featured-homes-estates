@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The cfselect tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The cfselect tag</h1>
+<p>The <code>cfselect</code> tag is an improved version of the HTML <code>select</code> tag. Like other ColdFusion form tags, the <code>cfselect</code> tag provides the <code>required</code> and <code>message</code> attributes that validate the data entered. Using the <code>cfselect</code> tag and the preceding <code>cfquery</code>, you can implement the <code>eventType</code> field data entry as follows:</p>
+<pre>&lt;!--- Field: eventType ---&gt;
+   &lt;tr&gt;
+      &lt;td valign=&quot;top&quot;&gt;   Type of Event
+      &lt;/td&gt;
+      &lt;td&gt;
+      &lt;cfselect size=&quot;1&quot; name=&quot;eventType&quot; required=&quot;Yes&quot; <br />      message=&quot;Type of event must be selected.&quot;&gt;
+      &lt;cfoutput query=&quot;GetEvents&quot;&gt;
+      &lt;option value=&quot;#GetEvents.eventTypeID#&quot;&gt;
+                     #GetEvents.eventType#
+      &lt;/option&gt;
+      &lt;/cfoutput&gt;
+      &lt;/cfselect&gt;
+      &lt;/td&gt;
+   &lt;/tr&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

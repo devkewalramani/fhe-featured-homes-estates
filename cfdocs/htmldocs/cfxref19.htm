@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CCFXRequest::AttributeExists</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CCFXRequest::AttributeExists</h1>
+<h4></h4>
+<pre>BOOL CCFXRequest::AttributeExists(LPCSTR lpszName)
+</pre><h4></h4>
+<p>Checks whether the attribute was passed to the tag. Returns True if the attribute is available; False, otherwise.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>lpszName</p>
+</td>
+<td><p>Name of the attribute to check (case insensitive)</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example checks whether the user passed an attribute named DESTINATION to the tag, and throws an exception if the attribute was not passed:</p>
+<pre>if ( pRequest-&gt;AttributeExists(&quot;DESTINATION&quot;)==FALSE )<br />{<br />   pRequest-&gt;ThrowException(<br />      &quot;Missing DESTINATION parameter&quot;,<br />      &quot;You must pass a DESTINATION parameter in &quot;<br />      &quot;order for this tag to work correctly.&quot; ) ;<br />}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxref19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

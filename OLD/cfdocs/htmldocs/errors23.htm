@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example of a request error page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example of a request error page</h1>
+<p>The following example shows a custom error page for a request error:</p>
+<pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Products - Error&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Sorry&lt;/h2&gt;
+
+&lt;p&gt;An error occurred when you requested this page.&lt;/p&gt;
+&lt;p&gt;Please send e-mail with the following information to #error.mailTo# to report<br />this error.&lt;/p&gt;
+
+&lt;table border=1&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Error Information&lt;/b&gt; &lt;br&gt;
+   Date and time: #error.DateTime# &lt;br&gt;
+   Page: #error.template# &lt;br&gt;
+   Remote Address: #error.remoteAddress# &lt;br&gt;
+   HTTP Referer: #error.HTTPReferer#&lt;br&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+
+&lt;p&gt;We apologize for the inconvenience and will work to correct the problem.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

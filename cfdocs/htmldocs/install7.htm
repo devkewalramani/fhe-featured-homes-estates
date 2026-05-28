@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Switching the port for the built-in web server</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Switching the port for the built-in web server</h1>
+<p>You can change the default port on which the built-in web server runs. </p>
+<h4>To change the default port for the built-in web server:</h4>
+<ol><li>Back up the jrun.xml file. </li><p>This file is in the <i>cf_root</i>\runtime\servers\default\SERVER-INF directory in Windows, and in the <i>cf_root</i>/runtime/servers/default/SERVER-INF directory on UNIX.</p>
+<li>Open the original jrun.xml file for editing. </li><li>Change the port number specified in the WebService port attribute (near the bottom of the file): </li><pre>&lt;service class=&quot;jrun.servlet.http.WebService&quot; name=&quot;WebService&quot;&gt;
+   <code><strong>&lt;attribute name=&quot;port&quot;&gt;8500&lt;/attribute&gt;</strong></code>
+   &lt;attribute name=&quot;interface&quot;&gt;*&lt;/attribute&gt;
+   &lt;attribute name=&quot;deactivated&quot;&gt;false&lt;/attribute&gt;
+&lt;/service&gt;</pre> 
+<p><strong>Note: </strong>Make sure that the deactivated attribute is set to false.</p><li>Save the file.</li><li>Restart ColdFusion MX.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/install7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

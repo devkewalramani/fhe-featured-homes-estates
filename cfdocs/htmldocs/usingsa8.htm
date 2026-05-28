@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using Flash with ColdFusion components</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using Flash with ColdFusion components</h1>
+<p>ColdFusion components require little modification to work with Flash. The <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag names the function and contains the CFML logic, and the <a  href="tags-a28.htm#wp2498057"><code>cfreturn</code></a> tag returns the result to Flash. The name of the ColdFusion component file (*.cfc) translates to the service name in ActionScript.</p>
+<p><strong>Note: </strong>For ColdFusion component methods to communicate with Flash movies, you must set the <code>cffunction</code> tag's <code>access</code> attribute to <code>remote</code>. </p><p>The following example replicates the <code>helloWorld</code> function that was previously implemented as a ColdFusion page. For more information, see <a  href="usingsa4.htm#wp1157699">Using the Flash Remoting service with ColdFusion pages</a>.</p>
+<h4>To create a ColdFusion component that interacts with a Flash movie:</h4>
+<ol><li>Create a ColdFusion component, and save it as flashComponent.cfc in the helloExamples directory.</li><li>Modify the code in flashComponent.cfc so that it appears as follows:</li><pre>&lt;cfcomponent name=&quot;flashComponent&quot;&gt;
+   &lt;cffunction name=&quot;helloWorld&quot; access=&quot;remote&quot; returnType=&quot;Struct&quot;&gt;
+        &lt;cfset tempStruct = StructNew()&gt;
+        &lt;cfset tempStruct.timeVar = DateFormat(Now ())&gt;
+        &lt;cfset tempStruct.helloMessage = &quot;Hello World&quot;&gt;
+        &lt;cfreturn tempStruct&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<p>In this example, the <code>helloWorld</code> function is created. The <code>cfreturn</code> tag returns the result to the Flash movie.</p>
+<li>Save the file.</li></ol><p>The <code>helloWorld</code> service function is now available through the <code>flashComponent</code> service to ActionScript. The following ActionScript example calls this function:</p>
+<pre>#include &quot;NetServices.as&quot;
+NetServices.setDefaultGatewayUrl(&quot;http://localhost:8500/flashservices/gateway&quot;);
+gatewayConnection = NetServices.createGatewayConnection();
+CFCService = gatewayConnection.getService(&quot;flashExamples.flashComponent&quot;, this);
+<code><strong>CFCService.helloWorld();</strong></code>
+</pre><p>In this example, the <code>getService</code> references the flashComponent component in the flashExamples directory. You can now call the CFCService object <code>sayHello</code> and <code>getTime</code> functions. </p>
+<p>For ColdFusion components, the component file name, including the directory structure from the web root, serves as the service name. Remember to delimit the path directories rather than backslashes.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usingsa8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

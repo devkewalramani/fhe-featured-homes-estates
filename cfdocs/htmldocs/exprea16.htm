@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using pound signs in strings</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using pound signs in strings</h1>
+<p>You can put variables or functions freely inside strings by enclosing each variable or expression with pound signs; for example:</p>
+<pre>&lt;cfset TheString = &quot;Value is #Form.MyTextField#&quot;&gt;
+&lt;cfset TheString = &quot;The name is #FirstName# #LastName#.&quot;&gt;
+&lt;cfset TheString = &quot;Cos(0) is #Cos(0)#&quot;&gt;
+</pre><p>ColdFusion automatically replaces the text with the value of the variable or the value returned by the function. For example, the following pairs of <a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a> statements produce the same result:</p>
+<pre>&lt;cfset TheString = &quot;Hello, #FirstName#!&quot;&gt;
+&lt;cfset TheString = &quot;Hello, &quot; &amp; FirstName &amp; &quot;!&quot;&gt;
+</pre><p>If pound signs are omitted inside the string, the text, rather than the value, appears in the string. For example, the following pairs of <code>cfset</code> statements produce the same result:</p>
+<pre>&lt;cfset TheString = &quot;Hello, FirstName!&quot;&gt;
+&lt;cfset TheString = &quot;Hello, &quot; &amp; &quot;First&quot; &amp; &quot;Name!&quot;&gt;
+</pre><p>As with the <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> statement, two expressions can be adjacent to each other in strings, as in the following example:</p>
+<pre>&lt;cfset TheString = &quot;Monk is #Left(&quot;Moon&quot;, 2)##Mid(&quot;Monkey&quot;, 3, 2)#&quot;&gt;
+</pre><p>The double quotes around &quot;Moon&quot; and &quot;Monkey&quot; do <i>not</i> need to be escaped (as in &quot;&quot;Moon&quot;&quot; and &quot;&quot;Monkey&quot;&quot;). This is because the text between the pound signs is treated as an expression; it is evaluated before its value is inserted inside the string.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

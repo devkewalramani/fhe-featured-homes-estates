@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CFC invocation and instantiation</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CFC invocation and instantiation</h1>
+<p>There are two ways to use a CFC:</p>
+<ul><li>You can<strong> </strong><i>invoke</i> (call) a method of the CFC transiently. In this case, you do not create an instance of the CFC object that you can reuse elsewhere in your CFML. Instead, the CFC instance exists only from the time you invoke the method until the method returns. No data is preserved between invocations. Code that is outside all <a  href="tags-p43.htm#wp2852457">cffunction</a> definitions executes at each transient invocation. </li>
+<p>Invoke a CFC method transiently if your CFML request uses the CFC only once. Also, if you transiently invoke a CFC method frequently, consider creating a user defined function to replace the CFC method.</p>
+<li>You can <i>instantiate</i><strong> </strong>a CFC object. This is called instantiating the CFC or creating a CFC instance. You then invoke the methods of the instance. You can access the CFC methods and data as instance elements. You can also use the instance in the <a  href="tags-p67.htm#wp2650065">cfinvoke</a> tag to invoke the CFC methods. When you instantiate a CFC, data in the CFC is preserved as long as the CFC instance exists, and ColdFusion does not incur the overhead of creating the instance each time you call a method. </li>
+<p>Instantiate CFCs to preserve data in the CFC. To ensure processing efficiency if you use the CFC more than once on a page, instantiate the CFC before you invoke its methods.</p>
+</ul><p>You can create persistent CFCs by assigning the CFC instance to a persistent scope, such as the Session or Application scope. This way, you can create CFCs for objects, such as shopping carts or logged-in users, that must persist for sessions. You can also create CFCs that provide application-specific data and methods.</p>
+<p>ColdFusion provides many ways to instantiate CFCs and invoke CFC methods. For detailed information, see <a  href="buildi11.htm#wp1180482">Using ColdFusion components</a>. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

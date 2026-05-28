@@ -1,0 +1,191 @@
+
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=windows-1252">
+<TITLE>cfx_jpegresize instructions</TITLE>
+</HEAD>
+<BODY LINK="#0000ff" VLINK="#800080" bgcolor="#FFFFFF">
+<B> 
+<h1 align="center"><b><font face="Arial"> cfx_JpegResize – Custom Tag for Resizing 
+  JPG Images Version 1.0 </font></b></h1>
+</B><B> 
+<h1 align="center"><FONT>from Chestysoft</font></h1>
+</B> 
+<P ALIGN="CENTER"><FONT SIZE=2>Website: </font><A HREF="http://www.chestysoft.com/"><FONT SIZE=2>www.chestysoft.com</FONT></A><B> 
+  </B><FONT SIZE=2> Email: </FONT><A HREF="mailto:info@chestysoft.com"><FONT SIZE=2>info@chestysoft.com</FONT></A></P>
+<FONT SIZE=2> </FONT>
+<P ALIGN="center"></P>
+<b></b><FONT SIZE=2> </FONT><B> 
+<h1><FONT FACE="Arial"> Introduction </font></h1>
+</B><FONT SIZE=2> 
+<P>This Cold Fusion custom tag resizes JPG images. It takes a source image from 
+  disk and either applies a scale factor or resizes by specifying a new height, 
+  width or both. The amount of JPG compression can also be set. The resulting 
+  image is saved to disk after resizing.</P>
+<P>This tag is only suitable for use when the server is running on a Windows platform.</P>
+<P>Before use, register the tag in the ColdFusion Administrator by selecting Extensions, 
+  CFX Tags and "Register C++ CFX". The tag name is "cfx_JpegResize" and the path 
+  to the DLL file should be entered in the box marked "Server Library (.dll)", 
+  or by using the "Browse Server" button.</P>
+</FONT><B>
+<h1><FONT FACE="Arial"> Syntax </font></h1>
+</B><FONT SIZE=2> </FONT><FONT FACE="Courier New" SIZE=2> 
+<P>&lt;cfx_jpegresize action = "resize" or "scale"<br>
+  &nbsp;&nbsp; source = "physical_path_and_filename_of_source_image"<br>
+  &nbsp;&nbsp; filename = "physical_path_and_filename_of_new_image"<br>
+  &nbsp;&nbsp; quality = "jpeg_quality_between_1_and_100"<br>
+  &nbsp;&nbsp; factor = "scale_factor"<br>
+  &nbsp;&nbsp; width = "new_width"<br>
+  &nbsp;&nbsp; height = "new_height"&gt;</P>
+</FONT><B> 
+<h1><FONT FACE="Arial"> Attributes </font></h1>
+</B>
+<p></p>
+<table cellpadding="5" cellspacing="0" align="center">
+  <tr> 
+    <td> <font face="Courier New" size=2>action</font></td>
+    <td> 
+      <p><font size=2>Required. One of the following:<br>
+        </font><font face="Courier New, Courier, mono" size="2">resize - </font><font size="2">specify 
+        a new height, width or both.<br>
+        <font face="Courier New, Courier, mono">scale -</font> apply a scale factor 
+        as a percentage.</font></p>
+    </td>
+  </tr>
+  <tr> 
+    <td><font face="Courier New, Courier, mono" size="2">source</font></td>
+    <td><font size="2">Required. The full physical path and file name to the JPG 
+      file that is to be resized. </font></td>
+  </tr>
+  <tr> 
+    <td><font face="Courier New, Courier, mono" size="2">filename</font></td>
+    <td><font size=2>Required. The full phyical path and file name where the new 
+      file will be saved.</font></td>
+  </tr>
+  <tr> 
+    <td><font face="Courier New, Courier, mono" size="2">quality</font></td>
+    <td><font size=2>Optional. A number between 1 and 100 that defines quality/compression 
+      of the new&nbsp;image. A high number is a high quality, large file size. 
+      Defaults to 90 if unspecified.</font></td>
+  </tr>
+  <tr> 
+    <td><font face="Courier New, Courier, mono" size="2">factor</font></td>
+    <td><font size="2">Required if action is <font face="Courier New, Courier, mono">scale</font>. 
+      Factor is the percentage scaling applied to the image, 100 is unchanged. 
+      </font></td>
+  </tr>
+  <tr> 
+    <td><font face="Courier New, Courier, mono" size="2">width</font></td>
+    <td> 
+      <p><font size=2>Optional. The new width in pixels when action is </font><font face="Courier New" size=2>resize</font><font size=2>. 
+        If unspecified or zero the </font><font size=2>new width is calculated 
+        from the </font><font face="Courier New" size=2>height</font><font size=2> 
+        attribute, maintaining aspect ratio.</font></p>
+    </td>
+  </tr>
+  <tr> 
+    <td><font face="Courier New, Courier, mono" size="2">height</font></td>
+    <td> 
+      <p><font size=2>Optional. The new height in pixels when action is </font><font face="Courier New" size=2>resize</font><font size=2>. 
+        If unspecified or zero the </font><font size=2>new height is calculated 
+        from the </font><font face="Courier New" size=2>width</font><font size=2> 
+        attribute, maintaining aspect ratio.</font></p>
+    </td>
+  </tr>
+</table>
+<p><FONT SIZE=2>If action is </font><FONT FACE="Courier New" SIZE=2>resize</FONT><FONT SIZE=2> 
+  at least one of the </FONT><FONT FACE="Courier New" SIZE=2>width</FONT><FONT SIZE=2> 
+  or </FONT><FONT FACE="Courier New" SIZE=2>height</FONT><FONT SIZE=2> attributes 
+  must be specified.</font></p>
+<B> 
+  
+<h1><FONT FACE="Arial"> Examples</FONT><FONT> </font></h1>
+  </B><FONT SIZE=2> 
+  <P>The following example shows a scale operation. The file names need to be 
+    added to suit. The resulting file is streamed to the browser using &lt;cfcontent&gt; 
+    without deleting it. The jpeg quality is set to 80.</P>
+  
+</FONT><FONT FACE="Courier New" SIZE=2> 
+<P>&lt;cfcache action="flush"&gt;<br>
+  &lt;cfx_jpegresize action="scale" factor="30" source="C:\path\to\image\file.jpg"<br>
+  &nbsp;&nbsp; filename="C:\path\to\image\file.jpg" quality="80"&gt;<br>
+  &lt;cfcontent type="image/jpeg" file="C:\path\to\image\file.jpg"&gt;</P>
+</FONT><FONT SIZE=2> 
+<P>The next example shows a resize operation. The file names need to be added 
+  to suit. The new file will be 200 pixels wide and the aspect ratio will be maintained, 
+  because the new height is not specified. The resulting file is streamed to the 
+  browser using &lt;cfcontent&gt; and is automatically deleted. The Internet Guest 
+  User account must have "full control" of the directory containing the file for 
+  it to be deleted.</P>
+  
+</FONT><FONT FACE="Courier New" SIZE=2> 
+<P>&lt;cfcache action="flush"&gt;<br>
+  &lt;cfx_jpegresize action="resize" width="200" source="C:\path\to\image\file.jpg"<br>
+  &nbsp;&nbsp; filename="C:\path\to\image\file.jpg&gt;<br>
+  &lt;cfcontent type="image/jpeg" file="C:\path\to\image\file.jpg" deletefile="yes"&gt;</P>
+</FONT><FONT SIZE=2> 
+<P>The final example shows how to upload an image and scale it. In this case 
+    a temporary file name is generated and the file is deleted after streaming 
+    it back to the browser. A working application would need to save the file 
+    somewhere permanently.</P>
+  <P>This is the upload form:</P>
+  
+</FONT><FONT FACE="Courier New" SIZE=2> 
+<P>&lt;html&gt;<br>
+  &lt;head&gt;<br>
+  &lt;title&gt;Simple Upload&lt;/title&gt;<br>
+  &lt;/head&gt;<br>
+  &lt;body&gt;<br>
+  &lt;form method="post" action="test.cfm" enctype="multipart/form-data"&gt;<br>
+  &lt;input type="file" name="filesent"&gt;&amp;nbsp;&amp;nbsp;&lt;input type="submit" 
+  value="Submit"&gt;<br>
+  &lt;/body&gt;<br>
+  &lt;/html&gt;</P>
+</FONT><FONT SIZE=2> 
+<P>This is the Cold Fusion script that processes the form data:</P>
+  
+</FONT><FONT FACE="Courier New" SIZE=2> 
+<P>&lt;cfcache action="flush"&gt;<br>
+  &lt;cfset currentdir=Left(cgi.path_translated, Len(cgi.path_translated) - XX)&gt;<br>
+  &lt;cfset tempname=CreateUUID()&gt;<br>
+  &lt;cfset tempfile=currentdir &amp; tempname &amp; ".jpg"&gt;<br>
+  &lt;cffile action="upload" filefield="filesent" destination=#tempfile#&gt;<br>
+  &lt;cfx_jpegresize action="scale" factor="30" source=#tempfile# filename=#tempfile#&gt;<br>
+  &lt;cfcontent type="image/jpeg" file=#tempfile# deletefile="yes"&gt;</P>
+</FONT><FONT SIZE=2> 
+<P>The first line prevents the page from caching. The second line sets a variable 
+  that holds the name of the current directory. It reads the path to the current 
+  script and removes the file name. Replace "XX" with the number of characters 
+  in the file name, e.g. "test.cfm" is 8 characters. The next two lines build 
+  a temporary file name that will be unique by using the CreateUUID function. 
+  Finally it is scaled, streamed back to the browser and deleted.<B></B></P>
+</FONT><B>
+<h1><FONT FACE="Arial"> Other Products From Chestysoft </font></h1>
+</B><FONT SIZE=2> 
+<P>Chestysoft produce a number of COM objects that may be of interest to Cold 
+  Fusion developers. These are not free, but they are competitively priced and 
+  free trials are available.</P>
+</FONT> 
+<P><FONT SIZE=2></font><A HREF="http://www.chestysoft.com/imagefile/default.asp"><FONT SIZE=2>csImageFile</FONT></A><br>
+  <font size="2">This is a COM object for server-side image manipulation. It supports 
+  JPG, PNG, BMP, PCX and WBMP files, as well as allowing export to uncompressed 
+  GIF. It can be used for image resizing, simple editing, adding text and joining 
+  images.</font></P>
+<FONT SIZE=2></FONT> 
+<P><FONT SIZE=2></font><A HREF="http://www.chestysoft.com/wapdraw/default.asp"><FONT SIZE=2>csWAPDraw</FONT></A><br>
+  <font size="2">This COM object is for creating and editing WBMP images. It can 
+  be used for conversions between WBMP and BMP files.</font></P>
+<FONT SIZE=2></FONT> 
+<P><FONT SIZE=2></font><A HREF="http://www.chestysoft.com/drawgraph/default.asp"><FONT SIZE=2>csDrawGraph</FONT></A><br>
+  <font size="2">This generates pie charts, bar charts and line graphs which can 
+  be saved as GIF, PNG or BMP or streamed to a browser in the same choice of formats.</font></P>
+<FONT SIZE=2></FONT> 
+<P><FONT SIZE=2></font><A HREF="http://www.chestysoft.com/inifile/default.asp"><FONT SIZE=2>csIniFile</FONT></A><br>
+  <font size="2">This allows your application to read and edit Windows Ini files.</font></P>
+<FONT SIZE=2>
+<P>Chestysoft, June 2002.<br>
+  <FONT SIZE=2></font><A HREF="http://www.chestysoft.com/"><FONT SIZE=2>www.chestysoft.com</FONT></A></P>
+</FONT> 
+</BODY>
+</HTML>
+

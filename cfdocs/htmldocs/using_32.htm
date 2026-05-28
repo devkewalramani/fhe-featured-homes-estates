@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using group by and having expressions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using group by and having expressions</h1>
+<p>ColdFusion supports the use of any arbitrary arithmetic expression, as long as it is referenced by an alias.</p>
+<h4>Examples</h4>
+<p>The following code is correct:</p>
+<pre><code><strong>SELECT (lorange + hirange)/2 AS midrange,</strong></code>
+COUNT(*)
+FROM roysched
+<code><strong>GROUP BY midrange;</strong></code>
+</pre><p>The following code is correct:</p>
+<pre>SELECT (lorange+hirange)/2 <code><strong>AS x</strong></code>, 
+<code><strong>COUNT(*)</strong></code>
+FROM    roysched <code><strong>GROUP BY x </strong></code>
+HAVING x &gt; 10000;
+</pre><p>The following code is not supported in Query of Queries:</p>
+<pre><code><strong>SELECT (lorange + hirange)/2 AS midrange,</strong></code>
+COUNT(*)
+FROM roysched
+<code><strong>GROUP BY (lorange + hirange)/2;</strong></code>
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

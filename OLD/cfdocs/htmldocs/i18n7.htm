@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About character encodings</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About character encodings</h1>
+<p>A <i>character encoding</i> maps each character in a character set to a numeric value that can be represented by a computer. These numbers can be represented by a single byte or multiple bytes. For example, the ASCII encoding uses seven bits to represent the Latin alphabet, punctuation, and control characters. </p>
+<p>You use Japanese encodings, such as Shift-JIS, EUC-JP, and ISO-2022-JP, to represent Japanese text. These encodings can vary slightly, but they include a common set of approximately 10,000 characters used in Japanese.</p>
+<p>The following terms apply to character encodings:</p>
+<ul><li><strong>SBCS</strong>&#160;Single-byte character set; a character set encoded in one byte per character, such as ASCII or ISO 8859-1.</li>
+<li><strong>DBCS</strong>&#160;Double-byte character set; a method of encoding a character set in no more than two bytes, such as Shift-JIS. Many character encoding schemes that are referred to as double-byte, including Shift-JIS, allow mixing of single-byte and double-byte encoded characters. Others, such as UCS-2, use two bytes for all characters.</li>
+<li><strong>MBCS&#160;</strong>Multiple-byte character set; a character set encoded with a variable number of bytes per character, such as UTF-8.</li>
+</ul><p>The following table lists some common character encodings; however, there are many additional character encodings that browsers and web servers support:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Encoding
+</th>
+<th>Type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>ASCII</p>
+</td>
+<td><p>SBCS</p>
+</td>
+<td><p>7-bit encoding used by English and Indonesian Bahasa languages</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Latin-1<br />(ISO 8859-1)</p>
+</td>
+<td><p>SBCS</p>
+</td>
+<td><p>8-bit encoding used for many Western European languages</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Shift_JIS</p>
+</td>
+<td><p>DBCS</p>
+</td>
+<td><p>16-bit Japanese encoding (Note that you must use an underscore character (_), not a hyphen (-) in the name in CFML attributes.)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>EUC-KR</p>
+</td>
+<td><p>DBCS</p>
+</td>
+<td><p>16-bit Korean encoding</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>UCS-2</p>
+</td>
+<td><p>DBCS</p>
+</td>
+<td><p>Two-byte Unicode encoding</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>UTF-8</p>
+</td>
+<td><p>MBCS</p>
+</td>
+<td><p>Multibyte Unicode encoding. ASCII is 7-bit; non-ASCII characters used in European and many Middle Eastern languages are two-byte; and most Asian characters are three-byte </p>
+</td>
+</tr>
+</table>
+<p>The World Wide Web Consortium maintains a list of all character encodings supported by the Internet. You can find this information at www.w3.org/International/O-charset.html.</p>
+<p>Computers often must convert between character encodings. In particular, the character encodings most commonly used on the Internet are not used by Java or Windows. Character sets used on the Internet are typically single-byte or multiple-byte (including DBCS character sets that allow single-byte characters). These character sets are most efficient for transmitting data, because each character takes up the minimum necessary number of bytes. Currently, Latin characters are most frequently used on the web, and most character encodings used on the web represent those characters in a single byte. </p>
+<p>Computers, however, process data most efficiently if each character occupies the same number of bytes. Therefore, Windows and Java both use double-byte encoding for internal processing. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

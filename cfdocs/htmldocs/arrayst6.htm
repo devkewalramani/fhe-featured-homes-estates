@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Referencing array elements</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Referencing array elements</h1>
+<p>You reference array elements by enclosing the index with brackets: <strong>arrayName</strong>[x] where x is the index that you want to reference. In ColdFusion, array indexes are counted starting with position 1, which means that position 1 in the firstname array is referenced as firstname[1]. For 2D arrays, you reference an index by specifying two coordinates: <code>myarray[1][1]</code>.</p>
+<p>You can use ColdFusion variables and expressions inside the square brackets to reference an index, as the following example shows:</p>
+<pre>&lt;cfset myArray=ArrayNew(1)&gt;
+&lt;cfset myArray[1]=&quot;First Array Element&quot;&gt;
+&lt;cfset myArray[1 + 1]=&quot;Second Array&quot; &amp; &quot;Element&quot;&gt;
+&lt;cfset arrayIndex=3&gt;
+&lt;cfset arrayElement=&quot;Third Array Element&quot;&gt;
+&lt;cfset myArray[arrayIndex]=arrayElement&gt;
+&lt;cfset myArray[arrayIndex + 1]=&quot;Fourth Array Element&quot;&gt;
+&lt;cfdump var=#myArray#&gt;
+</pre><p><strong>Note: </strong>The <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function does not test the existence of array elements. Instead, put any code that might try to access an undefined array element in a try block and use a catch block to handle exceptions that arise if elements do not exist. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrayst6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

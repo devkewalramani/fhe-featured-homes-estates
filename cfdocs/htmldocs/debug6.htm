@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>General debugging information</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>General debugging information</h1>
+<p>ColdFusion displays general debugging information. In the classic.cfm output format, the information is at the top of the debugging output. In the dockable.cfm output format, it looks like the following figure:</p>
+<br />
+<img src="images/dockab14.jpg" alt="Sample debugging output using the classic output format" border="0" hspace="0" vspace="0"/>
+<br />
+<p>(In the classic.cfm output format, the section is first in the debugging output and has no heading.)</p>
+<p>The general debugging information includes the following values. The table lists the names used in the classic output template view.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Name
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion</p>
+</td>
+<td><p>The ColdFusion MX version.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Template</p>
+</td>
+<td><p>The requested template. (In the dockable.cfm format, this appears in the Page Overview section and is called Page.)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>TimeStamp</p>
+</td>
+<td><p>The time the request was completed. (In the dockable.cfm format, this appears in the Page Overview section and is called Date.)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Locale</p>
+</td>
+<td><p>The locality and language that determines how information is processed, particularly the message language.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>User Agent</p>
+</td>
+<td><p>The identity of the browser that made the HTTP request.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Remote IP</p>
+</td>
+<td><p>The IP address of the client system that made the HTTP request.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Host Name</p>
+</td>
+<td><p>The name of the host running the ColdFusion server that executed the request.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/debug6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

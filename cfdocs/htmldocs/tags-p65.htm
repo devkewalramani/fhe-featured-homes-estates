@@ -1,0 +1,269 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfinput</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfinput</h1>
+<h4></h4>
+<p>Used within the <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag, to place radio buttons, check boxes, or text boxes on a form. Provides input validation for the specified control type. </p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cfinput <br />   type = &quot;input_type&quot;<br />   name = &quot;name&quot;<br />   value = &quot;initial_value&quot;<br />   required = &quot;Yes&quot; or &quot;No&quot;<br />   range = &quot;min_value, max_value&quot;<br />   validate = &quot;data_type&quot;<br />   onValidate = &quot;javascript_function&quot;<br />   pattern = &quot;regexp&quot;<br />   message = &quot;validation_msg&quot;<br />   onError = &quot;text&quot;<br />   size = &quot;integer&quot;<br />   maxLength = &quot;integer&quot;<br />   checked <br />   passThrough = &quot;HTML_attributes&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed the requirements for the <code>validate</code> = <code>&quot;creditcard&quot;</code> option: it requires that the text entry have 13-16 digits.</p>
+<p>ColdFusion MX: Changed the <code>cfform</code> tag <code>preserveData</code> attribute behavior: if it is set to True, ColdFusion checks radio and check box values only if their value matches the posted value for the control. (In earlier releases, if the posted value did not match any of the <code>cfinput</code> check boxes or radio buttons for the control, the <code>checked</code> attribute was used.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>text</p>
+</td>
+<td><ul><li>text: creates a text entry box control</li>
+<li>radio: creates a radio button control</li>
+<li>checkbox: creates a check box control</li>
+<li>password: creates a password entry control</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name for form input element.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Initial value for form input element.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>required</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>range</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Minimum and maximum value range, separated by a comma. If <code>type = &quot;text&quot; or &quot;password&quot;</code>, this applies only to numeric data. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>validate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Verifies a value's format:</p>
+<ul><li>date: US date<code> mm/dd/yyyy</code></li>
+<li>eurodate: European date <code>dd/mm/yyyy</code> </li>
+<li>time: time <code>hh:mm:ss</code></li>
+<li>float: floating point entry</li>
+<li>integer: integer entry</li>
+<li>telephone: telephone <code>###-###-####</code>. Separator: hyphen or blank. Area code and exchange must begin with a digit 1 - 9.</li>
+<li>zipcode: (U.S. formats only) 5-digit <code>##### </code>or 9-digit <code>#####-####</code>. Separator: hyphen or blank.</li>
+<li>creditcard: must be a 13 to 16 digit integer after stripping blanks and dashes; uses the mod10 algorithm.</li>
+<li>social_security_number: <code>###-##-####</code>. Separator: hyphen or blank.</li>
+<li>regular_expression: matches input against regular expression specified by the <code>pattern</code> attribute.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>onValidate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom JavaScript function to validate user input. The form object, input object, and input object values are passed to the routine, which should return True if validation succeeds, and False otherwise. If used, the <code>validate</code> attribute is ignored.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>pattern</p>
+</td>
+<td><p>Required if <code>validate = &quot;regular_<br />expression&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>JavaScript regular expression pattern to validate input. Omit leading and trailing slashes. For examples and syntax, see <a  href="dynamicf.htm#wp1102770">Building Dynamic Forms</a> in <i>Developing ColdFusion MX Applications</i>. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>message</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message text to display if validation fails.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>onError</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom JavaScript function to execute if validation fails.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>size</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Size of input control. Ignored, if <code>type = &quot;radio&quot;</code> or <code>&quot;checkbox&quot;</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>maxLength</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Maximum length of text entered, if <code>type = &quot;Text&quot;</code> or <code>&quot;password&quot;</code>. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>checked</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Selects a control. No value is required. </p>
+<p>Applies if <code>type = &quot;radio&quot; </code>or <code>&quot;checkbox&quot;</code>. </p>
+<p>Optional: you can enter the following values:</p>
+<ul><li>true (equivalent to <code>checked</code>)</li>
+<li>false (equivalent to omitting the attribute)</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>passThrough</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Passes one or more arbitrary attribute-value pairs to the HTML code that is generated for the tag. You can use either of the following formats to include the quotation marks around the attribute value:</p>
+<pre>passthrough=&quot;ID=&quot;&quot;myID&quot;&quot;&quot;
+passthrough='ID=&quot;myID&quot;'
+</pre><p>The second format, which surrounds all the attribute-value pairs to be passed through in single quotation marks is clearer, particularly when you pass multiple HTML attributes.</p>
+</td>
+</tr>
+</table>&lt;em&gt;
+<p>In addition to the listed attributes, you can use the following HTML attributes in the <code>cfform</code> tag without using the <code>passThrough</code> attribute. The tag does not use these attributes, but includes them in the HTML of the <code>form</code> tag that it generates and returns to the browser:</p>
+<ul><li><code>class</code></li>
+<li><code>id</code></li>
+<li><code>onBlur</code></li>
+<li><code>onChange</code></li>
+<li><code>onClick</code></li>
+<li><code>onDblclick</code></li>
+<li><code>onFocus</code></li>
+<li><code>style</code></li>
+<li><code>tabIndex</code></li>
+</ul><h4></h4>
+<p>If the <code>cfform</code> <code>preserveData</code> attribute is true and the form posts back to the same page, the posted value of the cfinput control is used, instead of its Value or Checked attribute.</p>
+<p>If <code>cfinput</code> check box or radio type values match the submitted value for the control, ColdFusion checks their values. If no value matches, nothing is checked.</p>
+<p>To add other HTML &lt;input&gt; tag attributes and values to this tag, use the <code>passThrough</code> attribute. They are passed through ColdFusion to the browser when creating a form. The supported HTML attributes are: CLASS, ID, MAXLENGTH, MESSAGE, ONBLUR, ONCHANGE, ONCLICK, ONDBLCLICK, ONFOCUS, SIZE, STYLE, and TABINDEX.</p>
+<p>If you specify a value in quotation marks, you must escape them; for example, </p>
+<pre>passThrough = &quot;readonly = &quot; &quot;YES &quot; &quot; &quot;
+</pre><p>For more information, see <a  href="tags-p38.htm#wp2433198">cfform</a>. For information on using JavaScript regular expressions with this tag, see <a  href="dynamicf.htm#wp1102770">Building Dynamic Forms</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4></h4>
+<pre>&lt;!--- this example shows the use of cfinput within a cfform to ensure simple<br />validation of text items ---&gt;
+&lt;cfform action = &quot;cfinput.cfm&quot;&gt;
+&lt;!--- phone number validation ---&gt;
+Phone Number Validation (enter a properly formatted phone number): &lt;br&gt;
+&lt;cfinput 
+   type = &quot;Text&quot; name = &quot;MyPhone&quot; 
+   message = &quot;Enter telephone number,formatted xxx-xxx-xxxx (e.g. 617-761-2000)&quot;
+   validate = &quot;telephone&quot; required = &quot;Yes&quot;&gt;
+   &lt;font size = -1 color = red&gt;Required&lt;/font&gt;
+&lt;!--- zip code validation ---&gt;
+&lt;p&gt;Zip Code Validation (enter a properly formatted zip code):&lt;br&gt;
+&lt;cfinput 
+   type = &quot;Text&quot; name = &quot;MyZip&quot; 
+   message = &quot;Enter zip code, formatted xxxxx or xxxxx-xxxx&quot; 
+   validate = &quot;zipcode&quot; required = &quot;Yes&quot;&gt;
+   &lt;font size = -1 color = red&gt;Required&lt;/font&gt;
+&lt;!--- range validation ---&gt;
+&lt;p&gt;Range Validation (enter an integer from 1 to 5): &lt;br&gt;
+&lt;cfinput 
+   type = &quot;Text&quot; name = &quot;MyRange&quot; range = &quot;1,5&quot; 
+   message = &quot;You must enter an integer from 1 to 5&quot; 
+   validate = &quot;integer&quot; required = &quot;No&quot;&gt;
+&lt;!--- date validation ---&gt;
+&lt;p&gt;Date Validation (enter a properly formatted date):&lt;br&gt;
+&lt;cfinput 
+   type = &quot;Text&quot; name = &quot;MyDate&quot; 
+   message = &quot;Enter a correctly formatted date (dd/mm/yy)&quot; 
+   validate = &quot;date&quot; required = &quot;No&quot;&gt;
+&lt;input 
+   type = &quot;Submit&quot; name = &quot;&quot; 
+   value = &quot;send my information&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p65.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

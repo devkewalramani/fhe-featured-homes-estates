@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Linking the Trip Edit page to the main page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Linking the Trip Edit page to the main page</h1>
+<p>As discussed in <a  href="bus_rule.htm#wp1141005">Lesson 4: Validating Data to Enforce Business Rules</a>, the action page for the maintenance buttons on the main page is maintenanceaction.cfm<code>.</code> You previously added code for the Search and Delete buttons. In the next exercise you will insert the code to call tripedit.cfm from maintenance.cfm as follows:</p>
+<pre>&lt;!---         EDIT BUTTON          ---&gt;   
+&lt;cfelseif IsDefined(&quot;Form.btnEdit&quot;)&gt;
+   &lt;cflocation url=&quot;tripedit.cfm?ID=#Form.RecordID#&quot;&gt;
+&lt;!---         ADD BUTTON          ---&gt;   
+&lt;cfelseif IsDefined(&quot;Form.btnAdd&quot;)&gt;
+   &lt;cflocation url=&quot;tripedit.cfm&quot;&gt;
+&lt;/cfif&gt;
+</pre><p>Notice that when the user clicks the Add button, the maintenanceaction.cfm navigates to tripedit.cfm passing no arguments. Conversely, when the user clicks the Edit button, the Trip Edit page passes the current record id. The Trip Edit page must handle both cases. When a <code>RecordID</code> is passed on the URL, tripedit.cfm must query the database and fill the form with the data for the corresponding trip. The following code properly initializes the trip edit form:</p>
+<pre>&lt;cfif IsDefined(&quot;URL.ID&quot;)&gt;
+   &lt;cfquery name=&quot;TripQuery&quot; datasource=&quot;CompassTravel&quot; maxrows=&quot;1&quot;&gt;
+      SELECT tripName, eventType, tripDescription, tripLocation,    <br />      departureDate, returnDate, price, tripLeader, photo, baseCost,<br />numberPeople, depositRequired, tripID 
+      FROM trips            
+   &lt;cfif IsDefined(&quot;URL.ID&quot;)&gt;
+      WHERE tripID = #ID#
+         &lt;/cfif&gt;
+   &lt;/cfquery&gt;
+&lt;!-- Set the local variables --&gt;      
+   &lt;cfset tripName = &#39;#TripQuery.tripName#&#39;&gt;      
+   &lt;cfset eventType = #TripQuery.eventType#&gt;      
+   &lt;cfset tripDescription = &#39;#TripQuery.tripDescription#&#39;&gt;      
+   &lt;cfset tripLocation = &#39;#TripQuery.tripLocation#&#39;&gt;      
+   &lt;cfset departureDate = DateFormat(#TripQuery.departureDate#,&quot;mm/dd/yyyy&quot;)&gt;      
+   &lt;cfset returnDate = DateFormat(#TripQuery.returnDate#,&quot;mm/dd/yyyy&quot;)&gt;      
+   &lt;cfset price = #TripQuery.price#&gt;      
+   &lt;cfset tripLeader = &#39;#TripQuery.tripLeader#&#39;&gt;      
+   &lt;cfset photo = &#39;#TripQuery.photo#&#39;&gt;      
+   &lt;cfset baseCost = #TripQuery.baseCost#&gt;      
+   &lt;cfset numberPeople = #TripQuery.numberPeople#&gt;      
+   &lt;cfset depositRequired = &#39;#TripQuery.depositRequired#&#39;&gt;
+&lt;cfelse&gt;
+   &lt;cfset tripName = &#39;&#39;&gt;      
+   &lt;cfset eventType = &#39;&#39;&gt;      
+   &lt;cfset tripDescription = &#39;&#39;&gt;      
+   &lt;cfset eventTypeIdentifier = #TripQuery.eventType#&gt;
+   &lt;cfset tripLocation = &#39;&#39;&gt;      
+   &lt;cfset departureDate = &#39;&#39;&gt;      
+   &lt;cfset returnDate = &#39;&#39;&gt;      
+   &lt;cfset price = &#39;&#39;&gt;      
+   &lt;cfset tripLeader = &#39;&#39;&gt;      
+   &lt;cfset photo = &#39;&#39;&gt;      
+   &lt;cfset baseCost = &#39;&#39;&gt;      
+   &lt;cfset numberPeople = &#39;&#39;&gt;      
+   &lt;cfset depositRequired = &#39;&#39;&gt;
+&lt;/cfif&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code used to properly initialize the trip edit form:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif IsDefined(&quot;URL.ID&quot;)&gt;
+&lt;cfquery name=&quot;TripQuery&quot; datasource=&quot;CompassTravel&quot;<br />maxrows=&quot;1&quot;&gt;
+   SELECT tripName, eventType, tripDescription,<br />tripLocation, departureDate, returnDate, price,<br />tripLeader, photo, baseCost, numberPeople,<br />depositRequired, tripID 
+   FROM trips            
+   &lt;cfif IsDefined(&quot;URL.ID&quot;)&gt;
+      WHERE tripID = #ID#
+   &lt;/cfif&gt;
+&lt;/cfquery&gt;
+      &lt;!-- Set the local variables --&gt;      
+&lt;cfset tripName = &#39;#TripQuery.tripName#&#39;&gt;      
+&lt;cfset eventType = #TripQuery.eventType#&gt;      
+      &lt;cfset tripDescription = TripQuery.tripDescription#&#39;&gt;      
+&lt;cfset tripLocation = &#39;#TripQuery.tripLocation#&#39;&gt;      
+&lt;cfset departureDate = DateFormat(#TripQuery.departureDate#,&quot;mm/dd/yyyy&quot;)&gt;      
+&lt;cfset returnDate = DateFormat(#TripQuery.returnDate#,&quot;mm/dd/yyyy&quot;)&gt;      
+...
+&lt;cfelse&gt;
+&lt;cfset tripName = &#39;&#39;&gt;      
+&lt;cfset eventType = &#39;&#39;&gt;      
+</pre><p>...</p>
+<p>&lt;/cfif&gt;</p>
+<p></p>
+</td>
+<td><p>The ColdFusion function <code>IsDefined</code> determines whether an ID argument was passed as part of the invoking URL. </p>
+<p>The ID argument is passed when TripEdit is invoked when the Edit button is clicked on the main page.</p>
+<p>When an ID is passed, it is used in the WHERE clause of the SQL SELECT statement to retrieve the information about the current trip. The program then instantiates local variables from the results of the SQL query. The </p>
+<p>ColdFusion <code>DateFormat</code> function formats the date fields.</p>
+<p></p>
+<p></p>
+<p>If TripEdit is called to add a new trip, then there is no ID passed as a URL argument. In this case, the local variables are instantiated to blank.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_up10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

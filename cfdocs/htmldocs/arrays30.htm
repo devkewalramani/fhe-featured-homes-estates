@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Getting information about structures</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Getting information about structures</h1>
+<p>To find out if a given value represents a structure, use the <a  href="funct141.htm#wp1106910"><code>IsStruct</code></a> function, as follows:</p>
+<pre>IsStruct(variable)
+</pre><p>This function returns True if <strong>variable</strong> is a ColdFusion structure. (It also returns True if <i>variable</i> is a Java object that implements the java.util.Map interface.)</p>
+<p>Structures are not indexed numerically, so to find out how many name-value pairs exist in a structure, use the <a  href="functa92.htm#wp1112768"><code>StructCount</code></a> function, as in the following example:</p>
+<pre>StructCount(employee)
+</pre><p>To discover whether a specific Structure contains data, use the <a  href="functa99.htm#wp1113111"><code>StructIsEmpty</code></a> function, as follows:</p>
+<pre>StructIsEmpty(structure_name)
+</pre><p>This function returns True if the structure is empty, and False if it contains data.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

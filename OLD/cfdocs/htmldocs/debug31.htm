@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>HTTP/URL</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>HTTP/URL</h1>
+<p><strong>Problem</strong>: ColdFusion MX cannot correctly decode the contents of your form submission.</p>
+<p>The <code>method</code> attribute in forms sent to the ColdFusion server must be Post, for example:</p>
+<pre>&lt;form action=&quot;test.cfm&quot; method=&quot;Post&quot;&gt;
+</pre><p><strong>Problem</strong>: The browser complains or does not send the full URL string when you include spaces in URL parameters.</p>
+<p>Some browsers automatically replace spaces in URL parameters with the %20 escape sequence, but others might display an error or just send the URL string up to the first character (as does Netscape 4.7).</p>
+<p>URL strings cannot have embedded spaces. Use a plus sign (+) or the standard HTTP space character escape sequence, (%20) wherever you want to include a space. ColdFusion correctly translates these elements into a space.</p>
+<p>A common scenario in which this error occurs is when you dynamically generate your URL from database text fields that have embedded spaces. To avoid this problem, include only numeric values in the dynamically generated portion of URLs.</p>
+<p>Or, you can use the <a  href="funca114.htm#wp1114140"><code>URLEncodedFormat</code></a> function, which automatically replaces spaces with %20 escape sequences. For more information on the <code>URLEncodedFormat</code> function, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/debug31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

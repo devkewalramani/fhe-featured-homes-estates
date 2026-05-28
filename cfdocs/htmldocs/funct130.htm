@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IsDefined</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IsDefined</h1>
+<h4></h4>
+<p>Evaluates a string value to determine whether the variable named in it exists. </p>
+<p>This function is an alternative to the <a  href="functa50.htm#wp1110303"><code>ParameterExists</code></a> function, which is deprecated.</p>
+<h4></h4>
+<p>True, if the variable is found, or, for a structure, if the specified key is defined; False, otherwise. </p>
+<p>Returns False for an array or structure element referenced using bracket notation. For example, <code>IsDefined(&quot;myArray[3]&quot;)</code> always returns False, even if the array element <i>myArray[3]</i> has a value. </p>
+<h4></h4>
+<p><a  href="functio7.htm#wp3485787">Decision functions</a></p>
+<h4></h4>
+<pre><code><strong>IsDefined</strong></code>(&quot;<i>variable_name</i>&quot;)
+</pre><h4></h4>
+<p><a  href="functi76.htm#wp1104252"><code>Evaluate</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: this function can process only the following constructs:</p>
+<ul><li>a simple variable </li>
+<li>a named variable with dot notation</li>
+<li>a named structure with dot notation (for example: <code>mystruct.key</code>)</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>variable_name</p>
+</td>
+<td><p>String, enclosed in quotation marks. Name of variable to test for.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>When working with scopes that ColdFusion exposes as structures, the <code>StructKeyExists</code> function can sometimes replace this<code> </code>function. The following lines are equivalent: </p>
+<pre>if(isDefined(&quot;form.myVariable&quot;))
+if(structKeyExists(form,&quot;myVariable&quot;))
+</pre><h4></h4>
+<pre>&lt;cfif IsDefined(&quot;form.myString&quot;)&gt;
+   &lt;p&gt;The variable form.myString has been defined, so show its contents.
+   This construction allows us to place a form and its resulting action code
+   on the same page and use IsDefined to control the flow of execution.&lt;/p&gt;
+   &lt;p&gt;The value of &quot;form.myString&quot; is &lt;b&gt;&lt;i&gt;
+   &lt;cfoutput&gt;#form.myString#&lt;/cfoutput&gt;&lt;/i&gt;&lt;/b&gt;
+&lt;cfelse&gt;
+   &lt;p&gt;During the first time through this template, the variable &quot;form.myString&quot; 
+   has not yet been defined, so we do not try to evaluate it.
+&lt;/cfif&gt;
+
+&lt;form action=&quot;#CGI.Script_Name&quot; method=&quot;POST&quot;&gt;
+&lt;input type=&quot;Text&quot; name=&quot;MyString&quot; value=&quot;My sample value&quot;&gt;
+&lt;input type=&quot;Submit&quot; name=&quot;&quot;&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct130.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>XmlChildPos</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>XmlChildPos</h1>
+<h4></h4>
+<p>Gets the position of a child element within an XML document object.</p>
+<h4></h4>
+<p>The position, in an XmlChildren array, of the <i>N</i>th child that has the specified name.</p>
+<h4></h4>
+<p><a  href="functi10.htm#wp3490127">Extensibility functions</a>, <a  href="functi20.htm#wp3468770">XML functions</a></p>
+<h4></h4>
+<pre><code><strong>XmlChildPos</strong></code>(<i>elem, childName, N</i>) 
+</pre><h4></h4>
+<p><a  href="tags-b21.htm#wp2497244"><code>cfxml</code></a><code>, </code><a  href="funct144.htm#wp4046340"><code>IsXmlDoc</code></a><code>, </code><a  href="funca121.htm#wp4279858"><code>XmlChildPos</code></a><code>, </code><a  href="funca123.htm#wp4569342"><code>XmlFormat</code></a><code>, </code><a  href="funca124.htm#wp4279953"><code>XmlNew</code></a><code>, </code><a  href="funca125.htm#wp4280051"><code>XmlParse</code></a><code>, </code><a  href="funca126.htm#wp4279636"><code>XmlSearch</code></a><code>, </code><a  href="funca127.htm#wp4280345"><code>XmlTransform</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Added this function.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>elem</p>
+</td>
+<td><p>XML element within which to search</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>childName</p>
+</td>
+<td><p>XML child element for which to search</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>N</p>
+</td>
+<td><p>Index of XMLchild element for which to search</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The returned index can be used in the <code>ArrayInsertAt</code> and <code>ArrayDeleteAt</code> functions.</p>
+<h4></h4>
+<p>This example searches the XML document object mydoc.employee.XmlChildren for the mydoc.employee.name[2] element:</p>
+<pre><code>XmlChildPos(mydoc.employee, &quot;name&quot;, 2)</code> </pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca121.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Specifying a custom error page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Specifying a custom error page</h1>
+<p>You specify the custom error pages with the <a  href="tags-p24.htm#wp2022557"><code>cferror</code></a> tag. For Validation errors, the tag must be on the Application.cfm page. For Exception and Request errors, you can set the custom error pages on each application page. However, because custom error pages generally apply to an entire application, it is more efficient to put these <code>cferror</code> tags in the Application.cfm file also. For more information on using the Application.cfm page, see <a  href="appframe.htm#wp1101532">Designing and Optimizing a ColdFusion Application</a>.</p>
+<p>The <code>cferror</code> tag has the attributes listed in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Type</p>
+</td>
+<td><p>The type of error that will cause ColdFusion to display this page: Exception, Request, or Validation.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Exception</p>
+</td>
+<td><p>Use only for the Exception type. The specific exception or exception category that will cause the page to be displayed. This attribute can specify any of the types described in <a  href="errors6.htm#wp1133743">About ColdFusion exceptions</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Template</p>
+</td>
+<td><p>The ColdFusion page to display.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>MailTo</p>
+</td>
+<td><p>(Optional) An e-mail address. The <code>cferror</code> tag sets the error page <code>error.mailTo</code> variable to this value. The error page can use the <code>error.mailTo</code> value in a message that tells the user to send an error notification. ColdFusion does <i>not</i> send any message itself.</p>
+</td>
+</tr>
+</table>
+<p>The following <code>cferror</code> tag specifies a custom error page for exceptions that occur in locking code and informs the error page of the of an e-mail address it can use to send a notification each time this type of error occurs:</p>
+<pre>&lt;cferror type = &quot;exception&quot; <br />exception = &quot;lock&quot; <br />template = &quot;../common/lockexcept.cfm&quot;<br />mailto = &quot;server@mycompany.com&quot;&gt;
+</pre><p>For detailed information on the <a  href="tags-p24.htm#wp2022557"><code>cferror</code></a> tag, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

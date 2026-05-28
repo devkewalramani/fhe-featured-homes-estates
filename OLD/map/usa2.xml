@@ -1,0 +1,12 @@
+<theme
+	id="usa"
+	mapFile="usa.swf"
+	mapBorder="0xCCCCCC"
+	areas="usaAreas.xml"
+	areasColors="usaAreasColors.xml"
+	areasCategories="usaAreasCategories2.xml"
+	areasSummary=""
+	pois=""
+	poisCategories=""
+	poisSummary="">
+</theme>

@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Naming the application </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Naming the application </h1>
+<p>In ColdFusion, you define an application by giving it a name using the <a  href="tags-pa3.htm#wp1097308"><code>cfapplication</code></a> tag. By using a specific application name in a <code>cfapplication</code> tag, you define a set of pages as part of the same logical application. Although you can create an application by putting a <code>cfapplication</code> tag with the application name on each page, you normally put the tag in the Application.cfm file; for example:</p>
+<pre>&lt;cfapplication name=&quot;SearchApp&quot;&gt;
+</pre><p><strong>Note: </strong>The value you set for the <code>name</code> attribute in the <code>cfapplication</code> tag is limited to 64 characters. </p><p>ColdFusion supports unnamed applications, which are useful for ColdFusion applications that must interoperate with JSP tags and servlets. Consider creating an unnamed application <i>only</i> if your ColdFusion pages must share Application or Session scope data with existing JSP pages and servlets. You cannot have more than one unnamed application on a server. For more information on using unnamed applications, see <a  href="java.htm#wp1176234">Integrating J2EE and Java Elements in CFML Applications</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appfra15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

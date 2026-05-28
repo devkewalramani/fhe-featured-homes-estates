@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Case sensitivity in regular expressions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Case sensitivity in regular expressions</h1>
+<p>ColdFusion supplies case-sensitive and case-insensitive functions for working with regular expressions. <a  href="functa63.htm#wp1111015"><code>REFind</code></a> and <a  href="functa71.htm#wp1111522"><code>REReplace</code></a> perform case-sensitive matching and <a  href="functa64.htm#wp1111121"><code>REFindNoCase</code></a> and <a  href="functa72.htm#wp1111577"><code>REReplaceNoCase</code></a> perform case-insensitive matching. </p>
+<p>You can build a regular expression that models case-insensitive behavior, even when used with a case-sensitive function. To make a regular expression case insensitive, substitute individual characters with character sets. For example, the regular expression [Jj][Aa][Vv][Aa], when used with the case-sensitive functions <code>REFind</code> or <code>REReplace</code>, matches all of the following string patterns:</p>
+<ul><li>JAVA</li>
+<li>java</li>
+<li>Java</li>
+<li>jAva</li>
+<li>All other combinations of case</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the CF.http function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the CF.http function</h1>
+<p>The CF.http function returns an object that contains properties, also known as attributes. You reference these attributes to access the contents of the file returned, header information, HTTP status codes, and so on. The following table shows the available properties:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Property
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Text</p>
+</td>
+<td><p>A Boolean value indicating whether the specified URL location contains text data. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Charset</p>
+</td>
+<td><p>The charset used by the document specified in the URL. </p>
+<p>HTTP servers normally provide this information, or the charset is specified in the charset parameter of the Content-Type header field of the HTTP protocol. For example, the following HTTP header announces that the character encoding is EUC-JP:</p>
+<p>Content-Type: text/html; charset=EUC-JP</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Header</p>
+</td>
+<td><p>Raw response header. For example, macromedia.com returns the following header :</p>
+<p>HTTP/1.1 200 OK</p>
+<p>Date: Mon, 04 Mar 2002 17:27:44 GMT</p>
+<p>Server: Apache/1.3.22 (Unix) mod_perl/1.26</p>
+<p>Set-Cookie: MM_cookie=207.22.48.162.4731015262864476; </p>
+<p>path=/; expires=Wed, 03-Mar-04 17:27:44 GMT; </p>
+<p>domain=.macromedia.com</p>
+<p>Connection: close</p>
+<p>Content-Type: text/html</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Filecontent</p>
+</td>
+<td><p>File contents, for text and MIME files.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Mimetype</p>
+</td>
+<td><p>MIME type. Examples of MIME types include text/html, image/png, image/gif, video/mpeg, text/css, and audio/basic. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>responseHeader</p>
+</td>
+<td><p>Response header. If there is one instance of a header key, this value can be accessed as a simple type. If there is more than one instance, values are put in an array in the responseHeader structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Statuscode</p>
+</td>
+<td><p>HTTP error code and associated error string. Common HTTP status codes returned in the response header include the following:</p>
+<p>400: Bad Request</p>
+<p>401: Unauthorized</p>
+<p>403: Forbidden</p>
+<p>404: Not Found</p>
+<p>405: Method Not Allowed</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

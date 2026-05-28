@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Modifiers</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Modifiers</h1>
+<p>You combine modifiers with operators to change the standard behavior of an operator in some way. The following table describes the available modifiers:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Modifier
+</th>
+<th>Description
+</th>
+<th>Example
+</th>
+</tr>
+<tr valign="top">
+<td><p>CASE</p>
+</td>
+<td><p>Specifies a case-sensitive search. Normally, Verity searches are case-insensitive for search text entered in all uppercase or all lowercase, and case-sensitive for mixed-case search strings.</p>
+</td>
+<td><p><i>&lt;CASE&gt;Java OR &lt;CASE&gt;java</i> retrieves documents that contain Java or java, but not JAVA.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>MANY</p>
+</td>
+<td><p>Counts the density of words, stemmed variations, or phrases in a document and produces a relevance-ranked score for retrieved documents. Use with the following operators:</p>
+<ul><li>WORD</li>
+<li>WILDCARD</li>
+<li>STEM</li>
+<li>PHRASE</li>
+<li>SENTENCE</li>
+<li>PARAGRAPH</li>
+</ul></td>
+<td><p><i>&lt;PARAGRAPH&gt;&lt;MANY&gt;javascript &lt;AND&gt; vbscript</i>.</p>
+<p>You cannot use the MANY modifier with the following operators:</p>
+<ul><li>AND</li>
+<li>OR</li>
+<li>ACCRUE</li>
+<li>Relational operators</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>NOT</p>
+</td>
+<td><p>Excludes documents that contain the specified word or phrase. Use only with the AND and OR operators.</p>
+</td>
+<td><p><i>Java &lt;AND&gt; programming &lt;NOT&gt; coffee</i> retrieves documents that contain Java and programming, but not coffee.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ORDER</p>
+</td>
+<td><p>Specifies that the search elements must occur in the same order in which you specify them in the query. Use with the following operators:</p>
+<ul><li>PARAGRAPH</li>
+<li>SENTENCE </li>
+<li>NEAR/N </li>
+</ul><p>Place the ORDER modifier before any operator.</p>
+</td>
+<td><p><i>&lt;ORDER&gt;&lt;PARAGRAPH&gt; (&quot;server&quot;, &quot;Java&quot;)</i> retrieves documents that contain server before Java.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexa19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

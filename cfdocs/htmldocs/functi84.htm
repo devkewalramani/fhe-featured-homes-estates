@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Fix</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Fix</h1>
+<h4></h4>
+<p>Converts a real number to an integer.</p>
+<h4></h4>
+<p>If <i>number</i> is greater than or equal to 0, the closest integer less than <i>number</i>. </p>
+<p>If <i>number</i> is less than 0, the closest integer greater than <i>number</i>.</p>
+<h4></h4>
+<p><a  href="functi14.htm#wp1099613">Mathematical functions</a></p>
+<h4></h4>
+<pre><code><strong>Fix</strong></code>(<i>number</i>)
+</pre><h4></h4>
+<p><a  href="functi34.htm#wp1101688"><code>Ceiling</code></a><code>, </code><a  href="funct121.htm#wp1106046"><code>Int</code></a><code>, </code><a  href="functa76.htm#wp1111790"><code>Round</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>number</p>
+</td>
+<td><p>A number</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;Fix Example&lt;/h3&gt;
+&lt;p&gt;Fix returns the closest integer less than the number if the number is<br />greater than or equal to 0. Fix returns the closest integer greater than <br />the number if number is less than 0.
+&lt;cfoutput&gt;
+&lt;p&gt;The fix of 3.4 is #<code><strong>Fix(3.4)</strong></code>#
+&lt;p&gt;The fix of 3 is #<code><strong>Fix(3)</strong></code>#
+&lt;p&gt;The fix of 3.8 is #<code><strong>Fix(3.8)</strong></code>#
+&lt;p&gt;The fix of -4.2 is #<code><strong>Fix(-4.2)</strong></code>#
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi84.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

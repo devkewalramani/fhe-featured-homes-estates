@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Nesting locks and avoiding deadlocks </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Nesting locks and avoiding deadlocks </h1>
+<p>Inconsistent nesting of <a  href="tags-p71.htm#wp1100787"><code>cflock</code></a> tags and inconsistent naming of locks can cause deadlocks (blocked code). If you are nesting locks, you must consistently nest <code>cflock</code> tags in the same order and use consistent lock scopes (or names).</p>
+<p>A <i>deadlock</i> is a state in which no request can execute the locked section of the page. All requests to the protected section of the page are blocked until there is a time-out. The following table shows one scenario that would cause a deadlock:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>User 1
+</th>
+<th>User 2
+</th>
+</tr>
+<tr valign="top">
+<td><p>Locks the Session scope.</p>
+</td>
+<td><p>Locks the Application scope.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Tries to lock the Application scope, but the Application scope is already locked by User 2.</p>
+</td>
+<td><p>Tries to lock the Session scope, but the Session scope is already locked by User 1.</p>
+</td>
+</tr>
+</table>
+<p>Neither user's request can proceed, because it is waiting for the other to complete. The two are deadlocked.</p>
+<p>Once a deadlock occurs, neither of the users can do anything to break the deadlock, because the execution of their requests is blocked until the deadlock is resolved by a lock time-out.</p>
+<p>You can also cause deadlocks if you nest locks of different types. An example of this is nesting an exclusive lock inside a read-only lock of the same scope or same name.</p>
+<p>In order to avoid a deadlock, lock code sections in a well-specified order, and name the locks consistently. In particular, if you need to lock access to the Server, Application, and Session scopes, you must do so in the following order:</p>
+<ol><li>Lock the Session scope. In the <code>cflock</code> tag, specify <code>scope=&quot;Session&quot;</code>.</li><li>Lock the Application scope. In the <code>cflock</code> tag, specify <code>scope=&quot;Application&quot;</code>.</li><li>Lock the Server scope. In the <code>cflock</code> tag, specify <code>scope=&quot;Server&quot;</code>.</li><li>Unlock the Server scope.</li><li>Unlock the Application scope.</li><li>Unlock the Session scope.</li></ol><p><strong>Note: </strong>You can skip any pair of lock and unlock steps in the preceding list if you do not need to lock a particular scope. For example, you can omit steps 3 and 4 if you do not need to lock the Server scope.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared52.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

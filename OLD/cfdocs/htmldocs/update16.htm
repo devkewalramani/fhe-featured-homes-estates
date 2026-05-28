@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Deleting a single record</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Deleting a single record</h1>
+<p>To delete a single record, use the table's primary key in the WHERE condition of a SQL DELETE statement. In the following procedure, Emp_ID is the primary key, so the SQL Delete statement is as follows:</p>
+<pre>DELETE FROM Employee WHERE Emp_ID = #Form.Emp_ID#
+</pre><p>You often want to see the data before you delete it. The following procedure displays the data to be deleted by reusing the form page used to insert and update data. Any data that you enter in the form before submitting it is not used, so you can use a table to display the record to be deleted instead.</p>
+<h4>To delete one record from a database:</h4>
+<ol><li>In update_form.cfm, change the title to &quot;Delete Form&quot; and the text on the submit button to &quot;Delete Record&quot;.</li><li>Change the <code>form</code> tag so that it appears as follows:</li><pre>&lt;form action=&quot;delete_action.cfm&quot; method=&quot;Post&quot;&gt;</pre><li>Save the modified file as delete_form.cfm.</li><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Delete Employee Record&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;cfquery name=&quot;DeleteEmployee&quot;
+   datasource=&quot;CompanyInfo&quot;&gt;
+      DELETE FROM Employee
+      WHERE Emp_ID = #Form.Emp_ID#
+&lt;/cfquery&gt;
+
+&lt;h1&gt;The employee record has been deleted.&lt;/h1&gt;
+&lt;cfoutput&gt;
+You have deleted #Form.FirstName# #Form.LastName# from the <br />employee database.
+&lt;/cfoutput&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as delete_action.cfm.</li><li>View delete_form.cfm in your web browser by specifying the page URL and an Employee ID; for example, enter the following:</li><p>http://localhost/myapps/delete_form.cfm?Emp_ID=3.Click Delete Record.</p>
+<p>ColdFusion deletes the record in the Employee table and displays a confirmation message.</p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;DeleteEmployee&quot;
+   datasource=&quot;CompanyInfo&quot;&gt;
+      DELETE FROM Employee
+      WHERE Emp_ID = #Form.Emp_ID#
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Deletes the record in the database whose Emp_ID column matches the Emp_ID (hidden) field on the form. Since the Emp_ID is the table's primary key, only one record is deleted.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfoutput&gt;
+You have deleted #Form.FirstName#
+   #Form.LastName# from the
+   employee database.
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Informs the user that the record was deleted.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/update16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

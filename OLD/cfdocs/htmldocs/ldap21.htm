@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Changing a directory entry's DN</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Changing a directory entry's DN</h1>
+<p>To change the DN of an entry, you must provide the following information in the <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> tag:</p>
+<pre>dn=&quot;<strong>original DN</strong>&quot;
+action=&quot;modifyDN&quot;
+attributes=&quot;dn=<strong>new DN</strong>&quot;
+</pre><p>For example:</p>
+<pre>&lt;cfldap action=&quot;modifyDN&quot;
+   dn=&quot;#old_UID#, ou=People, o=Airius.com&quot;
+   attributes=&quot;uid=#newUID#&quot;
+   server=#myServer#
+   username=#myUserName#
+   password=#myPassword#&gt;
+</pre><p>The new DN and the entry attributes must conform to the directory schema; therefore, you cannot move entries arbitrarily in a directory tree. You can only modify a leaf only. For example, you cannot modify the group name if the group has children.</p>
+<p><strong>Note: </strong>LDAP v2 does not let you change entry DNs.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ldap21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

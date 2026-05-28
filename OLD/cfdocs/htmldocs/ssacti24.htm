@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Writing the server-side ActionScript function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Writing the server-side ActionScript function</h1>
+<p>The example in this section creates a search function that performs a simple search operation against a ColdFusion MX data source. This function accepts two arguments, firstName and lastName, and returns any records found that match these parameters. </p>
+<h4>To create a server-side ActionScript function:</h4>
+<ol><li>Create a server-side ActionScript file that contains the following code:</li></ol><pre>//search takes firstName lastName arguments
+function search(firstName, lastName)
+{
+   searchdata = CF.query({datasource: &quot;bigDSN&quot;, 
+      sql:&quot;SELECT * from personnel WHERE fname = firstName AND lname = lastName&quot;{);
+
+   if (searchdata)
+      return searchdata;
+   else
+      return null;
+}
+</pre><ol><li>Save the file as personneldirectory.asr.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

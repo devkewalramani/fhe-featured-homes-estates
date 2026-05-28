@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>How ColdFusion MX determines which mode to use</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>How ColdFusion MX determines which mode to use</h1>
+<p>ColdFusion MX determines which search mode to use by examining which server (ColdFusion or K2 Server) has registered the collection name(s) that you specified in your <code>cfsearch</code> tag. </p>
+<p><strong>Note: </strong>You cannot combine collections registered with ColdFusion MX and with K2 Server in a single <code>cfsearch</code> tag. Use two <code>cfsearch</code> tags to search both collection types from the same ColdFusion page.</p><p>Your server may contain several Verity collections. You can register a collection with the ColdFusion server (for VDK mode searches) and with the K2 Server (for K2 mode searches). To register a collection for VDK mode searches, you use a <code>cfcollection</code> tag, either directly in CFML or indirectly with the ColdFusion MX Administrator. To register a collection for K2 mode searches, edit the k2server.ini file. For more information, see <a  href="k23.htm#wp1021643">Editing the k2server.ini file</a>.</p>
+<p>In the following example, the plants collection has been registered with ColdFusion MX and is not listed in the k2server.ini file. ColdFusion MX uses the VDK mode to search this collection:</p>
+<pre>&lt;cfsearch 
+   <code><strong>collection=&quot;plants&quot;</strong></code>
+   name=&quot;getData&quot;
+criteria=&quot;#form.criteria#&quot;&gt;
+</pre><p>In the following example, plants_al has been listed in k2server.ini and is a unique alias. That is, the collection name, plants_al, is different than any Verity collections that are configured for use by ColdFusion MX. ColdFusion MX uses K2 mode to search this collection:</p>
+<pre>&lt;cfsearch 
+   <code><strong>collection=&quot;plants_al&quot;</strong></code>
+   name=&quot;getData&quot;
+criteria=&quot;#form.criteria#&quot;&gt;
+</pre><p><strong>Tip: </strong>Check the Verity Collections page in the ColdFusion MX Administrator for possible naming conflicts between collection and collection alias names. If you have a collection named plants that is registered with ColdFusion MX, you must have a unique alias in the k2server.ini file to run a K2 mode search.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/introc6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

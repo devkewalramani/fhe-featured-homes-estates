@@ -1,0 +1,285 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ColdFusion features described in this book</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ColdFusion features described in this book</h1>
+<p>ColdFusion provides a comprehensive set of features for developing and managing Internet applications. These features enhance speed and ease-of-development, and let you dynamically deploy your applications, integrate new and legacy technologies, and build secure applications.</p>
+<p>The following table describes the primary ColdFusion features that are discussed in this book, and lists the chapters that describe them. This table is only a summary of major CFML features; this book also includes information about other features. Also, this table does not include features that are described in other books.<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Feature
+</th>
+<th>Description
+</th>
+<th>Chapters
+</th>
+</tr>
+<tr valign="top">
+<td><p>CFML</p>
+</td>
+<td><p>CFML is a fully featured tag-oriented Internet application language. It includes a wide range of tags, functions, variables, and expressions.</p>
+</td>
+<td><p>2-5</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>CFScript</p>
+</td>
+<td><p>CFScript is a server-side scripting language that provides a subset of ColdFusion functionality in script syntax.</p>
+</td>
+<td><p>6</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Regular expressions</p>
+</td>
+<td><p>ColdFusion provides several functions that use regular expressions for string manipulation. It also lets you use regular expressions in text input tags.</p>
+</td>
+<td><p>7, 25</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Reusable elements</p>
+</td>
+<td><p>ColdFusion lets you create several types of elements, such as user-defined functions and ColdFusion components, that you write once and can use many times.</p>
+</td>
+<td><p>8-12</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Custom CFML tags</p>
+</td>
+<td><p>You can create custom ColdFusion tags using CFML. These tags can have bodies and can call other custom tags.</p>
+</td>
+<td><p>9</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>User-defined functions<br />(UDFs)</p>
+</td>
+<td><p>You can use CFScript or the <code>cffunction</code> tag to create your own functions. These functions can incorporate all of the built-in ColdFusion tags and functions, plus other extensions.</p>
+</td>
+<td><p>10</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion components</p>
+</td>
+<td><p>ColdFusion components encapsulate multiple functions and related data in a single logical unit. ColdFusion components can have many uses, and are particularly useful in creating web services and Flash interfaces for your application.</p>
+</td>
+<td><p>11</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ColdFusion extension (CFX) tags</p>
+</td>
+<td><p>You can create custom tags in Java or C++. These tags can use features that are only available when using programming languages. However, CFX tags cannot have tag bodies.</p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion application structure</p>
+</td>
+<td><p>ColdFusion supports many ways of building an application, and includes specific features, such as the Application.cfm page, built-in security features, and shared scopes, that help you optimize your application structure.</p>
+</td>
+<td><p>13-17</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Error handling mechanisms</p>
+</td>
+<td><p>ColdFusion provides several mechanisms for handling data, including custom error pages and exception-handling tags and functions, such as <code>cftry</code> and <code>cfcatch</code>.</p>
+</td>
+<td><p>14</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Shared and persistent variable scopes</p>
+</td>
+<td><p>Using shared and persistent scopes, you can make data available to a single user over one or many browser sessions, or to multiple users of an application or server. </p>
+</td>
+<td><p>15</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Code locking</p>
+</td>
+<td><p>You lock sections of code that access in-memory shared scopes or use external resources that are not safe for multiple simultaneous access.</p>
+</td>
+<td><p>15</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Application security</p>
+</td>
+<td><p>ColdFusion provides mechanisms, including the <code>cflogin</code> tag, for authenticating users and authorizing them to access specific sections of your application. You can also use resource security, which secures access to ColdFusion resources based on the ColdFusion page location.</p>
+</td>
+<td><p>16</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Application globalization</p>
+</td>
+<td><p>ColdFusion supports global applications that use different character sets and locales, and provides tags and functions designed to support globalizing your applications. </p>
+</td>
+<td><p>17</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Debugging tools</p>
+</td>
+<td><p>Using debugging output, the <code>cftrace</code> tag, logging features, and the Code Analyzer, you can locate and fix coding errors.</p>
+</td>
+<td><p>18</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Database access and management</p>
+</td>
+<td><p>ColdFusion can access SQL databases to retrieve, add, and modify data. This feature is one of the core functions of many dynamic applications.</p>
+</td>
+<td><p>19-21</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Queries of Queries</p>
+</td>
+<td><p>You can use a subset of standard SQL within ColdFusion to manipulate any data that is represented as a record set, including database query results, LDAP (Lightweight Directory Access Protocol) directory information, and other data.</p>
+</td>
+<td><p>22</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>LDAP directory access and management</p>
+</td>
+<td><p>ColdFusion applications can access and manipulate data in LDAP directory services. These directories are often used for security validation data and other directory-like information.</p>
+</td>
+<td><p>23</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Indexing and searching data</p>
+</td>
+<td><p>ColdFusion applications can provide full-text search capabilities for documents and data sources using the Verity search engine. </p>
+</td>
+<td><p>24-25</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Dynamic forms</p>
+</td>
+<td><p>With ColdFusion, you can use HTML and forms to control the data displayed by a dynamic web page. You can also use the <code>cfform</code> tag to enrich your forms with sophisticated graphical controls, and perform input data validation.</p>
+</td>
+<td><p>26-27</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Data graphing</p>
+</td>
+<td><p>You can use the <code>cfchart</code> tag to display your data graphically.</p>
+</td>
+<td><p>28</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Macromedia Flash integration</p>
+</td>
+<td><p>You can use native Flash connectivity built into ColdFusion MX to help build dynamic Flash user interfaces for ColdFusion applications.</p>
+</td>
+<td><p>29</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server-side ActionScript</p>
+</td>
+<td><p>Macromedia Flash Remoting lets Macromedia Flash MX developers create server-side ActionScript. ActionScript files can directly access Macromedia ColdFusion MX query and HTTP features through two functions: <code>CF.query</code> and <code>CF.http</code>.</p>
+</td>
+<td><p>30</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>XML document processing and creation</p>
+</td>
+<td><p>ColdFusion applications can create, use, and manipulate XML (Extensible Markup Language) documents. ColdFusion also provides tools to use WDDX (Web Distributed Data Exchange), an XML dialect for transmitting structured data.</p>
+</td>
+<td><p>31</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Web services</p>
+</td>
+<td><p>ColdFusion applications can use available SOAP (Simple Object Access Protocol)-based web services, including Microsoft .NET services. ColdFusion applications can also use ColdFusion components to provide web services to other applications over the Internet.</p>
+</td>
+<td><p>32</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Java and J2EE integration</p>
+</td>
+<td><p>You can integrate J2EE elements, including JSP (JavaServer Pages) pages, JSP tag libraries, and Java objects, including EJBs (Enterprise JavaBeans), into your ColdFusion application.</p>
+</td>
+<td><p>33</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM and CORBA objects</p>
+</td>
+<td><p>The <code>cfobject</code> tag lets you use COM (Component Object Model) or DCOM (Distributed Component Object Model) and CORBA (Common Object Request Broker) objects in your ColdFusion applications.</p>
+</td>
+<td><p>34</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>E-mail messages</p>
+</td>
+<td><p>You can add interactive e-mail features to your ColdFusion applications using the <code>cfmail</code> and <code>cfpop</code> tags. </p>
+</td>
+<td><p>35</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>HTTP and FTP</p>
+</td>
+<td><p>The <code>cfhttp</code> and <code>cfftp</code> tags provide simple methods of using HTTP (Hypertext Transfer Protocol) and FTP (File Transfer Protocol) communications in your application.</p>
+</td>
+<td><p>36</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>File and directory access</p>
+</td>
+<td><p>You can use the <code>cffile</code>, <code>cfdirectory</code>, and <code>cfcontent</code> tags to read, write, and manage files and directories on the server.</p>
+</td>
+<td><p>37</p>
+</td>
+</tr>
+</table></p>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/intro19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

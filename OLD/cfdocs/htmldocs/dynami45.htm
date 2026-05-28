@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Input validation with JavaScript</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Input validation with JavaScript</h1>
+<p>In addition to native ColdFusion input validation using the <code>validate</code> attribute of the <a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a> and <a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a> tags, the following tags support the <code>onvalidate</code> attribute, which lets you specify a JavaScript function to handle your <code>cfform</code> input validation:</p>
+<ul><li><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a></li>
+<li><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a> </li>
+<li><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a></li>
+<li><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a> </li>
+<li><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a></li>
+</ul><p>ColdFusion passes the following arguments to the JavaScript function you specify in the <code>onvalidate</code> attribute:</p>
+<ul><li>The form object</li>
+<li>The JavaScript input object corresponding to the tag whose value is being validated</li>
+<li>The value of the control to validate</li>
+</ul><p>For example, if you code the <code>cfinput</code> tag as the following:</p>
+<pre>&lt;cfinput type=&quot;text&quot;
+   ...
+&lt;!--- Do not include () in JavaScript function name ---&gt;
+   onvalidate=&quot;handleValidation&quot;
+   ...
+&gt;
+</pre><p>You define the JavaScript function as the following:</p>
+<pre>&lt;script&gt;
+&lt;!--
+function handleValidation(form_object, input_object, object_value) {
+...
+}
+//--&gt;
+&lt;/script&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami45.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

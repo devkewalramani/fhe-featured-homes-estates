@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About the CF.http function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About the CF.http function</h1>
+<p>You use the <code>CF.http</code> ActionScript function to retrieve information from a remote HTTP server using HTTP <code>Get</code> and <code>Post</code> methods, as follows: </p>
+<ul><li>Using the <code>Get</code> method, you send information to the remote server directly in the URL. This is common for a one-way transaction in which the <code>CF.http</code> function retrieves an object, such as the contents of a web page.</li>
+<li>The <code>Post</code> method can pass variables to a form or CGI program, and can also create HTTP cookies. </li>
+</ul><p>The most basic way to use the <code>CF.http</code> function is to use it with the <code>Get</code> method argument to retrieve a page from a specified URL. The <code>Get</code> method is the default for the <code>CF.http</code> function.</p>
+<p>The following server-side example retrieves file content from the specified URL:</p>
+<pre>function basicGet(url)
+{
+   // Invoke with just the url argument. This is an HTTP GET.
+   result = CF.http(url);
+   return result.get(&quot;Filecontent&quot;);
+}
+</pre><p>The client-side example could look like the following:</p>
+<pre>#include &quot;NetServices.as&quot;
+NetServices.setDefaultGatewayUrl(&quot;http://mycfserver:8500&quot;);
+gatewayConnnection = NetServices.createGatewayConnection();
+myHttp = gatewayConnnection.getService(&quot;httpFuncs&quot;, this);
+
+// This is the server-side function invocation
+url = &quot;http://anyserver.com&quot;;
+myHttp.basicGet(url);
+
+// Create the results function
+function basicGet_Result()
+{
+   url = &quot;http://anyserver.com
+   ssasFile.basicGet(url)
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

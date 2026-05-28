@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Controlling cell contents</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Controlling cell contents</h1>
+<p>The <code>value</code>, <code>valuesDisplay,</code> and <code>valuesDelimiter</code> attributes of the <a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a> tag let you control the data that a user can enter into a <code>cfgrid</code> cell in the following ways:</p>
+<ul><li>By default, a cell is not editable. Use the <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> attribute <code>selectmode=&quot;edit&quot;</code> to edit cell contents. </li>
+<li>Use the <code>type</code> attribute to control sorting order, to make the fields check boxes, or to display an image.</li>
+<li>Use the <code>values</code> attribute to specify a drop-down list of values from which the user can chose. You can use the <code>valuesDisplay</code> attribute to provide a list of items to display that differs from the actual values that you enter in the database. You can use the <code>valuesDelimiter</code> attribute to specify the separator between values in the <code>values</code> <code>valuesDisplay</code> lists.</li>
+<li>While <code>cfgrid</code> does not have a <code>validate</code> attribute, it does have an <code>onvalidate</code> attribute that lets you specify a JavaScript function to perform validation.</li>
+</ul><p>For more information on controlling the cell contents, see the attribute descriptions for <a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code> </code>in <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

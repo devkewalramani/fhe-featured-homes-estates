@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating action pages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating action pages</h1>
+<p>Use the following procedure to create an action page for the page formpage.cfm that you created in the previous example.</p>
+<h4>To create an action page for the form:</h4>
+<ol><li>Create a ColdFusion page with the following content: </li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Retrieving Employee Data Based on Criteria from Form&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+<code><strong>&lt;cfquery name=&quot;GetEmployees&quot; datasource=&quot;CompanyInfo&quot;&gt;</strong></code>
+<code><strong>   SELECT FirstName, LastName, Salary</strong></code>
+<code><strong>   FROM Employee</strong></code>
+<code><strong>   WHERE LastName=&lt;cfqueryparam value=&quot;#Form.LastName#&quot; <br />CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt;</strong></code>
+<code><strong>&lt;/cfquery&gt;</strong></code>
+&lt;h4&gt;Employee Data Based on Criteria from Form&lt;/h4&gt;
+<code><strong>&lt;cfoutput query=&quot;GetEmployees&quot;&gt;</strong></code>
+<code><strong>#FirstName#</strong></code>
+<code><strong>#LastName#</strong></code>
+<code><strong>#Salary#&lt;br&gt;</strong></code>
+<code><strong>&lt;/cfoutput&gt;</strong></code>
+<code><strong>&lt;br&gt;</strong></code>
+<code><strong>&lt;cfoutput&gt;Contractor: #Form.Contractor#&lt;/cfoutput&gt;</strong></code>
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as actionpage.cfm within the myapps directory. </li><li>View formpage.cfm in your browser.</li><li>Enter data, for example, Smith, in the Last Name box and submit the form.</li><p>The browser displays a line with the first and last name and salary for each entry in the database that match the name you typed, followed by a line with the text &quot;Contractor: Yes&quot;</p>
+<li>Click Back in your browser to redisplay the form.</li><li>Remove the check mark from the check box and submit the form again. </li><p>This time an error occurs because the check box does not pass a variable to the action page. For information on modifying actionpage.cfm to fix the error, see <a  href="format10.htm#wp1110466">Testing for a variable&#39;s existence</a>. </p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;GetEmployees&quot;
+datasource=&quot;CompanyInfo&quot;&gt;
+</pre></td>
+<td><p>Queries the data source CompanyInfo and names the query GetEmployees.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>SELECT FirstName, LastName, Salary
+FROM Employee
+WHERE LastName=&lt;cfqueryparam<br />   value=&quot;#Form.LastName#&quot; <br />   CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt;
+</pre></td>
+<td><p>Retrieves the FirstName, LastName, and Salary fields from the Employee table, but only if the value of the LastName field matches what the user entered in the LastName text box in the form on formpage.cfm.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput query=&quot;GetEmployees&quot;&gt;
+</pre></td>
+<td><p>Displays results of the GetEmployees query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>#FirstName#
+#LastName#
+#Salary#&lt;br&gt;
+</pre></td>
+<td><p>Displays the value of the FirstName, LastName, and Salary fields for a record, starting with the first record, then goes to the next line. Keeps displaying the records that match the criteria you specified in the SELECT statement, followed by a line break, until you run out of records.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Closes the <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> block.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;br&gt;
+&lt;cfoutput&gt;Contractor: #Form.Contractor#<br />&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Displays a blank line followed by the text Contractor: and the value of the form Contractor check box. </p>
+<p>A more complete example would test to ensure the existence of the variable and would use the variable in the query. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/formatd9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

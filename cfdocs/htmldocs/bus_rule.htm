@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Lesson 4: Validating Data to Enforce  Business Rules</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Lesson 4: Validating Data to Enforce <br />Business Rules</h1>
+<p>In this lesson, you will enhance the Compass Travel Trip Maintenance application. The exercises in this lesson will guide you through the steps of enhancing the application to provide a page for the trip coordinator to add new trip offerings and update existing trips. Further, you will add logic to validate that data entered against Compass Travel business rules.</p>
+<p>This lesson explains how to do the following tasks:</p>
+<ul><li>Create a data entry form to capture user input information.</li>
+<li>Develop an action page to process posted form variables.</li>
+<li>Validate captured data in three ways.</li>
+</ul><h4>ColdFusion tags and functions introduced in this lesson</h4>
+<p>The following table identifies the ColdFusion tags and functions that you use in this lesson to enhance the ColdFusion application:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Element
+</th>
+<th>Type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cfform
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Builds a form with CFML custom control tags that provide more functionality than standard HTML form input elements.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfinput
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Use inside <code>cfform</code> to place radio buttons, checkboxes, or text boxes. Provides input validation for the specified control type.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfselect
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Used inside <code>cfform</code>, <code>cfselect</code> lets you construct a drop-down list box form control. You can populate the drop-down list box from a query, or use the option tag. You further use <code>option</code> elements to populate lists. The syntax for the option tag is the same as for its HTML counterpart. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>FileExists
+</pre></td>
+<td><p>Function</p>
+</td>
+<td><p>Returns True if the file specified in the argument exists; otherwise it returns False.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_rule.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>SQL Queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>SQL Queries</h1>
+<p>The SQL Queries section provides information about tags that generate SQL queries or result in retrieving a cached database query: cfquery, cfinsert, cfgridupdate, and cfupdate. The section looks like the following figure in the dockable.cfm output format:</p>
+<br />
+<img src="images/dockabl7.jpg" alt="The SQL Queries section provides information about tags that generate SQL queries or result in retrieving a cached database query" border="0" hspace="0" vspace="0"/>
+<br />
+<p>The output displays the following information: </p>
+<ul><li>Page on which the query is located.</li>
+<li>The time when the query was made.</li>
+<li>Query name.</li>
+<li>An indicator if the result came from a cached query.</li>
+<li>SQL statement, including the results of processing any dynamic elements such as CFML variables and <a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a> tags. This information is particularly useful because it shows the results of all ColdFusion processing of the SQL statement.</li>
+<li>Datasource name.</li>
+<li>Number of records returned; 0 indicates no match to the query.</li>
+<li>Query execution time.</li>
+<li>Any query parameters values from <code>cfqueryparam</code> tags.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/debug11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

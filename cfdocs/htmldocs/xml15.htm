@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Referencing the last element on the left side of an expression</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Referencing the last element on the left side of an expression</h1>
+<p>The following rules apply to the meaning of the last component on the left side of an expression:</p>
+<ul><li>The component name is an element structure key name (XML property name), such as <code>XmlComment</code>, ColdFusion sets the value of the specified element structure entry to the value of the right side of the expression. For example, the following line sets the XML comment in the mydoc.employee.name[1].first element to &quot;This is a comment&quot;:</li>
+<pre>mydoc.employee.name[1].first.XmlComment = &quot;This is a comment&quot;;</pre><li>If the component name specifies an element name and does not end with a numeric index, for example <code>mydoc.employee.name</code>, ColdFusion assigns the value on the right of the expression to the first matching element. </li>
+<p>For example, if both <code>mydoc.employee.name[1]</code> and <code>mydoc.employee.name[2]</code> exist, the following expression replaces <code>mydoc.employee.name[1]</code> with a new element named address, not an element named name:</p>
+<pre>mydoc.employee.name = XmlElemNew(mydoc, &quot;address&quot;);</pre><p>After executing this line, if there had been both <code>mydoc.employee.name[1]</code> and <code>mydoc.employee.name[2]</code>, there is now only one <code>mydoc.employee.name</code> element with the contents of the original <code>mydoc.employee.name[2]</code>.</p>
+<li>If the component name does not match an existing element, the element names on the left and right sides of the expression must match. ColdFusion creates a new element with the name of the element on the left of the expression. If the element names do not match, it generates an error.</li>
+<p>For example if there is no <code>mydoc.employee.name.phoneNumber</code> element, the following expression creates a new <code>mydoc.employee.name.phoneNumber</code> element:</p>
+<pre>mydoc.employee.name.phoneNumber = XmlElemNew(mydoc, &quot;phoneNumber&quot;);</pre><p>The following expression causes an error:</p>
+<pre>mydoc.employee.name.phoneNumber = XmlElemNew(mydoc, &quot;address&quot;);</pre><li>If the component name does not match an existing element and the component's parent or parents also do not exist, ColdFusion creates any parent nodes as specified on the left side and use the previous rule for the last element. For example, if there is no <code>mydoc.employee.phoneNumber</code> element, the following expression creates a phoneNumber element containing an AreaCode element:</li>
+<pre>mydoc.employee.name.phoneNumber.AreaCode = XmlElemNew(mydoc, &quot;AreaCode&quot;);</pre></ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

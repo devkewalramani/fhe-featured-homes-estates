@@ -1,0 +1,138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfexecute</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfexecute</h1>
+<h4></h4>
+<p>Executes a ColdFusion developer-specified process on a server computer. </p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a>, <a  href="tags-p10.htm#wp2459878">Flow-control tags</a> </p>
+<h4></h4>
+<pre>&lt;cfexecute <br />   name = &quot; ApplicationName &quot;<br />   arguments = &quot;CommandLine Arguments&quot;<br />   outputFile = &quot;Output file name&quot;
+   variable = &quot;variable name&quot;<br />   timeout = &quot;Timeout interval&quot;&gt;<br />   ...<br />&lt;/cfexecute&gt;
+</pre><h4></h4>
+<p><a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a><code>, </code><a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-a26.htm#wp1102863"><code>cfreport</code></a><code>, </code><a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a><code>, </code><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: </p>
+<ul><li>Added the <code>variable</code> attribute.</li>
+<li>Changed file path behavior for the <code>outputFile</code> attribute: if you do not specify an absolute file path in the <code>outputFile</code> attribute, the path is relative to the ColdFusion temporary directory.</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Absolute path of the application to execute.</p>
+<p>On Windows, you must specify an extension; for example, C:\myapp.exe.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>arguments</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Command-line variables passed to application. If specified as string, it is processed as follows:</p>
+<ul><li>Windows: passed to process control subsystem for parsing.</li>
+<li>UNIX: tokenized into an array of arguments. The default token separator is a space; you can delimit arguments that have embedded spaces with double quotation marks.</li>
+</ul><p>If passed as array, it is processed as follows:</p>
+<ul><li>Windows: elements are concatenated into a string of tokens, separated by spaces. Passed to process control subsystem for parsing.</li>
+<li>UNIX: elements are copied into an array of exec() arguments.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>outputFile</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>File to which to direct program output. If no <code>outputfile</code> or <code>variable</code> attribute is specified, output is displayed on the page from which it was called. </p>
+<p>If not an absolute path (starting a with a drive letter and a colon, or a forward or backward slash), it is relative to the ColdFusion temporary directory, which is returned by the <a  href="funct107.htm#wp1105302"><code>GetTempDirectory</code></a> function.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>variable</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Variable in which to put program output. If no <code>outputfile</code> or <code>variable attribute</code> is specified, output is displayed on page from which it was called.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>timeout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>0</p>
+</td>
+<td><p>Length of time, in seconds, that ColdFusion waits for output from the spawned program.</p>
+<ul><li>0: equivalent to non-blocking mode.</li>
+<li>A very high value: equivalent to blocking mode </li>
+</ul><p>If the value is 0:</p>
+<ul><li>ColdFusion starts a process and returns immediately. ColdFusion may return control to the calling page before any program output displays. To ensure that program output displays, set the value to 2 or higher.</li>
+<li>If the <code>outputFile</code> attribute is not specified, any program output is discarded</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>Do not put other ColdFusion tags or functions between the start and end tags of <code>cfexecute</code>. You cannot nest <code>cfexecute</code> tags.</p>
+<h4></h4>
+<p>Throws the following exceptions:</p>
+<ul><li>If the application name is not found: Application File Not Found </li>
+<li>If the effective user of the ColdFusion executing thread does not have permissions to execute the process: a security exception </li>
+</ul><p>The time out values must be between zero and the longest time out value supported by the operating system.</p>
+<h4></h4>
+<pre>&lt;h3&gt;cfexecute&lt;/h3&gt;
+&lt;p&gt;This example executes the Windows NT version of the netstat network <br />monitoring program, and places its output in a file.
+
+&lt;cfexecute name = &quot;C:\WinNT\System32\netstat.exe&quot;
+   arguments = &quot;-e&quot; 
+   outputFile = &quot;C:\Temp\output.txt&quot;
+   timeout = &quot;1&quot;&gt;
+&lt;/cfexecute&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

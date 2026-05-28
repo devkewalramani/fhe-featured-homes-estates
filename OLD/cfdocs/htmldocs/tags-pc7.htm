@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfsilent</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfsilent</h1>
+<h4></h4>
+<p>Suppresses output produced by CFML within a tag's scope. </p>
+<h4></h4>
+<p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>, <a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+<h4></h4>
+<pre>&lt;cfsilent&gt;<br />...<br />&lt;/cfsilent&gt; 
+</pre><h4></h4>
+<p><a  href="tags-pa8.htm#wp1097532"><code>cfcache</code></a><code>, </code><a  href="tags-p37.htm#wp2130748"><code>cfflush</code></a><code>, </code><a  href="tags-p56.htm#wp1355655"><code>cfheader</code></a><code>, </code><a  href="tags-p57.htm#wp1099843"><code>cfhtmlhead</code></a><code>, </code><a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a><code>, </code><a  href="tags-pc6.htm#wp1103514"><code>cfsetting</code></a></p>
+<h4></h4>
+<p>This tag requires an end tag. </p>
+<h4></h4>
+<pre>&lt;h3&gt;cfsilent&lt;/h3&gt;
+
+&lt;cfsilent&gt;
+  &lt;cfset a = 100&gt;
+  &lt;cfset b = 99&gt;
+  &lt;cfset c = b-a&gt;
+  &lt;cfoutput&gt;Inside cfsilent block&lt;br&gt;
+  b-a = #c#&lt;/cfoutput&gt;&lt;br&gt;
+&lt;/cfsilent&gt;
+
+&lt;p&gt;Even information within cfoutput tags does not display within a 
+cfsilent block.&lt;br&gt;
+&lt;cfoutput&gt;
+    b-a = #c#
+&lt;/cfoutput&gt;
+&lt;/p&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pc7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

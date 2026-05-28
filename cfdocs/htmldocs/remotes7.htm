@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Performing file operations with cfftp </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Performing file operations with cfftp </h1>
+<p>The <a  href="tags-p39.htm#wp1800554"><code>cfftp</code></a> tag lets you perform tasks on remote servers using File Transfer Protocol (FTP). You can use <code>cfftp</code> to cache connections for batch file transfers when uploading or downloading files.</p>
+<p><strong>Note: </strong>To use <code>cfftp</code>, the Enable <code>cfftp</code> Tag option must be selected on the Tag Restrictions page of the Basic Security section of the ColdFusion MX Administrator Security tab.</p><p>For server/browser operations, use the <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a>, <a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a>, and <a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a> tags.</p>
+<p>Using <code>cfftp</code> involves two major types of operations: connecting, and transferring files. The FTP protocol also provides commands for listing directories and performing other operations. For a complete list of attributes that support FTP operations and additional details on using the <a  href="tags-p39.htm#wp1800554"><code>cfftp</code></a> tag, see <i>CFML Reference</i>.</p>
+<h4>To open an FTP connection and retrieve a file listing:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;FTP Test&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h1&gt;FTP Test&lt;/h1&gt;
+&lt;!--- Open ftp connection ---&gt;
+&lt;cfftp connection=&quot;Myftp&quot;
+   server=&quot;MyServer&quot;
+   username=&quot;MyUserName&quot;
+   password=&quot;MyPassword&quot;
+   action=&quot;Open&quot;
+   stoponerror=&quot;Yes&quot;&gt;
+
+&lt;!--- Get the current directory name. ---&gt;
+&lt;cfftp connection=Myftp
+   action=&quot;GetCurrentDir&quot;
+   stoponerror=&quot;Yes&quot;&gt;
+
+&lt;!--- output directory name ---&gt;
+&lt;cfoutput&gt;
+   The current directory is:  #cfftp.returnvalue#&lt;p&gt;
+&lt;/cfoutput&gt;
+
+&lt;!--- Get a listing of the directory. ---&gt;
+&lt;cfftp connection=Myftp
+   action=&quot;listdir&quot;
+   directory=&quot;#cfftp.returnvalue#&quot;
+   name=&quot;dirlist&quot;
+   stoponerror=&quot;Yes&quot;&gt;
+&lt;!--- Close the connection.---&gt;
+&lt;cfftp action=&quot;close&quot; connection=&quot;Myftp&quot;&gt;
+&lt;p&gt;Did the connection close successfully? 
+   &lt;cfoutput&gt;#cfftp.succeeded#&lt;/cfoutput&gt;&lt;/p&gt;
+
+&lt;!--- output dirlist results ---&gt;
+&lt;hr&gt;
+&lt;p&gt;FTP Directory Listing:&lt;/p&gt;
+
+&lt;cftable query=&quot;dirlist&quot; colheaders=&quot;yes&quot; htmltable&gt;
+   &lt;cfcol header=&quot;&lt;B&gt;Name&lt;/b&gt;&quot; TEXT=&quot;#name#&quot;&gt;
+   &lt;cfcol header=&quot;&lt;B&gt;Path&lt;/b&gt;&quot; TEXT=&quot;#path#&quot;&gt;
+   &lt;cfcol header=&quot;&lt;B&gt;URL&lt;/b&gt;&quot; TEXT=&quot;#url#&quot;&gt;
+   &lt;cfcol header=&quot;&lt;B&gt;Length&lt;/b&gt;&quot; TEXT=&quot;#length#&quot;&gt;
+   &lt;cfcol header=&quot;&lt;B&gt;LastModified&lt;/b&gt;&quot;
+   TEXT=&quot;#DateFormat(lastmodified)#&quot;&gt;
+   &lt;cfcol header=&quot;&lt;B&gt;IsDirectory&lt;/b&gt;&quot;
+      TEXT=&quot;#isdirectory#&quot;&gt;
+&lt;/cftable&gt;</pre> 
+<li>Change <code>MyServer</code> to the name of a server for which you have FTP permission.</li><li>Change <code>MyUserName</code> and <code>MyPassword</code> to a valid username and password.</li><p>To establish an anonymous connection, enter &quot;anonymous&quot; as the username and an e-mail address (by convention) for the password.</p>
+<li>Save the file as ftp_connect.cfm in the myapps directory under your <i>web_root</i> and view it in the web browser.</li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfftp connection=&quot;Myftp&quot;
+   server=&quot;MyServer&quot;
+   username=&quot;MyUserName&quot;
+   password=&quot;MyPassword&quot;
+   action=&quot;Open&quot;
+   stoponerror=&quot;Yes&quot;&gt;
+</pre></td>
+<td><p>Open an FTP connection to the MyServer server and log on as MyUserName. If an error occurs, stop processing and display an error. You can use this connection in other <a  href="tags-p39.htm#wp1800554"><code>cfftp</code></a> tags by specifying the Myftp connection.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfftp connection=Myftp
+   action=&quot;GetCurrentDir&quot;
+   stoponerror=&quot;Yes&quot;&gt;
+&lt;cfoutput&gt;
+   The current directory is:  #cfftp.returnvalue#&lt;p&gt;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Use the Myftp connection to get the name of the current directory; stop processing if an error occurs. </p>
+<p>Display the current directory.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfftp connection=Myftp
+   action=&quot;ListDir&quot;
+   directory=&quot;#cfftp.returnvalue#&quot;
+   name=&quot;dirlist&quot;
+   stoponerror=&quot;Yes&quot;&gt;
+</pre></td>
+<td><p>Use the Myftp connection to get a directory listing. Use the value returned by the last <code>cfftp</code> call (the current directory of the connection) to specify the directory to list. Save the results in a variable named dirlist (a query object). Stop processing if there is an error.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfftp action=&quot;close&quot; connection=&quot;Myftp&quot;&gt;
+&lt;p&gt;Did the connection close successfully? 
+   &lt;cfoutput&gt;#cfftp.succeeded#&lt;/cfoutput&gt;&lt;/p&gt;
+</pre></td>
+<td><p>Close the connection, and do not stop processing if the operation fails (because you can still use the results). Instead, display the value of the <code>cfftp.succeeded</code> variable, which is Yes if the connection is closed, and No if the operation failed.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cftable query=&quot;dirlist&quot; &#160;&#160;&#160;&#160;&#160;&#160;colheaders=&quot;yes&quot; htmltable&gt;
+&#160;&#160;&lt;cfcol header=&quot;&lt;B&gt;Name&lt;/b&gt;&quot;<br />&#160;&#160;&#160;&#160;TEXT=&quot;#name#&quot;&gt;
+&#160;&#160;&lt;cfcol header=&quot;&lt;B&gt;Path&lt;/b&gt;&quot;<br />&#160;&#160;&#160;&#160;TEXT=&quot;#path#&quot;&gt;
+&#160;&#160;&lt;cfcol header=&quot;&lt;B&gt;URL&lt;/b&gt;&quot;<br />&#160;&#160;&#160;&#160;TEXT=&quot;#url#&quot;&gt;
+&#160;&#160;&lt;cfcol header=&quot;&lt;B&gt;Length&lt;/b&gt;&quot;<br />&#160;&#160;&#160;&#160;TEXT=&quot;#length#&quot;&gt;
+&#160;&#160;&lt;cfcol header=&quot;&lt;B&gt;LastModified&lt;/b&gt;&quot;<br />&#160;&#160;&#160;&#160;   TEXT=&quot;#DateFormat(lastmodified)#&quot;&gt;
+&#160;&#160;&lt;cfcol header=&quot;&lt;B&gt;IsDirectory&lt;/b&gt;&quot;<br />&#160;&#160;&#160;&#160;TEXT=&quot;#isdirectory#&quot;&gt;
+&lt;/cftable&gt;
+</pre></td>
+<td><p>Display a table with the results of the ListDir FTP command.</p>
+</td>
+</tr>
+</table>
+<p>After you establish a connection with <code>cfftp</code>, you can reuse the connection to perform additional FTP operations until either you or the server closes the connection. When you access an already-active FTP connection, you do not need to re-specify the username, password, or server. In this case, make sure that when you use frames, only one frame uses the connection object.</p>
+<p><strong>Note: </strong>For a single simple FTP operation, such as GetFile or PutFile, you do not need to establish a connection. Specify all the necessary login information, including the server and any login and password, in the single <code>cfftp</code> request.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/remotes7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

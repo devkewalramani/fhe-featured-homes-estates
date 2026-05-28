@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IIS</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IIS</h1>
+<p>When using IIS, you use the IIS Administrator to create additional websites and run the Web Server Configuration Tool. You store CFM pages under the web root of each virtual website.</p>
+<h4>To connect multiple virtual sites on IIS to a single ColdFusion server:</h4>
+<ol><li>Use the IIS Administrator to create virtual websites, as necessary. The web root directory should enable read, write, and execute access. For more information, see your IIS documentation.</li><li>Configure DNS for each virtual website, as described in your IIS documentation.</li><li>Test each virtual website to ensure that HTML pages are served correctly.</li><li>Run the Web Server Configuration Tool, as follows:</li><ul><li><strong>GUI</strong>&#160;Specify IIS for the Web Server, All for the IIS Web Site dropdown listbox and select the Configure web server for ColdFusion MX applications field.</li>
+<li><strong>Command line</strong>&#160;Specify <code>-site 0</code> and <code>-map</code> options, as shown in the following example:</li>
+<pre><code><i>java_home</i></code>/bin/java -jar wsconfig.jar -ws iis -site 0 -filter-prefix-only <br />-map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre></ul><li>The JavaScript validation used by the <code>cfform</code> tag references the CFIDE/scripts/cfform.js file. However in a multi-homed environment, each virtual website may not contain this directory and file. Either copy this file and store it in your virtual website's web root in a CFIDE/scripts directory or modify all <code>cfform</code> tags to use the <code>scriptsrc</code> attribute to specify the location of the cfform.js file.</li><li>Ensure that Cache Web Server Paths is disabled in the Caching page of the ColdFusion MX Administrator (J2EE configuration on JRun, set the <code>cacheRealPath</code> attribute to false for the ProxyService in the jrun.xml file).</li><li>Test each virtual website to ensure that CFM pages are served correctly.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websea11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

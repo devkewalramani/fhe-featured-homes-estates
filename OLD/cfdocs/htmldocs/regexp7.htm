@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Considerations when using special characters</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Considerations when using special characters</h1>
+<p>Since a regular expression followed by an * can match zero instances of the regular expression, it can also match the empty string. For example,</p>
+<pre><code>&lt;cfoutput&gt;REReplace(&quot;Hello&quot;,&quot;[T]*&quot;,&quot;7&quot;,&quot;ALL&quot;) -<br />#REReplace(&quot;Hello&quot;,&quot;[T]*&quot;,&quot;7&quot;,&quot;ALL&quot;)#&lt;BR&gt;</code>
+<code>&lt;/cfoutput&gt;</code>
+</pre><p>results in the following output:</p>
+<pre><code>REReplace(&quot;Hello&quot;,&quot;[T]*&quot;,&quot;7&quot;,&quot;ALL&quot;) - 7H7e7l7l7o</code>
+</pre><p>The regular expression [T]* can match empty strings. It first matches the empty string before &quot;H&quot; in &quot;Hello&quot;. The &quot;ALL&quot; argument tells <a  href="functa71.htm#wp1111522"><code>REReplace</code></a> to replace all instances of an expression. The empty string before &quot;e&quot; is matched and so on until the empty string before &quot;o&quot; is matched. </p>
+<p>This result might be unexpected. The workarounds for these types of problems are specific to each case. In some cases you can use [T]+, which requires at least one &quot;T&quot;, instead of [T]*. Alternatively, you can specify an additional pattern after [T]*. </p>
+<p>In the following examples the regular expression has a &quot;W&quot; at the end: </p>
+<pre><code>&lt;cfoutput&gt;REReplace(&quot;Hello World&quot;,&quot;[T]*W&quot;,&quot;7&quot;,&quot;ALL&quot;) - <br />#REReplace(&quot;Hello World&quot;,&quot;[T]*W&quot;,&quot;7&quot;,&quot;ALL&quot;)#&lt;BR&gt;&lt;/cfoutput&gt;</code>
+</pre><p>This expression results in the following more predictable output:</p>
+<pre><code>REReplace(&quot;Hello World&quot;,&quot;[T]*W&quot;,&quot;7&quot;,&quot;ALL&quot;) - Hello 7orld</code>
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

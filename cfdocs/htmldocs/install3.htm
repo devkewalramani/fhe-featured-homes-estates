@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Installing ColdFusion MX 6.1 on Windows</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Installing ColdFusion MX 6.1 on Windows</h1>
+<p>This section explains how to install ColdFusion MX 6.1 in a Windows platform.</p>
+<p><strong>Note: </strong>The Windows installer requires a computer that supports at least 256 colors.</p><h4>To install ColdFusion MX 6.1 in Windows:</h4>
+<ol><li>Read the online version of the Release Notes for any late-breaking information or updates. For more information, see <a href="www.macromedia.com/go/proddoc_releasenotes" target="_blank">www.macromedia.com/go/proddoc_releasenotes</a>.</li><li>Make sure that your operating system meets the system requirements described in <a  href="intro4.htm#wp1231894">System requirements</a>. </li><li>Review the <a  href="intro11.htm#wp1211383">Installation considerations for Windows</a>.</li><li>Close any applications that are currently running on your computer.</li><li>If you plan to configure an external web server, ensure that the web server is running.</li><li>(Upgrade install only) Shut down all ColdFusion services.</li><li>Insert the CD or download the setup file from the Macromedia website.</li><li>If the installation wizard does not start automatically when you insert the CD, locate setup.exe on the CD and double-click it. If you are installing from a network or a downloaded file, locate the ColdFusion MX 6.1 installation executable file (coldfusion-61-win.exe and double-click it. </li><p>The installation wizard starts.</p>
+<li>Follow the instructions in the wizard, and let it run to completion.</li><p>After the Pre-Installation Summary pane, the files are copied to your computer. After the installation is complete, you are prompted to open the ColdFusion MX Administrator. Because opening the ColdFusion MX Administrator for the first time automatically invokes the Configuration Wizard, it is best to open the Administrator at this time.</p>
+<li>(Update from ColdFusion MX) Copy the files in the backup directory that you specified when running the installer back into your ColdFusion MX directory structure. Ensure that files from the backup directory tree overwrite any files with the same name in the ColdFusion MX directory structure.</li><li>Run the Configuration Wizard.</li><p>If you are upgrading from ColdFusion 4.5 or 5, you can optionally migrate settings later. To migrate later:</p>
+<ol><li>Close the ColdFusion MX Administrator, if it is not already closed.</li><li>Open <i>cf_root</i>/lib/adminconfig.xml (server configuration) or <i>cf_root</i>/WEB-INF/cfusion/lib/adminconfig.xml (J2EE configuration) in a text editor, change <code>runmigrationwizard</code> (migrate ColdFusion 5 settings) and <code>runmxmigrationwizard</code> (migrate the ColdFusion MX ODBC services to ColdFusion MX 6.1) to true, as necessary, and save the file.</li><li>Restart the ColdFusion MX Administrator from the Windows Start menu.</li><p>You are prompted again to migrate your settings.</p>
+<p><strong>Caution: </strong>If you migrate your ColdFusion&#160;5 settings later, you might overwrite new ColdFusion MX settings.</p></ol><li>Configure and manage your system, as described in <a  href="configur.htm#wp1112861">Configuring Your System</a>. </li><li>To learn about ColdFusion MX 6.1, read the documentation, which is accessible through the Documentation link at the top of the ColdFusion MX Administrator. </li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/install3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

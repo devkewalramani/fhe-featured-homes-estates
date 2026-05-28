@@ -1,0 +1,477 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: Settings
+
+Locale: English (en)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="caching_pagename">キャッシュ機能</cfcase>
+
+<cfcase value="template_cache_size">キャッシュされるテンプレートの最大数</cfcase>
+
+<cfcase value="caching_template_cacheSize_desc">
+テンプレートキャッシングを使用して、キャッシュされるテンプレートの数を制限します。キャッシュが小さい値に設定されていると、ColdFusion サーバーでは、テンプレートが再処理される場合があります。サーバーに十分なメモリ容量がある場合、この値を ColdFusion のすべてのテンプレートの合計数に設定することによって、最適なパフォーマンスを得ることができます。キャッシュを大きい値に設定しても、利用可能なメモリが自動的に減少するわけではありません。これは ColdFusion はテンプレートを増分的にキャッシュするためです。
+</cfcase>
+
+<cfcase value="caching_trusted_cache">信頼できるキャッシュ</cfcase>
+
+<cfcase value="caching_trusted_cache_desc">
+これをオンにすると、テンプレートキャッシュに現在常駐させるために検出されたリクエストファイルは、潜在的な更新に対して検査されません。サーバーの有効期間中にテンプレートが更新されないサイトに対しては、これによってファイルシステムのオーバーヘッドを最小限に抑えることができます。この設定では、サーバーを再起動する必要はありません。
+</cfcase>
+
+<cfcase value="save_class_files">クラスファイルの保存</cfcase>
+
+<cfcase value="save_class_files_desc">
+このオプションを選択すると、ColdFusion により生成されるクラスファイルはディスクに保存され、サーバーの再起動後に再使用されます。本番システムにこのオプションを使用すると良いでしょう。開発中は、このオプションを選択しないようにしてください。</cfcase>
+
+<cfcase value="cacheRealPath">Web サーバーパスのキャッシュ</cfcase>
+
+<cfcase value="cacheRealPath_desc">
+単一サイトの Web サーバーインストール上で、ページパスをキャッシュします。パフォーマンスが向上します。この変更を有効にするために、サーバーを再起動する必要があります。<br/><br/>メモ: 複数の Web サイトシステムを持つ ColdFusion を使用する場合は、このオプションを選択してはいけません。  
+</cfcase>
+
+<cfcase value="caching_Max_cachedQueries">キャッシュされるクエリの最大数</cfcase>
+
+<cfcase value="caching_Max_cachedQueries_desc">
+サーバーで維持するキャッシュクエリの最大数を制限します。キャッシュクエリでは、データベーストランザクションからではなくメモリから結果セットを取り出すことができます。クエリはメモリ内に常駐しており、クエリ結果セットのサイズは異なるため、キャッシュされるクエリの数に対してユーザーが指定した制限が必要となります。この値を越えると、最も古いクエリがキャッシュから削除され、指定されたクエリと置き換えられます。
+</cfcase>
+
+<cfcase value="provide_cache_path">キャッシュパスを指定する必要があります。</cfcase>
+
+<cfcase value="maxEngineRange">チャートするスレッド数として、1 ～ 5 の整数を入力してください。</cfcase>
+
+<cfcase value="max_cache_size">キャッシュ内のイメージ数として、1 ～ 250 の整数を入力してください。</cfcase>
+
+<cfcase value="charting_pagename">チャートの設定</cfcase>
+
+<cfcase value="l10n_graphmem">メモリキャッシュ</cfcase>
+
+<cfcase value="l10n_graphdisk">ディスクキャッシュ</cfcase>
+
+<cfcase value="l10n_graphct">キャッシュタイプ</cfcase>
+
+<cfcase value="l10n_graphcache">チャートをメモリまたはディスクにキャッシュできます。メモリ内では、キャッシュ機能は迅速ですが、メモリを大量に使用します。</cfcase>
+
+<cfcase value="l10n_graphmax">キャッシュされるイメージの最大数</cfcase>
+
+<cfcase value="l10n_graphmaxtext">
+キャッシュ内にストアするチャートの最大数を指定できます。キャッシュがいっぱいになると、新規のチャートが生成されるたびに、最も古いチャートがキャッシュから削除されます。チャートのキャッシュ機能により、同じグラフの生成が一度ですむため、そのチャートへの複数のリクエストがより迅速になります。 
+</cfcase>
+
+<cfcase value="l10n_graphthread">チャートを処理するスレッドの最大数</cfcase>
+
+<cfcase value="l10n_graphthreadtext">同時処理が可能なチャートリクエストの最大数を指定します。最少数は 1 で、最大数は 5 です。数が大きいほどメモリを必要とします。</cfcase>
+
+<cfcase value="l10n_cachelocation">ディスクキャッシュの位置</cfcase>
+
+<cfcase value="button_browse">サーバーのブラウズ</cfcase>
+
+<cfcase value="l10n_cachelocationtext">ディスクにキャッシュする場合、生成されたチャートを保管するディレクトリを指定します。</cfcase>
+
+<cfcase value="registry_label">レジストリ</cfcase>
+
+<cfcase value="registry_desc">システムレジストリ</cfcase>
+
+<cfcase value="cookie_label">Cookie</cfcase>
+
+<cfcase value="cookie_desc">クライアントベースのテキストファイル。</cfcase>
+
+<cfcase value="cv_edit_pagename"><cfoutput>クライアントストアの追加/編集:#CALLER.thisStore#</cfoutput></cfcase>
+
+<cfcase value="cv_pagename">クライアント変数</cfcase>
+
+<cfcase value="cv_desc">説明</cfcase>
+
+<cfcase value="cv_create_tables_manual_instructions.">
+データソースでは、クライアント変数をストアするために必要なデータベーステーブルを手動で作成する必要があります。詳細はオンラインヘルプを参照してください。
+</cfcase>
+
+<cfcase value="cv_create_tables">クライアントデータベーステーブルの作成</cfcase>
+
+<cfcase value="cv_create_tables_tip">
+クライアント変数ストレージに対して現在のデータソースを初めて設定する場合にのみ、このオプションを有効にします。クライアント変数ストレージに対して現在のデータソースが既に設定されている場合は、このオプションを有効にしてはいけません。
+</cfcase>
+
+<cfcase value="cv_purge">アクセスされなかったクライアントのデータを破棄</cfcase>
+
+<cfcase value="days">日</cfcase>
+
+<cfcase value="cv_purge_tip">
+指定日数の間アクセスされなかったクライアントのデータを ColdFusion で定期的に破棄する場合は、このオプションを有効にします。 
+</cfcase>
+
+<cfcase value="cv_edit_cluster_warn">
+クラスタ化されたサーバーのように、このデータソースが複数の ColdFusion サーバーによって使用されている場合は、クラスタ内の 1 つのサーバーだけがクライアントデータを破棄するよう設定されていることを確認してください。
+</cfcase>
+
+<cfcase value="cv_disable_globals">グローバルクライアント変数更新の無効化</cfcase>
+
+<cfcase value="cf_disable_globals_tip">
+このオプションによって、HITCOUNT や LASTVISIT などのグローバルクライアント変数を ColdFusion で更新する方法を制御します。更新を無効にすると、変数は、設定または修正された場合にのみ更新されます。更新を有効にすると、各ページのリクエストに対してグローバルクライアント変数が更新されます。
+</cfcase>
+
+<cfcase value="configure_datasources">
+クライアント変数ストレージのデータソースを設定する場合は、まずデータソースを設定した後、以下のドロップダウンリストからそれを選択します。それから、クライアント変数ストレージ用の、システム全体のデフォルト値を選択してください。この設定は、ClientStorage 属性が CFAPPLICATION タグで指定されていない場合に使用されます。 
+</cfcase>
+
+<cfcase value="selectDS">クライアントストアとして追加するためのデータソースの選択</cfcase>
+
+<cfcase value="button_add">追加</cfcase>
+
+<cfcase value="activateCS">クライアントセッション用のデフォルトのストレージメカニズムを選択</cfcase>
+
+<cfcase value="actions">アクション</cfcase>
+
+<cfcase value="storage_name">ストレージ名</cfcase>
+
+<cfcase value="description">説明</cfcase>
+
+<cfcase value="delete_client_confirmation">このクライアント変数ストアを削除してもよろしいですか。</cfcase>
+
+<cfcase value="edit">編集</cfcase>
+
+<cfcase value="delete">削除</cfcase>
+
+<cfcase value="none">なし</cfcase>
+
+<cfcase value="button_submit">適用</cfcase>
+
+<cfcase value="no_stores">クライアントストアが定義されていません。</cfcase>
+
+<cfcase value="cant_read_file">JVM 設定と Java 設定を含むファイルを読み込めません。</cfcase>
+
+<cfcase value="invalid_jvm_path">入力された JVM パスは有効な JVM パスではありません。JVM パスは、bin ディレクトリがあり、その中に JVM 実行可能ファイルがある必要があります。</cfcase>
+
+<cfcase value="cant_update_settings">設定更新を保存できません。これは、しばしば jvm.config ファイルのパーミッションや、jvm.config が読み込み専用であることが原因です。</cfcase>
+
+<cfcase value="vm_pagename">Java と JVM の設定</cfcase>
+
+<cfcase value="jvm_header">
+Java 設定と JVM 設定により、ColdFusion が Java 仮想マシンを起動する方法を制御できます。この設定で、使用するクラスパスや割り当てるメモリサイズを制御し、また、任意の JVM 引数を設定できます。この設定を変更した場合は、ColdFusion を再起動する必要があります。不適切な設定を行うと、ColdFusion が正しく起動しなくなる場合があります。
+</cfcase>
+
+<cfcase value="jvm_backups">
+[送信] ボタンを押すと、jvm.config ファイルのバックアップが作成されます。このバックアップを使用して、重大な変更から復元できます。
+</cfcase>
+
+<cfcase value="jvm_virtual_path">Java 仮想マシンのパス</cfcase>
+
+<cfcase value="specify_location_jvm">Java 仮想マシン (JVM) の位置を指定してください。</cfcase>
+
+<cfcase value="megabyte">MB</cfcase>
+
+<cfcase value="initial_memory_size">初期メモリサイズ</cfcase>
+
+<cfcase value="max_memory_size">最大メモリサイズ</cfcase>
+
+<cfcase value="max_min_mem_desc">メモリサイズの設定により、ColdFusion サーバーが使用するメモリの範囲が決まります。</cfcase>
+
+<cfcase value="class_path">クラスパス</cfcase>
+
+<cfcase value="specify_class_paths_jvm">JVM 用の追加クラスパスを指定してください。複数のディレクトリをカンマで区切ってください。</cfcase>
+
+<cfcase value="jvm_args">JVM 引数</cfcase>
+
+<cfcase value="jvm_args_desc">特定の JVM 初期化オプションを、スペースで区切って指定してください。</cfcase>
+
+<cfcase value="jvm_alert">これらの変更を有効にするために、ColdFusion MX サービスを再起動する必要があります。</cfcase>
+
+<cfcase value="not_valid_license">入力されたライセンスは有効ではありません。</cfcase>
+
+<cfcase value="license_pagename">ライセンス設定</cfcase>
+
+<cfcase value="enter_license">ライセンス番号の入力</cfcase>
+
+<cfcase value="license_intro">
+下のフォームを使用して、新規のシリアル番号を追加してください。入力するシリアル番号によって、さまざまな機能がオンにもオフになります。現在のエディション:
+</cfcase>
+
+<cfcase value="new_license">新規のライセンス</cfcase>
+
+<cfcase value="map_no_name">マッピング用の有効な名前を入力してください。</cfcase>
+
+<cfcase value="map_invalid_path">マッピング用の有効なパスを入力してください。</cfcase>
+
+<cfcase value="map_pagename">ColdFusion マッピング</cfcase>
+
+<cfcase value="map_welcome">
+ColdFusion マッピングは、cfinclude タグおよび cfmodule タグを使用して ColdFusion サーバーによって処理されるページのみに適用されます。Web ルート ("/" にマップされるディレクトリ) 以外に CFML ページを保存する場合は、マッピングをサーバー上のそれらのファイルの位置に追加する必要があります。<br/> <br/> <b>メモ: </b>このマッピングは、Web サーバー仮想ディレクトリとは無関係です。仮想ディレクトリを作成して、URL を介して該当するディレクトリにアクセスする場合は、Web サーバーのマニュアルを参照してください。 
+</cfcase>
+
+<cfcase value="add_edit_mapping">ColdFusion マッピングの追加/編集</cfcase>
+
+<cfcase value="map_logical_path">論理パス</cfcase>
+
+<cfcase value="map_dir_path">ディレクトリパス</cfcase>
+
+<cfcase value="button_map_update">マッピングの更新</cfcase>
+
+<cfcase value="button_map_delete">マッピングの削除</cfcase>
+
+<cfcase value="button_add_map">マッピングの追加</cfcase>
+
+<cfcase value="map_active">アクティブな ColdFusion マッピング</cfcase>
+
+<cfcase value="sort_lpath">ロジカルパスによる並び替え</cfcase>
+
+<cfcase value="sort_dpath">ドライブパスによる並び替え</cfcase>
+
+<cfcase value="delete_mapping_confirmation">この ColdFusion マッピングを削除してもよろしいですか。</cfcase>
+
+<cfcase value="map_nomappings">マッピングはアクティブではありません。</cfcase>
+
+<cfcase value="numeric_value">タイムアウト値は、0 以上の数値である必要があります。</cfcase>
+
+<cfcase value="mem_pagename">メモリ変数</cfcase>
+
+<cfcase value="mem_welcome">
+アプリケーション変数は、Application.cfm でタイムアウト値を定義しない場合、ColdFusion サーバーを再起動したときにかぎり失われます。セッション変数はユーザーのセッションが終了するとタイムアウトとなります。これらの動作を変更する場合は、デフォルトまたは以下のタイムアウト最大値を入力してください。
+</cfcase>
+
+<cfcase value="mem_useJ2eeSession">J2EE セッション変数の使用</cfcase>
+
+<cfcase value="mem_appenable">アプリケーション変数の有効化</cfcase>
+
+<cfcase value="mem_sessenable">セッション変数の有効化</cfcase>
+
+<cfcase value="maxtime">最大タイムアウト</cfcase>
+
+<cfcase value="mem_appvars">アプリケーション変数</cfcase>
+
+<cfcase value="mem_days">日</cfcase>
+
+<cfcase value="mem_hours">時間</cfcase>
+
+<cfcase value="mem_mins">分</cfcase>
+
+<cfcase value="mem_secs">秒</cfcase>
+
+<cfcase value="mem_sessvars">セッション変数</cfcase>
+
+<cfcase value="defaultime">デフォルトのタイムアウト</cfcase>
+
+<cfcase value="cant_find_template_handler">
+サイト全体のエラーハンドラとして指定されているファイルは存在しません。欠けているテンプレートハンドラの代わりが作成されるまで、デフォルトのものが使用されます。
+</cfcase>
+
+<cfcase value="ss_pagename">サーバーの設定</cfcase>
+
+<cfcase value="ss_max_req">同時リクエストの最大数</cfcase>
+
+<cfcase value="ss_max_req_tip">
+同時に処理されるリクエストの数を制限します。この設定を使用して、負荷の大きいアプリケーションのシステムパフォーマンスを全体的に向上させてください。指定の制限数を越えるリクエストはキューに入れられます。この設定を有効にするために、ColdFusion アプリケーションサーバーを再起動する必要があります。
+</cfcase>
+
+<cfcase value="ss_timeout">リクエストタイムアウト</cfcase>
+
+<cfcase value="seconds">秒</cfcase>
+
+<cfcase value="ss_timeout_tip">
+チェックボックスをオンにすると、指定の時間を越えたリクエストは終了されます。これにより、非常に長いリクエストがサーバーリソースを占有したり、ほかのリクエストのパフォーマンスに悪影響を与えないようにすることができます。
+</cfcase>
+
+<cfcase value="ws_enable">cftoken 用の UUID の使用</cfcase>
+
+<cfcase value="ws_welcome">
+cftoken Cookie がトークン識別子として乱数ではなく UUID を使用するよう設定します。UUID では、トークン用に固有の識別子が生成されます。
+</cfcase>
+
+<cfcase value="enablehttpst">HTTP ステータスコードの有効化</cfcase>
+
+<cfcase value="enablehttpsttext">
+処理されないページが発生した際の、ColdFusion MX によるステータスコードの設定を有効化。
+</cfcase>
+
+<cfcase value="enablewhite">空白抑制の有効化</cfcase>
+
+<cfcase value="enablewhitetext">
+ColdFusion が CFML ソースファイルによって出力するかもしれない多くの余分な空白、タブ、改行を取り除いて ColdFusin サーバーからブラウザに返されるページのサイズを減少させます。
+</cfcase>
+
+<cfcase value="ss_missing_template">見つからないテンプレートハンドラ</cfcase>
+
+<cfcase value="ss_missing_template_tip">
+リクエストされたテンプレートが cfinclude タグで見つからない場合に実行するテンプレートへの相対パスを指定してください。<br/>
+</cfcase>
+
+<cfcase value="ss_err_handler">サイト全体のエラーハンドラ</cfcase>
+
+<cfcase value="ss_err_handler_tip">
+リクエストの処理中に ColdFusion アプリケーションサーバーでエラーが発生した場合、実行するテンプレートへの相対パスを指定してください。
+</cfcase>
+
+<cfcase value="not_valid_pair">
+このライセンスキーの組み合わせは、アップグレードには有効ではありません。</cfcase>
+
+<cfcase value="l10n_version">システム情報</cfcase>
+
+<cfcase value="need_upgrade"><cfoutput>アップグレードライセンスキー <b style="color:669966;">(#FORM.new_license#)</b> が入力されました。これは、以前の ColdFusion のバージョンのライセンスキーを入力する必要があります。</cfoutput></cfcase>
+
+<cfcase value="cancel_upg">アップグレードのキャンセル</cfcase>
+
+<cfcase value="old_license">元のライセンスキー</cfcase>
+
+<cfcase value="l10n_versioninformation">システム情報</cfcase>
+
+<cfcase value="l10n_serverdetails">サーバーの詳細</cfcase>
+
+<cfcase value="serverprdvrsinf">サーバー製品</cfcase>
+
+<cfcase value="vrsvrsinf">バージョン</cfcase>
+
+<cfcase value="editionvrsinf">エディション</cfcase>
+
+<cfcase value="sernlnumbervrsinf">シリアル番号</cfcase>
+
+<cfcase value="opsysiam">オペレーティングシステム</cfcase>
+
+<cfcase value="osversionxyz">OS バージョン</cfcase>
+
+<cfcase value="l10n_jvmdetails">JVM 詳細</cfcase>
+
+<cfcase value="javaversionvrs">Java バージョン</cfcase>
+
+<cfcase value="jvavendvrsninf">Java ベンダ</cfcase>
+
+<cfcase value="javavendurl">Java ベンダ URL</cfcase>
+
+<cfcase value="javahomeverioninfo">Java ホーム</cfcase>
+
+<cfcase value="filesepjava">ファイルセパレータ</cfcase>
+
+<cfcase value="pathsepjvainfo">パスセパレータ</cfcase>
+
+<cfcase value="linesepjavainfo">行セパレータ</cfcase>
+
+<cfcase value="usenamejavainfo">ユーザー名</cfcase>
+
+<cfcase value="userhomejavainfo">ユーザーホ－ム</cfcase>
+
+<cfcase value="userdirjavainfo">ユーザーディレクトリ</cfcase>
+
+<cfcase value="vmjavaspecversion">Java VM 仕様バージョン</cfcase>
+
+<cfcase value="sweetmaryjvmvendor">Java VM 仕様ベンダ</cfcase>
+
+<cfcase value="specvmjavaname">Java VM 仕様名</cfcase>
+
+<cfcase value="javavmversionyeah">Java VM バージョン</cfcase>
+
+<cfcase value="jvavend">Java VM ベンダ</cfcase>
+
+<cfcase value="javavmname">Java VM 名</cfcase>
+
+<cfcase value="versionjavaspec">Java 仕様バージョン</cfcase>
+
+<cfcase value="specfvendjaca">Java 仕様ベンダ</cfcase>
+
+<cfcase value="javaspecnam">Java 仕様名</cfcase>
+
+<cfcase value="jvaclsssvers">Java クラスバージョン</cfcase>
+
+<cfcase value="javaclspth">Java クラスパス</cfcase>
+
+<cfcase value="javaextdirs">Java 拡張ディレクトリ</cfcase>
+
+<cfcase value="copyrightinforhp"><cfoutput>
+Copyright (c) 1995-2003 Macromedia, Inc. and its licensors.All rights reserved.<hr noshade="true" size="1"/>サードパーティのソフトウェアを入手するための通告、条項と条件は <a href="http://www.macromedia.com/go/thirdparty#CALLER.golocale#" target="macromedia website">http://www.macromedia.com/go/thirdparty#CALLER.golocale#</a> に掲載されており、その内容に制限されます。
+</cfoutput></cfcase>
+
+<cfcase value="template_cache_size_error">テンプレートキャッシュサイズは、0 以上である必要があります。</cfcase>
+
+<cfcase value="max_cached_queries_error">最大キャッシュクエリ数は、0 以上である必要があります。</cfcase>
+
+<cfcase value="update_caching_error"><cfoutput>
+キャッシュ設定を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="cache_too_big_error">キャッシュサイズは、0 以上で 250 以下の整数値である必要があります。</cfcase>
+
+<cfcase value="engines_too_big_error">スレッドの最大数は、0 以上で 5 以下の整数値である必要があります。</cfcase>
+
+<cfcase value="cache_path_error">有効なキャッシュパスを指定する必要があります。これは既存のディレクトリである必要があります。</cfcase>
+
+<cfcase value="cv_error_tables">
+クライアントテーブルを作成できません。<br/>既に存在している場合は、[クライアントテーブルの作成] のチェックボックスをオフにする必要があります。
+</cfcase>
+
+<cfcase value="cv_error_timeout">
+クライアント変数を削除するためのタイムアウト間隔は、数値である必要があります。
+</cfcase>
+
+<cfcase value="max_memory_size_error"><cfoutput>最大メモリサイズは有効な数字 (MB) で、以下と同じかそれよりも大きい必要があります:<cfoutput>#CALLER.MIN_MAX_SIZE#</cfoutput>.</cfoutput></cfcase>
+
+<cfcase value="min_memory_size_error">最小メモリサイズは有効な数字 (MB) である必要があります。</cfcase>
+
+<cfcase value="min_max_size_error">初期メモリサイズは最大メモリサイズ以下である必要があります。</cfcase>
+
+<cfcase value="invalid_classpath_error">入力されたクラスパスは有効なクラスパスではありません。</cfcase>
+
+<cfcase value="cfide_error_update">
+CFIDE システムマッピングを更新できません。<br/>
+</cfcase>
+
+<cfcase value="map_error_update"><cfoutput>
+マッピングを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+
+<cfcase value="map_error_get"><cfoutput>
+マッピングを取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="hours_error">時間の値は、0 ～ 23 の数字である必要があります。</cfcase>
+
+<cfcase value="mins_error">分の値は、0 ～ 59 の数字である必要があります。</cfcase>
+
+<cfcase value="secs_error">秒の値は、0 ～ 59 の数字である必要があります。</cfcase>
+
+<cfcase value="def_bigger_than_max_error">デフォルト値を最大値より大きくできません。</cfcase>
+
+<cfcase value="mem_error_update"><cfoutput>
+メモリ変数を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="mem_error_get"><cfoutput>
+メモリ変数設定を取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="ss_error_limit">
+同時リクエストの制限は、0 より大きな数値である必要があります。
+</cfcase>
+
+<cfcase value="ss_error_timeout">
+タイムアウトリクエストの長さは、1 秒より大きな数値である必要があります。
+</cfcase>
+
+<cfcase value="cant_find_error_handler">
+サイト全体のエラーハンドラとして指定されているファイルは存在しません。代わりが作成されるまで、デフォルトのエラーハンドラが使用されます。
+</cfcase>
+
+<cfcase value="ss_error_tmpupd"><cfoutput>
+テンプレートハンドラ情報を更新できません。#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="ErrorUpdatingJrunSN"><cfoutput>JRun OEM ライセンスを更新する際のエラー。- #CALLER.cfcatch.message#</cfoutput></cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

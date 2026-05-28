@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>GetException</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>GetException</h1>
+<h4></h4>
+<p>Used with the <code>cftry</code> and <code>cfcatch</code> tags. Retrieves a Java exception object from a Java object. </p>
+<h4></h4>
+<p>Any Java exception object raised by a previous method call on the Java object.</p>
+<h4></h4>
+<p><a  href="functi19.htm#wp1100017">System functions</a></p>
+<h4></h4>
+<pre><code><strong>getException</strong></code>(<code><i>object</i></code>)
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>object</p>
+</td>
+<td><p>A Java object.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>ColdFusion stores a Java exception object for each method call on a Java object. Subsequent method calls reset the exception object. To get the current exception object, you must call <code>GetException</code> on the Java object before other methods are invoked on it.</p>
+<h4></h4>
+<pre>&lt;!--- Create the Java object reference ---&gt;
+&lt;cfobject action = create type = java class = primativetype name = myObj&gt;
+&lt;!--- Calls the object&#39;s constructor ---&gt;
+&lt;cfset void = myObj.init()&gt;
+&lt;cftry&gt;
+&lt;cfset void = myObj.DoException() &gt;
+&lt;Cfcatch type = &quot;Any&quot;&gt;
+   &lt;cfset exception = getException(myObj)&gt;
+&lt;!--- user can call any valid method on the exception object---&gt;
+   &lt;cfset message = exception.toString()&gt;
+   &lt;cfoutput&gt;
+      Error&lt;br&gt;
+      I got exception &lt;br&gt;
+      &lt;br&gt; The exception message is: #message# &lt;br&gt;
+   &lt;/cfoutput&gt; 
+&lt;/cfcatch&gt;
+&lt;/cftry&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi94.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring Netscape or iPlanet web server on UNIX</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring Netscape or iPlanet web server on UNIX</h1>
+<p>This section describes how to configure Netscape Enterprise web server 3.6x or iPlanet web server (4.x or 6.x) for ColdFusion MX on UNIX, and how to verify your configuration.</p>
+<p><strong>Note: </strong>When running the Web Server Configuration Tool on the JRun J2EE configuration, wsconfig.jar is located in <i>jrun_root</i>/lib. You can also use the scripts in <i>cf_root</i>/bin/connectors, modifying them, as appropriate for your environment.</p><h4>To configure Netscape or iPlanet for ColdFusion MX on UNIX:</h4>
+<ol><li>Enter the following command on a single line: </li><pre><i>java_root</i>/bin/java -jar <i>cf_root</i>/runtime/lib/wsconfig.jar <br />-ws &lt;<i>Iplanet or NES</i>&gt; -dir &lt;<i>Netscape/iPlanet config directory</i>&gt; <br />-map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre><p><strong>Note: </strong>You must enter the previous command as a single (long) line.</p><p>The following is a sample command:</p>
+<pre>/opt/coldfusionmx/jre/bin/java <br />-jar /opt/coldfusionmx/runtime/lib/wsconfig.jar <br />-ws NES -dir /usr/netscape/server4/https-surf/config <br />-map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion-v</pre><li>Copy the CFIDE and cfdocs directories from <i>cf_root</i>/wwwroot to your web server root directory. In addition, copy your application's CFM pages from <i>cf_root</i>/wwwroot to your web server root directory.</li></ol><h4>To verify your Netscape or iPlanet configuration:</h4>
+<ol><li>Verify that the following file was created: <br /><i>cf_root</i>/runtime/lib/wsconfig/1/jrun_nsapi35.dll</li><li>Open the Netscape configuration file, obj.conf, in the web server directory (for example, in /usr/netscape/server4/https-surf/config/obj.conf).</li><li>Verify that the following line is in the file:</li><pre>NameTrans fn=&quot;jrunfilter&quot;</pre><li>Verify that #JRun prefixes the following <code>NameTrans</code> line in the file:</li><pre>#JRun NameTrans fn=&quot;pfx2dir&quot; from=&quot;/servlet&quot; <br />dir=&quot;e:/netscape/servers/docs/servlet&quot; </pre><li>Verify that the following object element is at the end of the file:</li><pre>&lt;Object name=&quot;jrun&quot;&gt;
+PathCheck fn=&quot;jrunfilter&quot;
+Service fn=&quot;jrunservice&quot;
+&lt;/Object&gt;</pre> 
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

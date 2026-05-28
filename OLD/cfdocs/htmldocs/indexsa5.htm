@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Preventing stemming</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Preventing stemming</h1>
+<p>When entering text on a search form, you can prevent Verity from implicitly adding the STEM operator by doing one of the following:</p>
+<ul><li>Perform an explicit query. For more information, see the next section, <a  href="indexsa6.htm#wp1212907">Using explicit queries</a>.</li>
+<li>Use the WORD operator. For more information, see <a  href="indexa18.htm#wp1096991">Operators</a>.</li>
+</ul><p>In CFML, you can prevent stemming by enclosing the double-quoted search term with single quotes, as follows:</p>
+<pre>&lt;cfsearch name=&quot;search_name&quot;
+   collection=&quot;bbb&quot;
+   type=&quot;simple&quot;
+<code><strong>criteria=&#39;&quot;instructional&quot;&#39;</strong></code>
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexsa5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

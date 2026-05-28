@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Query output notes and considerations</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Query output notes and considerations</h1>
+<p>When outputting query results, keep the following guidelines in mind:</p>
+<ul><li>A <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> must precede the <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> that references its results. Both must be on the same page (unless you use the <code>cfinclude</code> tag; for more information, see <a  href="reusein3.htm#wp1164398">Including pages with the cfinclude tag</a>).</li>
+<li>It is a good idea to place queries at the top of the page, to simplify testing and debugging. However, some queries might not execute if certain conditions are not met.</li>
+<li>To output data from all the records of a query, specify the query name by using the <code>query</code> attribute in the <code>cfoutput</code> tag.</li>
+<li>Columns must exist and be retrieved to the application to output their values. </li>
+<li>Inside a <code>cfoutput</code> block that uses a <code>cfquery</code> attribute, you can prefix the query variables with the name of the query; for example, <code>Emplist.FirstName</code>.</li>
+<li>As with other attributes, surround the <code>query</code> attribute value with double quotes (&quot;). </li>
+<li>As with any variables that you reference for output, surround column names with pound signs (#) to tell ColdFusion to output the column's current values.</li>
+<li>Add a <code>&lt;br&gt; </code>tag to the end of the variable references so that ColdFusion starts a new line for each row that the query returns. </li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/querydb8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

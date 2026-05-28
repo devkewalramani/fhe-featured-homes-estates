@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Connecting to an external JDBC Type 4 data source</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Connecting to an external JDBC Type 4 data source</h1>
+<p>ColdFusion MX includes JDBC Type 4 database drivers from DataDirect and MySQL, JDBC Type 3 database drivers from DataDirect and SQL Link, and a JDBC Type 2 driver from Jadazoom. (JDBC is an Application Programming Interface (API) for Java programs to access data.) </p>
+<p>To use a JDBC driver that is not included with ColdFusion MX (such as SQLAnywhere or PostgreSQL) you must configure it and add a data source for it. </p>
+<h4>To connect to an external JDBC data source: </h4>
+<ol><li>Copy the database driver file to a directory other than the <i>cf_root</i> directory. </li><li>In the ColdFusion MX Administrator, open the Java and JVM Settings page.</li><li>In the Class Path text box, enter the directory that contains the driver file and click Submit Changes. </li><p><strong>Note: </strong>In the J2EE configuration, update the classpath using your J2EE server-specific method.</p><li>Restart ColdFusion MX.</li><p>For more information, see <a  href="configu3.htm#wp1127488">Managing ColdFusion MX</a>.</p>
+<p><strong>Note: </strong>In Windows, make sure that you restart all of the ColdFusion MX services; these are listed in <a  href="configu5.htm#wp1128674">Overview of services</a>.</p><li>In the ColdFusion MX Administrator, add the other JDBC Type 4 data source, selecting Other from the Driver drop-down list box.</li><p>For more information, see the chapter on data source management in <i>Configuring and Administering ColdFusion MX</i>. </p>
+</ol><p>You can now connect to an external JDBC Type 4 data source.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Reverse</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Reverse</h1>
+<h4></h4>
+<p>Reverses the order of items, such as the characters in a string, the digits in a number, or the elements in an array. </p>
+<h4></h4>
+<p>A copy of <i>string, </i>with the characters in reverse order.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Reverse</strong></code>(<i>string</i>)
+</pre><h4></h4>
+<p><a  href="functib2.htm#wp4926453"><code>Left</code></a><code>, </code><a  href="functa42.htm#wp1109750"><code>Mid</code></a><code>, </code><a  href="functa74.htm#wp1111684"><code>Right</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You can call this function on a number with code such as the following:</p>
+<pre>&lt;cfoutput&gt;reverse(6*2) equals #reverse(6*2)#&lt;cfoutput&gt;</pre><p>This code outputs the following:</p>
+<pre>reverse(6*2) equals 21</pre><h4></h4>
+<pre>&lt;h3&gt;Reverse Example&lt;/h3&gt;
+
+&lt;p&gt;Reverse returns your string with the positions of the characters reversed.
+&lt;cfif IsDefined(&quot;FORM.myString&quot;)&gt;
+   &lt;cfif FORM.myString is not &quot;&quot;&gt;
+      &lt;p&gt;Reverse returned:
+      &lt;cfoutput&gt;#<strong>Reverse(FORM.myString)</strong>#&lt;/cfoutput&gt;
+   &lt;cfelse&gt;
+      &lt;p&gt;Please enter a string to be reversed.
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+
+&lt;form action = &quot;reverse.cfm&quot;&gt;
+&lt;p&gt;Enter a string to be reversed:
+&lt;input type = &quot;Text&quot; name = &quot;MyString&quot;&gt;
+&lt;p&gt;&lt;input type = &quot;Submit&quot; name = &quot;&quot;&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa73.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

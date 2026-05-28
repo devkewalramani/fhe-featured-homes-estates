@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Specifying data types of function arguments and return values</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Specifying data types of function arguments and return values</h1>
+<p>The <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag lets you define a single return value and one or more input parameters passed to a function. As part of the function definition, you include the data type of the return value and input parameters. </p>
+<p>The following example shows a component that defines a function with a return value of type string, one input parameter of type string, and one input parameter of type numeric: </p>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;trimString&quot; returnType=&quot;string&quot; output=&quot;no&quot;&gt;
+      &lt;cfargument name=&quot;inString&quot; type=&quot;string&quot;&gt;
+      &lt;cfargument name=&quot;trimLength&quot; type=&quot;numeric&quot;&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre><p>As part of publishing the component for access as a web service, ColdFusion generates the WSDL file that defines the component where the WSDL file includes definitions for how ColdFusion data types map to WSDL data types. The following table shows this mapping: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>ColdFusion data type
+</th>
+<th>WSDL data type
+</th>
+</tr>
+<tr valign="top">
+<td><p>numeric</p>
+</td>
+<td><p>SOAP-ENC:double</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>boolean</p>
+</td>
+<td><p>SOAP-ENC:boolean</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>SOAP-ENC:string</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>array</p>
+</td>
+<td><p>SOAP-ENC:Array</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>binary</p>
+</td>
+<td><p>xsd:base64Binary</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>date</p>
+</td>
+<td><p>xsd:dateTime</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>guid</p>
+</td>
+<td><p>SOAP-ENC:string</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>uuid</p>
+</td>
+<td><p>SOAP-ENC:string</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>void (operation returns nothing)</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>struct</p>
+</td>
+<td><p>Map</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>QueryBean</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>any</p>
+</td>
+<td><p>complex type</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>component definition</p>
+</td>
+<td><p>complex type</p>
+</td>
+</tr>
+</table>
+<p>In most cases, consumers of ColdFusion web services will be able to easily pass data to and return results from component functions by mapping their data types to the WSDL data types shown above. </p>
+<p>For ColdFusion structures and queries, clients might have to perform some processing to map their data to the correct type. For more information, see <a  href="webser41.htm#wp1187249">Publishing web services that use complex data types</a>.</p>
+<p>You can also define a data type in one ColdFusion component based on another component definition. For more information on using components to specify a data type, see <a  href="webser29.htm#wp1203363">Using ColdFusion components to define data types for web services</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

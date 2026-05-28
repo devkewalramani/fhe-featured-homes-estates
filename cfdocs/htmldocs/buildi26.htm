@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Invoking component methods using a form</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Invoking component methods using a form</h1>
+<p>To invoke a method using a ColdFusion or HTML form, the following must be true:</p>
+<ul><li>The <code>form</code> or <a  href="tags-p38.htm#wp2433198">cfform</a> tag <code>action</code> attribute must specify the CFC filename or path. </li>
+<li>The form must have an input tag (it can be a hidden input tag) with the name <i>method</i> and the method name as its value. </li>
+<li>The form must have an input tag for each component method parameter. The <code>name</code> attribute of the tag must be the method parameter name and the field value is the parameter value. </li>
+<li>The <code>cffunction</code> tag that defines the CFC method being invoked must specify the <code>access=&quot;remote&quot;</code> attribute.</li>
+</ul><p>If the CFC method that you invoke from the form displays output directly, the user's browser shows the output. (You can use the <code>cffunction</code> tag <code>output</code> attribute to disable displaying output.) If the CFC returns a result using the <code>cfreturn</code> tag, ColdFusion converts the text to HTML edit format, puts it in a WDDX packet, and includes the packet in the HTML that it returns to the client.</p>
+<h4>To invoke component methods using a form:</h4>
+<ol><li>Create a corpFind.cfm file with the following contents:</li><pre>&lt;h2&gt;Find People&lt;/h2&gt;
+&lt;form action=&quot;components/corpQuery.cfc&quot; method=&quot;post&quot;&gt;
+   &lt;p&gt;Enter employee&#39;s last Name:&lt;/p&gt;
+   &lt;input type=&quot;Text&quot; name=&quot;lastName&quot;&gt;
+   &lt;input type=&quot;Hidden&quot; name=&quot;method&quot; value=&quot;getEmp&quot;&gt;
+   &lt;input type=&quot;Submit&quot; title=&quot;Submit Query&quot;&gt;&lt;br&gt;
+&lt;/form&gt;</pre> 
+<p>In the example, the <code>form</code> tag's <code>action</code> attribute points to the <code>corpQuery</code> component. The <code>input</code> tags invoke the component method.</p>
+<li>Create a corpQuery.cfc, specifying <code>access=&quot;remote&quot; </code>for each <code>cffunction</code> tag, as the following example shows:</li><pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getEmp&quot; <code><strong>access=&quot;remote&quot;</strong></code>&gt;
+      &lt;cfargument name=&quot;lastName&quot; required=&quot;true&quot;&gt; 
+       &lt;cfquery name=&quot;empQuery&quot; datasource=&quot;ExampleApps&quot; dbtype=&quot;ODBC&quot;&gt;
+          SELECT LASTNAME, FIRSTNAME, EMAIL
+          FROM tblEmployees
+         WHERE LASTNAME LIKE &#39;#arguments.lastName#&#39;
+       &lt;/cfquery&gt;
+       &lt;cfoutput&gt;Results filtered by #arguments.lastName#:&lt;/cfoutput&gt;&lt;br&gt;
+       &lt;cfdump var=#empQuery#&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<li>Open a web browser and enter the following URL:</li><pre>http://localhost/corpFind.cfm</pre><p>ColdFusion displays the search form. Depending on what you enter, after you click the Submit Query button, the web browser displays the results.</p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

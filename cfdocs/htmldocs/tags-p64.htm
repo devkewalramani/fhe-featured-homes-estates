@@ -1,0 +1,593 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfindex</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfindex</h1>
+<h4></h4>
+<p>Populates a Verity search engine collection with an index of documents on a file system or of ColdFusion query result sets. </p>
+<p>A collection must exist before it can be populated. </p>
+<p>A collection can be <i>indexed</i> in the following ways:</p>
+<ul><li>In ColdFusion, with the <a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a> tag</li>
+<li>In the ColdFusion Administrator, which calls the <code>cfindex</code> tag </li>
+<li>Using a native Verity indexing tool, such as Vspider or MKVDK </li>
+</ul><p>For more information, see <a  href="indexsea.htm#wp1164916">Building a Search Interface</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfindex <br />   collection = &quot;collection_name&quot;<br />   action = &quot;action&quot;<br />   type = &quot;type&quot;<br />   title = &quot;title&quot;<br />   key = &quot;ID&quot;<br />   body = &quot;body&quot;<br />   custom1 = &quot;custom_value&quot;<br />   custom2 = &quot;custom_value&quot;<br />   URLpath = &quot;URL&quot;<br />   extensions = &quot;file_extensions&quot;<br />   query = &quot;query_name&quot;<br />   recurse = &quot;Yes&quot; or &quot;No&quot;<br />   language = &quot;language&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-a26.htm#wp1102863"><code>cfreport</code></a><code>, </code><a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a><code>, </code><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<ul><li>The <code>action</code> attribute value <code>optimize</code> is obsolete. It does not work, and might cause an error, in ColdFusion MX.</li>
+<li>Changed the <code>external</code> attribute behavior: it is not necessary to specify the <code>external</code> attribute. (ColdFusion automatically detects whether a collection is internal or external.)</li>
+<li>Changed Verity operations behavior: ColdFusion supports Verity operations on Acrobat PDF files.</li>
+<li>Changed thrown exceptions: this tag can throw the SEARCHENGINE exception.</li>
+<li>Changed acceptable collection naming: this tag accepts collection names that include spaces.</li>
+<li>Changed query result behavior: the <code>cfindex</code> tag can index the query results from a <code>cfsearch</code> tag.</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>collection </p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>Name of a collection that is registered by ColdFusion; for example, <code>&quot;personnel&quot;</code></li>
+<li>Name and absolute path of a collection that is not registered by ColdFusion; for example:<br /><code>&quot;e:\collections\personnel&quot;</code></li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>action </p>
+</td>
+<td><p>Depends on <code>collection</code> attribute value; see Usage section</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>update: updates a collection and adds <code>key</code> to the index. Do not use the <code>cflock</code> tag with this option.</li>
+<li>delete: deletes data in the entities specified by the <code>type</code> attribute </li>
+<li>purge: deletes all keys from a collection</li>
+<li>refresh: purges all keys from a collection, then updates it.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>type </p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p><code>custom</code>, if <code>query</code> attribute is specified. <code>file</code>, otherwise. </p>
+</td>
+<td><ul><li>file: using the <code>key</code> attribute value of the query result as input, applies <code>action</code> value to filenames or filepaths.</li>
+<li>path: using the <code>key</code> attribute value of the query result as input, applies <code>action</code> to filenames or filepaths that pass the <code>extensions</code> filter </li>
+<li>custom: If <code>action = </code><code>&quot;update&quot; or &quot;delete&quot;</code>: applies <code>action</code> to custom entities in query results. </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>title </p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>Title for collection</li>
+<li>Query column name for type and a valid query name</li>
+</ul><p>Permits searching collections by title or displaying a separate title from the key</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>key </p>
+</td>
+<td><p>Depends on <code>action</code> attribute value; see Usage section</p>
+</td>
+<td><p>(empty string)</p>
+</td>
+<td><ul><li>Absolute path and filename, if <code>type = &quot;file&quot;</code> </li>
+<li>Absolute path, if <code>type = &quot;path&quot;</code></li>
+<li>A query column name (typically, the primary key column name), if <code>type = &quot;custom&quot;</code></li>
+<li>A query column name, if <code>type</code> = any other value </li>
+</ul><p>This attribute is required for the actions listed, unless you intend for its value to be an empty string.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>body </p>
+</td>
+<td><p>Required if <code>type = &quot;custom&quot;</code>; see Usage section</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>ASCII text to index</li>
+<li>Query column name(s), if name is specified in query</li>
+</ul><p>You can specify columns in a delimited list. For example: <code>&quot;emp_name, dept_name, location&quot;</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>custom1</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom field in which you can store data during an indexing operation. Specify a query column name for <code>type</code>, and a query name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>custom2</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Usage is the same as for <code>custom1</code>. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>URLpath </p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type=&quot;file&quot; or &quot;path&quot;</code>, specifies the URL path. When the collection is searched with <code>cfsearch</code>, this pathname is prefixed to filenames and returned as the <code>url</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>extensions </p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>HTM, HTML, CFM, CFML, DBM, DBML</p>
+</td>
+<td><p>Delimited list of file extensions that ColdFusion uses to index files, if <code>type = &quot;Path&quot;</code>. </p>
+<p><code>&quot;*.&quot;</code> returns files with no extension.</p>
+<p>For example: the following code returns files with a listed extension or no extension: <code>extensions = &quot;.htm</code><code>, </code><code>.html</code><code>, </code><code>.cfm</code><code>, </code><code>.cfml</code><code>, </code><code>&quot;*.&quot;</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Required if <code>type = &quot;custom&quot;</code>; see Usage section</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Query against which collection is generated</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>recurse </p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: if <code>type = &quot;path&quot;</code><code>,</code> directories below the path specified in key are included in indexing operation</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>language</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>English</p>
+</td>
+<td><p>For options, see <a  href="tags-a15.htm#wp1097667">cfcollection</a>. Requires the appropriate (European or Asian) Verity Locales language pack. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag populates Verity search engine collections with metadata from the following sources:</p>
+<ul><li>Documents stored on a file system</li>
+<li>ColdFusion query result sets</li>
+</ul><p>The following table shows the dependent relationships among this tag's attribute values:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th colspan="1" rowspan="2">Specifying this attribute is required, optional or unnecessary (blank):
+</th>
+<th colspan="3" rowspan="1">For this action attribute value:
+</th>
+</tr>
+<tr valign="top">
+<th><code>purge</code> 
+</th>
+<th><code>delete</code> 
+</th>
+<th><code>update or refresh </code>
+</th>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>collection</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>Required</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code>, <code>&quot;path&quot;</code>, or <code>&quot;custom&quot;</code>: Optional.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>title</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code>, <code>&quot;path&quot;</code>, or <code>&quot;custom&quot;</code>: Optional.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>key</p>
+</td>
+<td><p>&#160; </p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code>, <code>&quot;path&quot;</code>, or <code>&quot;custom&quot;</code>: Required.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>body</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;custom&quot;</code>: Required.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>custom1</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code>, <code>&quot;path&quot;</code>, or <code>&quot;custom&quot;</code>: Optional.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>custom2</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code>, <code>&quot;path&quot;</code>, or <code>&quot;custom&quot;</code>: Optional.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>URLPath</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code> or <code>&quot;path&quot;</code>: Optional.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>extensions</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;path&quot;</code>: Optional.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;, &quot;path&quot;</code>: Optional.</p>
+<p>If <code>type = &quot;custom&quot;</code>: Required.</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code>,<code>&quot;path&quot;</code>: Optional.</p>
+<p>If <code>type = &quot;custom&quot;</code>: Required.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>recurse</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If <code>type = &quot;path&quot;</code>: Optional.</p>
+<p>Otherwise: unnecessary.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>language</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If If <code>type = &quot;file&quot;</code>, <code>&quot;path&quot;</code>, or <code>&quot;custom&quot;</code>: Optional.</p>
+</td>
+<td><p>If <code>type = &quot;file&quot;</code>, <code>&quot;path&quot;</code>, or <code>&quot;custom&quot;</code>: Optional.</p>
+</td>
+</tr>
+</table>
+<p>For all <code>action</code> values of this tag except <code>update</code>, use the <a  href="tags-p71.htm#wp1100787"><code>cflock</code></a> tag to protect the collection during tag execution. </p>
+<p>For information on the file types you can use with the Verity search engine, see Article 22492, <i>ColdFusion Server (versions 4.5 and higher): Supported File Types for Verity</i>, on the Macromedia ColdFusion Support Center, at www.macromedia.com/support/coldfusion/.</p>
+<h4></h4>
+<pre>&lt;!--- for ACTION=UPDATE -----------------------------------------------&gt;
+&lt;!--- for ACTION=UPDATE, #1 (TYPE=FILE) (key is a filename) ----&gt;
+&lt;cfindex 
+      collection=&quot;snippets&quot; 
+      action=&quot;update&quot; 
+      type=&quot;file&quot;
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets\abs.cfm&quot; 
+      urlpath=&quot;http://localhost/cfdocs/snippets&quot; 
+      custom1=&quot;custom1&quot; 
+      custom2=&quot;custom2&quot; &gt; 
+
+&lt;!--- for ACTION=UPDATE, #2 (TYPE=FILE) (key is a query result set column) ----&gt;
+&lt;cfquery       name=&quot;bookquery&quot; 
+      datasource=&quot;book&quot;&gt;
+      select *from book where bookid=&#39;file&#39; 
+&lt;/cfquery&gt; 
+&lt;cfoutput 
+      query=&quot;bookquery&quot;&gt; 
+          --#url#,#description#-- &lt;br&gt;
+&lt;/cfoutput&gt; 
+&lt;cfindex
+      collection=&quot;snippets&quot;
+      action=&quot;update&quot;
+      type=&quot;file&quot;
+      query=&quot;bookquery&quot;
+      key=&quot;description&quot;
+      urlpath=&quot;url&quot;&gt;
+
+&lt;!--- for ACTION=UPDATE, #3 (TYPE=PATH) (extensions .htm, .html,.cfm,.cfml) ---&gt;
+&lt;cfindex       collection=&quot;snippets&quot; 
+      action=&quot;update&quot;
+      type=&quot;path&quot;
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets&quot; 
+      urlpath=&quot;http://localhost/cfdocs/snippets&quot; 
+      custom1=&quot;custom1&quot; 
+      custom2=&quot;custom2&quot; 
+      recurse=&quot;no&quot; 
+      extensions=&quot;.htm, .html, .cfm, .cfml&quot; &gt;
+
+&lt;!--- for ACTION=UPDATE, #4 (TYPE=PATH) 
+      (extensions are       files with no extension) ----&gt;
+&lt;cfindex 
+      collection=&quot;snippets&quot;
+      action=&quot;update&quot;
+      type=&quot;path&quot;
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets&quot; 
+      urlpath=&quot;http://localhost/cfdocs/snippets&quot; 
+      custom1=&quot;custom1&quot;
+      custom2=&quot;custom2&quot;
+      recurse=&quot;no&quot; 
+      extensions=&quot;*.&quot; &gt;
+
+&lt;!--- for ACTION=UPDATE, #5 (TYPE=PATH) 
+      (extensions are files with any extension) ----&gt;
+&lt;cfindex 
+      collection=&quot;snippets&quot;
+      action=&quot;update&quot;
+      type=&quot;path&quot;
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets&quot;
+      urlpath=&quot;http://localhost/cfdocs/snippets&quot;
+      custom1=&quot;custom1&quot;
+      custom2=&quot;custom2&quot;
+      recurse=&quot;no&quot; 
+      extensions=&quot;.*&quot;&gt;
+
+&lt;!--- for ACTION=UPDATE, #6 (TYPE=PATH) (where the key 
+      is a query result set column) ----&gt;
+&lt;cfquery       name=&quot;bookquery&quot;
+      datasource=&quot;book&quot;&gt; 
+      select * from book where bookid=&#39;path1&#39; or bookid=&#39;path2&#39; 
+&lt;/cfquery&gt; 
+&lt;cfoutput
+      query=&quot;bookquery&quot;&gt;
+          --#url#,#description#-- &lt;br&gt; 
+&lt;/cfoutput&gt; 
+&lt;cfindex
+      collection=&quot;snippets&quot; 
+      action=&quot;update&quot;
+      type=&quot;path&quot;
+      query=&quot;bookquery&quot;
+      key=&quot;description&quot;
+      urlpath=&quot;url&quot; &gt;
+
+&lt;!--- for ACTION=UPDATE, #7 (TYPE=CUSTOM) ----&gt;
+&lt;cfquery       name=&quot;book&quot; 
+      datasource=&quot;book&quot;&gt;
+      select * from book 
+&lt;/cfquery&gt;
+&lt;cfindex 
+      collection=&quot;custom_book&quot; 
+      action=&quot;update&quot; 
+      type=&quot;custom&quot; 
+      body=&quot;description&quot; 
+      key=&quot;bookid&quot; 
+      query=&quot;book&quot;&gt; 
+
+&lt;!--- for ACTION=REFRESH-----------------------------------------------&gt;
+&lt;!--- ACTION=REFRESH, #1 (TYPE=FILE) ----&gt;
+&lt;cflock       name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt;
+&lt;cfindex 
+      collection=&quot;snippets&quot; 
+      action=&quot;Refresh&quot;
+      type=&quot;file&quot;
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets\abs.cfm&quot; 
+      urlpath=&quot;http://localhost/&quot;
+      custom1=&quot;custom1&quot;
+      custom2=&quot;custom2&quot; &gt;
+&lt;/cflock&gt;
+
+&lt;!--- ACTION=REFRESH, #2 (TYPE=PATH) ----&gt;
+&lt;cflock       name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt;
+&lt;cfindex 
+      collection=&quot;snippets&quot;
+      action=&quot;refresh&quot;
+      type=&quot;path&quot;
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets&quot;
+      urlpath=&quot;http://localhost/cfdocs/snippets/&quot;
+      custom1=&quot;custom1&quot;
+      custom2=&quot;custom2&quot;
+      recurse=&quot;yes&quot; 
+      extensions=&quot;.htm,.html,.cfm,.cfml&quot; &gt;
+&lt;/cflock&gt;
+
+&lt;!--- ACTION=REFRESH, #3 (TYPE=CUSTOM) ----&gt;
+&lt;cfquery       name=&quot;book&quot; 
+      datasource=&quot;book&quot;&gt;
+      select * from book 
+&lt;/cfquery&gt;
+
+&lt;cfindex 
+      collection=&quot;custom_book&quot; 
+      action=&quot;refresh&quot; 
+      type=&quot;custom&quot; 
+      body=&quot;description&quot; 
+      key=&quot;bookid&quot; 
+      query=&quot;book&quot;&gt;
+
+&lt;!--- for ACTION=DELETE-----------------------------------------------&gt;
+
+&lt;!--- ACTION=DELETE, #1 (TYPE=FILE) ----&gt;
+&lt;cflock       name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt;
+&lt;cfindex 
+      collection=&quot;snippets&quot; 
+      action=&quot;delete&quot; 
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets\abs.cfm&quot; &gt;
+&lt;/cflock&gt;
+
+&lt;!--- ACTION=DELETE, #2 (TYPE=FILE) (the key is a query result set column) ----&gt;
+&lt;cflock       name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt;
+&lt;cfquery       name=&quot;book&quot; 
+      datasource=&quot;book&quot;&gt;
+      select * from book where bookid=&#39;file&#39;
+&lt;/cfquery&gt; 
+&lt;cfoutput 
+      query=&quot;book&quot;&gt;
+          --#description#-- &lt;br&gt;
+&lt;/cfoutput&gt;    
+&lt;cfindex 
+      collection=&quot;snippets&quot; 
+      action=&quot;delete&quot;
+      type=&quot;file&quot;
+      query=&quot;book&quot; 
+      key=&quot;description&quot; &gt;
+&lt;/cflock&gt;
+
+&lt;!--- ACTION=DELETE, #3 (TYPE=PATH) ----&gt;
+&lt;cflock       name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt;
+&lt;cfindex 
+      collection=&quot;snippets&quot;
+      action=&quot;delete&quot;
+      type=&quot;path&quot;
+      key=&quot;c:\inetpub\wwwroot\cfdocs\snippets&quot; 
+      extensions=&quot;.cfm&quot;
+      recurse=&quot;no&quot;&gt;
+&lt;/cflock&gt;
+
+&lt;!--- ACTION=DELETE, #4 (TYPE=PATH) (key is a query result set column) ----&gt;
+&lt;cflock       name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt;
+&lt;cfquery 
+      name=&quot;bookquery&quot;
+      datasource=&quot;book&quot;&gt;
+          select * from book where bookid=&#39;path1&#39;
+        &lt;/cfquery&gt; 
+&lt;cfoutput 
+      query=&quot;bookquery&quot;&gt; 
+          --#url#,#description#-- &lt;br&gt; 
+&lt;/cfoutput&gt; 
+&lt;cfindex 
+      collection=&quot;snippets&quot; 
+      action=&quot;delete&quot;
+      type=&quot;path&quot;
+      query=&quot;bookquery&quot; 
+      key=&quot;description&quot; &gt;
+&lt;/cflock&gt;
+
+&lt;!--- ACTION=DELETE, #5 (TYPE=CUSTOM) ----&gt;
+&lt;cflock name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt;
+&lt;cfquery       name=&quot;book&quot; 
+      datasource=&quot;book&quot;&gt;
+      select * from book where bookid=&#39;bookid1&#39;
+&lt;/cfquery&gt;
+&lt;cfindex 
+      collection=&quot;custom_book&quot; 
+      action=&quot;delete&quot;
+      type=&quot;custom&quot;
+      query=&quot;book&quot;
+      key=&quot;bookid&quot; &gt;
+&lt;/cflock&gt;
+
+&lt;!--- for ACTION=PURGE-----------------------------------------------&gt;
+&lt;cflock name=&quot;verity&quot; 
+      timeout=&quot;60&quot;&gt; 
+&lt;cfindex 
+      action=&quot;purge&quot;
+      collection=&quot;snippets&quot;&gt;
+&lt;/cflock&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p64.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

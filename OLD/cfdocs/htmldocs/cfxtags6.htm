@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring the classpath </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring the classpath </h1>
+<p>To configure your development environment to build Java CFX tags, you must ensure that the supporting classes are visible to your Java compiler. These classes are located in the cfx.jar archive, located in the lib subdirectory of your ColdFusion installation directory. Consult your Java development tool documentation to determine how to configure the compiler classpath for your particular environment. </p>
+<p>The lib directory created by the ColdFusion setup program serves two purposes:</p>
+<ul><li>It contains the supporting classes required for developing and deploying Java CFX tags. This is the com.allaire.cfx package located in the cfx.jar archive.</li>
+<li>It supports a feature that reloads Java CFX tags located in the directory every time they are changed. Although this is not the default behavior for other Java classes, this behavior is very useful during an iterative development and testing cycle.</li>
+</ul><p>When you create new Java CFX tags, you should develop them in the <i>web_root</i>/WEB-INF/classes directory. Doing this simplifies your development, debugging, and testing processes. </p>
+<p>After you finish with development and testing, you can deploy your Java CFX tag anywhere on the classpath visible to the ColdFusion embedded JVM. For more details on customizing the classpath, see <a  href="cfxtags7.htm#wp1112908">Customizing and configuring Java</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxtags6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

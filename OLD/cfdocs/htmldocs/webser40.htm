@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling return values as complex types</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling return values as complex types</h1>
+<p>When a web service returns a complex type, you can write that returned value directly to a ColdFusion variable. </p>
+<p>The previous section used a complex data type named Employee to define an input parameter to an operation. A WSDL file can also define a return value using the Employee type, as the following code shows: </p>
+<pre>&lt;message name=&quot;updateEmployeeInfoSoapOut&quot;&gt; 
+<strong>   &lt;part name=&quot;updateEmployeeInfoResult&quot; type=&quot;s0:Employee&quot; /&gt; </strong>
+&lt;/message&gt;
+&lt;operation name=&quot;updateEmployeeInfo&quot;&gt; 
+<strong>   &lt;input message=&quot;s0:updateEmployeeInfoSoapIn&quot; /&gt; </strong>
+<strong>   &lt;output message=&quot;s0:updateEmployeeInfoSoapOut&quot; /&gt; </strong>
+&lt;/operation&gt;
+</pre><p>In this example, the operation updateEmployeeInfo takes a complex type as input and returns a complex type as output. To handle the input parameter, you create a structure. To handle the returned value, you write it to a ColdFusion variable, as the following example shows: </p>
+<pre>&lt;!--- Create a structure using CFScript, then call the web service. ---&gt;
+&lt;!--- Write the returned value to a ColdFusion variable. ---&gt;
+&lt;cfscript&gt;
+   stUser = structNew();
+   stUser.active = TRUE;
+   stUser.fname = &quot;John&quot;;
+   stUser.lname = &quot;Smith&quot;;
+   stUser.age = 23;
+   stUser.hiredate = createDate(2002,02,22);
+   stUser.number = 123.321;
+
+   ws = createObject(&quot;webservice&quot;, &quot;http://somehost/echosimple.asmx?wsdl&quot;);
+   myReturnVar = ws.echoStruct(stUser);
+
+&lt;/cfscript&gt; 
+
+&lt;!--- Output the returned values. ---&gt;
+&lt;cfoutput&gt;
+   &lt;br&gt;  
+   &lt;br&gt;Name of employee is: #myReturnVar.fname#  #myReturnVar.lname#
+   &lt;br&gt;Active status: #myReturnVar.active#
+   &lt;br&gt;Age:  #myReturnVar.age#
+   &lt;br&gt;Hire Date: #myReturnVar.hiredate#
+   &lt;br&gt;Favorite Number: #myReturnVar.number# 
+&lt;/cfoutput&gt;
+</pre><p>You access elements of the variable myReturnVar using the dot notation in the same way you access structure fields. If a complex type has nested elements, in the way a structure can have multiple levels of nested fields, you use dot notation to access the nested elements, as in a.b.c.d, to whatever nesting level is necessary. </p>
+<p>However, the variable myReturnVar is not a ColdFusion structure. It is a container for the complex type, but has none of the attributes of a ColdFusion structure. Calling the ColdFusion function <code>isStruct</code> on the variable returns False. </p>
+<p>You can copy the contents of the variable to a ColdFusion structure, as the following example shows: </p>
+<pre>&lt;cfscript&gt;
+...
+   ws = createObject(&quot;webservice&quot;, &quot;http://somehost/echosimple.asmx?wsdl&quot;);
+   myReturnVar = ws.echoStruct(stUser);
+
+   realStruct = structNew();
+   realStruct.active = #myReturnVar.active#;
+   realStruct.fname = &quot;#myReturnVar.fname#&quot;;
+   realStruct.lname = &quot;#myReturnVar.lname#&quot;;
+   realStruct.age = #myReturnVar.age#;
+   realStruct.hiredate = #myReturnVar.hiredate#;
+   realStruct.number = #myReturnVar.number#;
+
+&lt;/cfscript&gt; 
+</pre><p>Calling <a  href="funct141.htm#wp1106910"><code>IsStruct</code></a> on realStruct returns &quot;True&quot; and you can use all ColdFusion structure functions to process it. </p>
+<p>This example shows that ColdFusion variables and structures are useful for handling complex types returned from web services. To understand how to access the elements of a complex type written to a ColdFusion variable, you have to inspect the WSDL file for the web service. The WSDL file defines the API to the web service and will provide you with the information necessary to handle data returned from it. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser40.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

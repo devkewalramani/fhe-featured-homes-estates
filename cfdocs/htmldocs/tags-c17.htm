@@ -1,0 +1,271 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cftreeitem</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cftreeitem</h1>
+<h4></h4>
+<p>Populates a form tree control, created with the <code>cftree</code> tag, with elements. To display icons, you can use the <code>img</code> values that ColdFusion provides, or reference your own icons. </p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cftreeitem <br />   value = &quot;text&quot;<br />   display = &quot;text&quot;<br />   parent = &quot;parent_name&quot;<br />   img = &quot;filename&quot;<br />   imgopen = &quot;filename&quot;<br />   href = &quot;URL&quot;<br />   target = &quot;URL_target&quot;<br />   query = &quot;queryname&quot;<br />   queryAsRoot = &quot;Yes&quot; or &quot;No&quot;<br />   expand = &quot;Yes&quot; or &quot;No&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a><code>, </code><a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code>, </code><a  href="tags-p54.htm#wp1099725"><code>cfgridrow</code></a><code>, </code><a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Value passed when <code>cfform</code> is submitted. When populating a tree with data from a <code>cfquery</code>, specify columns in a delimited list. Example: <code>value = &quot;dept_id,emp_id&quot;</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>display</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>value</p>
+</td>
+<td><p>Tree item label. When populating a tree with data from a query, specify names in a delimited list. Example: <code>display = &quot;dept_name,emp_name&quot;</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>parent</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Value for tree item parent.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>img</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>folder</p>
+</td>
+<td><p>Image name, filename, or file URL for tree item icon.</p>
+<p>The following values are provided:</p>
+<ul><li>cd</li>
+<li>computer</li>
+<li>document</li>
+<li>element</li>
+<li>folder</li>
+<li>floppy</li>
+<li>fixed</li>
+<li>remote</li>
+</ul><p>You can specify a custom image. To do so, include path and file extension; for example: </p>
+<p><code>img = &quot;../images/page1.gif&quot;</code></p>
+<p>To specify more than one image in a tree, or an image at the second or subsequent level, use commas to separate names, corresponding to level; for example:</p>
+<p><code>img = &quot;folder,document&quot;</code></p>
+<p><code>img = &quot;,document&quot; (example of second level)</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>imgopen</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Icon displayed with open tree item. You can specify icon filename with a relative path. You can use a ColdFusion image.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>href</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>URL to associate with tree item or query column for a tree that is populated from a query. If <code>href</code> is a query column, its value is the value populated by query. If <code>href</code> is not recognized as a query column, it is assumed that its text is an HTML href. </p>
+<p>When populating a tree with data from a query, HREFs can be specified in delimited list; for example:</p>
+<p><code>href = &quot;http://dept_svr,http://emp_svr&quot;</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>target</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Target attribute of href URL. When populating a tree with data from a query, specify target in delimited list:</p>
+<p><code>target = &quot;FRAME_BODY,_blank&quot;</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>query</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Query name to generate data for the treeitem.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>queryAsRoot</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Defines query as the root level. This avoids having to create another parent cftreeitem. </p>
+<ul><li>Yes</li>
+<li>No</li>
+<li>String to use as the root name</li>
+</ul><p>If you do not specify a root name, ColdFusion returns the query name as the root. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>expand</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: expands tree to show tree item children</li>
+<li>No: keeps tree item collapsed</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag requires the client to download a Java applet. Downloading an applet takes time; therefore, using this tag might be slightly slower than using an HTML form element or the <code>cfinput</code> tag to get the same information. </p>
+<p>For this tag to work properly. the browser must be JavaScript-enabled. </p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of cftreeitem in cfform. Query takes <br />employee list, and uses cftree and cfselect to display query results.<br />Shows an alternate means of displaying the data ---&gt;
+&lt;!--- set a default for the employeeNames variable ---&gt;
+&lt;cfparam name = &quot;employeeNames&quot; default = &quot;&quot;&gt;
+&lt;!--- if an employee name has been passed from the form, set employeeNames <br />variable to this value ---Auto&gt;
+&lt;cfif IsDefined(&quot;form.employeeNames&quot;)&gt;
+   &lt;cfset employeeNames = form.employeeNames&gt;
+&lt;/cfif&gt;
+&lt;!--- query the datasource to find the employee information---&gt;
+&lt;cfquery name = &quot;GetEmployees&quot; dataSource = &quot;cfsnippets&quot;&gt;
+SELECT Emp_ID, FirstName, LastName, EMail, Phone, Department
+FROM   Employees 
+   WHERE 0=0 
+   &lt;cfif employeeNames is not &quot;&quot;&gt; 
+         AND LastName = &#39;#employeeNames#&#39; 
+   &lt;/cfif&gt;
+&lt;/cfquery&gt;
+
+&lt;!--- Use cfform when using other cfinput tools ---&gt;
+&lt;cfform action = &quot;cfindex.cfm&quot;&gt;
+&lt;!--- Use cfselect to present the contents of the query by column ---&gt;
+&lt;h3&gt;cfselect Presentation of Data&lt;/h3&gt;
+&lt;h4&gt;Click an employee's last name and click &quot;see information for this employee&quot;
+   to see expanded information.&lt;/h4&gt;
+
+&lt;cfselect name = &quot;EmployeeNames&quot; message = &quot;Select an Employee Name&quot;
+   size = &quot;#getEmployees.recordcount#&quot; query = &quot;GetEmployees&quot;
+  value = &quot;LastName&quot; required = &quot;No&quot;&gt;
+   &lt;option value = &quot;&quot;&gt;Select All
+&lt;/cfselect&gt;
+
+&lt;input type = &quot;Submit&quot; name = &quot;&quot; 
+   value = &quot;see information for this employee&quot;&gt;
+&lt;!--- showing use of cftree for expanded presentation of data ---&gt;
+&lt;!--- Loop through the query to create each branch of the cftree ---&gt;
+&lt;h3&gt;cftree Presentation of Data&lt;/h3&gt;
+&lt;h4&gt;Click the folders to &quot;drill down&quot; and reveal information.&lt;/h4&gt;
+&lt;p&gt;cftreeitem is used to create the branches of the cftree.
+
+&lt;p&gt;&lt;cftree name = &quot;SeeEmployees&quot; height = &quot;150&quot; width = &quot;240&quot; 
+   font = &quot;Arial Narrow&quot; bold = &quot;No&quot;    italic = &quot;No&quot; border = &quot;Yes&quot; 
+   hScroll = &quot;Yes&quot; vScroll = &quot;Yes&quot;    required = &quot;No&quot; completePath = &quot;No&quot; 
+   appendKey = &quot;Yes&quot; highlightHref = &quot;Yes&quot;&gt;
+&lt;cfloop query = &quot;GetEmployees&quot;&gt;
+   &lt;cftreeitem value = &quot;#Emp_ID#&quot; parent = &quot;SeeEmployees&quot; expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#LastName#&quot; display = &quot;Name&quot; 
+      parent = &quot;#Emp_ID#&quot; queryAsRoot = &quot;No&quot;       expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#LastName#, #FirstName#&quot; 
+      parent = &quot;#LastName#&quot; expand = &quot;No&quot;       queryAsRoot = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Department#&quot; display = &quot;Department&quot;
+      parent = &quot;#Emp_ID#&quot; queryAsRoot = &quot;No&quot;       expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Department#&quot; 
+      parent = &quot;#Department#&quot;       expand = &quot;No&quot; queryAsRoot = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Phone#&quot; display = &quot;Phone&quot; 
+      parent = &quot;#Emp_ID#&quot; queryAsRoot = &quot;No&quot;       expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Phone#&quot; 
+      parent = &quot;#Phone#&quot;       expand = &quot;No&quot; queryAsRoot = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Email#&quot; display = &quot;Email&quot; 
+      parent = &quot;#Emp_ID#&quot; queryAsRoot = &quot;No&quot;       expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Email#&quot; 
+      parent = &quot;#Email#&quot;       expand = &quot;No&quot; queryAsRoot = &quot;No&quot;&gt;
+&lt;/cfloop&gt;
+&lt;/cftree&gt;
+
+&lt;!--------For a more comprehensive, quicker view, you can use CFGRID -------&gt; 
+&lt;h3&gt;cfgrid Presentation of Data&lt;/h3&gt; 
+&lt;cfgrid name=&quot;SampleGrid&quot; width=&quot;600&quot; query=&quot;GetEmployees&quot;    insert=&quot;No&quot; 
+   delete=&quot;No&quot; sort=&quot;No&quot; font=&quot;Verdana&quot; bold=&quot;No&quot;    italic=&quot;No&quot; appendkey=&quot;No&quot;
+   highlighthref=&quot;No&quot; griddataalign=&quot;LEFT&quot;    gridlines=&quot;Yes&quot; rowheaders=&quot;No&quot;
+   rowheaderalign=&quot;LEFT&quot; rowheaderitalic=&quot;No&quot;       rowheaderbold=&quot;No&quot; colheaders=&quot;Yes&quot;
+   colheaderalign=&quot;CENTER&quot;    colheaderitalic=&quot;No&quot; colheaderbold=&quot;No&quot; 
+   bgcolor=&quot;Teal&quot; selectmode=&quot;BROWSE&quot; picturebar=&quot;No&quot;&gt; 
+&lt;cfgridcolumn name=&quot;LastName&quot; header=&quot;Last Name&quot; headeralign=&quot;LEFT&quot;
+   dataalign=&quot;LEFT&quot; bold=&quot;No&quot; italic=&quot;No&quot; select=&quot;Yes&quot; display=&quot;Yes&quot;
+   headerbold=&quot;No&quot; headeritalic=&quot;No&quot;&gt; &lt;cfgridcolumn name=&quot;FirstName&quot; 
+   header=&quot;First Name&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot; fontsize=&quot;2&quot; 
+   bold=&quot;No&quot; italic=&quot;No&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot;
+   headeritalic=&quot;No&quot;&gt; 
+&lt;cfgridcolumn name=&quot;Email&quot; header=&quot;Email&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot;
+   bold=&quot;No&quot; italic=&quot;No&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot;
+   headeritalic=&quot;No&quot;&gt; 
+&lt;cfgridcolumn name=&quot;Phone&quot; header=&quot;Phone&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot;
+   bold=&quot;No&quot; italic=&quot;Yes&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot;
+   headeritalic=&quot;No&quot;&gt; &lt;cfgridcolumn name=&quot;Department&quot; header=&quot;Department&quot;
+   headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot; bold=&quot;Yes&quot; italic=&quot;No&quot; select=&quot;No&quot;
+   display=&quot;Yes&quot; headerbold=&quot;No&quot; headeritalic=&quot;No&quot;&gt; 
+&lt;cfgridcolumn name=&quot;Emp_ID&quot; header=&quot;ID&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot;
+   width=&quot;40&quot; bold=&quot;No&quot; italic=&quot;No&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot;
+   headeritalic=&quot;No&quot;&gt; 
+&lt;/cfgrid&gt; 
+&lt;/cfform&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

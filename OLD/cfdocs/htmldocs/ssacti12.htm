@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using results returned by the CF.query function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using results returned by the CF.query function</h1>
+<p>You use functions in the RecordSet ActionScript object to access the data returned in a <code>CF.query</code> record set; for example, how many records are in the record set and the names of the columns. You can also use the RecordSet functions to pull the query data out of the record set. To do so, you reference a specific row number in the record set and use the <code>getItemAt</code> RecordSet function, as in the following example:</p>
+<pre>// This function populates a Flash text box with data in the first row 
+// of the record set under the &quot;email&quot; column name.
+function selectData_Result ( result )
+{
+   stringOutput.text = result.getItemAt(0)[&quot;email&quot;];
+   _root.employeesView.setDataProvider(result);
+}
+</pre><p>In the example, the column name is referenced in the <code>getItemAt</code> function between square brackets [ ]. (In ActionScript, indexes start at 0, so <code>getItemAt(0)</code> returns the first row.)</p>
+<p>For more information, see <a  href="ssacti18.htm#wp1005870">Using the CF.query function</a>. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

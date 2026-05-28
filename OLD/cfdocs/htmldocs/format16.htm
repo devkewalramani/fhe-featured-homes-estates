@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building flexible search interfaces</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building flexible search interfaces</h1>
+<p>One option with forms is to build a search based on the form data. For example, you could use form data as part of the WHERE clause to construct a database query.</p>
+<p>To give users the option to enter multiple search criteria in a form, you can wrap conditional logic around a SQL AND clause as part of the WHERE clause. The following action page allows users to search for employees by department, last name, or both.</p>
+<p><strong>Note: </strong>ColdFusion MX provides the Verity search utility that you can also use to perform a search. For more information, see <a  href="indexsea.htm#wp1164916">Building a Search Interface</a>. </p><h4>To build a more flexible search interface:</h4>
+<ol><li>Open the ColdFusion page actionpage.cfm in your editor.</li><li>Modify the page so that it appears as follows:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Retrieving Employee Data Based on Criteria from Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;cfquery name=&quot;GetEmployees&quot; datasource=&quot;CompanyInfo&quot;&gt; 
+<code><strong>   SELECT Departmt.Dept_Name,</strong></code>
+<code><strong>      Employee.FirstName,</strong></code>
+<code><strong>      Employee.LastName,</strong></code>
+<code><strong>      Employee.StartDate,</strong></code>
+<code><strong>      Employee.Salary</strong></code>
+<code><strong>   FROM Departmt, Employee</strong></code>
+<code><strong>   WHERE Departmt.Dept_ID = Employee.Dept_ID</strong></code>
+<code><strong>   &lt;cfif IsDefined(&quot;Form.Department&quot;)&gt;<br />AND Departmt.Dept_Name</strong></code><strong>=&lt;cfqueryparam value=&quot;#Form.Department#&quot; <br />         CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt; </strong>
+<code><strong>   &lt;/cfif&gt;</strong></code>
+<code><strong>   &lt;cfif Form.LastName IS NOT &quot;&quot;&gt;</strong></code>
+<code><strong>      AND Employee.LastName=</strong></code><strong>&lt;cfqueryparam value=&quot;#</strong><code><strong>Form.LastName</strong></code><strong>#&quot; <br />         CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt;</strong>
+<code><strong>   &lt;/cfif&gt;</strong></code>
+&lt;/cfquery&gt;
+
+&lt;h4&gt;Employee Data Based on Criteria from Form&lt;/h4&gt;
+&lt;table&gt;
+&lt;tr&gt;
+&lt;th&gt;First Name&lt;/th&gt;
+&lt;th&gt;Last Name&lt;/th&gt;
+&lt;th&gt;Salary&lt;/th&gt;
+&lt;/tr&gt;
+&lt;cfoutput query=&quot;GetEmployees&quot;&gt;
+&lt;tr&gt;
+&lt;td&gt;#FirstName#&lt;/td&gt;
+&lt;td&gt;#LastName#&lt;/td&gt;
+&lt;td&gt;#Salary#&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file.</li><li>View formpage.cfm in your browser.</li><li>Select a department, optionally enter a last name, and submit the form.</li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>SELECT  Departmt.Dept_Name,
+   Employee.FirstName,
+   Employee.LastName,
+   Employee.StartDate,
+   Employee.Salary
+   FROM Departmt, Employee
+   WHERE Departmt.Dept_ID =<br />      Employee.Dept_ID
+</pre></td>
+<td><p>Retrieves the fields listed from the Departmt and Employee tables, joining the tables based on the Dept_ID field in each table.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>   &lt;cfif IsDefined(&quot;FORM.Department&quot;)&gt;
+   AND Departmt.Dept_Name = &lt;cfqueryparam <br />      value=&quot;#Form.Department#&quot; <br />      CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt;
+   &lt;/cfif&gt;
+</pre></td>
+<td><p>If the user specified a department on the form, only retrieves records where the department name is the same as the one the user specified. You must use pound signs in the SQL AND statement to identify Form.Department as a ColdFusion variable, but not in the <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif Form.LastName IS NOT &quot;&quot;&gt;
+AND Employee.LastName = &lt;cfqueryparam <br />      value=&quot;#Form.LastName#&quot; <br />      CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>If the user specified a last name in the form, only retrieves the records in which the last name is the same as the one the user entered in the form.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

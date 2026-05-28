@@ -1,0 +1,53 @@
+<areasSummary>
+	<areaSummary areaId="AL" stateName="Alabama" statePopulation="4,447,100" />
+	<areaSummary areaId="AK" stateName="Alaska" statePopulation="626,932" />
+	<areaSummary areaId="AZ" stateName="Arizona" statePopulation="5,130,632" />
+	<areaSummary areaId="AR" stateName="Arkansas" statePopulation="2,673,400" />
+	<areaSummary areaId="CA" stateName="California" statePopulation="33,871,648" />
+	<areaSummary areaId="CO" stateName="Colorado" statePopulation="4,301,261" />
+	<areaSummary areaId="CT" stateName="Connecticut" statePopulation="3,405,565" />
+	<areaSummary areaId="DE" stateName="Delaware" statePopulation="783,600" />
+	<areaSummary areaId="DC" stateName="District of Columbia" statePopulation="572,059" />
+	<areaSummary areaId="FL" stateName="Florida" statePopulation="15,982,378" />
+	<areaSummary areaId="GA" stateName="Georgia" statePopulation="8,186,453" />
+	<areaSummary areaId="HI" stateName="Hawaii" statePopulation="1,211,537" />
+	<areaSummary areaId="ID" stateName="Idaho" statePopulation="1,293,953" />
+	<areaSummary areaId="IL" stateName="Illinois" statePopulation="12,419,293" />
+	<areaSummary areaId="IN" stateName="Indiana" statePopulation="6,080,485" />
+	<areaSummary areaId="IA" stateName="Iowa" statePopulation="2,926,324" />
+	<areaSummary areaId="KS" stateName="Kansas" statePopulation="2,688,418" />
+	<areaSummary areaId="KY" stateName="Kentucky" statePopulation="4,041,769" />
+	<areaSummary areaId="LA" stateName="Louisiana" statePopulation="4,468,976" />
+	<areaSummary areaId="ME" stateName="Maine" statePopulation="1,274,923" />
+	<areaSummary areaId="MD" stateName="Maryland" statePopulation="5,296,486" />
+	<areaSummary areaId="MA" stateName="Massachusetts" statePopulation="6,349,097" />
+	<areaSummary areaId="MI" stateName="Michigan" statePopulation="9,938,444" />
+	<areaSummary areaId="MN" stateName="Minnesota" statePopulation="4,919,479" />
+	<areaSummary areaId="MS" stateName="Mississippi" statePopulation="2,844,658" />
+	<areaSummary areaId="MO" stateName="Missouri" statePopulation="5,595,211" />
+	<areaSummary areaId="MT" stateName="Montana" statePopulation="902,195" />
+	<areaSummary areaId="NE" stateName="Nebraska" statePopulation="1,711,263" />
+	<areaSummary areaId="NV" stateName="Nevada" statePopulation="1,998,257" />
+	<areaSummary areaId="NH" stateName="New Hampshire" statePopulation="1,235,786" />
+	<areaSummary areaId="NJ" stateName="New Jersey" statePopulation="8,414,350" />
+	<areaSummary areaId="NM" stateName="New Mexico" statePopulation="1,819,046" />
+	<areaSummary areaId="NY" stateName="New York" statePopulation="18,976,457" />
+	<areaSummary areaId="NC" stateName="North Carolina" statePopulation="8,049,313" />
+	<areaSummary areaId="ND" stateName="North Dakota" statePopulation="642,200" />
+	<areaSummary areaId="OH" stateName="Ohio" statePopulation="11,353,140" />
+	<areaSummary areaId="OK" stateName="Oklahoma" statePopulation="3,450,654" />
+	<areaSummary areaId="OR" stateName="Oregon" statePopulation="3,421,399" />
+	<areaSummary areaId="PA" stateName="Pennsylvania" statePopulation="12,281,054" />
+	<areaSummary areaId="RI" stateName="Rhode Island" statePopulation="1,048,319" />
+	<areaSummary areaId="SC" stateName="South Carolina" statePopulation="4,012,012" />
+	<areaSummary areaId="SD" stateName="South Dakota" statePopulation="754,844" />
+	<areaSummary areaId="TN" stateName="Tennessee" statePopulation="5,689,283" />
+	<areaSummary areaId="TX" stateName="Texas" statePopulation="20,851,820" />
+	<areaSummary areaId="UT" stateName="Utah" statePopulation="2,233,169" />
+	<areaSummary areaId="VT" stateName="Vermont" statePopulation="608,827" />
+	<areaSummary areaId="VA" stateName="Virginia" statePopulation="7,078,515" />
+	<areaSummary areaId="WA" stateName="Washington" statePopulation="5,894,121" />
+	<areaSummary areaId="WV" stateName="West Virginia" statePopulation="1,808,344" />
+	<areaSummary areaId="WI" stateName="Wisconsin" statePopulation="5,363,675" />
+	<areaSummary areaId="WY" stateName="Wyoming" statePopulation="493,782" />	
+</areasSummary>

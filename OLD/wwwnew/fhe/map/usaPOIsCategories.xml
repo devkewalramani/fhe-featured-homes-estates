@@ -1,0 +1,7 @@
+<POIsCategory>
+	<POICategory catId="major" catType="plain" catUrl="pois/major.swf" catWidth="4" catHeight="4" catSummary="usaPOIsSummary.swf">
+		<Link lnkEvent="OnRelease" lnkTarget="_blank" lnkUrl="info.asp" />
+		<Link lnkEvent="OnRollOver" lnkTarget="" lnkUrl="" />
+		<Link lnkEvent="OnRollOut" lnkTarget="" lnkUrl="" />
+	</POICategory> 
+</POIsCategory>

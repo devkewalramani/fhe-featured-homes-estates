@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Changing the ColdFusion MX user account in Windows</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Changing the ColdFusion MX user account in Windows</h1>
+<p>If you discover that the user account under which ColdFusion MX runs has an inappropriate level of access-for example, to interact with remote data sources, other application pages, and COM objects-you should change the user account. This procedure applies only when running in the server configuration.</p>
+<p><strong>Note: </strong>You cannot follow this procedure in Windows 98 and Windows ME because they do not use services in their architecture. For other Windows versions, open the Services Control Panel and use the following procedure as a guideline. </p><h4>To change the ColdFusion MX user account:</h4>
+<ol><li>Select Start &gt; Run. </li><li>In the Run dialog box, enter <strong>mmc</strong> in the Open text box and click OK.</li><p>The Microsoft Management Console (MMC) appears.</p>
+<li>Select <strong>Console &gt; Open</strong>. </li><li>In the Open dialog box, browse to compmgmt.msc, the Computer Management console file (usually located in the system or system32 directory). Click Open.</li><p>The MMC for Computer Management appears: </p>
+<br />
+<img src="images/mmc_com2.jpg" border="0" hspace="0" vspace="0"/>
+<br />
+<li>On the Tree tab, under Services and Applications, click Services.</li><p>All of the services for your computer appear in the right pane.</p>
+<li>Right-click ColdFusion MX Application Server and select Properties.</li><p>The ColdFusion MX Application Server Properties (Local Computer) dialog box appears.</p>
+<li>On the Log On tab, select This account, and enter the account information.</li><li>Click OK.</li><li>In the MMC with the services displayed in the right pane, right-click ColdFusion MX Application Server and select Restart.</li><p><strong>Caution: </strong>Do not rename your Windows Administrator account. This causes problems with security policies and profiles.</p></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

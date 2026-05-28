@@ -1,0 +1,152 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Uninstall ColdFusion MX</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="05 3, 2001 10:40:47 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=505>
+<meta name=layout-width content=671>
+<meta name=x-ignored-words content="mail.company.com;cf_root\Mail\Log;cf_root;n;C;finance\payroll;copytext;CFFORM;jvm.dll;jvm.so;path(s;c;foo;d;Xint;Xincgc;cf_root\runtime\bin;jvm.bak.;jvm.bak;jvm.config_BAD;jvm.config;jvm.config.;cfx_prefix;cfx_;dll;DLL;cf_root\bin;index.cfm;myindex.htm;cf_root\verity\collections;www.ibm.com;CFusionMX\runtime\jre;Settings\Default;Dir;CFusionMX\runtime\;lib\cfusion.jar;CFusionMX\runtime\lib\jrun.jar;Ext;Dirs;CFusionMX\runtime\jre\lib\ext;Uninstalling">
+
+
+<!--(Links)=========================================================-->
+
+<link rel="StyleSheet" href="cfstyles.css">
+
+
+
+<style type="text/css">
+<!--
+hr.whs1 {float: alignleft; width: 100.145%; height: 1px;}
+p.whs2 {margin-left: 40px; font-family: 'Courier New', monospace;}
+p.whs3 {font-family: 'Courier New', monospace; margin-left: 40px;}
+-->
+</style>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+  p.WebHelpNavBar {text-align:right;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whtopic.js"></script>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("cfadminhelp.htm");
+addTocInfo("Introduction\nGetting Started \nServices and Processes\nUninstall ColdFusion MX");
+addAvenueInfo("Untitled","start_and_stop_coldfusion.htm","overview_of_basic_configuration.htm");
+addButton("prev",BTN_TEXT,"<<","","","","",0,0,"whd_prev0.gif","whd_prev2.gif","whd_prev1.gif");
+addButton("next",BTN_TEXT,">>","","","","",0,0,"whd_next0.gif","whd_next2.gif","whd_next1.gif");
+
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(4);
+//-->
+</script><!--(HR)============================================================-->
+<hr align="left" width="100.145%" size="1" class="whs1">
+
+
+<h2>Uninstall ColdFusion MX</h2>
+
+<p><span style="font-weight: bold;"><B>Note</B></span>: This discussion does not 
+ apply when deploying ColdFusion MX on a J2EE server. To uninstall ColdFusion 
+ MX on a J2EE server, uninstall the ODBC service on your Windows system, 
+ and undeploy the ColdFusion application.</p>
+
+<p>&nbsp;</p>
+
+<p>Uninstalling ColdFusion MX deletes all ColdFusion program files and 
+ related components from your system. </p>
+
+<h3 class=Procedure>To remove ColdFusion MX from Windows:</h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Select <span style="font-weight: bold;"><B>Start 
+ &gt; Settings &gt; Control Panel &gt; Add/Remove Programs &gt; ColdFusion 
+ MX</B></span>. </p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click <span style="font-weight: bold;"><B>Remove</B></span>. 
+ A dialog box confirms that you want to uninstall. </p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To begin uninstalling, 
+ click <span style="font-weight: bold;"><B>Yes</B></span>.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>When the program completes, 
+ restart your computer. ColdFusion MX is removed from your server.</p></li>
+</ol>
+
+<h3 class=Procedure>To remove ColdFusion MX from UNIX:</h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Log in as root.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Enter the following command 
+ to go to the <span style="font-style: italic;"><I>cf_root/</I></span>uninstall 
+ directory:</p></li>
+</ol>
+
+<p class="whs2">cd 
+ <span style="font-style: italic;"><I>cf_root</I></span>/uninstall</p>
+
+<ol start=3>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Enter the following command:</p></li>
+</ol>
+
+<p class="whs3">./uninstall.sh</p>
+
+<p class=NormalIndented
+	style="margin-left: 0px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ColdFusion 
+ MX is removed from your server.</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.autoSync)
+	autoSync(0);
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

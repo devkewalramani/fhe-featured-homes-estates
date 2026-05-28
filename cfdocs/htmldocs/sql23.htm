@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Inserting data into a database</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Inserting data into a database</h1>
+<p>You use SQL INSERT statement to write information to a database. A write adds a new row to a database table. The basic syntax of an INSERT statement is as follows:</p>
+<pre>INSERT INTO <code><i>table_name</i></code>(<code><i>column_names</i></code>) <br />VALUES(<code><i>value_list</i></code>)
+</pre><p>where:</p>
+<ul><li><i>column_names</i> specifies a comma-separated list of columns.</li>
+<li><i>value_list</i> specifies a comma-separated list of values. The order of values has to correspond to the order that you specified column names.</li>
+</ul><p><strong>Note: </strong>There are additional options to INSERT depending on your database. For a complete syntax description for INSERT, see the product documentation.</p><p>For example, the following SQL statement adds a new row to the employees table:</p>
+<pre>INSERT INTO employees(EmpID, LastName, Firstname) <br />VALUES(51, &#39;Smith&#39;, &#39;John&#39;)
+</pre><p>This statement creates a new row in the employees table and sets the values of the EmpID, LastName, and FirstName fields of the row. The remaining fields in the row are set to Null. <i>Null</i> means the field does not contain a value. </p>
+<p>When you, or your database administrator, creates a table, you can set properties on the table and the columns of the table. One of the properties you can set for a column is whether the field supports Null values. If a field supports Nulls, you can omit the field from the INSERT statement. The database automatically sets the field to Null when you insert a new row.</p>
+<p>However, if the field does not support Nulls, you must specify a value for the field as part of the INSERT statement; otherwise, the database issues an error. </p>
+<p>The LastName and FirstName values in the query are contained within single quotes. This is necessary because the table columns are defined to contain character strings. Numeric data does not require the quotes. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/sql23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ListGetAt</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ListGetAt</h1>
+<h4></h4>
+<p>Gets a list element at a specified position.</p>
+<h4></h4>
+<p>Index of the list element at position <i>position</i>.</p>
+<h4></h4>
+<p><a  href="functi13.htm#wp1099435">List functions</a></p>
+<h4></h4>
+<pre><code><strong>ListGetAt</strong></code>(<i>list</i>, <i>position</i> [, <i>delimiters</i> ])
+</pre><h4></h4>
+<p><a  href="functb11.htm#wp1107573"><code>ListFirst</code></a><code>, </code><a  href="functb14.htm#wp1107735"><code>ListLast</code></a><code>, </code><a  href="functb17.htm#wp1107886"><code>ListQualify</code></a><code>, </code><a  href="functb19.htm#wp1108022"><code>ListSetAt</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>list</p>
+</td>
+<td><p>A list or a variable that contains one.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>position</p>
+</td>
+<td><p>A positive integer or a variable that contains one. Position at which to get element. The first list position is 1.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>delimiters</p>
+</td>
+<td><p>A string or a variable that contains one. Character(s) that separate list elements. Default: comma. </p>
+<p>If this parameter contains more than one character, ColdFusion processes each occurrence of each character as a delimiter. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>If you use list functions on strings that are delimited by a delimiter character and a space, a returned list element might contain a leading space; you use the <code>trim</code> function to remove such spaces from a returned element. For example, consider this list:</p>
+<pre>&lt;cfset myList = &quot;one hundred, two hundred, three hundred&quot;&gt;
+</pre><p>To get a value from this list, use the <code>trim</code> function to remove the space before the returned value:</p>
+<pre>&lt;cfset MyValue = #trim(listGetAt(myList, 2))#&gt;
+</pre><p>With this usage, <code>MyValue</code> = &quot;<code>two hundred</code>&quot;, not &quot;<code> two hundred</code>&quot;, and spaces within a list element are preserved. </p>
+<p>ColdFusion ignores empty list elements; thus, the list &quot;a,b,c,,,d&quot; has four elements.</p>
+<h4></h4>
+<pre>&lt;h3&gt;ListGetAt Example&lt;/h3&gt;
+&lt;!--- Find a list of users who wrote messages ---&gt;
+&lt;cfquery name = &quot;GetMessageUser&quot; datasource = &quot;cfsnippets&quot;&gt;
+   SELECT Username, Subject, Posted
+   FROM  Messages
+&lt;/cfquery&gt;
+&lt;cfset temp = ValueList(GetMessageUser.Username)&gt;
+&lt;!--- loop through the list and show it with ListGetAt ---&gt;
+&lt;h3&gt;This list of usernames who have posted messages numbers
+&lt;cfoutput&gt;#ListLen(temp)#&lt;/cfoutput&gt; users.&lt;/h3&gt;
+&lt;ul&gt;
+&lt;cfloop From = &quot;1&quot; To = &quot;#ListLen(temp)#&quot; index = &quot;Counter&quot;&gt;
+   &lt;cfoutput&gt;&lt;li&gt;Username #Counter#: #<strong>ListGetAt(temp, Counter)</strong># &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+&lt;/ul&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functb12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

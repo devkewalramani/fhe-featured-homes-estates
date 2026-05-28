@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ColdFusion XML tag and functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ColdFusion XML tag and functions</h1>
+<p>The following table lists the ColdFusion tag (<a  href="tags-b21.htm#wp2497244"><code>cfxml</code></a>) and functions that create and manipulate XML documents:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Tag or function
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfxml variable=&quot;<code><i>objectName</i></code>&quot;
+[caseSensitive=&quot;<code><i>Boolean</i></code>&quot;]&gt;
+</pre></td>
+<td><p>Creates a new ColdFusion XML document object consisting of the markup in the tag body. The tag can include XML and CFML tags. ColdFusion processes all CFML in the tag body before converting the resulting text to an XML document object.</p>
+<p>If you specify the <code>CaseSensitive=&quot;True&quot;</code> attribute, the case of names of elements and attributes in the document is meaningful. The default is False.</p>
+<p>For more information on using the <code>cfxml</code> tag, see <a  href="xml18.htm#wp1127782">Creating a new XML document object using the cfxml tag</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>XmlParse(&quot;<code><i>XMLStringVar</i></code>&quot;
+[, <code><i>caseSensitive</i></code>])
+</pre></td>
+<td><p>Converts an XML document that is represented as a string variable into an XML document object. </p>
+<p>If you specify the optional second argument as True, the case of names of elements and attributes in the document is meaningful. The default is False.</p>
+<p>For more information on using the <a  href="funca125.htm#wp4280051"><code>XmlParse</code></a> function, see <a  href="xml20.htm#wp1120217">Creating an XML document object from existing XML</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>XmlNew([<code><i>caseSensitive</i></code>])
+</pre></td>
+<td><p>Returns a new, empty XML document object. </p>
+<p>If you specify the optional argument as True, the case of names of elements and attributes in the document is meaningful. The default is False.</p>
+<p>For more information on using the <a  href="funca124.htm#wp4279953"><code>XmlNew</code></a> function, see<a  href="xml19.htm#wp1204405">Creating a new XML document object using the XmlNew function</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>XmlElemNew(<code><i>objectName</i></code>,
+&quot;<code><i>elementName</i></code>&quot;)
+</pre></td>
+<td><p>Returns a new XML document object element with the specified name.</p>
+<p>For more information on using the <a  href="funca122.htm#wp4319442"><code>XmlElemNew</code></a> function, see <a  href="xml28.htm#wp1132966">Adding an element</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>XmlChildPos(<code><i>element</i></code>,
+&quot;<code><i>elementName</i></code>&quot;, <code><i>position</i></code>)
+</pre></td>
+<td><p>Returns the position (index) in an XmlChildren array of the Nth child with the specified element name. For example, <code>XmlChildPos(mydoc.employee, &quot;name&quot;, 2)</code> returns the position in mydoc.employee.XmlChildren of the mydoc.employee.name[2] element. This index can be used in the ArrayInsertAt and ArrayDeleteAt functions. </p>
+<p>For more information on using the <a  href="funca121.htm#wp4279858"><code>XmlChildPos</code></a> function, see <a  href="xml27.htm#wp1154088">Determining the position of a child element with a common name</a>, <a  href="xml28.htm#wp1132966">Adding an element</a>, and <a  href="xml29.htm#wp1132967">Deleting elements</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>XmlTransform(<code><i>XMLVar</i></code>,
+<code><i>XSLTStringVar</i></code>)
+</pre></td>
+<td><p>Applies an Extensible Stylesheet Language Transformation (XSLT) to an XML document. The document can be represented <i>either</i> as a string variable <i>or</i> as an XML document object. The function returns the resulting XML document as a string.</p>
+<p>For more information on using the <a  href="funca127.htm#wp4280345"><code>XmlTransform</code></a> function, see <a  href="xml36.htm#wp1132552">Transforming documents with XSLT</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>XmlSearch(<code><i>objectName</i></code>,
+&quot;<code><i>XPathExpression</i></code>&quot;)
+</pre></td>
+<td><p>Uses an XPath expression to search an XML document object and returns an array of XML elements that match the search criteria.</p>
+<p>For more information on using the <a  href="funca126.htm#wp4279636"><code>XmlSearch</code></a> function, see <a  href="xml37.htm#wp1140176">Extracting data with XPath</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre><a  href="funct144.htm#wp4046340">IsXmlDoc</a>(<code><i>objectName</i></code>)
+</pre></td>
+<td><p>Returns True if the function argument is an XML document object.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre><a  href="funct145.htm#wp4391964">IsXmlElem</a>(<code><i>elementName</i></code>)
+</pre></td>
+<td><p>Returns True if the function argument is an XML document object element.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre><a  href="funct146.htm#wp4392056">IsXmlRoot</a>(<code><i>elementName</i></code>)
+</pre></td>
+<td><p>Returns True if the function argument is the root element of an XML document object.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre><a  href="funca110.htm#wp1225944">ToString</a>(<code><i>objectName</i></code>)
+</pre></td>
+<td><p>Converts an XML document object to a string representation.</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>The tags and functions that create XML document objects let you specify whether ColdFusion will treat the object in a case-sensitive manner. If you do not specify case-sensitivity, ColdFusion ignores the case of XML document object component identifiers, such as element and attribute names. If you do specify case-sensitivity, names with different cases refer to different components. For example, if you do not specify case-sensitivity, the names mydoc.employee.name[1] and mydoc.employee.NAME[1] always refer to the same element. If you specify case-sensitivity, these names refer to two separate elements.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

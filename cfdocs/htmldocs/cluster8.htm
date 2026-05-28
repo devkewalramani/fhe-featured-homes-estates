@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring application isolation in Apache</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring application isolation in Apache</h1>
+<p>When using multiple virtual hosts with multiple server instances under Apache, you edit the httpd.conf file manually.</p>
+<p>This discussion assumes that you have already created server instances and virtual websites, as described in <a  href="cluster5.htm#wp102766">Enabling application isolation</a>.</p>
+<h4>To configure multiple server instances for application isolation when using Apache:</h4>
+<ol><li>Run the Web Server Configuration Tool once, specifying the location of the Apache httpd.conf file and any other required information.</li><li>The Web Server Configuration Tool creates a sequentially numbered subdirectory under <i>jrun_root</i>/lib/wsconfig. You can use the subdirectory created by the Web Server Configuration Tool for one of your virtual hosts but you must create additional subdirectories for all other virtual hosts. For example, the first time you run the Web Server Configuration Tool, it creates <i>jrun_root</i>/lib/wsconfig/1; if you have two other virtual hosts, you must manually create two other directories, <i>jrun_root</i>/lib/wsconfig/mystore and <i>jrun_root</i>/lib/wsconfig/myemp directories. These directories can be empty.</li><li>Open the <i>jrun_root</i>/servers/servername/SERVER-INF/jrun.xml file for each of your server instances, ensure that the <code>deactivated</code> element is set to false, and note the value of the port element for the <code>ProxyService</code> service. For example:</li><pre>...
+&lt;service class=&quot;jrun.servlet.jrpp.JRunProxyService&quot; name=&quot;ProxyService&quot;&gt;
+&#160;&#160;&lt;attribute name=&quot;activeHandlerThreads&quot;&gt;25&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;backlog&quot;&gt;500&lt;/attribute&gt;
+<code><strong>&#160;&#160;&lt;attribute name=&quot;deactivated&quot;&gt;false&lt;/attribute&gt;</strong></code> 
+&#160;&#160;&lt;attribute name=&quot;interface&quot;&gt;*&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;maxHandlerThreads&quot;&gt;1000&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;minHandlerThreads&quot;&gt;1&lt;/attribute&gt;
+<code><strong>&#160;&#160;&lt;attribute name=&quot;port&quot;&gt;51002&lt;/attribute&gt;</strong></code> 
+...</pre> 
+<li>Open the <i>apache_root</i>/conf/httpd.conf file in a text edit and find the <code>VirtualHost</code> directives. The settings added by the Web Server Configuration Tool are after the last <code>&lt;/IfModule&gt;</code> directive, as the following example shows:</li><pre>...
+# JRun Settings
+LoadModule jrun_module &quot;C:/JRun4/lib/wsconfig/1/mod_jrun20.so&quot;
+&lt;IfModule mod_jrun20.c&gt;
+    JRunConfig Verbose false
+    JRunConfig Apialloc false
+    JRunConfig Ssl false
+    JRunConfig Ignoresuffixmap false
+    JRunConfig Serverstore &quot;C:/JRun4/lib/wsconfig/1/jrunserver.store&quot;
+    JRunConfig Bootstrap 127.0.0.1:51020
+    #JRunConfig Errorurl &lt;optionally redirect to this URL on errors&gt;
+    AddHandler jrun-handler .jsp .jws .cfm .cfml .cfc
+&lt;/IfModule&gt;
+
+NameVirtualHost 127.0.0.1
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@mysite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs&quot;
+    ServerName SERVER02
+    ErrorLog logs/error.log
+&lt;/VirtualHost&gt;
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@mysite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs2&quot;
+    ServerName mystore
+    ErrorLog logs/error-store.log
+&lt;/VirtualHost&gt;
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@mysite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs3&quot;
+    ServerName myemployee
+    ErrorLog logs/error-employee.log
+&lt;/VirtualHost&gt;
+...</pre> 
+<li>For each <code>VirtualHost</code> directive, copy the <code>IfModule</code> directive from its default location outside the <code>VirtualHost</code> directive to the last element in the <code>VirtualHost</code> directive.</li><li>Delete the <code>Apialloc</code>, <code>Ssl</code>, and <code>Ignoresuffixmap</code> elements in the <code>IfModule</code> directive for each virtual host. Modify the <code>Serverstore</code> and <code>Bootstrap</code> elements to point to the appropriate proxy port (from the jrun.xml file) and <i>jrun_root</i>/lib/wsconfig/<i>subdirectory</i>/jrunserver.store file, which the web server connector creates automatically. Do not modify the <code>jrun-handler</code> line. </li><li>In the original <code>IfModule</code> directive, remove the <code>Serverstore</code> and <code>Bootstrap</code> lines. The following example shows three virtual hosts, two of which are configured for ColdFusion MX:</li><pre>...
+# JRun Settings
+LoadModule jrun_module &quot;C:/JRun4/lib/wsconfig/1/mod_jrun20.so&quot;
+&lt;IfModule mod_jrun20.c&gt;
+    JRunConfig Verbose false
+    JRunConfig Apialloc false
+    JRunConfig Ssl false
+    JRunConfig Ignoresuffixmap false
+    <strong>#</strong>JRunConfig Serverstore &quot;C:/JRun4/lib/wsconfig/1/jrunserver.store&quot;
+    <strong>#</strong>JRunConfig Bootstrap 127.0.0.1:51020
+&#160;&#160;&#160;&#160;AddHandler jrun-handler .jsp .jws .cfm .cfml .cfc
+&lt;/IfModule&gt;
+NameVirtualHost 127.0.0.1
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@mysite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs&quot;
+    ServerName RNIELSEN02
+    ErrorLog logs/error.log
+&lt;/VirtualHost&gt;
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@mysite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs2&quot;
+    ServerName rnielsenstore
+    ErrorLog logs/error-store.log
+ <strong> </strong><code><strong>&lt;IfModule mod_jrun20.c&gt;</strong></code>
+<code><strong>&#160;&#160;&#160;&#160;JRunConfig Verbose true</strong></code>
+<code><strong>&#160;&#160;&#160;&#160;JRunConfig Serverstore &quot;C:/JRun4/lib/wsconfig/mystore/jrunserver.store&quot;</strong></code>
+<code><strong>    JRunConfig Bootstrap 127.0.0.1:51002</strong></code>
+<code><strong>    AddHandler jrun-handler .jsp .jws .cfm .cfml .cfc</strong></code>
+<code><strong>  &lt;/IfModule&gt;</strong></code>
+&lt;/VirtualHost&gt;
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@mysite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs3&quot;
+    ServerName rnielsenemployee
+    ErrorLog logs/error-employee.log
+  <code><strong>&lt;IfModule mod_jrun20.c&gt;</strong></code>
+<code><strong>&#160;&#160;&#160;&#160;JRunConfig Verbose true</strong></code>
+<code><strong>&#160;&#160;&#160;&#160;JRunConfig Serverstore &quot;C:/JRun4/lib/wsconfig/myemp/jrunserver.store&quot;</strong></code>
+<code><strong>    JRunConfig Bootstrap 127.0.0.1:51003</strong></code>
+<code><strong>    AddHandler jrun-handler .jsp .jws .cfm .cfml .cfc</strong></code>
+<code><strong>  &lt;/IfModule&gt;</strong></code>
+&lt;/VirtualHost&gt;
+...</pre> 
+<li>Restart Apache.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cluster8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

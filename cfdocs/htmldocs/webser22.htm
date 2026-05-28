@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring web services in the ColdFusion MX Administrator</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring web services in the ColdFusion MX Administrator</h1>
+<p>The ColdFusion MX Administrator lets you register web services so that you do not have to specify the entire WSDL URL when you reference the web service. </p>
+<p><strong>Note: </strong>The first time you reference a web service, ColdFusion MX automatically registers it in the Administrator. </p><p>For example, the following code references the URL to the BabelFish WSDL file:</p>
+<pre>&lt;cfscript&gt;
+   ws = CreateObject(&quot;webservice&quot;,<br /><code><strong>&quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;</strong></code>);
+   xlatstring = ws.BabelFish(&quot;en_es&quot;, &quot;Hello world, friend&quot;);
+   writeoutput(xlatstring);
+&lt;/cfscript&gt;
+</pre><p>If you register the BabelFish web service in the Administrator using, for example, the name wsBabel, you could then reference the web service as follows:</p>
+<pre>&lt;cfscript&gt;
+<strong>   </strong><code><strong>ws =</strong></code> CreateObject(&quot;webservice&quot;, &quot;wsBabel&quot;);
+   xlatstring = ws.BabelFish(&quot;en_es&quot;, &quot;Hello world, friend&quot;);
+   writeoutput(xlatstring);
+&lt;/cfscript&gt;
+</pre><p>Not only does this enable you to shorten your code, registering a web service in the Administrator lets you change a web service's URL without modifying your code. So, if the BabelFish web service moves to a new location, you only update the administrator setting, not your application code. </p>
+<p>For more information, see the ColdFusion MX Administrator online Help. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

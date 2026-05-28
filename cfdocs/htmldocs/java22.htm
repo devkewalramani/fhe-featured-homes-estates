@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using Java objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using Java objects</h1>
+<p>You use the <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag to create an instance of a Java object. You use other ColdFusion tags, such as <a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a> and <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a>, or CFScript to invoke properties (attributes), and methods (operations) on the object.</p>
+<p>Method arguments and return values can be any valid Java type; for example, simple arrays and objects. ColdFusion does the appropriate conversions when strings are passed as arguments, but not when they are received as return values. For more information on type conversion issues, see <a  href="java34.htm#wp1160838">Java and ColdFusion data type conversions</a>.</p>
+<p>The examples in the following sections assume that the <code>name</code> attribute in the <code>cfobject</code> tag specified the value obj, and that the object has a property called Property, and methods called Method1, Method2, and Method3.</p>
+<p><strong>Note: </strong>The <code>cfdump</code> tag displays an object's public methods and data.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

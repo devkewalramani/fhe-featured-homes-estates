@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the CF.http Get method</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the CF.http Get method</h1>
+<p>You use the <code>Get</code> method to retrieve files, including text and binary files, from a specified server. You reference properties of the object returned by the <code>CF.http</code> function to access things like file content, header information, MIME type, and so on. </p>
+<p>The following example uses the <code>CF.http</code> function to show a common approach to retrieving data from the web: </p>
+<pre>// Returns content of URL defined in url variable
+// This example uses positional argument style
+function get()
+{
+   url = &quot;http://www.macromedia.com/software/coldfusion/&quot;;
+
+   //Invoke with just the url argument. Get is the default.
+   result = CF.http(url);
+   return result.get(&quot;Filecontent&quot;);
+}
+</pre><p>For more information about <code>CF.http</code> function properties, see <a  href="ssasfun3.htm#wp1001877">CF.http</a> in <i>CFML Reference</i>. </p>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti33.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

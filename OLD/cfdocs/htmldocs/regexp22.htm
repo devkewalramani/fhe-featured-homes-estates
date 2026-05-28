@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Regular expressions in CFML</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Regular expressions in CFML</h1>
+<p>The following examples of CFML show some common uses of regular expression functions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Expression
+</th>
+<th>Returns
+</th>
+</tr>
+<tr valign="top">
+<td><pre>REReplace (CGI.Query_String, &quot;CFID=[0-9]+[&amp;]*&quot;, &quot;&quot;)
+</pre></td>
+<td><p>The query string with parameter CFID and its numeric value stripped out.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>REReplace(&quot;I Love Jellies&quot;, &quot;[[:lower:]]&quot;,&quot;x&quot;,&quot;ALL&quot;
+</pre></td>
+<td><p>I Lxxx Jxxxxxx</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>REReplaceNoCase(&quot;cabaret&quot;,&quot;[A-Z]&quot;, &quot;G&quot;,&quot;ALL&quot;)
+</pre></td>
+<td><p>GGGGGGG</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>REReplace (Report,&quot;\$[0-9,]*\.[0-9]*&quot;,<br />&quot;$***.**&quot;)&quot;, &quot;&quot;)
+</pre></td>
+<td><p>The string value of the variable Report with all positive numbers in the dollar format changed to &quot;$***.**&quot;.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>REFind (&quot;[Uu]\.?[Ss]\.?[Aa}\.?&quot;, Report )
+</pre></td>
+<td><p>The position in the variable Report of the first occurrence of the abbreviation USA. The letters can be in either case and the abbreviation can have a period after any letter.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>REFindNoCase(&quot;a+c&quot;,&quot;ABCAACCDD&quot;)
+</pre></td>
+<td><p>4</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>REReplace(&quot;There is is coffee in the the kitchen&quot;,<br />&quot;([A-Za-z]+)[ ]+\1&quot;,&quot;*&quot;,&quot;ALL&quot;)
+</pre></td>
+<td><p>There * coffee in * kitchen</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>REReplace(report, &quot;&lt;[^&gt;]*&gt;&quot;, &quot;&quot;, &quot;All&quot;)
+</pre></td>
+<td><p>Removes all HTML tags from a string value of the report variable.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Query variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Query variables</h1>
+<p>In addition to using the <code>cfquery</code> tag to return data from a ColdFusion data source, you also can use it to return information about a query. To do this, the <code>cfquery</code> tag creates a query object, providing information in query variables as described in the following table: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable Name
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><i>query_name</i>.recordCount</p>
+</td>
+<td><p>The number of records returned by the query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><i>query_name</i>.currentRow</p>
+</td>
+<td><p>The current row of the query being processed by <code>cfoutput</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><i>query_name</i>.columnList</p>
+</td>
+<td><p>A comma-delimited list of the query columns.</p>
+</td>
+</tr>
+</table>
+<p>When a query variable is referenced within a <code>cfoutput</code> block, the qualifying <code>query_name</code> is assumed to be the query identified in the QUERY attribute of the <code>cfoutput</code> tag and does not need the <code>qualifier query_name</code>. That is why the <code>CurrentRow</code> variable is unqualified in the previous modulus code example.</p>
+<p>For more information about using the modulus function or query variables in ColdFusion applications, see <i>Developing ColdFusion MX Applications</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/main_a10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

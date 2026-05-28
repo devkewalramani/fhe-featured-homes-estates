@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using tag attributes summary</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using tag attributes summary</h1>
+<p>Custom tag attribute values are passed from the calling page to the custom tag page as name-value pairs. CFML custom tags support required and optional attributes. Custom tag attributes conform to the following CFML coding standards:</p>
+<ul><li>ColdFusion passes any attributes in the Attributes scope.</li>
+<li>Use the <code>Attributes.</code><code><i>attribute_name</i></code> syntax when referring to passed attributes to distinguish them from custom tag page local variables.</li>
+<li>Attributes are case-insensitive.</li>
+<li>Attributes can be listed in any order within a tag.</li>
+<li>Attribute name-value pairs for a tag must be separated by a space in the tag invocation.</li>
+<li>Passed values that contain spaces must be enclosed in double-quotes.</li>
+<li>Use the <a  href="tags-b13.htm#wp1101730"><code>cfparam</code></a> tag with a <code>default</code> attribute at the top of a custom tag to test for and assign defaults for optional attributes that are passed from a calling page. For example: </li>
+<pre>&lt;!--- The value of the variable Attributes.Name comes from the calling page. If <br />the calling page does not set it, make it &quot;Who&quot;. ---&gt;
+&lt;cfparam name=&quot;Attributes.Name&quot; default=&quot;Who&quot;&gt;</pre> 
+<li>Use the <code>cfparam</code> tag or a <a  href="tags-p60.htm#wp1100123"><code>cfif</code></a> tag with an <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function at the top of a custom tag to test for required attributes that must be passed from a calling page; for example, the following code issues an abort if the user does not specify the Name attribute to the custom tag:</li>
+<pre>&lt;cfif not IsDefined(&quot;Attributes.Name&quot;)&gt;
+   &lt;cfabort showError=&quot;The Name attribute is required.&quot;&gt;
+&lt;/cfif&gt;</pre> 
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusec11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ArrayPrepend</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ArrayPrepend</h1>
+<h4></h4>
+<p>Inserts an array element at the beginning of an array. </p>
+<h4></h4>
+<p>True, on successful completion.</p>
+<h4></h4>
+<p><a  href="functio3.htm#wp3473387">Array functions</a></p>
+<h4></h4>
+<pre><code><strong>ArrayPrepend</strong></code>(<i>array</i>, <i>value</i>)
+</pre><h4></h4>
+<p><a  href="functia3.htm#wp1100231"><code>ArrayAppend</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>array</p>
+</td>
+<td><p>Name of an array</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>Value to insert at beginning of array</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;ArrayPrepend Example&lt;/h3&gt;
+&lt;cfquery name = &quot;GetEmployeeNames&quot; datasource = &quot;cfsnippets&quot;&gt;
+   SELECT FirstName, LastName FROM Employees
+&lt;/cfquery&gt;
+&lt;!--- create an array ---&gt;
+&lt;cfset myArray = ArrayNew(1)&gt;
+&lt;!--- set element one to show where we are ---&gt;
+&lt;cfset myArray[1] = &quot;Test Value&quot;&gt;
+&lt;!--- loop through query. Append names successively before last element (list<br />reverses itself from the standard queried output, as it keeps <br />prepending the array entry) ---&gt;
+&lt;cfloop query = &quot;GetEmployeeNames&quot;&gt;
+   &lt;cfoutput&gt;#ArrayPrepend(myArray, &quot;#FirstName# #LastName#&quot;)#
+   &lt;/cfoutput&gt;, Array was prepended&lt;br&gt;
+&lt;/cfloop&gt;
+&lt;!--- show the resulting array as a list ---&gt;
+&lt;cfset myList = ArrayToList(myArray, &quot;,&quot;)&gt;
+&lt;!--- output the array as a list ---&gt;
+&lt;cfoutput&gt;
+   &lt;p&gt;The contents of the array are as follows:
+   &lt;p&gt;#myList#
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

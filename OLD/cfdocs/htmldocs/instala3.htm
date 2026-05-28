@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Choosing EAR or WAR deployment</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Choosing EAR or WAR deployment</h1>
+<p>In the J2EE environment, you deploy applications in one of the following formats:</p>
+<ul><li><strong>Web application</strong>&#160;Contains the ColdFusion MX application. A web application (also called a WAR) uses a directory structure that contains a WEB-INF/web.xml deployment descriptor, which defines the servlets and context parameters it uses. J2EE application servers can deploy web applications in this directory structures as-is or in compressed WAR files that contain these directory structures. However, ColdFusion MX must run out of an expanded directory structure.</li>
+<pre>cfusion (cfusion.war)
+&#160;&#160;WEB-INF
+&#160;&#160;&#160;&#160;web.xml
+&#160;&#160;CFIDE
+&#160;&#160;cfdocs
+CFIDE (rds.war)
+&#160;&#160;WEB-INF
+&#160;&#160;&#160;&#160;web.xml</pre> 
+<p>Cfusion.war contains the ColdFusion MX web application. Rds.war is a web application that redirects requests from /CFIDE to /<i>context-root</i>/CFIDE. It forwards requests to the ColdFusion MX Administrator when ColdFusion MX uses a context root other than /.</p>
+<li><strong>Enterprise application</strong>&#160;Contains the ColdFusion MX and RDS redirector web applications. An enterprise application (also called an EAR) uses a directory structure that contains a META-INF/application.xml deployment descriptor, which defines the web applications it contains. J2EE application servers can deploy enterprise applications in these directory structures as-is or in compressed EAR files that contain these directory structures. However, ColdFusion MX must run out of an expanded directory structure.</li>
+<pre>cfusion-ear
+&#160;&#160;META-INF
+&#160;&#160;&#160;&#160;application.xml
+&#160;&#160;cfusion-war
+&#160;&#160;&#160;&#160;WEB-INF
+&#160;&#160;&#160;&#160;&#160;&#160;web.xml
+&#160;&#160;&#160;&#160;CFIDE
+&#160;&#160;&#160;&#160;cfdocs
+&#160;&#160;rds.war
+&#160;&#160;&#160;&#160;WEB-INF
+&#160;&#160;&#160;&#160;&#160;&#160;web.xml</pre> 
+</ul><p>If your J2EE application server supports enterprise applications, you should install and deploy the EAR file. For more information, see <a  href="instaa11.htm#wp117629">Installing an EAR file or WAR files</a>.</p>
+<p><strong>Note: </strong>The instructions in this chapter apply to the ColdFusion MX J2EE configuration. The ColdFusion MX server configuration contains an embedded version of JRun, which uses ColdFusion-specific JRun configuration options and mappings. For information on installing ColdFusion MX in the server configuration, see <a  href="installi.htm#wp1112861">Installing the Server Configuration</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instala3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

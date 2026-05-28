@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Understanding Query of Queries performance</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Understanding Query of Queries performance</h1>
+<p>Query of Queries performs very well on single-table query objects that were accessed directly from a database. This is because ColdFusion MX stores meta information for a query object accessed from a database. It does not perform as well on large query objects derived from a <code>QueryNew()</code> function, because ColdFusion MX must derive the metadata at runtime.</p>
+<p>When working with a query resulting from a SQL join, Query of Queries performs as follows:</p>
+<ul><li>Query of Queries is very efficient for simple joins in which there is only one equality between two column references; for example:</li>
+<pre>SELECT T1.a, b, c, d FROM T1, T2 WHERE T1.a = T2.a</pre><li>Query of Queries is less efficient for joins in which the predicate contains multiple expressions; for example:</li>
+<pre>SELECT T1.a, b, c, d FROM T1, T2 
+WHERE T1.a = T2.a AND T1.b + T1.c = T2.b + T2.c</pre> 
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_38.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

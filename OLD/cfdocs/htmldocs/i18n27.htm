@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling form data</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling form data</h1>
+<p>The HTML <code>form</code> tag and the ColdFusion <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag let users enter text on a page, then submit that text to the server. The form tags are designed to work only with single-byte character data. Since ColdFusion uses two bytes per character when it stores strings, ColdFusion converts each byte of the form input into a two-byte representation.</p>
+<p>However, if a user enters double-byte text into the form, the form interprets each byte as a single character, rather than recognize that each character is two bytes. This will corrupt the input text, as the following example shows:</p>
+<ol><li>A customer enters three double-byte characters in a form, represented by six bytes. </li><li>The form returns the six bytes to ColdFusion as six characters. ColdFusion converts them to a representation using two bytes per input byte for a total of twelve bytes. </li><li>Outputting these characters results in corrupt information displayed to the user. </li></ol><p>To work around this issue, use the <a  href="functa79.htm#wp4567695"><code>SetEncoding</code></a> function to specify the character encoding of input form text. The <code>SetEncoding</code> function takes two parameters: the first specifies the variable scope and the second specifies the character encoding used by the scope. Since ColdFusion writes form parameters to the Form scope, you specify &quot;Form&quot; as the scope parameter to the function. If the input text is double-byte, ColdFusion preserves the two-byte representation of the text. </p>
+<p>The following example specifies that the form data contains Korean characters: </p>
+<pre>&lt;cfscript&gt;
+   setEncoding(&quot;FORM&quot;, &quot;EUC-KR&quot;); 
+&lt;/cfscript&gt;
+&lt;h1&gt; Form Test Result &lt;/h1&gt;
+&lt;strong&gt;Form Values :&lt;/strong&gt;
+
+&lt;cfset text = &quot;String = #form.input1# , Length = #len(Trim(form.input1))#&quot;&gt;
+&lt;cfoutput&gt;#text#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

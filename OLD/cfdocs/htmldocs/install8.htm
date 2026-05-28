@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Switching from another web server</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Switching from another web server</h1>
+<p>You can switch from an external web server to the built-in ColdFusion MX web server without reinstalling, even if you did not select it during installation.</p>
+<h4>To switch from an external web server to the built-in web server:</h4>
+<ol><li>Back up the jrun.xml file. </li><p>This file is in the <i>cf_root</i>\runtime\servers\default\SERVER-INF directory in Windows, and in the <i>cf_root</i>/runtime/servers/default/SERVER-INF directory on UNIX.</p>
+<li>Open the original jrun.xml file for editing. </li><li>Locate the WebService service and set the <code>deactivated</code> attribute to false:</li><pre>&lt;service class=&quot;jrun.servlet.http.WebService&quot; name=&quot;WebService&quot;&gt;
+   &lt;attribute name=&quot;port&quot;&gt;8500&lt;/attribute&gt;
+   &lt;attribute name=&quot;interface&quot;&gt;*&lt;/attribute&gt;
+   <code><strong>&lt;attribute name=&quot;deactivated&quot;&gt;false&lt;/attribute&gt;</strong></code>
+&lt;/service&gt;</pre> 
+<li>Locate the ProxyService service and set the <code>deactivated</code> attribute to true:</li><pre>&lt;service class=&quot;jrun.servlet.jrpp.JRunProxyService&quot; name=&quot;ProxyService&quot;&gt;
+&#160;&#160;&lt;attribute name=&quot;activeHandlerThreads&quot;&gt;8&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;minHandlerThreads&quot;&gt;1&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;maxHandlerThreads&quot;&gt;1000&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;mapCheck&quot;&gt;0&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;threadWaitTimeout&quot;&gt;20&lt;/attribute&gt;
+&#160;&#160;&lt;attribute name=&quot;backlog&quot;&gt;500&lt;/attribute&gt;
+&#160;&#160;<code><strong>&lt;attribute name=&quot;deactivated&quot;&gt;true&lt;/attribute&gt;</strong></code>
+...</pre> 
+<li>Save the file.</li><li>Copy the CFM pages in your web root directory (including the CFIDE and cfdocs directories) to the ColdFusion MX <i>cf_root</i>/wwwroot directory, and use appropriate URL references (for example, http://localhost:8500/YourApp1/index.cfm). If you switch from the built-in web server to an external web server, you must copy the contents of the <i>cf_root</i>/wwwroot directory to your web server root.</li><li>Restart ColdFusion MX.</li></ol><p>To switch to another web server, follow the instructions for the appropriate web server on your platform in <a  href="config11.htm#wp1117590">Configuring web servers</a>.</p>
+<p><strong>Note: </strong>The installation wizard does not allows you to configure both an external web server and the built-in web server and in most cases, you do not enable both the built-in web server and an external web server. If you do, you must create web server directory mappings so that both web servers use the same web root.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/install8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

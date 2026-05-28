@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CreateUUID</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CreateUUID</h1>
+<h4></h4>
+<p>Creates a Universally Unique Identifier (UUID). A UUID is a 35-character string representation of a unique 128-bit integer.</p>
+<h4></h4>
+<p>A ColdFusion format UUID, in the format <code>xxxxxxxx-xxxx-xxxx-xxxxxxxxxxxxxxxx</code>, where <code>x</code> is a hexadecimal digit (0-9 or A-F). (The character groups are 8-4-4-4-16.) </p>
+<h4></h4>
+<p><a  href="functi15.htm#wp3493621">Other functions</a></p>
+<h4></h4>
+<pre><code><strong>CreateUUID</strong></code>()
+</pre><h4></h4>
+<p>The ColdFusion UUID generation algorithm uses the unique time-of-day value, the IEEE 802 Host ID, and a cryptographically strong random number generator to generate UUIDs that conform to the principles laid out in the draft IEEE RFC &quot;<i>UUIDs and GUIDs.</i>&quot;</p>
+<p>The ColdFusion UUID format is as follows: </p>
+<p><code>xxxxxxxx-xxxx-xxxx-xxxxxxxxxxxxxxxx</code> (8-4-4-16).</p>
+<p>This does not conform to the Microsoft/DCE standard, which is as follows:</p>
+<p><code>xxxxxxxx-xxxx-xxxx-xxxxxx-xxxxxxxxxx</code> (8-4-4-4-12) </p>
+<p>There are UUID test tools and a user-defined function called CreateGUID, which converts CFML UUIDs to UUID/Microsoft GUID format, available on the web at www.cflib.org. </p>
+<p>Use this function to generate a persistent identifier in a distributed environment. To a very high degree of certainty, this function returns a unique value; no other invocation on the same or any other system returns the same value.</p>
+<p>UUIDs are used by distributed computing frameworks, such as DCE/RPC, COM+, and CORBA. In ColdFusion, you can use UUIDs as primary table keys for applications in which data is stored in shared databases. In such cases, using numeric keys can cause primary-key constraint violations during table merges. Using UUIDs, you can eliminate these violations.</p>
+<h4></h4>
+<pre>&lt;h3&gt;CreateUUID Example&lt;/h3&gt;
+&lt;p&gt; This example uses CreateUUID to generate a UUID when you submit the form. <br />You can submit the form more than once. &lt;/p&gt;
+&lt;!--- Checks whether the form was submitted; if so, creates UUID. ---&gt;
+&lt;cfif IsDefined(&quot;Form.CreateUUID&quot;) Is True&gt;
+   &lt;hr&gt;
+   &lt;p&gt;Your new UUID is: &lt;cfoutput&gt;#CreateUUID()#&lt;/cfoutput&gt;&lt;/p&gt;
+&lt;/cfif&gt;
+&lt;form action = &quot;createuuid.cfm&quot;&gt;
+&lt;p&gt;&lt;input type = &quot;Submit&quot; name = &quot;CreateUUID&quot;&gt; &lt;/p&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi54.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

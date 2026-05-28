@@ -1,0 +1,314 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfftp: Connection: File and directory operations</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfftp: Connection: File and directory operations</h1>
+<h4></h4>
+<p>Use this form of the <code>cfftp</code> tag to perform file and directory operations with <code>cfftp</code>.</p>
+<h4></h4>
+<pre>&lt;cfftp <br />   action = &quot;action&quot;<br />   username = &quot;name&quot;<br />   password = &quot;password&quot;<br />   name = &quot;query_name&quot;<br />   server = &quot;server&quot;<br />   ASCIIExtensionList = &quot;extensions&quot;<br />   transferMode = &quot;mode&quot;<br />   failIfExists = &quot;Yes&quot; or &quot;No&quot;<br />   directory = &quot;directory name&quot;<br />   localFile = &quot;filename&quot;<br />   remoteFile = &quot;filename&quot;<br />   item = &quot;directory or file&quot;<br />   existing = &quot;file or directory name&quot;<br />   new = &quot;file or directory name&quot;<br />   proxyServer = &quot;proxy server&quot;<br />   passive = &quot;Yes&quot; or &quot;No&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p58.htm#wp1632966"><code>cfhttp</code></a><code>, </code><a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a><code>, </code><a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a><code>, </code><a  href="tags-b14.htm#wp1101854"><code>cfpop</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Required if connection is not cached</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>FTP operation to perform.</p>
+<ul><li>changedir </li>
+<li>createDir </li>
+<li>listDir </li>
+<li>removeDir</li>
+<li>getFile </li>
+<li>putFile </li>
+<li>rename </li>
+<li>remove</li>
+<li>getCurrentDir </li>
+<li>getCurrentURL </li>
+<li>existsDir </li>
+<li>existsFile </li>
+<li>exists</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>username</p>
+</td>
+<td><p>Required if connection is not cached</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>User name to pass in the FTP operation.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>password</p>
+</td>
+<td><p>Required if <code>action = &quot;open&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Password to log in the user.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>Required if <code>action = &quot;listDir&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Query name of directory listing. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>server</p>
+</td>
+<td><p>Required if FTP connection is not cached</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>FTP server to which to connect; for example, <code>ftp.myserver.com</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ASCIIExtensionList</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>txt;htm;html;cfm;cfml;<br />shtm;shtml;<br />css;asp;asa</p>
+</td>
+<td><p>Delimited list of file extensions that force ASCII transfer mode, if <code>transferMode = &quot;auto&quot;</code>. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>transferMode</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Auto</p>
+</td>
+<td><ul><li>ASCII FTP transfer mode</li>
+<li>Binary FTP transfer mode</li>
+<li>Auto FTP transfer mode</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>failIfExists</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: if a local file with same name exists, getFile fails</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>directory</p>
+</td>
+<td><p>Required if <code>action = &quot;changedir&quot;</code>, <code>&quot;createDir&quot;</code><code>, </code><code>&quot;listDir&quot;</code><code>, or </code><code>&quot;existsDir&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Directory on which to perform an operation.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>localFile</p>
+</td>
+<td><p>Required if <code>action = &quot;getFile&quot;</code> or &quot;<code>putFile&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of the file on the local file system.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>remoteFile</p>
+</td>
+<td><p>Required if <code>action = &quot;getFile&quot;</code>, <code>&quot;putFile&quot;</code>, or <code>&quot;existsFile&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of the file on the FTP server file system.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>item</p>
+</td>
+<td><p>Required if <code>action = &quot;exists</code>&quot; or &quot;<code>remove</code>&quot;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Object of these actions: file or directory.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>existing</p>
+</td>
+<td><p>Required if <code>action = &quot;rename&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Current name of the file or directory on the remote server.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>new</p>
+</td>
+<td><p>Required if <code>action = &quot;rename&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>New name of file or directory on the remote server</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>proxyServer</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>String. Name of the proxy server (s) to use, if proxy access is specified</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>passive</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: enable passive mode</li>
+<li>No</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>If you use connection caching to an active FTP connection, you do not have to respecify the <code>username</code>, <code>password</code>, or <code>server</code> connection attributes:</p>
+<p>Changing a cached connection, such as changing <code>retryCount</code> or <code>timeout</code> values, might require reestablishing the connection. </p>
+<p>If <code>action = &quot;listDir&quot;</code>, the <code>attributes</code> column returns <code>directory</code> or <code>normal</code>. Other platform-specific values, such as <code>hidden</code> and <code>system</code>, are no longer supported.</p>
+<p>If <code>action = &quot;listDir&quot;</code>, a <code>mode</code> column is returned. The column contains an octal string representation of UNIX permissions; for example, &quot;<code>777</code>.&quot;</p>
+<p>The <code>cfftp.returnValue</code> variable provides the return value for these actions:</p>
+<ul><li>getCurrentDir </li>
+<li>getCurrentURL </li>
+<li>existsDir </li>
+<li>existsFile </li>
+<li>exists</li>
+</ul><p>For more information, see <i>Developing ColdFusion MX Applications</i>.</p>
+<p><strong>Caution: </strong>Object (file and directory) names are case-sensitive. </p><h4>Action (cfftp.ReturnValue variable)</h4>
+<p>The results of an action determine the value of the <code>cfftp.returnValue</code> variable.<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>cfftp action
+</th>
+<th>Value of cfftp.returnValue
+</th>
+</tr>
+<tr valign="top">
+<td><p>getCurrentDir</p>
+</td>
+<td><p>String. Current directory.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>getCurrentURL</p>
+</td>
+<td><p>String. Current URL.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>existsDir</p>
+</td>
+<td><p>Yes or No.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>existsFile</p>
+</td>
+<td><p>Yes or No.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>exists</p>
+</td>
+<td><p>Yes or No.</p>
+</td>
+</tr>
+</table></p>
+<h4></h4>
+<p>The following example opens a connection and gets a file listing showing file or directory name, path, URL, length, and modification date. </p>
+<pre>&lt;p&gt;Open a connection
+&lt;cfftp connection = &quot;myConnection&quot; 
+   username = &quot;myUserName&quot;
+   password = &quot;myUserName@allaire.com&quot;
+   server = &quot;ftp.allaire.com&quot;
+   action = &quot;open&quot; 
+   stopOnError = &quot;Yes&quot;&gt; 
+
+&lt;p&gt;Did it succeed? &lt;cfoutput&gt;#cfftp.succeeded#&lt;/cfoutput&gt;
+&lt;cfftp connection = &quot;myConnection&quot;
+    action = &quot;LISTDIR&quot;
+    stopOnError = &quot;Yes&quot;
+    name = &quot;ListDirs&quot;
+    directory = &quot;/&quot;&gt;
+
+&lt;p&gt;FTP Directory Listing:&lt;br&gt; 
+&lt;cftable query = &quot;ListDirs&quot; HTMLTable = &quot;Yes&quot; colHeaders = &quot;Yes&quot;&gt; 
+   &lt;cfcol header = &quot;&lt;b&gt;Name&lt;/b&gt;&quot; text = &quot;#name#&quot;&gt;  
+   &lt;cfcol header = &quot;&lt;b&gt;Path&lt;/b&gt;&quot; text = &quot;#path#&quot;&gt; 
+   &lt;cfcol header = &quot;&lt;b&gt;URL&lt;/b&gt;&quot; text = &quot;#url#&quot;&gt; 
+   &lt;cfcol header = &quot;&lt;b&gt;Length&lt;/b&gt;&quot; text = &quot;#length#&quot;&gt; 
+   &lt;cfcol header = &quot;&lt;b&gt;LastModified&lt;/b&gt;&quot; 
+    text = &quot;#DateFormat(lastmodified)#&quot;&gt;  
+   &lt;cfcol header = &quot;&lt;b&gt;IsDirectory&lt;/b&gt;&quot; text = &quot;#isdirectory#&quot;&gt; 
+&lt;/cftable&gt;
+
+&lt;p&gt;Close the connection:
+&lt;cfftp connection = &quot;myConnection&quot;
+    action = &quot;close&quot;
+    stopOnError = &quot;Yes&quot;&gt;
+&lt;p&gt;Did it succeed? &lt;cfoutput&gt;#cfftp.succeeded#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p41.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

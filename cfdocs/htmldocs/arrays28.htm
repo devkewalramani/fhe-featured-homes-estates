@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Updating values in structures</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Updating values in structures</h1>
+<p>You can update structure element values by assignment or by using the <a  href="funca105.htm#wp1113595"><code>StructUpdate</code></a> function. Direct assignment results in simpler code than using a function, so only the assignment technique is described.</p>
+<p>To update a structure value, assign the key a new value. For example, the following code uses <code>cfset</code> and object.property notation to create a new structure element called departments.John, and changes John's department from Sales to Marketing. It then uses associative array notation to change his department to Facilities. Each time the department changes, it displays the results:</p>
+<pre>&lt;cfset departments=structnew()&gt;
+&lt;cfset departments.John = &quot;Sales&quot;&gt;
+&lt;cfoutput&gt;
+   Before the first change, John was in the #departments.John# Department&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;cfset Departments.John = &quot;Marketing&quot;&gt;
+&lt;cfoutput&gt;
+   After the first change, John is in the #departments.John# Department&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;cfset Departments[&quot;John&quot;] = &quot;Facilities&quot;&gt;
+&lt;cfoutput&gt;
+   After the second change, John is in the #departments.John# Department&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

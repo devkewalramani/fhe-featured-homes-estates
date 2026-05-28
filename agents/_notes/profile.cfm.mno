@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<info>
+	<infoitem key="UD_agentlookup" value="name:agentid;datatype:,name:fname;datatype:,name:lname;datatype:,name:businessph;datatype:,name:ext;datatype:,name:cellph;datatype:,name:fax;datatype:,name:email;datatype:,name:company;datatype:,name:company_address;datatype:,name:city;datatype:,name:state;datatype:,name:zip;datatype:,name:type;datatype:,name:license;datatype:,name:website;datatype:,name:salt;datatype:,name:password;datatype:,name:zip1;datatype:,name:zip2;datatype:,name:zip3;datatype:,name:leads;datatype:,name:disclosure;datatype:,name:active;datatype:" />
+</info>

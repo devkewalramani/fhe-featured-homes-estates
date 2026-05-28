@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Common chart characteristics</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Common chart characteristics</h1>
+<p>You can optionally specify the following characteristics to <code>cfchart</code> on all types of charts:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Chart characteristic
+</th>
+<th><br />Attributes used
+</th>
+<th><br />Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>File type</p>
+</td>
+<td><p>format</p>
+</td>
+<td><p>Whether to send the chart to the user as a JPG, PNG, or Flash Movie (.swf) file. Flash is the default format.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Dimensions</p>
+</td>
+<td><p>chartWidth<br />chartHeight</p>
+</td>
+<td><p>The width and height, in pixels, of the chart. This size defines the entire chart area, including the legend and background area around the chart.</p>
+<p>The default height is 240 pixels; the default width is 320 pixels. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Foreground and background color</p>
+</td>
+<td><p>foregroundColor<br />dataBackgroundColor<br />backgroundColor</p>
+</td>
+<td><p>The colors used for foreground and background objects. </p>
+<p>The default foreground color is black; the default background colors are white. </p>
+<p>You can specify 16 color names or use any valid HTML color format. If you use the numeric format, you must use double pound signs, for example, blue or ##FF33CC. For the complete list of colors, see <i>Configuring and Administering ColdFusion MX</i>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Border</p>
+</td>
+<td><p>showBorder</p>
+</td>
+<td><p>Specifies to draw a border around the chart. The border color is the same as specified by the <code>foregroundColor</code> attribute. Default is no.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Labels</p>
+</td>
+<td><p>font<br />fontSize<br />fontBold<br />frontItalic<br />labelFormat<br />xAxisTitle<br />yAxisTitle</p>
+</td>
+<td><p><code>font</code> specifies the font for all text. Default is Arial. If you are using a double-byte character set on UNIX, or using a double-byte character set on Windows with a file type of Flash, you must specify ArialUnicodeMs as the font.</p>
+<p><code>fontSize</code> specifies an Integer font size used for all text. Default is 11.</p>
+<p><code>fontBold</code> specifies to display all text as bold. Default is no.</p>
+<p><code>fontItalic</code> specifies to display all text as italic. Default is no.</p>
+<p><code>labelFormat</code> specifies the format of the y-axis labels, number, currency, percent, or date. Default is number.</p>
+<p><code>xAxisTitle</code> and <code>yAxisTitle</code> specify the title for each axis.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>3D Appearance</p>
+</td>
+<td><p>show3D<br />xOffset<br />yOffset</p>
+</td>
+<td><p><code>show3D</code> displays the chart in 3D. Default is no.</p>
+<p><code>xOffset</code> and <code>yOffset</code> specify the amount to which the chart should be rotated on a horizontal axis (<code>xOffset</code>) or vertical axis (<code>yOffset</code>). 0 is flat (no rotation), -1 and 1 are for a full 90 degree rotation left <br />(-1) or right (1). Default is .1</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Rotation</p>
+</td>
+<td><p>rotated</p>
+</td>
+<td><p>Rotates the entire chart 90 degrees. Set to yes to create a horizontal chart, such as a horizontal bar chart. Default is no. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Multiple series</p>
+</td>
+<td><p>showLegend<br />seriesPlacement</p>
+</td>
+<td><p><code>showLegend</code> specifies to display the chart's legend when the chart contains more than one series of data. Default is yes.</p>
+<p><code>seriesPlacement</code> specifies the location of each series relative to the others. By default, ColdFusion determines the best placement based on the graph type of each series.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Tips</p>
+</td>
+<td><p>tipStyle<br />tipBGColor</p>
+</td>
+<td><p><code>tipStyle</code> specifies to display a small popup window that shows information about the chart element pointed to by the curser. Options are none, mousedown, or mouseover. Default is mouseover.</p>
+<p><code>tipBGColor</code> specifies the background color of the tip window for Flash format only. Default is white.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Markers</p>
+</td>
+<td><p>showMarkers<br />markerSize</p>
+</td>
+<td><p><code>showMarkers</code> specifies to show markers at the data points for 2D line, curve, and scatter charts. Default is yes.</p>
+<p><code>markerSize</code> specifies an integer number of pixels for the marker size. ColdFusion determines default.</p>
+</td>
+</tr>
+</table>
+<p>You can also use the <a  href="tags-a13.htm#wp2741830"><code>cfchartseries</code></a> tag to specify attributes of chart appearance. The following table describes these attributes:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Chart <br />characteristic
+</th>
+<th><br />Attributes used
+</th>
+<th><br />Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Multiple series</p>
+</td>
+<td><p>seriesLabel<br />seriesColor</p>
+</td>
+<td><p><code>seriesLabel</code> specifies the text displayed for the series label.</p>
+<p><code>seriesColor</code> specifies a single color of the bar, line, pyramid, and so on. For pie charts, this is the first slice&#39;s color. Subsequent slices are automatically colored based on the specified initial color, or use the <code>colorList</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Paint</p>
+</td>
+<td><p>paintStyle</p>
+</td>
+<td><p>Specifies the way color is applied to a data series. You can specify solid color, buttonized look, linear gradient fill with a light center and darker outer edge, and gradient fill on lighter version of color. Default is solid.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Data markers</p>
+</td>
+<td><p>markerStyle</p>
+</td>
+<td><p>For line, curve, and scatter charts, specifies the shape used to mark the data point. Supported for 2-dimensional charts. Default is rectangle. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphi13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

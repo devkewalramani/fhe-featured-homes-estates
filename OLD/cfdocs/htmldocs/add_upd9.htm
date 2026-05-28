@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: update trip data using cfupdate</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: update trip data using cfupdate</h1>
+<p>In this exercise, you will add the code to update the trip data into the database. You will add the <code>cfupdate</code> tag to the tripeditaction.cfm page.</p>
+<h4>To update the database using cfupdate:</h4>
+<ol><li>In an editor, open tripeditaction3.cfm from the solutions directory.</li><li>Review the code to update the database (the last 12 lines of code).</li><li>Verify that the correct photolocation path is specified. This path is specified in the <code>&lt;cfset PhotoLocation = &quot;C:...&quot;&gt;</code> tag. </li><p>For example, depending on your web server configuration, the photolocation path might be: </p>
+<ul><li>For MS Windows systems:</li>
+<pre><code>   &lt;cfset PhotoLocation</code>
+<code>      &quot;C:\cfusionmx\wwwroot\CFDOCS\getting_started\Photos\&quot;&gt;</code></pre> 
+<p>or</p>
+<code>   &lt;cfset PhotoLocation =</code>
+<code>      &quot;C:\Inetpub\wwwroot\CFDOCS\getting_started\Photos\&quot;&gt;</code></pre> 
+<li>For Linux or Solaris systems:</li>
+<pre><code>   &lt;cfset PhotoLocation = &quot;/opt/cfusionmx/wwwroot/cfdocs/</code>
+<code>      getting_started/photos/&quot;&gt;</code></pre> 
+<p>or</p>
+<code>   &lt;cfset PhotoLocation = &quot;/&lt;webserverdocroot&gt;/cfdocs/</code>
+<code>      getting_started/photos/&quot;&gt;</code></pre> 
+</ul><li>Save the file as tripeditaction.cfm in the my_app directory. </li></ol><p>For more information about adding data to a database using the <code>cfupdate</code> tag, see <i>Developing ColdFusion MX Applications</i>.</p>
+<p>Now that you have built the data entry form adding new and updating existing trips, you will add the logic to link it to the main trip page to test the update logic.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_upd9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

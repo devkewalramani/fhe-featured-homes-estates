@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building a simple application</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building a simple application</h1>
+<p>The following procedure describes how to build a simple server-side ActionScript application. The example application, a corporate personnel directory, uses the NetServices object to connect to the <code>personneldirectory</code> server-side ActionScript. The <code>personneldirectory</code> server-side ActionScript retrieves data from a ColdFusion MX data source and returns the results to the Flash movie as a RecordSet object.</p>
+<p><strong>Note: </strong>The server-side ActionScript application that you create provides the back-end services in an application.</p><p>This example requires the following:</p>
+<ul><li>A server-side ActionScript file named personneldirectory.asr that includes functions that interact with a ColdFusion MX data source.</li>
+<li>A client-side Flash MX movie in which the NetServices object is created. </li>
+</ul><h4>To create the application:</h4>
+<ol><li>Write server-side ActionScript that performs the database query and returns data to the client through the Flash Remoting service.</li><li>Create the Flash movie interface. See <a  href="ssacti25.htm#wp1006042">Creating the Flash movie interface</a>.</li><li>Define a search function that sends user data to the Flash Remoting service. See <a  href="ssacti26.htm#wp1006061">Submitting user data to the Flash Remoting service</a>.</li><li>Define a result function that captures the results returned from the Flash Remoting service. See <a  href="ssacti26.htm#wp1009150"></a>.</li><li>Ensure that the Flash movie has established a connection to the Flash Remoting service. See <a  href="ssacti28.htm#wp1006124">Checking for a Flash Remoting service connection</a>.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

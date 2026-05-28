@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Now</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Now</h1>
+<h4></h4>
+<p>Gets the current date and time of the computer running the ColdFusion server. The return value can be passed as a parameter to date functions such as <a  href="functi66.htm#wp1103759"><code>DaysInYear</code></a> or <a  href="functi83.htm#wp1104605"><code>FirstDayOfMonth</code></a>.</p>
+<h4></h4>
+<p>A date/time object; the current date and time of the computer running the ColdFusion server. </p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>Now</strong></code>()
+</pre><h4></h4>
+<p><a  href="functi41.htm#wp1224498"><code>CreateDateTime</code></a><code>, </code><a  href="functi60.htm#wp1103355"><code>DatePart</code></a></p>
+<h4></h4>
+<pre>&lt;h3&gt;Now Example&lt;/h3&gt;
+&lt;p&gt;Now returns the current date and time as a valid date/time object.
+
+&lt;p&gt;The current date/time value is &lt;cfoutput&gt;#<strong>Now()</strong>#&lt;/cfoutput&gt;
+&lt;p&gt;You can also represent this as &lt;cfoutput&gt;#DateFormat(<strong>Now()</strong>)#,
+ #TimeFormat(<strong>Now()</strong>)#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa47.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

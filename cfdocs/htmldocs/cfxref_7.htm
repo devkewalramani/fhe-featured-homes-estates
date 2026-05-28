@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CCFXException::GetDiagnostics</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CCFXException::GetDiagnostics</h1>
+<h4></h4>
+<p>Provides detailed user output for exception that occur during processing.</p>
+<h4></h4>
+<p>This code block shows how GetError and GetDiagnostics work with ThrowException and ReThrowException.</p>
+<pre>// Write output back to the user here...<br />pRequest-&gt;Write( &quot;Hello from CFX_FOO2!&quot; ) ;<br />pRequest-&gt;ThrowException(&quot;User Error&quot;, &quot;You goof&#39;d...&quot;);<br /><br />// Output optional debug info<br />if ( pRequest-&gt;Debug() )<br />{<br />               pRequest-&gt;WriteDebug( &quot;Debug info...&quot; ) ;<br />}<br /><br />// Catch ColdFusion exceptions &amp; re-raise them<br />catch( CCFXException* e )<br />{<br />               // This is how you would pull the error information<br />               LPCTSTR strError = e-&gt;GetError();<br />               LPCTSTR strDiagnostic = e-&gt;GetDiagnostics();<br /><br />               pRequest-&gt;ReThrowException( e ) ;<br />}<br /><br />// Catch ALL other exceptions and throw them as<br />// ColdFusion exceptions (DO NOT REMOVE! --<br />// this prevents the server from crashing in<br />// case of an unexpected exception)<br />catch( ... )<br />{<br />               pRequest-&gt;ThrowException(<br />               &quot;Error occurred in tag CFX_FOO2&quot;,<br />               &quot;Unexpected error occurred while processing tag.&quot; ) ;
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxref_7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

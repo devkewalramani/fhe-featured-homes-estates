@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating objects</h1>
+<p>You create, or <i>instantiate</i> (create a named instance of) an object in ColdFusion with the <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag or <a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> function. The specific attributes or parameters that you use depend on the type of object you use, and are described in detail in <a  href="cfobje17.htm#wp1127184">Creating and using COM objects</a> and <a  href="cfobje31.htm#wp1128389">Creating CORBA objects</a>. The following examples use a <code>cfobject</code> tag to create a COM object and a <code>CreateObject</code> function to create a CORBA object:</p>
+<pre>&lt;<code>cfobject</code> type=&quot;COM&quot; action=&quot;Create&quot; name=&quot;obj&quot; class=&quot;sample.MyObject&quot;&gt;
+obj = CreateObject(&quot;CORBA&quot;, &quot;d:\temp\tester.ior&quot;, &quot;IOR&quot;, &quot;Visibroker&quot;)
+</pre><p>ColdFusion releases any object created by <code>cfobject</code> or <code>CreateObject</code>, or returned by other objects, at the end of the ColdFusion page execution.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfobjec7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

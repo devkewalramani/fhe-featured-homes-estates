@@ -1,0 +1,73 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: migrate
+
+Locale: Japanese (ja)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="mig_updated">更新済み</cfcase>
+
+<cfcase value="mig_migrating">移行中</cfcase>
+
+<cfcase value="mig_cannotupdate">更新できません</cfcase>
+
+<cfcase value="mig_notfound">設定用の値が見つかりませんでした</cfcase>
+
+<cfcase value="mig_tagpathexists">カスタムタグパスは既に存在します</cfcase>
+
+<cfcase value="mig_copiedtags">カスタムタグのコピー元</cfcase>
+
+<cfcase value="mig_clientregdata">クライアントレジストリデータをコピーしました</cfcase>
+
+<cfcase value="mig_collectionexists">コレクションは既に存在します。既存のコレクションを置き換える場合は、まずそれを CF6 から削除する必要があります。</cfcase>
+
+<cfcase value="mig_pagetitle">ColdFusion の移行</cfcase>
+
+<cfcase value="mig_intro">ColdFusion MX は、これから ColdFusion 管理設定とリソースをコピーします。これには、データソース、カスタムタグ、Verity コレクション、ColdFusion マッピング、メールサーバー設定、デバッグ設定、スケジュールされたタスクなどが含まれます。この行程をスキップすると、これらのリソースを必要とするアプリケーションは、ColdFusion MX 上で正しく実行されません。<br/><br/><b>メモ: </b>英語以外の言語による Verity コレクションでは、それらを正しく移行するために、<a href="http://www.macromedia.com/software/coldfusion/special/verity/">Verity Asian/European Search Pack</a> をインストールする必要があります。</cfcase>
+
+<cfcase value="mig_skip">スキップ</cfcase>
+
+<cfcase value="mig_continue">続行</cfcase>
+
+<cfcase value="mig_skip_warn">移行をスキップしてよろしいですか。</cfcase>
+
+<cfcase value="mig_running">移行を実行中...</cfcase>
+
+<cfcase value="mig_warnings">重要な情報:</cfcase>
+
+<cfcase value="mig_filesnote">ファイルについてのメモ: ColdFusion MX は以前のインストールディレクトリから Verity コレクションと CustomTags ディレクトリのコンテンツをコピーし、対応する設定を更新しました。しかし、データソースや CFX タグのような以前のディレクトリの下にあるその他のデータファイルはコピーされておらず、対応する設定はまだ元の位置を指しています。そのようなファイルがある場合は、それらを移動しないまま以前のインストールディレクトリを削除しないように、ご注意ください。</cfcase>
+
+<cfcase value="mig_ok">OK</cfcase>
+
+<cfcase value="cfadmin_title">ColdFusion Administrator</cfcase>
+
+<cfcase value="wlcgsttitle">初めての ColdFusion MX</cfcase>
+
+<cfcase value="doc_title">CFMX 移行</cfcase>
+
+<cfcase value="mig_complete_no_error">移行が完了しました。</cfcase>
+
+<cfcase value="mig_complete_error">移行の際に、エラーが発生しました。</cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

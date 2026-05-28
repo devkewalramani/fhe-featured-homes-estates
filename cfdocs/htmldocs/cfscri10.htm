@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Comments</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Comments</h1>
+<p>CFScript has two forms of comments: single line and multiline. </p>
+<p>A single line comment begins with two forward slashes (//) and ends at the line end; for example:</p>
+<pre>//This is a single-line comment.
+//This is a second single-line comment.
+</pre><p>A multiline comment starts with a /* marker and continues until it reaches a */ marker; for example:</p>
+<pre>/*This is a multiline comment.
+&#160;&#160;You do not need to start each line with a comment indicator.
+&#160;&#160;This is the last line in the comment. */
+</pre><p>The following rules apply to comments:</p>
+<ul><li>Comments do not have to start at the beginning of a line. They can follow active code on a line. For example, the following line is valid:</li>
+<pre>MyVariable = 12; // Set MyVariable to the default value.</pre><li>The end of a multiline comment can be followed on the same line by active code. For example, the following line is valid, although it is poor coding practice:</li>
+<pre>End of my long comment */ foo = &quot;bar&quot;;</pre><li>You can use multiline format for a comment on a single line, for example:</li>
+<pre>/*This is a single line comment using multiline format. */</pre><li>You cannot nest /* and */ markers inside other comment lines.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfscri10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

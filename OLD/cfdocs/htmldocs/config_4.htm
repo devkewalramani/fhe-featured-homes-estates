@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring the connection to the sample database file</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring the connection to the sample database file</h1>
+<p>The following procedures describe how to configure a connection to the sample database file (CompassTravel) using the ColdFusion MX Administrator. Prior to using Part II of this book to build the sample application, you must configure the Compass Travel database connection. </p>
+<p>Perform one of the following procedures. The Microsoft Access procedure is for Windows users. The PointBase procedure is for UNIX and Macintosh OS X users.</p>
+<h4>To define the connection to the sample Microsoft Access database: </h4>
+<ol><li>In the ColdFusion MX Administrator, select <strong>Data &amp; Services &gt; Data Sources</strong>.</li><li>In the Add New Data Source dialog box, specify the following:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Action
+</th>
+</tr>
+<tr valign="top">
+<td><p>Data Source name text box</p>
+</td>
+<td><p>Specify the name CompassTravel. </p>
+<p><strong>Note</strong>: Ensure that the name of the data source file does not contain any spaces. If the name contains a space, the data source connection fails.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Driver drop-down list box</p>
+</td>
+<td><p>Select Microsoft Access. Windows 98/ME users should select Microsoft Access with Unicode.</p>
+</td>
+</tr>
+</table>
+<li>Click Add to configure the data source name and driver. </li><p>The Microsoft Access Data Source dialog box appears.</p>
+<li>Specify the following:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Action
+</th>
+</tr>
+<tr valign="top">
+<td><p>Database File text box</p>
+</td>
+<td><p>Specify the location of the CompassTravel.mdb file. Click Browse to locate and select the CompassTravel.mdb file. </p>
+<p>By default, ColdFusion MX installs the CompassTravel.mdb file in one of the following locations:</p>
+<ul><li>For third-party web server configurations: <i>web_root</i>\cfdocs\getting_started\db</li>
+<li>For built-in ColdFusion web server configurations: <i>cf_root</i>\<i>wwwroot</i>\getting_started\db</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Description text box</p>
+</td>
+<td><p>Enter the following:</p>
+<p>Database file for Compass Travel tutorial</p>
+</td>
+</tr>
+</table>
+<li>Click Show Advanced Settings and ensure that the settings for CLOB and BLOB are enabled (checked).</li><li>Click Submit to complete the data source configuration. </li><p>The ColdFusion MX Administrator verifies the data source connection and the name CompassTravel appears in the Connected Data Sources table.</p>
+<li>Ensure that OK appears in the Status column for CompassTravel.</li><p>If the connection to the CompassTravel data source fails, do the following:</p>
+<ol><li>Verify that the name of the data source file does not contain a space. If it does contain a space, delete the data source from the Connected Data Source dialog box. To do this, click the Delete action button associated with the CompassTravel data source name, then repeat the steps in this procedure to reconfigure this data source. </li><li>Verify that the path specified for the Compass Travel database file is correct.</li></ol></ol><h4>To define the sample PointBase database file: </h4>
+<ol><li>In the ColdFusion MX Administrator, select Data &amp; Services &gt; Data Sources.</li><p>The Add New Data Source dialog box appears.</p>
+<li>Specify the following:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Action
+</th>
+</tr>
+<tr valign="top">
+<td><p>Data Source name text box</p>
+</td>
+<td><p>Specify the name CompassTravel. </p>
+<p>Note: Ensure that the name of the data source file does not contain any spaces. If the name contains a space the data source connection fails.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Driver drop-down selection box</p>
+</td>
+<td><p>Select Other.</p>
+</td>
+</tr>
+</table>
+<li>Click Add to configure the data source name and driver. </li><p>The Data Source dialog box appears.</p>
+<li>Specify the following:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Action
+</th>
+</tr>
+<tr valign="top">
+<td><p>JDBC URL</p>
+</td>
+<td><p>Enter the following JDBC URL for the Compass Travel PointBase files:</p>
+<p>jdbc:pointbase:compasstravel,database.home=/&lt;home location&gt;/wwwroot/cfdocs/getting_started/db</p>
+<p>The following is the default home location for stand-alone ColdFusion web server configurations:</p>
+<p>/opt/coldfusionmx/wwwroot/cfdocs/getting_started/db</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Driver Class</p>
+</td>
+<td><p>Enter the following driver class:</p>
+<p>com.pointbase.jdbc.jdbcUniversalDriver</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Driver Name</p>
+</td>
+<td><p>Specify PointBase.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Username</p>
+</td>
+<td><p>Specify PBPUBLIC.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Password</p>
+</td>
+<td><p>Specify PBPUBLIC.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Description</p>
+</td>
+<td><p>Enter the following:</p>
+<p>Database file for Compass Travel tutorial</p>
+</td>
+</tr>
+</table>
+<li>Click Show Advanced Settings to make the following settings:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Action
+</th>
+</tr>
+<tr valign="top">
+<td><p>Maintain Connection</p>
+</td>
+<td><p>Disabled (clear)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>CLOB</p>
+</td>
+<td><p>Enabled (checked)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>BLOB</p>
+</td>
+<td><p>Enabled (checked)</p>
+</td>
+</tr>
+</table>
+<li>Click Submit to complete the data source configuration.</li><p>The name CompassTravel appears in the Connected Data Sources dialog box.</p>
+<li>Click Verify All Connections to ensure that ColdFusion can access this file. </li><p>OK appears in the Status column for successful connections. </p>
+<p>If the connection to the compass travel data source fails, do the following:</p>
+<ol><li>Verify that the name of the data source file does not contain a space. If it does contain a space, delete the data source from the Connected Data Source dialog box. To do this, click the Delete action button associated with the CompassTravel data source name, then repeat the steps in this procedure to reconfigure this data source. </li><li>Verify that the JDBC URL is correct. </li></ol></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config_4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

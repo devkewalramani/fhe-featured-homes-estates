@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using a CFML tag in a user-defined function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using a CFML tag in a user-defined function</h1>
+<p>The most important advantage of using the <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag over defining a function in CFScript is that you can include CFML tags in the function. Thus, UDFs can encapsulate activities, such as database lookups, that require ColdFusion tags. Also, you can use the <code>cfoutput</code> tag to display output on the calling page with minimal coding.</p>
+<p><strong>Tip: </strong>To improve performance, avoid using the <code>cfparam</code> tag in ColdFusion functions. Instead, use the <code>cfset</code> tag.</p><p>The following example function looks up and returns an employee's department ID. It takes one argument, the employee ID, and looks up the corresponding department ID in the CompanyInfo Employee table: </p>
+<pre><code>&lt;cffunction name=&quot;getDeptID&quot; &gt;</code>
+<code>   &lt;cfargument name=&quot;empID&quot; required=&quot;true&quot; type=&quot;numeric&quot;&gt;</code>
+<code>   &lt;cfquery dataSource=&quot;CompanyInfo&quot; name=&quot;deptID&quot;&gt;</code>
+<code>      SELECT Dept_ID</code>
+<code>      FROM Employee</code>
+<code>      WHERE Emp_ID = #empID#</code>
+<code>   &lt;/cfquery&gt;</code>
+<code>   &lt;cfreturn deptID.Dept_ID&gt;</code>
+<code>&lt;/cffunction&gt;</code>
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

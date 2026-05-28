@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Lock types</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Lock types</h1>
+<p>The <a  href="tags-p71.htm#wp1100787"><code>cflock</code></a> tag offers two modes of locking, specified by the <code>type</code> attribute: </p>
+<ul><li><strong>Exclusive locks</strong> (the default lock type)&#160;Allow only one request to process the locked code. No other requests can run code inside the tag while a request has an exclusive lock.</li>
+<p>Enclose all code that creates or modifies session,application, or server variables in exclusive <code>cflock</code> tags.</p>
+<li><strong>Read-only locks</strong>&#160;Allow multiple requests to execute concurrently if no exclusive locks with the same scope or name are executing. No requests can run code inside the tag while a request has an exclusive lock.</li>
+<p>Enclose code that only reads or tests session, application, or server variables in read-only <code>cflock</code> tags. You specify a read-only lock by setting the <code>type=&quot;readOnly&quot;</code> attribute in the <code>cflock</code> tag, for example:</p>
+<pre>&lt;cflock scope=&quot;Application&quot; timeout=&quot;10&quot; type=&quot;readOnly&quot;&gt;
+   &lt;cfif IsDefined(&quot;Application.dailyMessage&quot;)&gt;
+      &lt;cfoutput&gt;#Application.dailyMessage#&lt;br&gt;&lt;/cfoutput&gt;
+   &lt;/cfif&gt;
+&lt;/cflock&gt;</pre> 
+<p>Although ColdFusion does not prevent you from setting shared variables inside read-only lock tag, doing so loses the advantages of locking. As a result, you must be careful not to set any session, application, or server variables inside a read-only <code>cflock</code> tag body. </p>
+</ul><p><strong>Note: </strong>You cannot upgrade or downgrade a lock from one type to another. In other words, do not nest an exclusive lock in a read-only lock of the same name or scope; the exclusive lock will always time out. Also, do not nest a read-only lock inside an exclusive lock with the same name or scope; doing so has no effect.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared48.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

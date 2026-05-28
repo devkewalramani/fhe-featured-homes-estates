@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfobject</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfobject</h1>
+<h4></h4>
+<p>Creates a ColdFusion object, of a specified type.</p>
+<p><strong>Note: </strong>You can enable and disable this tag in the ColdFusion Administrator page, under ColdFusion Basic Security, Tag Restrictions.</p><h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<p>The tag syntax depends on the object type. Some types use the <code>type</code> attribute; others do not. See the following sections:</p>
+<ul><li><a  href="tags-pb6.htm#wp2581098">cfobject: COM object</a></li>
+<li><a  href="tags-pb7.htm#wp2651979">cfobject: component object</a></li>
+<li><a  href="tags-pb8.htm#wp1101575">cfobject: CORBA object</a></li>
+<li><a  href="tags-pb9.htm#wp1101604">cfobject: Java or EJB object</a></li>
+<li><a  href="tags-b10.htm#wp2652402">cfobject: web service object</a></li>
+</ul><p><strong>Note: </strong>On UNIX, this tag does not support COM objects.</p><h4></h4>
+<p><a  href="tags-pa4.htm#wp2855190"><code>cfargument</code></a><code>, </code><a  href="tags-a16.htm#wp3350776"><code>cfcomponent</code></a><code>, </code><a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a><code>, </code><a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a><code>, </code><a  href="tags-p68.htm#wp3014048"><code>cfinvokeargument</code></a><code>, </code><a  href="tags-b18.htm#wp2498235"><code>cfproperty</code></a><code>, </code><a  href="tags-a28.htm#wp2498057"><code>cfreturn</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<ul><li>Changed instantiation behavior: this tag, and the <code>CreateObject</code> function, can now instantiate ColdFusion components (CFCs); you can use them within the <code>cfscript</code> tag. </li>
+<li>For CORBA object: changed the Naming Service separator format for addresses from a dot to a forward slash. For example, if &quot;<code>context=NameService</code>&quot;, for a class, use either of the following formats for the <code>class</code> parameter:</li>
+<ul><li>&quot;<code>Macromedia/Eng/CF</code>&quot; </li>
+<li>&quot;<code>Macromedia.current/Eng.current/CF</code>&quot; </li>
+<p>(In earlier releases, the format was &quot;<code>Macromedia.Eng.CF</code>&quot;.)</p>
+</ul><li>For CORBA object: changed the <code>locale</code> attribute; it specifies the Java config that contains the properties file.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pb5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>JavaCast</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>JavaCast</h1>
+<h4></h4>
+<p>Converts the data type of a ColdFusion variable to pass as an argument to an overloaded method of a Java object. Use only for scalar and string arguments.</p>
+<h4></h4>
+<p>The variable, as type <i>type</i>.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>JavaCast</strong></code>(<i>type, variable</i>)
+</pre><h4></h4>
+<p><a  href="functi42.htm#wp1102241"><code>CreateObject</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Data type to which to convert variable:</p>
+<ul><li>boolean</li>
+<li>int</li>
+<li>long</li>
+<li>float</li>
+<li>double</li>
+<li>string</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>variable</p>
+</td>
+<td><p>A ColdFusion variable that holds a scalar or string type</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Use after creating a Java object with the <code>cfobject</code> tag, before calling one of its methods. If the method takes more than one overloaded argument, you must call <code>JavaCast</code> for each one. Use <code>JavaCast</code> only when a method is overloaded (because its arguments can take more than one data type, not because the method can take a variable number of arguments). </p>
+<p><code>JavaCast</code> cannot be used to cast between complex objects, nor to cast to a super-class. Use this function's result only on calls to Java objects. Because there is not a one-to-one correspondence between internally stored ColdFusion types and Java scalar types, some conversions cannot be performed. </p>
+<h4></h4>
+<p>The method fooMethod in the class fooClass takes one overloaded argument. The fooClass class is defined as follows: </p>
+<pre>public class fooClass {
+   public fooClass () {
+   }
+   public String fooMethod(String arg) {
+      return &quot;Argument was a String&quot;;
+   }
+   public String fooMethod(int arg) {
+      return &quot;Argument was an Integer&quot;;
+   }
+</pre><p>}</p>
+<p>Within ColdFusion, you use the following code:</p>
+<pre>&lt;cfobject
+action=&quot;create&quot;
+    type = &quot;java&quot;
+    class = &quot;fooClass&quot; 
+    name = obj&gt;
+
+&lt;!--- ColdFusion can treat this as a string or a real number ---&gt;
+&lt;cfset x = 33&gt;
+
+Perform an explicit cast to an int and call fooMethod:&lt;br&gt;
+&lt;cfset myInt = JavaCast(&quot;int&quot;, x)&gt; 
+&lt;cfoutput&gt;#obj.fooMethod(myInt)#&lt;/cfoutput&gt;
+&lt;br&gt;&lt;br&gt;
+Perform an explicit cast to a string and call fooMethod:&lt;br&gt;
+&lt;cfset myString = javaCast(&quot;String&quot;, x)&gt; 
+&lt;cfoutput&gt;#obj.fooMethod(myString)#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct147.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

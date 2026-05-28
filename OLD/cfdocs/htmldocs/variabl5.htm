@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Data types</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Data types</h1>
+<p>ColdFusion is often referred to as <i>typeless</i> because you do not assign types to variables and ColdFusion does not associate a type with the variable name. However, the data that a variable represents does have a type, and the data type affects how ColdFusion evaluates an expression or function argument. ColdFusion can automatically convert many data types into others when it evaluates expressions. For simple data, such as numbers and strings, the data type is unimportant until the variable is used in an expression or as a function argument.</p>
+<p>ColdFusion variable data belongs to one of the following type categories: </p>
+<ul><li><strong>Simple</strong>&#160;One value. Can use directly in ColdFusion expressions. Include numbers, strings, Boolean values, and date-time values.</li>
+<li><strong>Complex</strong>&#160;A container for data. Generally represent more than one value. ColdFusion built-in complex data types include arrays, structures, queries, and XML document objects. </li>
+<p>You cannot use a complex variable, such as an array, directly in a ColdFusion expression, but you can use simple data type elements of a complex variable in an expression. </p>
+<p>For example, with a one-dimensional array of numbers called myArray, you cannot use the expression myArray * 5. However, you could use an expression myArray[3] * 5 to multiply the third element in the array by five.</p>
+<li><strong>Binary</strong>&#160;Raw data, such as the contents of a GIF file or an executable program file.</li>
+<li><strong>Objects</strong>&#160;Complex constructs. Often encapsulate both data and functional operations. The following table lists the types of objects that ColdFusion can use, and identifies the chapters that describe how to use them:</li>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Object type
+</th>
+<th>See
+</th>
+</tr>
+<tr valign="top">
+<td><p>Component Object Model (COM)</p>
+</td>
+<td><p><a  href="cfobject.htm#wp1100380">Integrating COM and CORBA Objects in CFML Applications</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Common Object Request Broker Architecture (CORBA)</p>
+</td>
+<td><p><a  href="cfobject.htm#wp1100380">Integrating COM and CORBA Objects in CFML Applications</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Java</p>
+</td>
+<td><p><a  href="java.htm#wp1176234">Integrating J2EE and Java Elements in CFML Applications</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ColdFusion component</p>
+</td>
+<td><p><a  href="building.htm#wp1170255">Building and Using ColdFusion Components</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Web service</p>
+</td>
+<td><p><a  href="webservi.htm#wp1141005">Using Web Services</a></p>
+</td>
+</tr>
+</table> 
+</ul><h4>Data type notes</h4>
+<p>Although ColdFusion variables do not have types, it is often convenient to use &quot;variable type&quot; as a shorthand for the type of data that the variable represents.</p>
+<p>ColdFusion can validate the type of data contained in form fields and query parameters. For more information, see <a  href="format28.htm#wp1135213">Validating form field data types</a> and <a  href="queryd13.htm#wp1142588">Using cfqueryparam</a>.</p>
+<p>The <code>cfdump</code> tag displays the entire contents of a variable, including ColdFusion complex data structures. It is an excellent tool for debugging complex data and the code that handles it.</p>
+<p>ColdFusion provides the following functions for identifying the data type of a variable:</p>
+<ul><li><a  href="funct122.htm#wp1106086">IsArray</a></li>
+<li><a  href="funct125.htm#wp1106300">IsBinary</a></li>
+<li><a  href="funct126.htm#wp1106344">IsBoolean</a></li>
+<li><a  href="funct137.htm#wp4078366">IsObject</a></li>
+<li><a  href="funct139.htm#wp1106805">IsQuery</a></li>
+<li><a  href="funct140.htm#wp1106859">IsSimpleValue</a></li>
+<li><a  href="funct141.htm#wp1106910">IsStruct</a></li>
+<li><a  href="funct144.htm#wp4046340">IsXmlDoc</a></li>
+</ul><p>ColdFusion also includes the following functions for determining whether a string can be represented as another simple data type:</p>
+<ul><li><a  href="funct128.htm#wp4758075">IsDate</a></li>
+<li><a  href="funct135.htm#wp1106573">IsNumeric</a></li>
+</ul><p>ColdFusion does not use a null data type. However, if ColdFusion receives a null value from an external source such as a database, a Java object, or some other mechanism, it maintains the null value until you use it as a simple value. At that time, ColdFusion converts the null to an empty string (&quot;&quot;).</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variabl5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

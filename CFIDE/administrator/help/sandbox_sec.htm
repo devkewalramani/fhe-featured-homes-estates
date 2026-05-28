@@ -1,0 +1,387 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Configure ColdFusion MX security</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1749>
+<meta name=layout-width content=674>
+<meta name=x-ignored-words content="mail.company.com;cf_root\Mail\Log;cf_root;n;C;finance\payroll;copytext;CFFORM;jvm.dll;jvm.so;path(s;c;foo;d;Xint;Xincgc;cf_root\runtime\bin;jvm.bak.;jvm.bak;jvm.config_BAD;jvm.config;jvm.config.;cfx_prefix;cfx_;dll;DLL;cf_root\bin;index.cfm;myindex.htm;cf_root\verity\collections;www.ibm.com;CFusionMX\runtime\jre;Settings\Default;Dir;CFusionMX\runtime\;lib\cfusion.jar;CFusionMX\runtime\lib\jrun.jar;Ext;Dirs;CFusionMX\runtime\jre\lib\ext;Uninstalling">
+
+
+<!--(Links)=========================================================-->
+
+<link rel="StyleSheet" href="cfstyles.css">
+
+
+
+<style type="text/css">
+<!--
+ul.whs1 {list-style: disc;}
+p.whs2 {text-align: right;}
+hr.whs3 {float: alignleft; width: 100.145%; height: 1px;}
+p.whs4 {margin-left: 24px;}
+-->
+</style>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+  p.WebHelpNavBar {text-align:right;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whtopic.js"></script>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("cfadminhelp.htm");
+addTocInfo("Security \nConfigure ColdFusion security");
+addAvenueInfo("Untitled","setcfstdpass.htm","keywords.htm");
+addButton("prev",BTN_TEXT,"<<","","","","",0,0,"whd_prev0.gif","whd_prev2.gif","whd_prev1.gif");
+addButton("next",BTN_TEXT,">>","","","","",0,0,"whd_next0.gif","whd_next2.gif","whd_next1.gif");
+
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(4);
+//-->
+</script>
+<ul type="disc" class="whs1">
+	
+	<li class=kadov-p><p align="right" class="whs2"><a href="why_security_is_important.htm" title="why_security_is_important.htm">Overview</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="100.145%" size="1" class="whs3">
+
+
+<h1>Configure ColdFusion MX security</h1>
+
+<h5>Security &gt; Sandbox Security (in ColdFusion MX Server Enterprise 
+ Edition)</h5>
+
+<h5>Security &gt; Resource Security (in ColdFusion MX Server Standard Edition)</h5>
+
+<h3 class=Procedure>To enable ColdFusion security: </h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Select the <span style="font-weight: bold;"><B>Enable 
+ ColdFusion Security</B></span> option.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click <span style="font-weight: bold;"><B>Submit 
+ Changes</B></span>.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Restart your ColdFusion 
+ MX Server. </p></li>
+</ol>
+
+<p>&nbsp;</p>
+
+<p>You can do the following actions:</p>
+
+<ul type="disc" class="whs1">
+	
+	<li class=kadov-p><p><a href="#add_sandbox" title="#add_sandbox">Add a sandbox</a> (Enterprise 
+ edition only)</p></li>
+	
+	<li class=kadov-p><p><a href="#dsns_tags_fxns" title="#dsns_tags_fxns">Edit security permissions 
+ for data sources, tags, and functions</a>, as follows:</p></li>
+	
+	<li style="list-style: circle;"
+		type=circle
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Data sources 
+ - Restrict usage of data sources (data sources connect ColdFusion applications 
+ to databases.</p></li>
+	
+	<li style="list-style: circle;"
+		type=circle
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Tags - Restrict 
+ use of the ColdFusion tags that manipulate resources on the server (or 
+ on an external server), such as files, the registry, LDAP, mail, and the 
+ log.</p></li>
+	
+	<li style="list-style: circle;"
+		type=circle
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Functions 
+ - Restrict usage of the ColdFusion functions that access the file system.</p></li>
+	
+	<li class=kadov-p><p><a href="#files_dirs" title="#files_dirs">Edit security permissions 
+ for files and directories</a> &nbsp;Enable 
+ tags and functions within the sandbox to access files and directories 
+ outside of the sandbox.</p></li>
+	
+	<li class=kadov-p><p><a href="#servers_ports" title="#servers_ports">Edit security permissions 
+ for servers and ports</a> &nbsp;&nbsp;Specify 
+ the IP addresses, ports, and port ranges that the ColdFusion tags can 
+ use to call third-party resources.</p></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Note:</B></span> You can click Finish after 
+ you make all your changes. You don't have to click Finish after configuring 
+ each tab.</p>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Security in ColdFusion MX Enterprise 
+ Edition:</B></span> In ColdFusion MX Enterprise Edition, you can configure 
+ multiple security areas on a per-directory basis. These security areas 
+ are called <span style="font-weight: bold;"><B>sandboxes</B></span>. A sandbox 
+ is a designated directory of your site to which you apply security restrictions. 
+ Thus, sandbox security lets you specify which tags, functions, and resources 
+ (for example, files, directories, and data sources) can be used by ColdFusion 
+ pages located in and beneath the designated directory.</p>
+
+<p>&nbsp;</p>
+
+<p>When you enable ColdFusion security, ColdFusion creates the following 
+ internal system-level sandboxes, which you can edit, but not delete:</p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>(ColdFusion CFIDE system directory)</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>(ColdFusion WEB-INF system directory)</p></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p><span style="font-weight: bold;"><B>Security in ColdFusion MX Standard 
+ Edition:</B></span> In ColdFusion MX Standard Edition, Sandbox Security is 
+ named Resource Security. You can configure security at the server level 
+ and settings apply to all directories beneath the web root.</p>
+
+<h3 class=Procedure><a name="add_sandbox" title="add_sandbox"></a>To add a sandbox (Enterprise 
+ edition only):</h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>In the Add Security Sandbox 
+ field on the Sandbox Security page, enter the name of the new sandbox. 
+ This name must be a fully qualified directory path or a ColdFusion mapping.</p></li>
+</ol>
+
+<p class="whs4"><span style="font-weight: bold;"><B>Note:</B></span> 
+ The directory or ColdFusion mapping must exist.</p>
+
+<ol start=2>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To create a sandbox based 
+ on the default sandbox, select <span style="font-weight: bold;"><B>New Sandbox</B></span> 
+ from the drop-down list. Alternatively, select an existing sandbox to 
+ copy its settings to your new sandbox.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click <span style="font-weight: bold;"><B>Add</B></span>. 
+ The sandbox appears in the list of Defined Directory Permissions.</p></li>
+</ol>
+
+<h3 class=Procedure><a name="dsns_tags_fxns" title="dsns_tags_fxns"></a>To edit security permissions 
+ for data sources, tags, and functions:</h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>In the list of Defined 
+ Directory Permissions on the Sandbox Security page, click the name or 
+ the <span style="font-weight: bold;"><B>Edit</B></span> icon for the directory 
+ that you want to edit.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To disable a data source, 
+ in the left column of the Data Sources tab, highlight the data source, 
+ and click the right arrow. By default, ColdFusion pages in this sandbox 
+ can access all data sources.</p></li>
+</ol>
+
+<p class=NumList
+	style="margin-left: 24px;"><span style="font-weight: bold;"><B>Note:</B></span> 
+ The All Datatsources 
+ option includes future data sources and those not specified as enabled 
+ or disabled.</p>
+
+<ol start=3>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click the <span style="font-weight: bold;"><B>CF 
+ Tags</B></span> tab. To disable tags, highlight the tags in the left column, 
+ and click the right arrow. By default, ColdFusion pages in this sandbox 
+ can access all listed tags.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click the <span style="font-weight: bold;"><B>CF 
+ Functions</B></span> tab. To disable functions, highlight the functions in 
+ the left column, and click the right arrow. By default, ColdFusion pages 
+ in this sandbox can access all listed functions.</p></li>
+</ol>
+
+<h3 class=Procedure><a name="files_dirs" title="files_dirs"></a>To edit security permissions 
+ for files and directories:</h3>
+
+<ol start=1>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click the Files/Dirs tab. 
+ The Secured Files and Directories list displays the files and directories 
+ outside of the sandbox that pages within the sandbox can access. This 
+ behavior differs from the CF Tags and CF Functions tabs, where you select 
+ items to disable.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To edit an existing file 
+ or directory specification, click the <span style="font-weight: bold;"><B>Edit</B></span> 
+ icon or file path in the Secured Files and Directories list.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To enable access to files 
+ or directories, use the File Path entry field to enter or browse to the 
+ files or directories to enable; for example, C:\pix. A file path consisting 
+ of the special token &lt;&lt;ALL FILES&gt;&gt; matches any file. Optionally, 
+ append a wildcard to customize access to child directories and files:</p></li>
+</ol>
+
+<ul>
+	
+	<li style="list-style: disc;"
+		type=disc
+		class=kadov-p><p>A backslash followed by a dash (\-) allows tags 
+ and functions to access all files in the specified directory and recursively 
+ allows access to all files in child directories contained in that directory; 
+ for example, C:\pix\-</p></li>
+	
+	<li style="list-style: disc;"
+		type=disc
+		class=kadov-p><p>A backslash followed by an asterisk (\*) allows 
+ tags and functions to access all files in the present directory and a 
+ list of child directories, but denies access to files in any child directories; 
+ for example, C:\pix\*</p></li>
+</ul>
+
+<ol start=4>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Select the permissions. 
+ For example, select the Read option for ColdFusion pages within my_sandbox 
+ to read files in the C:\pix directory. </p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click <span style="font-weight: bold;"><B>Add 
+ Files/Paths</B></span>. The file path and its permissions appear in the Secured 
+ Files and Directories list.</p></li>
+</ol>
+
+<p class=NumList
+	style="margin-left: 24px;">&nbsp;</p>
+
+<p class=NumList
+	style="margin-left: 24px;"><span style="font-weight: bold;"><B>Note</B></span>:When 
+ running ColdFusion MX in the J2EE configuration on IBM WebSphere, file/directory 
+ security is &nbsp;not 
+ enabled.</p>
+
+<h3 class=Procedure><a name="servers_ports" title="servers_ports"></a>To edit security permissions 
+ for servers and ports:</h3>
+
+<ol start=1>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click the <span style="font-weight: bold;"><B>Server/Ports</B></span> 
+ tab. </p></li>
+</ol>
+
+<p class=NumList
+	style="font-weight: bold; margin-left: 24px;">Note:<span style="font-weight: normal;"> 
+ By default, all IPs and ports are available to the protocol tags.</span></p>
+
+<ol start=2>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To turn off default behavior 
+ (global access to all IP addresses and ports), enter the IP addresses 
+ and port numbers that pages in this sandbox will be allowed to connect 
+ to using tags that access external resources (for example <span style="font-family: 'Courier New', monospace;">cfmail</span>, 
+ <span style="font-family: 'Courier New', monospace;">cfpop</span>, <span 
+ style="font-family: 'Courier New', monospace;">cfldap</span>, <span style="font-family: 'Courier New', monospace;">cfhttp</span>, 
+ and so on). You can specify an IP address, a server name (such as www.someservername.com), 
+ or a domain name (such as someservername.com). 
+ Specifying a port restriction is optional. After you enter server and, 
+ optionally, port information, protocol tags cannot access any other server/port, 
+ unless you explicitly add it.</p></li>
+	
+	<p class=NumList>For example, to let this sandbox access 207.88.220.3 
+ on ports 80 and lower, perform the following steps:</p>
+	
+	<ol>
+		
+		<li class=kadov-p-CNumList2><p class=NumList2
+										style="margin-left: -35px;">In 
+ the IP Address field, enter 207.88.220.3.</p></li>
+		
+		<li class=kadov-p-CNumList2><p class=NumList2
+										style="margin-left: -35px;">In 
+ the Port field, enter 80, and click <span style="font-weight: bold;"><B>This 
+ Port and Lower</B></span>.</p></li>
+	</ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click <span style="font-weight: bold;"><B>Add 
+ IP Address</B></span>. The entry appears in the Enabled IP/Ports list.</p></li>
+</ol>
+
+<p class=NumList
+	style="margin-left: 24px;">&nbsp;</p>
+
+<p class=NumList
+	style="margin-left: 24px;"><span style="font-weight: bold;"><B>Note</B></span>: 
+ When running ColdFusion MX in the J2EE configuration on IBM WebSphere, 
+ IP/port security is not enabled.</p>
+
+<p class=RelatedTopics><a name="Related" title="Related"></a>Related topics</p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="setcfpsswrd.htm" title="setcfpsswrd.htm">Set ColdFusion MX Administrator 
+ password</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="setcfstdpass.htm" title="setcfstdpass.htm">Set RDS password</a></p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.autoSync)
+	autoSync(0);
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

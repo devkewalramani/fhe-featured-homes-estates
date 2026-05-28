@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating custom tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating custom tags</h1>
+<p>Custom tags let you extend CFML by adding your own tags to the ones supplied with ColdFusion. After you define a custom tag, you can use it on a ColdFusion page just as you would any of the standard CFML tags, such as <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> and <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a>. </p>
+<p>You use custom tags to encapsulate your application logic so that it can be referenced from any ColdFusion page. Custom tags allow for rapid application development and code reuse while offering off-the-shelf solutions for many programming chores.</p>
+<p>For example, you might create a custom tag, named <code>cf_happybirthday</code>, to generate a birthday message. You could then use that tag in a ColdFusion page, as follows:</p>
+<pre>&lt;cf_happybirthday name=&quot;Ted Cantor&quot; birthDate=&quot;December 5, 1987&quot;&gt;
+</pre><p>When ColdFusion processes the page containing this tag, it could output the message:</p>
+<pre>December 5, 1987 is Ted Cantor's Birthday.
+Please wish him well.
+</pre><p>A custom tag can also have a body and end tag, for example:</p>
+<pre>&lt;cf_happybirthdayMessge name=&quot;Ellen Smith&quot; birthDate=&quot;June 8, 1993&quot;&gt;
+   &lt;P&gt; Happy Birthday Ellen!&lt;/P&gt;
+   &lt;P&gt; May you have many more!&lt;/P&gt;
+&lt;/cf_happybirthdayMessge&gt;
+</pre><p>This tag could output the message:</p>
+<pre>June 8, 1993 is Ellen Smith's Birthday.
+Happy Birthday Ellen!
+May you have many more!
+</pre><p>For more information about using end tags, see <a  href="reusec19.htm#wp1126569">Handling end tags</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reuseco2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

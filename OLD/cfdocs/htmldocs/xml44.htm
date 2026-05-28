@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>How WDDX works</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>How WDDX works</h1>
+<p>The following example shows how WDDX works. A simple structure with two string variables might have the following form after it is serialized into a WDDX XML representation:</p>
+<pre>&lt;var name=&#39;x&#39;&gt;
+   &lt;struct&gt;
+
+      &lt;var name=&#39;a&#39;&gt;
+         &lt;string&gt;Property a&lt;/string&gt;
+      &lt;/var&gt;
+      &lt;var name=&#39;b&#39;&gt;
+         &lt;string&gt;Property b&lt;/string&gt;
+      &lt;/var&gt;
+   &lt;/struct&gt;
+&lt;/var&gt;
+</pre><p>When you deserialize this XML into CFML or JavaScript, the result is a structure that is created by either of the following scripts:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>JavaScript
+</th>
+<th>CFScript
+</th>
+</tr>
+<tr valign="top">
+<td><p>x = new Object();<br />x.a = &quot;Property a&quot;;<br />x.b = &quot;Property b&quot;;</p>
+</td>
+<td><p>x = structNew();<br />x.a = &quot;Property a&quot;;<br />x.b = &quot;Property b&quot;;</p>
+</td>
+</tr>
+</table>
+<p>Conversely, when you serialize the variable x produced by either of these scripts into WDDX, you generate the XML listed above.</p>
+<p>ColdFusion provides a tag and JavaScript objects that convert between CFML, WDDX, and JavaScript. Serializers and deserializers for other data formats are available on the web. For more information, see http://www.openwddx.org</p>
+<p><strong>Note: </strong>The <code>cfwddx</code> tag and the wddx.js JavaScript functions use UTF-8 encoding to represent data. Any tools that deserialize ColdFusion-generated WDDX must accept UTF-8 encoded characters. UTF-8 encoding is identical to the ASCII and ISO 8859 single-byte encodings for the standard 128 &quot;7-bit&quot; ASCII characters. However, UTF-8 uses a two-byte representation for &quot;high-ASCII&quot; ISO 8859 characters where the initial bit is 1.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml44.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfcomponent</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfcomponent</h1>
+<h4></h4>
+<p>Creates and defines a component object; encloses functionality that you build in CFML and enclose within <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tags. This tag contains one or more <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tags that define methods. Code within the body of this tag, other than <code>cffunction</code> tags, is executed when the component is instantiated.</p>
+<p>A component file has the extension CFC and is stored in any directory of an application.</p>
+<p>A component method is invoked in the following ways:</p>
+<ul><li>Within the <a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a> tag in a ColdFusion page</li>
+<li>Within a URL that calls a CFC file and passes a method name as a URL parameter</li>
+<li>Within the <a  href="tags-a31.htm#wp1103056"><code>cfscript</code></a> tag</li>
+<li>As a web service</li>
+<li>From Flash code </li>
+</ul><h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfcomponent<br />   extends =&quot;anotherComponent&quot;<br />   output = &quot;yes&quot; or &quot;no&quot;<br />   displayname = &quot;text string&quot;&gt;<br />   hint = &quot;text string&quot;&gt;
+   <i>variable declarations<br /></i>   &lt;cffunction ...&gt;<br />      ...<br />   &lt;/cffunction&gt; <br /><br />   &lt;cffunction ...&gt;<br />      ...<br />   &lt;/cffunction&gt; <br />&lt;/cfcomponent&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa4.htm#wp2855190"><code>cfargument</code></a><code>, </code><a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a><code>, </code><a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a><code>, </code><a  href="tags-p68.htm#wp3014048"><code>cfinvokeargument</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-b18.htm#wp2498235"><code>cfproperty</code></a><code>, </code><a  href="tags-a28.htm#wp2498057"><code>cfreturn</code></a><code>, </code><a  href="building.htm#wp1170255">Building and Using ColdFusion Components</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>extends</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of parent component from which to inherit methods and properties. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>output</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Component body displayable text is processed as standard CFML</p>
+</td>
+<td><p>Specifies whether constructor code in the component can generate HTML output; does not affect output in the body of <code>cffunction</code> tags in the component<code>.</code></p>
+<ul><li>yes: Constructor code is processed as if it were within a <code>cfoutput</code> tag. Variable names surrounded by number signs (#) are automatically replaced with their values.</li>
+<li>no: Constructor code is processed as if it were within a <code>cfsilent</code> tag.</li>
+<li>If you do not specify this attribute, constructor code is processed as standard CFML. Any variables must be in <code>cfoutput</code> tags.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>displayname</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p><code>name</code> attribute value</p>
+</td>
+<td><p>A string to be displayed when using introspection to show information about the CFC. The information appears on the heading, following the component name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hint</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Text to be displayed when using introspection to show information about the CFC. The <code>hint</code> attribute value appears below the component name heading. This attribute can be useful for describing the purpose of the parameter.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>If you specify the <code>extends</code> attribute, the data and methods of the parent component are available to any as if they were parts of the current component. If the managerCFC component extends the employeeCFC component, and the employeeCFC component has a getEmployeeName method, you can call this method using the managerCFC, as follows:</p>
+<pre>&lt;cfinvoke component=&quot;managerCFC&quot; method=&quot;getEmployeeName&quot; returnVariable=&quot;managerName&quot; EmployeeID=#EmpID#&gt;
+</pre><p>This tag requires an end tag.</p>
+<h4></h4>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getEmp&quot;&gt;
+       &lt;cfquery <br />name=&quot;empQuery&quot; datasource=&quot;ExampleApps&quot; &gt;
+          SELECT FIRSTNAME, LASTNAME, EMAIL
+          FROM tblEmployees
+       &lt;/cfquery&gt;
+       &lt;cfreturn empQuery&gt;
+   &lt;/cffunction&gt;
+
+   &lt;cffunction name=&quot;getDept&quot;&gt;
+      &lt;cfquery <br />name=&quot;deptQuery&quot; datasource=&quot;ExampleApps&quot; &gt;
+          SELECT *
+          FROM tblDepartments
+       &lt;/cfquery&gt;
+       &lt;cfreturn deptQuery&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

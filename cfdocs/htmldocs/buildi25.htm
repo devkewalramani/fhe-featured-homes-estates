@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Invoking component methods using a URL</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Invoking component methods using a URL</h1>
+<p>To invoke a component method using a URL, you must append the method name to the URL in standard URL query-string, name-value syntax. You only can invoke one component method per URL request; for example:</p>
+<pre>http://localhost:8500/tellTime.cfc?method=getLocalTime
+</pre><p><strong>Note: </strong>To use URL invocation, you must set the <a  href="tags-p43.htm#wp2852457">cffunction</a> tag's <code>access</code> attribute to remote.</p><p>To pass parameters to component methods using a URL, append the parameters to the URL in standard URL query-string, name-value pair syntax; for example:</p>
+<pre>http://localhost:8500/corpQuery.cfc?method=getEmp&amp;lastName=camden
+</pre><p>To pass multiple parameters within a URL, use the ampersand (&amp;) character to delimit the name-value pairs. For example:</p>
+<pre>http://localhost:8500/corpQuerySecure.cfc?method=getAuth&amp;store=women&amp;dept=shoes
+</pre><p><strong>Note: </strong>To ensure data security, Macromedia strongly recommends that you not pass sensitive information over the web using URL strings. Potentially sensitive information includes all personal user information, including passwords, addresses, telephone numbers, and so on. </p><p>If a CFC method that you access using the URL displays output directly, the user's browser shows the output. (You can use the <code>cffunction</code> tag <code>output</code> attribute to disable displaying output.) If the CFC returns a result using the <a  href="tags-a28.htm#wp2498057">cfreturn</a> tag, ColdFusion converts the text to HTML edit format (with special characters replaced by their HTML escape sequences), puts it in a WDDX packet, and includes the packet in the HTML that it returns to the client.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

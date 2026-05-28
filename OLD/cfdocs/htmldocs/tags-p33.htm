@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cffile action = &quot;readBinary&quot;</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cffile action = &quot;readBinary&quot;</h1>
+<h4></h4>
+<p>Reads a binary file (such as an executable or image file) on the serve, into a binary object parameter that you can use in the page. To send it through a web protocol (such as HTTP or SMTP) or store it in a database, first convert it to Base64 using the <a  href="funca108.htm#wp1113775">ToBase64</a> function. </p>
+<p><strong>Note: </strong>This action reads the file into a variable in the local Variables scope. It is not intended for use with large files, such as logs, because they can bring down the server.</p><h4></h4>
+<pre>&lt;cffile <br />   action = &quot;readBinary&quot; <br />   file = &quot;full_path_name&quot;<br />   variable = &quot;var_name&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action </p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Type of file manipulation that the tag performs.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>file</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Pathname of a binary fine to read. </p>
+<p>If not an absolute path (starting a with a drive letter and a colon, or a forward or backward slash), it is relative to the ColdFusion temporary directory, which is returned by the <code>GetTempDirectory</code> function.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>variable</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of variable to contain contents of binary file. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You convert the binary file to Base64 to transfer it to another site.</p>
+<h4></h4>
+<p>The following example creates a variable named <code>aBinaryObj</code> to contain the ColdFusion MX executable:</p>
+<pre>&lt;cffile action = &quot;readBinary&quot; <br />file = &quot;c:\cfusion\bin\cfserver.exe&quot; <br />variable = &quot;aBinaryObj&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p33.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

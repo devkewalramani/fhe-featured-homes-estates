@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating arrays </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating arrays </h1>
+<p>In ColdFusion, you declare an array by assigning a variable name to the new array and specifying its dimensions, as follows:</p>
+<pre>&lt;cfset mynewarray=ArrayNew(x)&gt;
+</pre><p>where x is the number of dimensions (from 1 to 3) in the array that you want to create. </p>
+<p>Once you declare an array, you can add array elements, which you can then reference using the elements' indexes.</p>
+<p>For example, suppose you declare a 1D array called &quot;firstname&quot;:</p>
+<pre>&lt;cfset firstname=ArrayNew(1)&gt;
+</pre><p>The array firstname holds no data and is of an unspecified length. Next you add data to the array:</p>
+<pre>&lt;cfset firstname[1]=&quot;Coleman&quot;&gt;
+&lt;cfset firstname[2]=&quot;Charlie&quot;&gt;
+&lt;cfset firstname[3]=&quot;Dexter&quot;&gt;
+</pre><p>After you add these names to the array, it has a length of 3.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrayst7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfloop: looping over a query</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfloop: looping over a query</h1>
+<h4></h4>
+<p>A loop over a query executes for each record in a query record set. The results are similar to those of the <code>cfoutput</code> tag. During each iteration, the columns of the current row are available for output. The <code>cfloop</code> tag loops over tags that cannot be used within a <code>cfoutput</code> tag. </p>
+<h4></h4>
+<pre>&lt;cfloop <br />   query = &quot;query_name&quot;<br />   startRow = &quot;row_num&quot;<br />   endRow = &quot;row_num&quot;&gt;<br />&lt;/cfloop&gt;
+</pre><h4></h4>
+<p><a  href="tags-pt1.htm#wp3400401"><code>cfabort</code></a><code>, </code><a  href="tags-pa7.htm#wp1097484"><code>cfbreak</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p26.htm#wp1098252"><code>cfexit</code></a><code>, </code><a  href="tags-p60.htm#wp1100123"><code>cfif</code></a><code>, </code><a  href="tags-p70.htm#wp1100753"><code>cflocation</code></a><code>, </code><a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a><code>, </code><a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Query that controls the loop. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>startRow</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>First row of query that is included in the loop. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>endRow</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Last row of query that is included in the loop. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This example shows a <code>cfloop</code> looping over a query the same way as a <code>cfoutput</code> tag that uses the <code>query</code> attribute: </p>
+<pre>&lt;cfquery name = &quot;MessageRecords&quot; 
+   dataSource = &quot;cfsnippets&quot;&gt; 
+      SELECT * FROM&#160;Messages 
+&lt;/cfquery&gt;
+&lt;cfloop query = &quot;MessageRecords&quot;&gt; 
+   &lt;cfoutput&gt;#Message_ID#&lt;/cfoutput&gt;&lt;br&gt;
+&lt;/cfloop&gt;
+</pre><p>The <code>cfloop</code> tag also iterates over a record set with dynamic start and stop points. This gets the next n sets of records from a query. This example loops from the 10th through the 20th record returned by <code>MyQuery</code>:</p>
+<pre>&lt;cfset Start = 10&gt; 
+&lt;cfset End = 20&gt; 
+&lt;cfloop query = &quot;MyQuery&quot; 
+   startRow = &quot;#Start#&quot; 
+   endRow = &quot;#End#&quot;&gt; 
+   &lt;cfoutput&gt;#MyQuery.MyColName#&lt;/cfoutput&gt;&lt;br&gt;
+&lt;/cfloop&gt;
+</pre><p>The loop stops when there are no more records, or when the current record index is greater than the value of the <code>endRow</code> attribute. </p>
+<p>The advantage of looping over a query is that you can use CFML tags that are not allowed in a <code>cfoutput</code> tag. The following example combines the pages that are returned by a query of a list of page names into one document, using the <code>cfinclude</code> tag. </p>
+<pre>&lt;cfquery name = &quot;GetTemplate&quot; 
+   dataSource = &quot;Library&quot;
+   maxRows = &quot;5&quot;&gt; 
+   SELECT    TemplateName 
+   FROM Templates 
+&lt;/cfquery&gt; 
+&lt;cfloop query = &quot;TemplateName&quot;&gt; 
+   &lt;cfinclude template = &quot;#TemplateName#&quot;&gt; 
+&lt;/cfloop&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p79.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

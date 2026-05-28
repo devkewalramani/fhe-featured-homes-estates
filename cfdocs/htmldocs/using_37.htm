@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using Queries of Queries with numeric dates</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using Queries of Queries with numeric dates</h1>
+<p>If you create a query object with <code>QueryNew()</code> and populate a column with dates in numeric format (for example, 12/24/02), the dates are preserved as a string inside the query object until a Query of Queries is applied to the query object. When ColdFusion applies a Query of Queries to the query object, it converts the string representations into date objects. If you want to convert the data to its original format, use the <code>DateFormat</code> function and apply the &quot;mm/dd/yy&quot; mask. </p>
+<p>The following code demonstrates this:</p>
+<pre>&lt;cfset q1=queryNew(&quot;col1, col2&quot;)&gt;
+&lt;cfset queryAddRow(q1,2)&gt;
+&lt;cfset q1[&#39;col1&#39;][1] = 1&gt;
+&lt;cfset q1[&#39;col2&#39;][1] = &quot;12/24/2002&quot;&gt;
+&lt;cfset q1[&#39;col1&#39;][2] = 2&gt;
+&lt;cfset q1[&#39;col2&#39;][2] = &quot;3/26/04&quot;&gt;
+Query object date before q of q&lt;br&gt;
+&lt;cfoutput&gt;#q1[&#39;col2&#39;][1]#&lt;/cfoutput&gt;&lt;br&gt;&lt;br&gt;
+&lt;cfquery name=&quot;qoq&quot; dbtype=&quot;query&quot;&gt;
+  select * from q1
+&lt;/cfquery&gt;
+Query object date after q of q&lt;br&gt;
+&lt;cfoutput&gt;#q1[&#39;col2&#39;][1]#&lt;/cfoutput&gt;&lt;br&gt;&lt;br&gt;
+Now reformat it:
+&lt;cfoutput&gt;#dateFormat(q1[&#39;col2&#39;][1], &quot;mm/dd/yy&quot;)#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_37.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

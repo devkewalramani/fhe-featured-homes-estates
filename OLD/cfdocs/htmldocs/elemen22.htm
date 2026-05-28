@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfloop</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfloop</h1>
+<p>The <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a> tag provides five types of loops:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Loop type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Index</p>
+</td>
+<td><p>Loops through the body of the tag and increments a counter variable by a specified amount after each loop until the counter reaches a specified value.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Conditional </p>
+</td>
+<td><p>Checks a condition and runs the body of the tag if the condition is True.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Query</p>
+</td>
+<td><p>Loops through the body of the tag once for each row in a query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>List</p>
+</td>
+<td><p>Loops through the body of the tag once for each entry in a list.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Collection</p>
+</td>
+<td><p>Loops through the body of the tag once for each key in a ColdFusion structure or item in a COM/DCOM object.</p>
+</td>
+</tr>
+</table></p>
+<p>The following example shows a simple index loop:</p>
+<pre>&lt;cfloop index = &quot;LoopCount&quot; from = 1 to = 5&gt;
+The loop index is &lt;cfoutput&gt;#LoopCount#&lt;/cfoutput&gt;.&lt;br&gt;
+&lt;/cfloop&gt;
+</pre><p>The following example shows a simple conditional loop. The code does the following:</p>
+<ol><li>Sets up a ten-element array with the word &quot;kumquats&quot; in the fourth entry. </li><li>Loops through the array until it encounters an array element containing &quot;kumquats&quot; or it reaches the end of the array. </li><li>Prints out the value of the Boolean variable that indicates whether it found the word <i>kumquats</i> and the array index at which it exited the loop. </li></ol><pre>&lt;cfset myArray = ArrayNew(1)&gt;
+&lt;!--- Use ArraySet to initialize the first ten elements to 123 ---&gt;
+&lt;cfset ArraySet(myArray, 1, 10, 123)&gt;
+&lt;cfset myArray[4] = &quot;kumquats&quot;&gt;
+
+&lt;cfset foundit = False&gt;
+&lt;cfset i = 0&gt;
+&lt;cfloop condition = &quot;(NOT foundit) AND (i LT ArrayLen(myArray))&quot;&gt;
+   &lt;cfset i = i + 1&gt;
+   &lt;cfif myArray[i] IS &quot;kumquats&quot;&gt;
+      &lt;cfset foundit = True&gt;
+   &lt;/cfif&gt;
+&lt;/cfloop&gt;
+&lt;cfoutput&gt;
+i is #i#&lt;br&gt;
+foundit is #foundit#&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre><p><strong>Note: </strong>You can get an infinite conditional loop if you do not force an end condition. In this example, the loop is infinite if you omit the <code>&lt;cfset i = i + 1&gt;</code> statement. To end an infinite loop, stop the ColdFusion application server.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/elemen22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

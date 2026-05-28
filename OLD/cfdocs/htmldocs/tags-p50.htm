@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the href attribute</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the href attribute</h1>
+<p>When specifying a URL with grid items using the <code>href</code> attribute, the <code>selectMode</code> attribute value determines whether the appended key value is limited to one grid item or extends to a grid column or row. When a user clicks a linked grid item, a <code>cfgridkey</code> variable is appended to the URL, in this form:</p>
+<pre>http://myserver.com?cfgridkey = selection
+</pre><p>If the <code>appendKey</code> attribute is set to No, no grid values are appended to the URL. </p>
+<p>The value of selection is determined by the value of the <code>selectMode</code> attribute:</p>
+<ul><li>If <code>selectMode = &quot;Single&quot;</code>, selection is the value of the column clicked.</li>
+<li>If <code>selectMode = &quot;Row&quot;</code>, selection is a delimited list of column values in the clicked row, beginning with the value of the first cell in the row.</li>
+<li>If <code>selectMode = &quot;Column&quot;</code>, selection is a delimited list of row values in the clicked column, beginning with the value of the first cell in the column.</li>
+</ul><p>Clicking the submit button while editing a grid cell occasionally causes the cell changes to be lost. To ensure that changes are submitted properly, Macromedia recommends that after user updates data in a cell, they click another cell before submitting the form. </p>
+<h4></h4>
+<pre>&lt;!--- This shows cfgrid, cfgridcolumn, cfgridrow, and cfgridupdate ---&gt;
+&lt;!--- use a query to show the useful qualities of cfgrid ---&gt;
+&lt;!--- If the gridEntered form field has been tripped, perform gridupdate <br />on table specified in database. Using default value keyonly = yes <br />lets us change only information that differs from previous grid ---&gt;
+&lt;cfif IsDefined(&quot;form.gridEntered&quot;) is True&gt;
+   &lt;cfgridupdate grid = &quot;FirstGrid&quot; dataSource = &quot;cfsnippets&quot; 
+   tableName = &quot;CourseList&quot; keyOnly = &quot;Yes&quot;&gt;
+&lt;/cfif&gt;
+&lt;!--- query the database to fill up the grid ---&gt;
+&lt;cfquery name = &quot;GetCourses&quot; dataSource = &quot;cfsnippets&quot;&gt;
+SELECT Course_ID, Dept_ID, CorNumber,
+     CorName, CorLevel, CorDesc
+FROM CourseList
+ORDER by Dept_ID ASC, CorNumber ASC
+&lt;/cfquery&gt;
+
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;cfgrid Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;cfgrid Example&lt;/h3&gt;
+&lt;I&gt;Try adding a course to the database, and then deleting it.&lt;/i&gt;
+&lt;!--- call the <code>cfform</code> to allow us to use cfgrid controls ---&gt;
+&lt;cfform action = &quot;cfgrid.cfm&quot;&gt;
+&lt;!--- We include Course_ID in cfgrid, but do not allow selection or display ---&gt;
+&lt;!--- cfgridcolumn tags are used to change the parameters involved in <br />displaying each data field in the table---&gt;
+&lt;cfgrid name = &quot;FirstGrid&quot; width = &quot;450&quot; 
+   query = &quot;GetCourses&quot; insert = &quot;Yes&quot; delete = &quot;Yes&quot; sort = &quot;Yes&quot; 
+   font = &quot;Tahoma&quot; bold = &quot;No&quot; italic = &quot;No&quot; appendKey = &quot;No&quot; highlightHref = &quot;No&quot; 
+   gridDataAlign = &quot;LEFT&quot; gridLines = &quot;Yes&quot; rowHeaders = &quot;Yes&quot; 
+   rowHeaderAlign = &quot;LEFT&quot;    rowHeaderItalic = &quot;No&quot; rowHeaderBold = &quot;No&quot; 
+   colHeaders = &quot;Yes&quot; colHeaderAlign = &quot;LEFT&quot;
+   colHeaderItalic = &quot;No&quot; colHeaderBold = &quot;No&quot; 
+   selectColor = &quot;Red&quot; selectMode = &quot;EDIT&quot; pictureBar = &quot;No&quot; 
+   insertButton = &quot;To insert&quot; deleteButton = &quot;To delete&quot; 
+   sortAscendingButton = &quot;Sort ASC&quot; sortDescendingButton = &quot;Sort DESC&quot;&gt;
+   &lt;cfgridcolumn name = &quot;Course_ID&quot; dataAlign = &quot;LEFT&quot; 
+      bold = &quot;No&quot; italic = &quot;No&quot; select = &quot;No&quot; display = &quot;No&quot; 
+      headerBold = &quot;No&quot; headerItalic = &quot;No&quot;&gt;
+   &lt;cfgridcolumn name = &quot;Dept_ID&quot; header = &quot;Department&quot;
+      headerAlign = &quot;LEFT&quot; dataAlign = &quot;LEFT&quot; 
+      bold = &quot;Yes&quot; italic = &quot;No&quot; select = &quot;Yes&quot; display = &quot;Yes&quot; 
+      headerBold = &quot;No&quot; headerItalic = &quot;Yes&quot;&gt;
+   &lt;cfgridcolumn name = &quot;CorNumber&quot; header = &quot;Course ##&quot;
+      headerAlign = &quot;LEFT&quot; dataAlign = &quot;LEFT&quot; 
+      bold = &quot;No&quot; italic = &quot;No&quot; select = &quot;Yes&quot; display = &quot;Yes&quot; 
+      headerBold = &quot;No&quot; headerItalic = &quot;No&quot;&gt;
+   &lt;cfgridcolumn name = &quot;CorName&quot; header = &quot;Name&quot; 
+      headerAlign = &quot;LEFT&quot; dataAlign = &quot;LEFT&quot; font = &quot;Times&quot; bold = &quot;No&quot; 
+      italic = &quot;No&quot; select = &quot;Yes&quot; display = &quot;Yes&quot; headerBold = &quot;No&quot; 
+      headerItalic = &quot;No&quot;&gt;
+   &lt;cfgridcolumn name = &quot;CorLevel&quot; header = &quot;Level&quot; 
+      headerAlign = &quot;LEFT&quot; dataAlign = &quot;LEFT&quot; 
+      bold = &quot;No&quot; italic = &quot;No&quot; select = &quot;Yes&quot; display = &quot;Yes&quot;
+      headerBold = &quot;No&quot; headerItalic = &quot;No&quot;&gt;
+   &lt;cfgridcolumn name = &quot;CorDesc&quot; header = &quot;Description&quot;
+      headerAlign = &quot;LEFT&quot; dataAlign = &quot;LEFT&quot; 
+      bold = &quot;No&quot; italic = &quot;No&quot; select = &quot;Yes&quot; display = &quot;Yes&quot; 
+      headerBold = &quot;No&quot; headerItalic = &quot;No&quot;&gt;
+&lt;/cfgrid&gt;
+&lt;/cfform&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+...
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p50.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

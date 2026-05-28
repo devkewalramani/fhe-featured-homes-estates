@@ -1,0 +1,100 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Writing a chart to a variable</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Writing a chart to a variable</h1>
+<p>In some cases, your application might have charts that are static or charts that, because of the nature of the data input, take a long time to render. In this scenario, you can create a chart and write it to a variable. </p>
+<p>Once written to a variable, other ColdFusion pages can access the variable to display the chart, or you can write the variable to disk to save the chart to a file. This lets you create or update charts only as needed, rather than every time someone requests a page containing a chart. </p>
+<p>You use the name attribute of the <code>cfchart</code> tag to write a chart to a variable. If you specify the name attribute, the chart is not rendered in the browser but is written to the variable. </p>
+<p>You can save the chart as a Flash movie (.swf file), or as a JPG or PNG image file. If you save the image as a Flash movie, you can pass the variable back to a Flash client using ColdFusion Flash Remoting. For more information, see <a  href="usingsal.htm#wp1157546">Using the Flash Remoting Service</a>.</p>
+<p><strong>Note: </strong>If you write the chart to a JPG or PNG file, mouseover tips and URLs embedded in the chart for data drill-down will not work when you redisplay the image from the file. However, if you save the image a Flash movie, both tips and drill-down URLs will work. For more information on data drill-down, see <a  href="graphi19.htm#wp1130294">Linking charts to URLs</a>.</p><h4>To write a chart to a variable and a file:</h4>
+<ol><li>Create a new ColdFusion page with the following content:</li><pre><strong>&lt;cfchart</strong>
+<strong>   name=&quot;myChart&quot;</strong>
+<strong>   format=&quot;jpg&quot;</strong>
+<strong>   &gt;</strong>
+
+   &lt;cfchartseries type=&quot;pie&quot;&gt;
+      &lt;cfchartdata item=&quot;New Vehicle Sales&quot; value=500000&gt;
+      &lt;cfchartdata item=&quot;Used Vehicle Sales&quot; value=250000&gt;
+      &lt;cfchartdata item=&quot;Leasing&quot; value=300000&gt;
+      &lt;cfchartdata item=&quot;Service&quot; value=400000&gt;
+   &lt;/cfchartseries&gt;
+
+&lt;/cfchart&gt;
+
+<strong>&lt;cffile </strong>
+<strong>   action=&quot;WRITE&quot; </strong>
+<strong>   charset=&quot;ISO-8859-1&quot;</strong>
+<strong>   file=&quot;c:\inetpub\wwwroot\charts\vehicle.jpg&quot; </strong>
+<strong>   output=&quot;#myChart#&quot;&gt; </strong></pre> 
+<strong>&lt;img src=&quot;/charts/vehicle.jpg&quot; </strong>
+<strong>   height=240 </strong></pre> 
+</ol><pre><strong>   width=320&gt;</strong>
+</pre><ol><li>Save the page as chartToFile.cfm in myapps under the web root directory. </li><li>Return to your browser and enter the following URL to view chartToFile.cfm:</li><p>http://127.0.0.1/myapps/chartToFile.cfm</p>
+<p>The chart is saved to disk as c:\inetpub\wwwroot\charts\vehicle.jpg </p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfchart
+   name=&quot;myChart&quot;
+   format=&quot;jpg&quot;&gt;
+</pre></td>
+<td><p>Define a chart written to the variable myChart using the JPG format. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cffile 
+   action=&quot;WRITE&quot;
+   charset=&quot;ISO-8859-1&quot;
+   file=<br />      &quot;c:\inetpub\wwwroot\charts\vehicle.jpg&quot; 
+   output=&quot;#myChart#&quot;&gt; 
+</pre></td>
+<td><p>Use <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> to write the chart to a file. </p>
+<p>You must specify a <code>charset</code> of ISO-8859-1 when writing binary chart data to a file. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;img
+   src=&quot;/chartsvehicle.jpg&quot;
+   height=240 
+   width=320&gt;
+</pre></td>
+<td><p>Use the HTML <code>img</code> tag to display the chart. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphi11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

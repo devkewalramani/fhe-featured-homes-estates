@@ -1,0 +1,13 @@
+<POIsSummary>
+	<poiSummary poiId="1" poiLabel="Phoenix" />
+	<poiSummary poiId="2" poiLabel="Los Angeles" />
+	<poiSummary poiId="3" poiLabel="San Diego" />
+	<poiSummary poiId="4" poiLabel="Chicago" />
+	<poiSummary poiId="5" poiLabel="Indianapolis" />
+	<poiSummary poiId="6" poiLabel="Detroit" />
+	<poiSummary poiId="7" poiLabel="New York" />
+	<poiSummary poiId="8" poiLabel="Philadelphia" />
+	<poiSummary poiId="9" poiLabel="Dallas" />
+	<poiSummary poiId="10" poiLabel="Houston" />
+	<poiSummary poiId="11" poiLabel="San Antonio" />									
+</POIsSummary>

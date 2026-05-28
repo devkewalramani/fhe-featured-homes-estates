@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling numeric values </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling numeric values </h1>
+<p>Suppose you want the user to select departments from a multiple-selection list box. The query retrieves detailed information on the selected department(s):</p>
+<pre>Select one or more companies to get more information on:
+&lt;select name=&quot;SelectDepts&quot; multiple&gt;
+   &lt;option value=&quot;1&quot;&gt;Training
+   &lt;option value=&quot;2&quot;&gt;Marketing
+   &lt;option value=&quot;3&quot;&gt;HR
+   &lt;option value=&quot;4&quot;&gt;Sales
+&lt;/select&gt;
+</pre><p>If the user selects the Marketing and Sales items, the value of the SelectDepts form field is 2,4. If this parameter is used in the following SQL statement:</p>
+<pre>SELECT *<br />   FROM Departmt<br />   WHERE Dept_ID IN (#form.SelectDepts#)
+</pre><p>the following statement is sent to the database:</p>
+<pre>SELECT *<br />   FROM Departmt<br />   WHERE Dept_ID IN (2,4)
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Calling custom CFML tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Calling custom CFML tags</h1>
+<p>Unlike built-in tags, you can invoke custom CFML tags in the following three ways: </p>
+<ul><li>Call a tag directly.</li>
+<li>Call a tag using the <a  href="tags-pb4.htm#wp1810047"><code>cfmodule</code></a> tag.</li>
+<li>Use the <a  href="tags-p62.htm#wp2693767"><code>cfimport</code></a> tag to import a custom tag library directory.</li>
+</ul><p>To call a CFML custom tag directly, precede the file name with <code>cf_</code>, omit the .cfm extension, and put the name in angle brackets (&lt;&gt;). For example, use the following line to call the custom tag defined by the file mytag.cfm:</p>
+<pre>&lt;cf_myTag&gt;
+</pre><p>If your tag takes a body, end it with the same tag name preceded with a forward slash (/), as follows:</p>
+<pre>&lt;/cf_myTag&gt;
+</pre><p>For information on using the <code>cfmodule</code> and <code>cfimport</code> tags to call custom CFML tags, see <a  href="reusecod.htm#wp1136373">Creating and Using Custom CFML Tags</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusei11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

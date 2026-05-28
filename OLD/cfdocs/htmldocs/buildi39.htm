@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Defining and using method parameters</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Defining and using method parameters</h1>
+<p>To define the component method parameter, use the <a  href="tags-pa4.htm#wp2855190">cfargument</a> tag in the <a  href="tags-p43.htm#wp2852457">cffunction</a> tag body. To define multiple parameters, use multiple <code>cfargument</code> tags. You can create CFC methods that do not use <code>cfargument</code> tags, for example, if you use positional parameters in your methods. However, most CFC methods use the <code>cfargument</code> tag. The tag names a parameter and lets you specify the following:</p>
+<ul><li>Whether the parameter is required</li>
+<li>The type of data that is required</li>
+<li>A default argument value</li>
+<li>Display name and hint metadata for CFC introspection</li>
+</ul><p>For detailed reference information on the <code>cfargument</code> tag, see <i>CFML Reference</i>.</p>
+<p>To access the parameter values in the component method definition, use structure- or array-like notation with the Arguments scope. The following example refers to the lastName argument as Arguments.lastName; it could also refer to it as Arguments[1]. In addition, you can access arguments directly using pound signs, such as #lastName#; however, it is better programming practice to identify the scope. Also, you can use Array- or structure-like notation, which lets you loop over multiple parameters. </p>
+<p>For more information on the Arguments scope, see <a  href="buildi48.htm#wp1181377">The Arguments scope</a>.</p>
+<p><strong>Note: </strong>For the following procedure to work, you must have the example applications installed with ColdFusion MX. For more information, see <i>CFML Reference</i>.</p><h4>To define parameters in the component method definition:</h4>
+<ul><li>Create a new component with the following contents, and save it as corpQuery.cfc in a directory under your web root directory.</li>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getEmp&quot;&gt;
+      &lt;cfargument name=&quot;lastName&quot; type=&quot;string&quot; required=&quot;true&quot; 
+            hint=&quot;Employee last name&quot;&gt; 
+       &lt;cfquery name=&quot;empQuery&quot; datasource=&quot;ExampleApps&quot; dbtype=&quot;ODBC&quot;&gt;
+          SELECT LASTNAME, FIRSTNAME, EMAIL
+          FROM tblEmployees
+         WHERE LASTNAME LIKE &#39;#Arguments.lastName#&#39;
+       &lt;/cfquery&gt;
+       &lt;cfoutput&gt;Results filtered by #Arguments.lastName#:&lt;/cfoutput&gt;&lt;br&gt;
+       &lt;cfdump var=#empQuery#&gt;
+   &lt;/cffunction&gt;
+   &lt;cffunction name=&quot;getCat&quot; hint=&quot;Get items below specified cost&quot;&gt;
+   &lt;cfargument name=&quot;cost&quot; type=&quot;numeric&quot; required=&quot;true&quot;&gt; 
+      &lt;cfquery name=&quot;catQuery&quot; datasource=&quot;ExampleApps&quot; dbtype=&quot;ODBC&quot;&gt;
+          SELECT ItemName, ItemDescription, ItemCost
+          FROM tblItems
+         WHERE ItemCost &lt;= #Arguments.cost#
+       &lt;/cfquery&gt;
+       &lt;cfoutput&gt;Results filtered by #Arguments.cost#:&lt;/cfoutput&gt;&lt;br&gt;
+       &lt;cfdump var=#catQuery#&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+</ul><p>In the example, the <code>cfargument</code> attributes specify the following:</p>
+<ul><li>The <code>name</code> attributes define the parameter names</li>
+<li>The <code>type</code> attribute for the lastName argument specifies that the parameter must be a text string. The <code>type</code> attribute for the cost argument specifies that the parameter must be a numeric value. These attributes validate the data before it is submitted to the database.</li>
+<li>The <code>required</code> attributes indicate that the parameters are required or an exception will be thrown. </li>
+</ul><p>The Arguments variable scope provides access to the parameter values.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi39.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

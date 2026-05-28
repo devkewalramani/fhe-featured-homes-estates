@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfsetting</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfsetting</h1>
+<h4></h4>
+<p>Controls aspects of page processing, such as the output of HTML code in pages. </p>
+<h4></h4>
+<p><a  href="tags-p13.htm#wp2460108">Page processing tags</a>, <a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cfsetting <br />   enableCFoutputOnly = &quot;Yes&quot; or &quot;No&quot; <br />   showDebugOutput = &quot;Yes&quot; or &quot;No&quot; <br />   requestTimeOut = &quot;value in seconds&quot; &gt;
+</pre><h4></h4>
+<p><a  href="tags-pa8.htm#wp1097532"><code>cfcache</code></a><code>, </code><a  href="tags-p37.htm#wp2130748"><code>cfflush</code></a><code>, </code><a  href="tags-p56.htm#wp1355655"><code>cfheader</code></a><code>, </code><a  href="tags-p57.htm#wp1099843"><code>cfhtmlhead</code></a><code>, </code><a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a><code>, </code><a  href="tags-pc7.htm#wp1103549"><code>cfsilent</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed behavior: if the tag has a body, ColdFusion executes its contents.</p>
+<p>ColdFusion MX:</p>
+<ul><li>Added the <code>requestTimeOut</code> attribute. </li>
+<li>The <code>catchExceptionsByPattern</code> attribute is obsolete. It does not work, and causes an error, in releases later than ColdFusion 5.</li>
+<li>Changed exception handling: the structured exception manager searches for the best-fit <code>cfcatch</code> handler. (In earlier releases, an exception was handled by the first <code>cfcatch</code> block that could handle an exception of its type.) </li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>enableCFoutputOnly</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>Yes: blocks output of HTML that is outside <code>cfoutput</code> tags</li>
+<li>No: displays HTML that is outside <code>cfoutput</code> tags.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>showDebugOutput</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: If debugging is enabled in the Administrator, displays debugging information</li>
+<li>No: suppresses debugging information that would otherwise display at end of generated page. </li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>requestTimeout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p></p>
+</td>
+<td><ul><li>Integer; number of seconds. Time limit, after which ColdFusion processes the page as an unresponsive thread. Overrides the timeout set in the ColdFusion Administrator.</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>cfsetting requestTimeout</code> attribute replaces the use of <code>requestTmeOut</code> within a URL. To enforce a page timeout, detect the URL variable and use code such as the following to change the page timeout: </p>
+<pre>&lt;cfsetting RequestTimeout = &quot;#URL.RequestTimeout#&quot;&gt; </pre><p>You can use this tag to manage whitespace in ColdFusion output pages. </p>
+<p>If you nest <code>cfsetting</code> tags: to make HTML output visible, you must match each <code>enableCFoutputOnly = &quot;Yes&quot;</code> statement with an <code>enableCFoutputOnly = &quot;No&quot;</code> statement. For example, after five <code>enableCFoutputOnly = &quot;Yes&quot;</code> statements, to enable HTML output, you must have five corresponding <code>enableCFoutputOnly = &quot;No&quot;</code> statements. </p>
+<p>If HTML output is enabled (no matter how many <code>enableCFoutputOnly = &quot;No&quot;</code> statements have been processed) the first <code>enableCFoutputOnly = &quot;Yes&quot;</code> statement blocks output.</p>
+<p><strong>Note: </strong>If the debugging service is enabled and <code>showDebugOutput =&quot; Yes&quot;</code>, the <code>IsDebugMode</code> function returns Yes; otherwise, No. ColdFusion MX 6.1 allows a <code>&lt;/cfsetting&gt;</code> end tag; however, this end tag does not effect processing. The <code>cfsetting</code> attributes affect code inside and outside the <code>cfsetting</code> tag body. ColdFusion MX ignored code between <code>cfsetting</code> start and end tags.</p><h4></h4>
+<pre>&lt;p&gt;CFSETTING is used to control the output of HTML code in ColdFusion pages. 
+   This tag can be used to minimize the amount of generated whitespace.
+
+&lt;cfsetting enableCFoutputOnly = &quot;Yes&quot;&gt;
+   This text is not shown
+&lt;cfsetting enableCFoutputOnly = &quot;No&quot;&gt;
+   &lt;p&gt;This text is shown
+&lt;cfsetting enableCFoutputOnly = &quot;Yes&quot;&gt;
+   &lt;cfoutput&gt;
+      &lt;p&gt;Text within cfoutput is always shown
+   &lt;/cfoutput&gt;   
+&lt;cfsetting enableCFoutputOnly = &quot;No&quot;&gt;
+   &lt;cfoutput&gt;
+      &lt;p&gt;Text within cfoutput is always shown
+   &lt;/cfoutput&gt;   
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pc6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Enabling load balancing and failover</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Enabling load balancing and failover</h1>
+<p>Load balancing is an enterprise-level feature in which the application server automatically alternates requests among the server instances in a cluster. Clustering also enables application servers to route requests to a running server instance when the original server instance goes down.</p>
+<p><strong>Note: </strong>These instructions apply only when running ColdFusion MX on JRun. When deploying ColdFusion MX on other J2EE application servers, consult the application server documentation for information on enabling session replication.</p><p>You can get load balancing and failover by deploying the ColdFusion application to multiple server instances and adding the instances to a cluster. The web server connector optimizes performance and stability by automatically balancing load and by switching requests to another server instance when a server instance stops running.</p>
+<p>For maximum failover protection, use multiple computers in a cluster. However, you must purchase a separate ColdFusion MX license for each computer.</p>
+<p><strong>Note: </strong>If you set up and test multiple server instances while running the 30-day Trial version, the cluster may not continue to function appropriately when the Trial version reverts to Developer version after 30 days.</p><p>To implement failover for the server instances in a cluster, you must enable session replication. Session replication coordinates session information in real-time among the server instances in a cluster. Enabling session replication lets a request be automatically routed to a running server if the current server is unavailable.</p>
+<h4>To configure a cluster of server instances for load balancing and failover:</h4>
+<ol><li>Create server instances for the cluster as described in <a  href="cluster3.htm#wp102761">Defining additional server instances</a>.</li><li>Deploy ColdFusion on each server instance as described in <a  href="cluster4.htm#wp103218">Deploying ColdFusion MX</a>.</li><li>Start each server instance.</li><li>Open the ColdFusion MX Administrator on each server instance using the built-in web server. Define the resources (such as data sources and Verity collections) required for the application. If using failover, go to the Memory Variables pages, and enable J2EE sessions. You must do this for all server instances in the cluster.</li><p><strong>Note: </strong>Session variables are the only memory variables that support failover. In particular, ColdFusion components do not support failover.</p><li>Open the <i>jrun_root</i>/lib/security.properties file and add the IP addresses of the other JRun servers in the cluster to <code>jrun.trusted.hosts</code>. </li><li>Open the JMC and create a cluster that contains your server instances.</li><p><strong>Note: </strong>Do not add the admin JRun server to a cluster.</p><li>If using failover, perform the following steps in the JMC:</li><ol><li>Open the cluster by clicking the cluster name in the left panel.</li><li>Open the first server instance by clicking its name in the list.</li><li>Open the Macromedia ColdFusion MX application.</li><li>Specify the context path (usually /).</li><li>Select Enable Session Replication.</li><li>In the New Replication Buddy field, enter the names of the other servers in the cluster one-by-one, and click Add.</li><li>Click Apply.</li><li>Perform these steps for every server instance in the cluster.</li></ol><li>Run the Web Server Configuration Tool. Choose your website, but instead of choosing a single server instance, select the cluster. For more information, see <a  href="websera5.htm#wp102669">Web server configuration</a>.</li><li>Store the application's CFM files in your external web server root directory.</li><li>Test the application to ensure that load balancing and failover work as expected.</li></ol><p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cluste10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Elements of a CFC</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Elements of a CFC</h1>
+<p>A CFC definition has the following characteristics:</p>
+<ul><li>It is a single CFML page with a .cfc file extension. The component name is the same as the filename. For example, if the file is myComponent.cfc, the component name is myComponent.</li>
+<li>The page is surrounded by a <a  href="tags-a16.htm#wp3350776">cfcomponent</a> tag. No code can be outside this tag.</li>
+<li>The component page defines methods (functions), properties (data), or both. Most CFCs have methods or methods and properties, but you can also have a CFC that contains only properties.</li>
+<li>You use the <a  href="tags-p43.htm#wp2852457">cffunction</a> tag to define CFC methods. The CFScript <code>function</code> statement can create simple methods, but it does not provide options to control access to the method, provide metadata, specify a return type, or control generated output.</li>
+<li>Like other ColdFusion functions, CFC methods can display information directly by generating output, or can return a value to the code or client that invoked the method.</li>
+<li>Any code that is outside of <code>cffunction</code> definitions executes when the CFC is instantiated. This code executes each time you invoke a CFC method transiently, without using the <a  href="tags-pb5.htm#wp1810139">cfobject</a> tag or <a  href="functi42.htm#wp1102241">CreateObject</a> function to create a CFC instance.</li>
+</ul><p>The following is a simple CFC definition with one property, the <code>subject</code> variable, and one method, <code>helloSubject</code>:</p>
+<pre>&lt;cfcomponent&gt;
+   &lt;cfset subject=&quot;world&quot;&gt;
+   &lt;cffunction name=&quot;helloSubject&quot;&gt;
+       &lt;cfreturn &quot;Hello &quot; &amp; subject&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildin9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

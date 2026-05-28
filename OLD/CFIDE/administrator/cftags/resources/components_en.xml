@@ -1,0 +1,74 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="ISO-8859-1">
+<cfsilent>
+<!--
+L10N Resource File
+Section: CFC
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="export_exportclientvarsettings">Client Variables storage settings exported</cfcase>
+<cfcase value="export_exportregistryclientvars">Client variables stored in the registry exported</cfcase>
+<cfcase value="export_dsnverificationchecks">Error While do verification checks on the dsn properties</cfcase>
+<cfcase value="export_debugsettingsexported">Debug settings exported</cfcase>
+<cfcase value="export_generalsettingsexported">General Settings exported</cfcase>
+<cfcase value="export_cachesettingsexported">Caching settings exported</cfcase>
+<cfcase value="export_memoryvariablesexported">Memory Variable Settings exported</cfcase>
+<cfcase value="export_logdirsystemdefault">log directory is the system default, it was not exported</cfcase>
+<cfcase value="export_logdirexported">log directory exported</cfcase>
+<cfcase value="export_tagrestrictions">Tag restrictions exported</cfcase>
+<cfcase value="export_verity"><cfoutput>Verity collection '#CALLER.col#' exported</cfoutput></cfcase>
+<cfcase value="import_clientregvars">Client registry variables have been migrated.</cfcase>
+<cfcase value="import_generalSettings">General settings imported.</cfcase>
+<cfcase value="import_sessionVars">Session variable settings imported.</cfcase>
+<cfcase value="import_appliationVars">Application variable settings imported.</cfcase>
+<cfcase value="import_tasks_importtask"><cfoutput>Scheduled task '#CALLER.task#' imported.</cfoutput></cfcase>
+<cfcase value="import_verity_copyK2ini"><cfoutput>Copied k2server.ini from '#CALLER.cf5ini#' to '#CALLER.cf6ini#'.</cfoutput></cfcase>
+<cfcase value="import_verity_updateVDKHome"><cfoutput>Updated k2server.ini vdkHome to '#CALLER.vdkHome#'.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionExists"><cfoutput>'#CALLER.collection#': Collection already exists, it was not modified.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionCopied"><cfoutput>'#CALLER.collection#' copied to '#CALLER.newdir#\#CALLER.collection#'.</cfoutput></cfcase>
+<cfcase value="import_verity_updatek2server_ini"><cfoutput>Updated k2server.ini section #CALLER.section# path to '#CALLER.newK2Path#'.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionMapped"><cfoutput>'#CALLER.collection#' mapped to '#CALLER.arguments.collections[collection].TopLevelDirectory#'.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionMapped2"><cfoutput>'#CALLER.collection#' mapped to '#CALLER.arguments.collections[collection].TopLevelDirectory#'.</cfoutput></cfcase>
+<cfcase value="baddir">You have entered an invalid directory name.</cfcase>
+<cfcase value="map_no_name">Please enter a valid name for the mapping</cfcase>
+<cfcase value="map_invalid_path">Please enter a valid path for the mapping</cfcase>
+<cfcase value="security_invalidTag">This tag can not be added to the restricted tag list.</cfcase>
+<cfcase value="error_verify"><cfoutput>
+Connection verification failed for data source: #CALLER.dsn#<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="doc_ErrorOpeningRegBranch"><cfoutput>Error opening registry branch #CALLER.arguments.branch#\#CALLER.arguments.key#. These Items will not be migrated.</cfoutput></cfcase>
+<cfcase value="export_errorGettingProps">Error retrieving the properties for this dsn</cfcase>
+<cfcase value="import_cfxcplusError">Unable to import C++ CFX tag</cfcase>
+<cfcase value="import_cfxjavaError">Unable to import Java CFX tag</cfcase>
+<cfcase value="import_clientregvarsettings_error">Client variable settings could not be imported.</cfcase>
+<cfcase value="import_clientregvars_error">Client registry variables could not be imported.</cfcase>
+<cfcase value="import_generalSettings_error">Unable to migrate all the general settings</cfcase>
+<cfcase value="import_sessionVars_error">Unable to migrate all the general settings.</cfcase>
+<cfcase value="import_appliationVars_error">Unable to migrate all the general settings.</cfcase>
+<cfcase value="import_requiresessionvars_error">Because this setup wizard requires the use of session variables we are unable to migrate your disable session variables setting.</cfcase>
+<cfcase value="import_logSlowPages_error">There was an error importing the log slow pages setting.</cfcase>
+<cfcase value="import_logdir_error">There was an error importing your log dir</cfcase>
+<cfcase value="import_logscheduledtasks_error">There was an error enabling scheduled task logging</cfcase>
+<cfcase value="import_mail_error">There was an error importing your mail settings.</cfcase>
+<cfcase value="import_tasks_importtaskerror"><cfoutput>Unable to import scheduled task '#CALLER.task#'.</cfoutput></cfcase>
+<cfcase value="cfx_invalid_tagname_error">
+The cfx name is invalid.
+</cfcase>
+<cfcase value="error_invalidseverity">
+invalid severity type. The valid types are 'warning,error,information,debug'
+</cfcase>
+<cfcase value="access_registry_error"><cfoutput>
+Unable to update the NT registry.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

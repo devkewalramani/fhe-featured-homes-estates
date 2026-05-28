@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ArraySet</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ArraySet</h1>
+<h4></h4>
+<p>In a one-dimensional array, sets the elements in a specified index range to a value. Useful for initializing an array after a call to <a  href="functa12.htm#wp1100696"><code>ArrayNew</code></a>. </p>
+<h4></h4>
+<p>True, on successful completion.</p>
+<h4></h4>
+<p><a  href="functio3.htm#wp3473387">Array functions</a></p>
+<h4></h4>
+<pre><code><strong>ArraySet</strong></code>(<i>array</i>, <i>start_pos</i>, <i>end_pos</i>, <i>value</i>)
+</pre><h4></h4>
+<p><a  href="functa12.htm#wp1100696"><code>ArrayNew</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: this function can be used on XML objects.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>array</p>
+</td>
+<td><p>Name of an array.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>start_pos</p>
+</td>
+<td><p>Starting index position of range to set.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>end_pos</p>
+</td>
+<td><p>Ending index position of range to set. If this value is greater than array length, ColdFusion adds elements to array.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>Value to which to set each element in the range.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;ArraySet Example&lt;/h3&gt;
+
+&lt;!--- Make an array ---&gt;
+&lt;cfset MyNewArray = ArrayNew(1)&gt;
+&lt;!--- ArrayToList does not function properly if the Array has not been initialized<br />with ArraySet ---&gt;
+&lt;cfset temp = ArraySet(MyNewArray, 1,6, &quot;Initial Value&quot;)&gt;
+
+&lt;!--- set some elements ---&gt;
+&lt;cfset MyNewArray[1] = &quot;Sample Value&quot;&gt;
+&lt;cfset MyNewArray[3] = &quot;43&quot;&gt;
+&lt;cfset MyNewArray[6] = &quot;Another Value&quot;&gt;
+...
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

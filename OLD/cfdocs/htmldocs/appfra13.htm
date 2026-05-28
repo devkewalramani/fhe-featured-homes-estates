@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Defining the directory structure</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Defining the directory structure</h1>
+<p>Defining an application directory structure with an application-specific root directory has the following advantages:</p>
+<ul><li><strong>Development</strong>&#160;The application is easier to develop and maintain, because the application page files are well-organized.</li>
+<li><strong>Portability</strong>&#160;You can easily move the application to another server or another part of a server without changing any code in the application page files.</li>
+<li><strong>Application-level settings</strong>&#160;Application pages that are under the same directory can share application-level settings and functions.</li>
+<li><strong>Security</strong>&#160;Application pages that are under the same directory can share web server security settings.</li>
+</ul><p>When you put your application in an application-specific directory hierarchy, you can use a single Application.cfm page in the application root directory, or put different Application.cfm pages that govern individual sections of the application in different directories. </p>
+<p>You can divide your logical web application into multiple ColdFusion applications by using multiple Application.cfm pages with different application names. Alternatively, you can use multiple Application.cfm pages that specify the same application name, but have different common code, for different subsections of your application.</p>
+<p>The directory trees in the following figure show two approaches to implementing an application framework:</p>
+<ul><li>In the example on the left, a company named Web Wonders, Inc. uses a single Application.cfm file installed in the application root directory to process all application page requests.</li>
+<li>In the example on the right, Bandwidth Associates uses the settings in individual Application.cfm files to create individual ColdFusion applications at the departmental level. Only the Products application pages are processed using the settings in the root Application.cfm file. The Consulting, Marketing, and Sales directories each have their own Application.cfm file.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appfra13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

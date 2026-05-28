@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfftp action = &quot;listDir&quot;</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfftp action = &quot;listDir&quot;</h1>
+<h4></h4>
+<p>To access the columns in a query object, use this tag with <code>action</code> = &quot;<code>listDir&quot;</code>.</p>
+<h4></h4>
+<p>When you use this action, you must specify a value for the <code>name</code> attribute. This value holds the results of the <code>listDir</code> action in a query object. The query object consists of columns that you can reference, in the form <code>queryname.columname[row]</code>, where <code>queryname</code> is the name of the query, specified in the <code>name</code> attribute; and <code>columnname</code> is a column returned in the query object. The value row is the row number of each file/directory entry returned by the <code>listDir</code> operation. A separate row is created for each entry:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>cfftp query object column
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Name</p>
+</td>
+<td><p>Filename of the current element.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Path</p>
+</td>
+<td><p>File path (without drive designation) of the current element.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>URL</p>
+</td>
+<td><p>Complete URL for the current element (file or directory).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Length</p>
+</td>
+<td><p>File size of the current element.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>LastModified</p>
+</td>
+<td><p>Unformatted date/time value of the current element.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Attributes</p>
+</td>
+<td><p>String. Attributes of the current element: normal or Directory.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>IsDirectory</p>
+</td>
+<td><p>Boolean. Whether object is a file or directory.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Mode</p>
+</td>
+<td><p>Applies only to UNIX and Linux. Permissions. Octal string.</p>
+</td>
+</tr>
+</table></p>
+<p><strong>Note: </strong>Previously supported query column values that pertain to system-specific information are not supported; for example, <code>hidden</code> and <code>system</code>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p42.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Putting method executable code in a separate file</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Putting method executable code in a separate file</h1>
+<p>You can put component executable code in a separate file from the main component definition page. By placing the method execution code in a separate file, you can separate property initialization code, meta information, and the method definition &quot;shell&quot; from the executable method definition code. This technique lets you modularize your code and helps prevent CFML pages from getting too long and complex.</p>
+<p>To separate the component method code, use a <a  href="tags-p63.htm#wp1100248">cfinclude</a> tag on the component definition page to call the page that contains the component method code. </p>
+<p><strong>Note: </strong>If your method returns data to the page that invokes it, the <a  href="tags-a28.htm#wp2498057">cfreturn</a> tag must be on the component definition page; it cannot be on the included page.</p><h4>To create component method using the cfinclude tag:</h4>
+<ol><li>Create a tellTime.cfc file with the following code:</li><pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getUTCTime&quot;&gt;
+      &lt;cfinclude template=&quot;getUTCTime.cfm&quot;&gt;
+   &lt;cfreturn utcStruct.Hour &amp; &quot;:&quot; &amp; utcStruct.Minute&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<li>Create a ColdFusion page with the following code, and save it as getUTCTime.cfm in the same directory as tellTime.cfc:</li><pre>&lt;cfscript&gt;
+   serverTime=now();
+   utcTime=GetTimeZoneInfo();
+   utcStruct=structNew();
+   utcStruct.Hour=DatePart(&quot;h&quot;, serverTime);
+   utcStruct.Minute=DatePart(&quot;n&quot;, serverTime);
+   utcStruct.Hour=utcStruct.Hour + utcTime.utcHourOffSet;
+   utcStruct.Minute=utcStruct.Minute + utcTime.utcMinuteOffSet;
+   if (utcStruct.Minute LT 10)
+      utcStruct.Minute = &quot;0&quot; &amp; utcStruct.Minute;
+   &lt;/cfscript&gt;</pre> 
+<p>In the example, the <code>getUTCTime</code> method definition calls the getUTCTime.cfm file with the <code>cfinclude</code> tag. The getUTCTime.cfm code calculates the UTC time representation of the current time and populates a structure with hour and minute values. The function in tellTime.cfc then uses the information in the structure to return the current UTC time as a string to the calling page. (The included page must not include a <code>cfreturn</code> statement.)</p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi38.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

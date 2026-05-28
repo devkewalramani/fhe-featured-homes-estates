@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using ColdFusion regular expression functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using ColdFusion regular expression functions</h1>
+<p>ColdFusion supplies four functions that work with regular expressions:</p>
+<ul><li><a  href="functa63.htm#wp1111015"><code>REFind</code></a></li>
+<li><a  href="functa64.htm#wp1111121"><code>REFindNoCase</code></a></li>
+<li><a  href="functa71.htm#wp1111522"><code>REReplace</code></a></li>
+<li><a  href="functa72.htm#wp1111577"><code>REReplaceNoCase</code></a></li>
+</ul><p><code>REFind</code> and <code>REFindNoCase</code> use a regular expression to search a string for a pattern and return the string index where it finds the pattern. For example, the following function returns the index of the first instance of the string &quot; BIG &quot;:</p>
+<pre>&lt;cfset IndexOfOccurrence=REFind(&quot;<strong> BIG </strong>&quot;, &quot;Some BIG BIG string&quot;)&gt;
+&lt;!--- The value of IndexOfOccurrence is 5 ---&gt;
+</pre><p>To find the next occurrence of the string &quot; BIG &quot;, you must call the <code>REFind</code> function a second time. For an example of iterating over a search string to find all occurrences of the regular expression, see <a  href="regexp19.htm#wp1099114">Returning matched subexpressions</a>.</p>
+<p><code>REReplace</code> and <code>REReplaceNoCase</code> use regular expressions to search through a string and replace the string pattern that matches the regular expression with another string. You can use these functions to replace the first match, or to replace all matches. </p>
+<p>For detailed descriptions of the ColdFusion functions that use regular expressions, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

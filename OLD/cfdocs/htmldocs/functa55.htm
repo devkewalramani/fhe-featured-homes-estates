@@ -1,0 +1,123 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>QueryAddColumn</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>QueryAddColumn</h1>
+<h4></h4>
+<p>Adds a column to a query and populates its rows with the contents of a one-dimensional array. Pads query columns, if necessary, to ensure that all columns have the same number of rows. </p>
+<h4></h4>
+<p>The number of the column that was added.</p>
+<h4></h4>
+<p><a  href="functi16.htm#wp1099653">Query functions</a></p>
+<h4></h4>
+<pre><code><strong>QueryAddColumn</strong></code>(<i>query</i>, <i>column-name</i>, array-name)
+</pre><h4></h4>
+<p><a  href="functa57.htm#wp1110689"><code>QueryNew</code></a><code>, </code><a  href="functa56.htm#wp1110633"><code>QueryAddRow</code></a><code>, </code><a  href="functa58.htm#wp1110745"><code>QuerySetCell</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: if a user attempts to add a column whose name is invalid, ColdFusion throws an error. (In earlier releases, ColdFusion permitted the add operation, but the user could not reference the column after adding it.) </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Name of a query that was created with <code>QueryNew</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>column-name</p>
+</td>
+<td><p>Name of the new column.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>array-name</p>
+</td>
+<td><p>Name of an array whose elements are to populate the new column.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You can add columns to query objects such as queries retrieved with the <code>cfquery</code> tag or queries created with the <code>QueryNew</code> function. You cannot us the <code>QueryAddColumn</code> function on a cached query.</p>
+<p>Useful for generating a query object from the arrays of output parameters that Oracle stored procedures can generate. </p>
+<h4></h4>
+<pre>&lt;h3&gt;QueryAddColumn Example&lt;/h3&gt;
+&lt;p&gt;This example adds three columns to a query object and then populates <br />the columns with the contents of three arrays.&lt;/p&gt; 
+&lt;p&gt;After populating the query, the example shows, in tabular format, <br />the contents of the columns.&lt;/p&gt; 
+&lt;!--- make a query ---&gt;
+&lt;cfset myQuery = QueryNew(&quot;&quot;)&gt;
+
+&lt;!--- create an array ---&gt;
+&lt;cfset FastFoodArray = ArrayNew(1)&gt;
+&lt;cfset FastFoodArray[1] = &quot;French Fries&quot;&gt;
+&lt;cfset FastFoodArray[2] = &quot;Hot Dogs&quot;&gt;
+&lt;cfset FastFoodArray[3] = &quot;Fried Clams&quot;&gt;
+&lt;cfset FastFoodArray[4] = &quot;Thick Shakes&quot;&gt;
+
+&lt;!--- add a column to the query ---&gt;
+&lt;cfset nColumnNumber = QueryAddColumn(myQuery, &quot;FastFood&quot;, FastFoodArray)&gt;
+&lt;!--- create a second array ---&gt;
+&lt;cfset FineCuisineArray = ArrayNew(1)&gt;
+&lt;cfset FineCuisineArray[1] = &quot;Lobster&quot;&gt;
+&lt;cfset FineCuisineArray[2] = &quot;Flambe&quot;&gt;
+&lt;!--- add a second column to the query ---&gt;
+&lt;cfset nColumnNumber2 = QueryAddColumn(myQuery, &quot;FineCuisine&quot;, FineCuisineArray)&gt;
+
+&lt;!--- create a third array ---&gt;
+&lt;cfset HealthFoodArray = ArrayNew(1)&gt;
+&lt;cfset HealthFoodArray[1] = &quot;Bean Curd&quot;&gt;
+&lt;cfset HealthFoodArray[2] = &quot;Yogurt&quot;&gt;
+&lt;cfset HealthFoodArray[3] = &quot;Tofu&quot;&gt;
+
+&lt;!--- add a third column to the query ---&gt;
+&lt;cfset nColumnNumber3 = QueryAddColumn(myQuery, &quot;HealthFood&quot;, HealthFoodArray)&gt;
+
+&lt;table cellspacing = &quot;2&quot; cellpadding = &quot;2&quot; border = &quot;0&quot;&gt;
+&lt;tr&gt;
+  &lt;th align = &quot;left&quot;&gt;Fast Food&lt;/th&gt;
+  &lt;th align = &quot;left&quot;&gt;Fine Cuisine&lt;/th&gt;
+  &lt;th align = &quot;left&quot;&gt;Health Food&lt;/th&gt;
+&lt;/tr&gt;
+&lt;cfoutput query = &quot;myQuery&quot;&gt;
+&lt;tr&gt;
+  &lt;td&gt;#FastFood#&lt;/td&gt;
+  &lt;td&gt;#FineCuisine#&lt;/td&gt;
+  &lt;td&gt;#HealthFood#&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;B&gt;Note:&lt;/B&gt; Because there are fewer elements in the Fine Cuisine <br />and Health Food arrays, QueryAddColumn added padding to the <br />corresponding columns in the query.&lt;/p&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa55.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: modify Trip Edit page to exploit ColdFusion form tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: modify Trip Edit page to exploit ColdFusion form tags</h1>
+<p>In this exercise, you will use the ColdFusion form tags to move the validation of many business rules from the server to the client. To do this, you will change the HTML form tags in the tripedit.cfm page to ColdFusion form tags that validate these fields on the client side. Next, you will remove the unneeded server-side single-field validation code from tripeditaction.cfm page. Finally, you will test the form to ensure the client side validation is working correctly.</p>
+<h4>To exploit the ColdFusion form tags on the Trip Edit page:</h4>
+<ol><li>Open the tripedit.cfm in the my_app directory in your editor. </li><li>Locate and change the <code>&lt;form&gt;</code> and <code>&lt;/form&gt;</code> tags to <code>&lt;cfform&gt;</code> and <code>&lt;/cfform&gt;,</code> respectively.</li><li>Change the &lt;input&gt; tags to <code>&lt;cfinput&gt;</code> tags and <code>&lt;select&gt;</code> tags to <code>&lt;cfselect&gt; </code>tags. Note that the input type for the Submit button must remain a standard input rather than <code>cfinput</code>.</li><li>For each ColdFusion form tag (<code>cfinput</code>, and <code>cfselect</code>), assign the appropriate values:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute value
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>required</p>
+</td>
+<td><p>Use this attribute for fields that must be filled out or selected.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>validate</p>
+</td>
+<td><p>Use this attribute for fields that requires a specific data type for validation. Values include: integer, date, time, telephone, and zip code.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>message</p>
+</td>
+<td><p>Use this attribute for fields that require an error message to be displayed if validation fails. The message reflects the text that describes the business rule.</p>
+</td>
+</tr>
+</table>
+<p>For example, the Trip Name field requires the following code:</p>
+<pre>&lt;cfinput maxlength = &quot;50&quot; size = &quot;50&quot; required = &quot;Yes&quot; name= &quot;tripName&quot; <br />message = &quot;Trip name must not be blank&quot;&gt;</pre><p><strong>Tip: </strong>For additional help, review the completed code in the tripedit2.cfm within the solutions directory. For more details about using ColdFusion form tags and their attributes, see <i>Developing ColdFusion MX Applications</i>.</p><li>In your editor, open the tripeditaction.cfm in the my_app directory and delete the code for the following single-field validation rule:</li><ul><li>Trip name is required.</li>
+<li>Trip leader is required.</li>
+<li>Photo filename is required.</li>
+<li>Number of people is required and must be numeric.</li>
+<li>Trip location is required.</li>
+<li>Base cost is required and must be numeric.</li>
+<li>Price is required and must be numeric.</li>
+<p><strong>Tip: </strong>You can either remove the single-field validations yourself or use tripeditaction2.cfm file in the solutions directory. The file tripeditaction2.cfm in the solutions directory is a copy of tripeditaction with the single-field edits deleted. Copy tripeditaction2.cfm in the solutions directory to tripeditaction.cfm in the my_app directory.</p></ul><li>When you finish deleting the single-field validation rules, save the file. </li><p>The modified tripeditaction.cfm page appears as follows:</p>
+<pre>&lt;!--- Action Page to edit and save Trip information for Compass Travel. ---&gt;
+&lt;!--- Single field edits have been removed in favor of client-side edits. ---&gt;
+&lt;!--- Make the passportRequired variable be No if it is not set 
+    (check box is empty) ---&gt;
+&lt;cfset isOk = &quot;Yes&quot;&gt;
+&lt;cfif not isdefined(&quot;Form.depositRequired&quot;)&gt;
+   &lt;cfset form.depositRequired = &quot;No&quot;&gt;
+&lt;/cfif&gt;
+&lt;cfif Form.price GT 750 AND Form.depositRequired EQ &quot;No&quot;&gt;
+   &lt;cfset IsOk = &quot;No&quot;&gt;
+   &lt;cfoutput&gt;Deposit is required for trips priced over $750.&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;cfif Form.basecost * 1.2 GT #Form.price#&gt;
+   &lt;cfset IsOk = &quot;No&quot;&gt;
+   &lt;cfoutput&gt;Price must be marked up at least 20% above cost.&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;cfif form.departureDate GT form.returnDate&gt;
+   &lt;cfset isOk = &quot;No&quot;&gt;
+   &lt;cfoutput&gt;Return date cannot precede departure date. Please re-enter.&lt;/cfoutput&gt;
+&lt;/cfif&gt;&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Trip Maintenance Confirmation&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;cfif isOk EQ &quot;Yes&quot;&gt;
+   &lt;h1&gt;Trip Added&lt;/h1&gt;
+   &lt;cfoutput&gt;You have added #Form.TripName# to the trips database.
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>View the tripedit.cfm page in a browser and test the client- and server-side field validations by filling out the fields on the form and clicking Save.</li><p>Testing recommendations:</p>
+<ul><li>Omit required fields such as trip name or location.</li>
+<li>Make the departure date an invalid date, such as <i>12/32/2002</i>.</li>
+<li>Enter a non-numeric value in Number of People, such as <i>one</i>.</li>
+</ul></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

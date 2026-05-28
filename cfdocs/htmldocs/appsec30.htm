@@ -1,0 +1,250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using an LDAP Directory for security information</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using an LDAP Directory for security information</h1>
+<p>LDAP directories are often used to store security information. The following example of an Application.cfm page with a <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> tag checks an LDAP directory to authenticate the user and retrieve the user's roles. </p>
+<p>This example queries the LDAP directory twice, first as the directory manager, then with the user's identity: </p>
+<ul><li>The first query uses the identity of the directory manager as the <code>username</code> attribute. This query gets the distinguished name that corresponds to the user-supplied user ID. Using the directory manager's identity ensures that there will be a valid response for any user ID in the directory.</li>
+<li>The second query accesses the directory with the distinguished name from the first query as the <code>username</code> attribute, and the user-supplied password as the <code>password</code> attribute. This query succeeds, and thereby authenticates the user, only if the user's password allows that user to access the directory. In other words, the application uses the user's LDAP directory password as its own password. </li>
+</ul><p>For more information on using LDAP directories with ColdFusion, see <a  href="ldap.htm#wp1128431">Managing LDAP Directories</a>. </p>
+<pre>&lt;cfapplication name=&quot;Orders&quot; sessionmanagement=&quot;Yes&quot; loginStorage=&quot;Session&quot;&gt;
+&lt;cflogin&gt;
+   &lt;cfif isDefined(&quot;cflogin&quot;)&gt;
+      &lt;!--- setting basic attributes ---&gt;
+      &lt;cfset LDAP_root = &quot;o=mycompany.com&quot;&gt;
+      &lt;cfset LDAP_server =&quot;ldap.mycompany.com&quot;&gt;
+      &lt;cfset LDAP_port=&quot;389&quot;&gt;
+      &lt;!--- These attributes are used in the first search. ---&gt;
+      &lt;!--- This filter will look in the objectclass for the user&#39;s ID. ---&gt;
+      &lt;cfset userfilter = &quot;(&amp;(objectclass=*)(uid=#cflogin.name#))&quot;&gt;
+      &lt;!--- Need directory manager&#39;s cn and password to get the user&#39;s
+      password from the directory ---&gt;
+      &lt;cfset LDAP_username = &quot;cn=Directory Manager&quot;&gt;
+      &lt;cfset LDAP_password = &quot;password&quot;&gt;
+   &lt;!--- Search for the user&#39;s dn information. This is used later to
+            authenticate the user.
+         NOTE: Do this as the Directory Manager to ensure access to the
+            information ---&gt;
+      &lt;cftry&gt;
+         &lt;cfldap action=&quot;QUERY&quot;
+            name=&quot;userSearch&quot;
+            attributes=&quot;dn&quot;
+            start=&quot;#LDAP_root#&quot;
+            scope=&quot;SUBTREE&quot;
+            server=&quot;#LDAP_server#&quot;
+            port=&quot;#LDAP_port#&quot;
+            filter=&quot;#userfilter#&quot;
+            username=&quot;#LDAP_username#&quot;
+            password=&quot;#LDAP_password#&quot;
+         &gt; 
+         
+         &lt;cfcatch type=&quot;Any&quot;&gt;
+            &lt;cfset UserSearchFailed = true&gt;
+         &lt;/cfcatch&gt;
+      &lt;/cftry&gt;
+&lt;!--- If user search failed or returns 0 rows, abort ---&gt;
+      &lt;cfif NOT userSearch.recordcount OR isDefined(&quot;UserSearchFailed&quot;)&gt;
+         &lt;cfoutput&gt;
+            &lt;script&gt; alert(&quot;UID for #cflogin.name# not found&quot;); &lt;/script&gt;
+         &lt;/cfoutput&gt;
+         &lt;cfabort&gt;
+      &lt;/cfif&gt;
+&lt;!--- Pass the user&#39;s DN and password to see if the user authenticates,
+         and get the user's roles ---&gt;
+      &lt;cftry&gt;
+         &lt;cfldap
+            action=&quot;QUERY&quot;
+            name=&quot;auth&quot;
+            attributes=&quot;cn&quot;
+            start=&quot;ou=Product Support,dc=Allaire,dc=com&quot;
+            scope=&quot;SUBTREE&quot;
+            server=&quot;#LDAP_server#&quot;
+            port=&quot;#LDAP_port#&quot;
+            filter=&quot;(&amp;(objectClass=groupOfUniqueNames)(uniquemember=
+               #userSearch.dn#))&quot;
+            username=&quot;#userSearch.dn#&quot;
+            password=&quot;#cflogin.password#&quot;
+         &gt;
+         &lt;cfcatch type=&quot;any&quot;&gt;
+            &lt;cfif FindNoCase(&quot;Invalid credentials&quot;, cfcatch.detail)&gt;
+               &lt;cfoutput&gt;
+                  &lt;script&gt;alert(&quot;User ID or Password invalid for user:
+                  #cflogin.name#&quot;)&lt;/script&gt;
+               &lt;/cfoutput&gt;
+               &lt;cfabort&gt;
+            &lt;cfelse&gt;
+               &lt;cfoutput&gt;
+                  &lt;script&gt;alert(&quot;Unknown error for user: #cflogin.name#
+                  #cfcatch.detail#&quot;)&lt;/script&gt;
+               &lt;/cfoutput&gt;
+               &lt;cfabort&gt;
+            &lt;/cfif&gt;
+         &lt;/cfcatch&gt;
+      &lt;/cftry&gt;
+&lt;!--- If the LDAP query returned a record, the user is valid. ---&gt;
+      &lt;cfif auth.recordcount&gt;
+         &lt;cfloginuser name=&quot;#cflogin.name#&quot; password=&quot;#cflogin.password#&quot;
+            roles=&quot;#valueList(auth.cn)#&quot;&gt;
+      &lt;/cfif&gt;
+   &lt;/cfif&gt;
+&lt;/cflogin&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function. Comments and some tab characters have been removed for brevity.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cflogin&gt;
+   &lt;cfif isDefined(&quot;cflogin&quot;)&gt;
+      &lt;cfset LDAP_root = &quot;o=mycompany.com&quot;&gt;
+      &lt;cfset LDAP_server =&quot;ldap.mycompany.com&quot;&gt;
+      &lt;cfset LDAP_port=&quot;389&quot;&gt;
+      &lt;cfset userfilter = &quot;(&amp;(objectclass=*)
+         (uid=#cflogin.name#))&quot;&gt;
+      &lt;cfset LDAP_username = &quot;cn=Directory
+         Manager&quot;&gt;
+      &lt;cfset LDAP_password = &quot;password&quot;&gt;
+</pre></td>
+<td><p>Starts the <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> tag body. Sets several of the values used as attributes in the <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> tags as variables. This ensures that the same value is used in both tags, and makes it easier to change the settings if needed.</p>
+<p>Sets the filter used to search the directory to include the login name.</p>
+<p>Sets the directory manager's user name and password for the first query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cftry&gt;
+   &lt;cfldap action=&quot;QUERY&quot;
+   name=&quot;userSearch&quot;
+   attributes=&quot;dn&quot;
+   start=&quot;#LDAP_root#&quot;
+   scope=&quot;SUBTREE&quot;
+   server=&quot;#LDAP_server#&quot;
+   port=&quot;#LDAP_port#&quot;
+   filter=&quot;#userfilter#&quot;
+   username=&quot;#LDAP_username#&quot;
+   password=&quot;#LDAP_password#&quot;
+   &gt; 
+</pre></td>
+<td><p>In a <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a> block, uses the directory manager's identity to get the distinguished name (dn) for the user. If the user ID is not in the directory, returns an empty record set.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>   &lt;cfcatch type=&quot;Any&quot;&gt;
+      &lt;cfset UserSearchFailed = true&gt;
+   &lt;/cfcatch&gt;
+&lt;/cftry&gt;
+</pre></td>
+<td><p>Catches any exception. Sets a UserSearchFailed flag to True.</p>
+<p>Ends the <code>cftry</code> block.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfif NOT userSearch.recordcount OR
+      isDefined(&quot;UserSearchFailed&quot;)&gt;
+   &lt;cfoutput&gt;
+      &lt;script&gt; alert(&quot;UID for #cflogin.name#
+         not found&quot;); &lt;/script&gt;
+   &lt;/cfoutput&gt;
+   &lt;cfabort&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>If the LDAP lookup did not return any results, or the UserSearchFailed flag is True, displays an error message and ends processing of the page. Uses the JavaScript <code>alert</code> function to display the message in a dialog box.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cftry&gt;
+   &lt;cfldap
+   action=&quot;QUERY&quot;
+   name=&quot;auth&quot;
+   attributes=&quot;cn&quot;
+   start=&quot;ou=Product Support,dc=Allaire,
+      dc=com&quot;
+   scope=&quot;SUBTREE&quot;
+   server=&quot;#LDAP_server#&quot;
+   port=&quot;#LDAP_port#&quot;
+   filter=&quot;(&amp;(objectClass=groupOfUniqueNames)
+      (uniquemember=#userSearch.dn#))&quot;
+   username=&quot;#userSearch.dn#&quot;
+   password=&quot;#cflogin.password#&quot;
+   &gt;
+</pre></td>
+<td><p>In a <code>cftry</code> block, uses the distinguished name from the previous query in the <code>username</code> attribute and the user-supplied password in the <code>password</code> attribute to access the directory. </p>
+<p>Uses the distinguished name from the previous query in the <code>filter</code> attribute to get the user's roles. </p>
+<p>If either the dn or password is invalid, the <code>cfldap</code> tag throws an error, which is caught in the <code>cfcatch</code> block.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>   &lt;cfcatch type=&quot;any&quot;&gt;
+      &lt;cfif FindNoCase(&quot;Invalid credentials&quot;,
+            cfcatch.detail)&gt;
+         &lt;cfoutput&gt;
+            &lt;script&gt;alert(&quot;User ID or Password
+            invalid for user: #cflogin.name#&quot;)
+            &lt;/script&gt;
+         &lt;/cfoutput&gt;
+         &lt;cfabort&gt;
+      &lt;cfelse&gt;
+         &lt;cfoutput&gt;
+            &lt;script&gt;alert(&quot;Unknown error for
+            user: #CFLOGIN.name##cfcatch.
+            detail#&quot;)&lt;/script&gt;
+         &lt;/cfoutput&gt;
+         &lt;cfabort&gt;
+      &lt;/cfif&gt;
+   &lt;/cfcatch&gt;
+&lt;/cftry&gt;
+</pre></td>
+<td><p>Catches any exceptions. </p>
+<p>Tests to see if the error information includes the string &quot;invalid credentials&quot;, which indicates that either the dn or password is invalid. If so, displays a dialog box with an error message indicating the problem. </p>
+<p>Otherwise, displays a general error message.</p>
+<p>If an error is caught, the <a  href="tags-pt1.htm#wp3400401"><code>cfabort</code></a> tag ends processing of the request after displaying the error description.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>      &lt;cfif auth.recordcount&gt;
+         &lt;cfloginuser name=&quot;#cflogin.name#&quot;
+            password=&quot;#cflogin.password#&quot;
+            roles=&quot;#valueList(auth.cn)#&quot;&gt;
+      &lt;/cfif&gt;
+   &lt;/cfif&gt;
+&lt;/cflogin&gt;
+</pre></td>
+<td><p>If the second query returned a valid record, logs in the user and sets the roles to the values returned by the query.</p>
+<p>Ends the if initial isDefined(&quot;cflogin&quot;) block .</p>
+<p>Ends the <code>cflogin</code> tag body.</p>
+</td>
+</tr>
+</table>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfexit</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfexit</h1>
+<h4></h4>
+<p>This tag aborts processing of the currently executing CFML custom tag, exits the page within the currently executing CFML custom tag, or re-executes a section of code within the currently executing CFML custom tag.</p>
+<h4></h4>
+<p><a  href="tags-pt6.htm#wp2459702">Debugging tags</a>, <a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+<h4></h4>
+<pre>&lt;cfexit <br />   method = &quot;method&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pt1.htm#wp3400401"><code>cfabort</code></a><code>, </code><a  href="tags-pa7.htm#wp1097484"><code>cfbreak</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p60.htm#wp1100123"><code>cfif</code></a><code>, </code><a  href="tags-p70.htm#wp1100753"><code>cflocation</code></a><code>, </code><a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a><code>, </code><a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>method</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>exitTag</p>
+</td>
+<td><ul><li>exittag: aborts processing of currently executing tag</li>
+<li>exittemplate: exits page of currently executing tag</li>
+<li>loop: reexecutes body of currently executing tag</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>If this tag is encountered outside the context of a custom tag, for example in the base page or an included page, it executes in the same way as <code>cfabort</code>. The <code>cfexit</code> tag can help simplify error checking and validation logic in custom tags. </p>
+<p>The <code>cfexit</code> tag function depends on its location and execution mode:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Method value
+</th>
+<th>Location of cfexit call
+</th>
+<th>Behavior
+</th>
+</tr>
+<tr valign="top">
+<td><p>exitTag</p>
+</td>
+<td><p>Base page</p>
+</td>
+<td><p>Terminate processing</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&#160;</p>
+</td>
+<td><p>Execution mode = Start</p>
+</td>
+<td><p>Continue after end tag</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&#160;</p>
+</td>
+<td><p>Execution mode = End</p>
+</td>
+<td><p>Continue after end tag</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>exitTemplate</p>
+</td>
+<td><p>Base page</p>
+</td>
+<td><p>Terminate processing</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&#160;</p>
+</td>
+<td><p>Execution mode = Start</p>
+</td>
+<td><p>Continue from first child in body</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&#160;</p>
+</td>
+<td><p>Execution mode = End</p>
+</td>
+<td><p>Continue after end tag</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>loop</p>
+</td>
+<td><p>Base page</p>
+</td>
+<td><p>Error</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&#160;</p>
+</td>
+<td><p>Execution mode = Start</p>
+</td>
+<td><p>Error</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&#160;</p>
+</td>
+<td><p>Execution mode = End</p>
+</td>
+<td><p>Continue from first child in body</p>
+</td>
+</tr>
+</table></p>
+<h4></h4>
+<pre>&lt;h3&gt;cfexit Example&lt;/h3&gt;
+&lt;p&gt;cfexit can be used to abort the processing of the currently executing <br />CFML custom tag. Execution resumes following the invocation of <br />the custom tag in the page that called the tag.
+&lt;h3&gt;Usage of cfexit&lt;/h3&gt;
+&lt;p&gt;cfexit is used primarily to perform a conditional stop of processing <br />inside a custom tag. cfexit returns control to the page that <br />called that custom tag, or in the case of a tag called by another <br />tag, to the calling tag.
+
+&lt;!--- cfexit can be used within a CFML custom tag, as follows: ---&gt;
+&lt;!--- Place this code (uncomment the appropriate sections) within the <br />CFUSION/customtags directory ---&gt;
+
+&lt;!--- MyCustomTag.cfm ---&gt;
+&lt;!--- This simple custom tag checks for the existence
+of myValue1 and myValue2. If they are both defined,
+the tag adds them and returns the result to the calling
+page in the variable &quot;result&quot;. If either or both of the
+expected attribute variables is not present, an error message
+is generated, and cfexit returns control to the
+calling page. ---&gt;
+
+&lt;!--- &lt;cfif NOT IsDefined(&quot;attributes.myValue2&quot;)&gt;
+         &lt;cfset caller.result = &quot;Value2 is not defined&quot;&gt;
+         &lt;cfexit method = &quot;exitTag&quot;&gt;
+    &lt;cfelseif NOT IsDefined(&quot;attributes.myValue1&quot;)&gt;
+         &lt;cfset caller.result = &quot;Value1 is not defined&quot;&gt;
+         &lt;cfexit method = &quot;exitTag&quot;&gt;
+    &lt;cfelse&gt;
+          &lt;cfset value1 = attributes.myValue1&gt;      
+          &lt;cfset value2 = attributes.myValue2&gt;      
+         &lt;cfset caller.result = value1 + value2&gt;
+    &lt;/cfif&gt; ---&gt;
+&lt;!--- End MyCustomTag.cfm ---&gt;
+
+&lt;!--- Place this code within your page ---&gt;    
+
+&lt;!--- &lt;p&gt;The call to the custom tag, and then the result:
+&lt;CF_myCustomTag
+      myvalue2 = 4&gt;
+&lt;cfoutput&gt;#result#&lt;/cfoutput&gt; ---&gt;
+&lt;p&gt;If cfexit is used outside a custom tag, it functions like a cfabort. <br />For example, the text after this message is not processed:
+&lt;cfexit&gt;
+&lt;p&gt;This text is not executed because of the cfexit tag above it.
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

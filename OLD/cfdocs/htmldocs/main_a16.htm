@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: add Maintenance Buttons to Trip Detail Page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: add Maintenance Buttons to Trip Detail Page</h1>
+<p>Follow these steps to add the database maintenance buttons to the Trip Detail page.</p>
+<h4>To add maintenance buttons:</h4>
+<ol><li>In your editor, open tripdetail.cfm from my_app subdirectory.</li><li>Enter the following code immediately after the <code>&lt;cfoutput query=&quot;TripQuery&quot;&gt;</code> tag in the tripdetail.cfm file:</li><pre>&lt;form action=&quot;maintenanceaction.cfm&quot; method=&quot;post&quot;&gt;
+   &lt;input type=&quot;hidden&quot; name=&quot;RecordID&quot; value=&quot;#tripID#&quot;&gt;
+   &lt;input type=&quot;submit&quot; name=&quot;btnAdd&quot; value=&quot;   Add    &quot;&gt;
+   &lt;input type=&quot;submit&quot; name=&quot;btnEdit&quot; value=&quot;  Edit  &quot;&gt;
+   &lt;input type=&quot;submit&quot; name=&quot;btnDelete&quot; value=&quot;Delete&quot;&gt;
+   &lt;input type=&quot;submit&quot; name=&quot;btnSearch&quot; value=&quot;Search&quot;&gt;
+&lt;/form&gt;</pre> 
+<p><strong>Note: </strong>The current trip record ID (<code>tripID</code>) is in a hidden field in the form code. This field provides the action page with current record ID that it must have in order to build the query to access the appropriate record in the Trips database table.</p><li>Save the file and view the updated<code> </code>tripdetail.cfm page in a browser (http://localhost/cfdocs/getting_started/my_app/tripdetail.cfm?ID=8). The page appears as follows:</li><br />
+<img src="images/tripde10.jpg" alt="This image shows a picture of the Trip Maintenance page with maintenance buttons." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Click Search or Delete to test the database maintenance buttons. </li><p>An error occurs because the Maintenance Action page does not exist. The Maintenance Action page is required to process the maintenance button requests. You will develop this page in the next lesson.</p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/main_a16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

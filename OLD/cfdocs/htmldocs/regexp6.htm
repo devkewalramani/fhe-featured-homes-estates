@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using character sets</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using character sets</h1>
+<p>The pattern within the square brackets of a regular expression defines a character set that is used to match a single character. For example, the regular expression &quot;&#160;[A-Za-z]&#160;&quot; specifies to match any single uppercase or lowercase letter enclosed by spaces. In the character set, a hyphen indicates a range of characters. </p>
+<p>The regular expression &quot; B[IAU]G &quot; matches the strings &quot; BIG &quot;, &quot; BAG &quot;, and &quot; BUG &quot;, but does not match the string &quot; BOG &quot;. </p>
+<p>If you specified the regular expression as &quot;&#160;B[IA][GN]&#160;&quot;, the concatenation of character sets creates a regular expression that matches the corresponding concatenation of characters in the search string. This regular expression matches a space, followed by &quot;B&quot;, followed by an &quot;I&quot; or &quot;A&quot;, followed by a &quot;G&quot; or &quot;N&quot;, followed by a trailing space. The regular expression matches &quot; BIG &quot;, &quot; BAG &quot;, &quot;BIN &quot;, and &quot;BAN &quot;.</p>
+<p>The regular expression [A-Z][a-z]* matches any word that starts with an uppercase letter and is followed by zero or more lowercase letters. The special character * after the closing square bracket specifies to match zero or more occurrences of the character set. </p>
+<p><strong>Note: </strong>The * only applies to the character set that immediately precedes it, not to the entire regular expression. </p><p>A + after the closing square bracket specifies to find one or more occurrences of the character set. You interpret the regular expression <code>&quot;&#160;</code><strong>[A-Z]+</strong><code>&#160;&quot; </code>as matching one or more uppercase letters enclosed by spaces. Therefore, this regular expression matches &quot;&#160;BIG&#160;&quot; and also matches &quot;&#160;LARGE&#160;&quot;, &quot;&#160;HUGE&#160;&quot;, &quot;&#160;ENORMOUS&#160;&quot;, and any other string of uppercase letters surrounded by spaces. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

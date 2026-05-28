@@ -1,0 +1,97 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Optimization keywords</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Optimization keywords</h1>
+<p>The following table describes the optimization keywords for the <code>-optimize</code> option:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Keyword
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>maxclean</p>
+</td>
+<td><p>Performs the most comprehensive housekeeping possible, and removes out-of-date collection files. Macromedia recommends this optimization only when you are preparing an isolated collection for publication. When using this type, if the collection is being searched, files sometimes get deleted too early, which can affect search results.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>maxmerge</p>
+</td>
+<td><p>Performs maximal merging on the partitions to create partitions that are as large as possible. This creates partitions that can have up to 64000 documents in them.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>readonly</p>
+</td>
+<td><p>Marks the collection as read-only and unchanged after the function call is done. This is appropriate for CD-ROM collections.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>spanword</p>
+</td>
+<td><p>Creates a spanning word list across all the collection's partitions. A collection consists of numerous smaller units, called partitions, each of which includes a word list. Optionally, a spanning word list can be built with an ngram index.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ngramindex</p>
+</td>
+<td><p>Builds an ngram index for the collection. An ngram index is designed to improve the search performance for queries with the &lt;TYPO&gt; and &lt;WILDCARD&gt; operators. An ngram index cannot be built without a spanning word list. You can build a spanning word list and ngram index in the same command, for example:</p>
+<pre>mkvdk -collection collname -optimize spanword -ngramindex
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>squeeze</p>
+</td>
+<td><p>Squeezes deleted documents from the collection. Squeezing deleted documents recovers space in a collection, and improves search performance. (For more information about squeeze, see <a  href="mkvdk21.htm#wp999557">About squeezing deleted documents</a>.) Using this option invalidates the search results.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>vdbopt</p>
+</td>
+<td><p>Configures the collection's Verity databases (VDBs). Each collection consists of smaller units called VDBs. This keyword has the effect of linearizing the data in a VDB, and making the collection metadata contained in the VDB more streamlined. It also lets the VDB grow to a much larger size.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>tuneup</p>
+</td>
+<td><p>Performs the same as combining the maxmerge, vdbopt, and spanword keywords. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>publish</p>
+</td>
+<td><p>Performs the same as all of the optimization types combined. Use this keyword to optimize the collection for the best possible retrieval performance, such as for publication to a network on a server or on a CD-ROM.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/mkvdk20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

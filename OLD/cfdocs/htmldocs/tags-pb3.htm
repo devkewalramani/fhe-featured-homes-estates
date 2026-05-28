@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfmailpart</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfmailpart</h1>
+<h4></h4>
+<p>Specifies one part of a multipart e-mail message. Can only be used in the <a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a> tag. You can use more than one <code>cfmailpart</code> tag within a <code>cfmail</code> tag.</p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a>, <a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+<h4></h4>
+<pre>&lt;cfmail <br />   ... &gt;<br />   (Optional cfmailparam entries)<br />   &lt;cfmailpart <br />      type=&quot;mime type&quot;
+      charset=&quot;character encoding&quot;
+      wraptext=&quot;number&quot;
+   &gt;
+   Mail part contents
+&lt;/cfmailpart&gt;<br />   ...<br />&lt;/cfmail&gt;
+</pre><h4></h4>
+<p>ColdFusion MX 6.1: Added this tag.</p>
+<h4></h4>
+<p><a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a><code>, </code><a  href="tags-pb2.htm#wp1101294"><code>cfmailparam</code></a><code>, </code><a  href="tags-b14.htm#wp1101854"><code>cfpop</code></a><code>, </code><a  href="tags-p39.htm#wp1800554"><code>cfftp</code></a><code>, </code><a  href="tags-p58.htm#wp1632966"><code>cfhttp</code></a><code>, </code><a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a><code>, </code><a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a><code>, </code><a  href="funca119.htm#wp5114794"><code>Wrap</code></a><code>, </code><a  href="email.htm#wp1120458">Sending and Receiving E-Mail</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>The MIME media type of the part. Can be a can be valid MIME media type or one of the following:</p>
+<ul><li>text&#160;specifies text/plain type</li>
+<li>plain&#160;specifies text/plain type</li>
+<li>html&#160;specifies text/html type</li>
+</ul><p><strong>Note:	</strong>For a list of all registered MIME media types see www.iana.org/assignments/media-types/</p></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>wraptext</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Do not wrap text</p>
+</td>
+<td><p>Specifies the maximum line length, in characters of the mail text. If a line has more than the specified number of characters, replaces the last white space character, such as a tab or space, preceding the specified position with a line break. If there are no white space characters, inserts a line break at the specified position. A common value for this attribute is 72.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>charset</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Character encoding specified by <code>charset</code> attribute of <code>cfmail</code> tag</p>
+</td>
+<td><p>The character encoding in which the part text is encoded. The following list includes commonly used values::</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>iso-2022-kr</li>
+<li>big5</li>
+<li>hz-gb-2312</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>For more information on character encodings, see:<br />www.w3.org/International/O-charset.html. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Use this tag to create mail messages with alternative versions of the message that duplicate the content in multiple formats. The most common use is to send a plain text version of the message that can be read by all mail readers followed by a version formatted in HTML for display by HTML-compatible mail readers. Specify the simplest version first, with more complex versions afterwards. For more information, see www.ietf.org/rfc/rfc2046.txt.</p>
+<h4></h4>
+<pre>&lt;h3&gt;cfmailpart Example&lt;/h3&gt;
+
+&lt;cfmail from = &quot;peter@domain.com&quot; To = &quot;paul@domain.com&quot; <br />Subject = &quot;Which version do you see?&quot;&gt;
+   &lt;cfmailpart <br />      type=&quot;text&quot;
+      wraptext=&quot;74&quot;&gt;
+         You are reading this message as plain text, because your mail reader 
+         does not handle HTML text.
+   &lt;/cfmailpart&gt;&gt;<br />   &lt;cfmailpart <br />      type=&quot;html&quot;&gt;
+         &lt;h3&gt;HTML Mail Message&lt;/h3&gt;
+         &lt;p&gt;You are reading this message as &lt;strong&gt;HTML&lt;/strong&gt;.&lt;/p&gt;
+         &lt;p&gt;Your mail reader handles HTML text.&lt;/p&gt;
+   &lt;/cfmailpart&gt;
+&lt;/cfmail&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pb3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

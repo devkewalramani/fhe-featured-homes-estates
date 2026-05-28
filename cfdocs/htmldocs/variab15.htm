@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Binary data type and Base64 encoding</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Binary data type and Base64 encoding</h1>
+<p><i>Binary</i> data is raw data, such as the contents of a GIF file or an executable program file. You do not normally use binary data directly, but you can use the <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> tag to read a binary file into a variable, typically for conversion to Base64 encoding before transmitting the file using e-mail.</p>
+<p><i>Base64</i> format encodes the data in the lowest six bits of each byte. It ensures that binary data and non-ANSI character data can be transmitted using e-mail without corruption. The MIME specification defines the Base64 encoding method. </p>
+<p>ColdFusion does not have a Base64 data type; it processes Base64 encoded data as string data.</p>
+<p>ColdFusion provides the following functions that convert among string data, binary data, and Base64 encoded string data: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Function
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="funca108.htm#wp1113775"><code>ToBase64</code></a></p>
+</td>
+<td><p>Converts string and binary data to Base64 encoded data.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funca109.htm#wp1113854"><code>ToBinary</code></a></p>
+</td>
+<td><p>Converts Base64 encoded data to binary data.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funca110.htm#wp1225944"><code>ToString</code></a></p>
+</td>
+<td><p>Converts most simple data types to string data. It can convert numbers, date-time objects, and boolean values. (It converts date-time objects to ODBC timestamp strings.) It cannot convert binary data that includes bytes that are not printable characters.</p>
+</td>
+</tr>
+</table>
+<p>The <code>ToString</code> function cannot convert Base64 encoded data directly to an unencoded string. Use the following procedure to convert Base64 encoded data that was originally a string back to a readable string:</p>
+<ol><li>Use the <code>ToBinary</code> function to convert the Base64 data into binary format. </li><li>Use the <code>ToString</code> function to convert the binary data to string data. </li></ol><p>For example, the following two lines print the same results:</p>
+<pre>&lt;cfoutput&gt;Hello world&lt;/cfoutput&gt;
+&lt;cfoutput&gt;#ToString(ToBinary(ToBase64(&quot;Hello world&quot;)))#&lt;/cfoutput&gt;
+</pre><p>Do not use binary data or Base64 data directly in ColdFusion expressions.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

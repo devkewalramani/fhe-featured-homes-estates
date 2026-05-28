@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The cfrethrow tag syntax</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The cfrethrow tag syntax</h1>
+<p>The following pseudo-code shows how you can use the <code>cfrethrow</code> tag to create an error-handling hierarchy:</p>
+<pre>&lt;cftry&gt;
+   &lt;cftry&gt;
+      <i>Code that might throw a database error</i>
+      &lt;cfcatch Type=&quot;Database&quot;&gt;
+         &lt;cfif <i>Error is of type I can Handle</i>&gt;
+            <i>Handle it</i>
+         &lt;cfelse&gt;
+            &lt;cfrethrow&gt;
+         &lt;/cfif
+      &lt;/cfcatch&gt;
+   &lt;/cftry&gt;
+   &lt;cfcatch Type=&quot;Any&quot;&gt;
+      <i>General Error Handling code</i>
+   &lt;/cfcatch&gt;
+&lt;/cftry&gt;
+</pre><p>Although this example uses a Database error as an example, you can use any <code>cfcatch</code> type attribute in the innermost error type. </p>
+<p>Follow these rules when you use the <code>cfrethrow</code> tag:</p>
+<ul><li>Nest <code>cftry</code> tags, with one tag for each level of error handling hierarchy. Each level contains the <code>cfcatch</code> tags for that level of error granularity.</li>
+<li>Place the most general error catching code in the outermost <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a> block.</li>
+<li>Place the most specific error catching code in the innermost <code>cftry</code> block.</li>
+<li>Place the code that can cause an exception error at the top of the innermost <code>cftry</code> block.</li>
+<li>End each <code>cfcatch</code> block except those in the outermost <code>cftry</code> block with a <code>cfrethrow</code> tag.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors38.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

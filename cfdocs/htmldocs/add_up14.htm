@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: using SQL UPDATE with cfquery</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: using SQL UPDATE with cfquery</h1>
+<p>In this exercise, you will develop a page to increase the price of every trip by 10%. This page runs only once and is not part of the Trips Maintenance application. This exercise shows how to update many database rows using a single SQL UPDATE statement and the ColdFusion <code>cfquery</code> tag.</p>
+<h4>To update multiple database rows using SQL UPDATE with cfquery:</h4>
+<ol><li>In an editor, open a new page and save it as priceincrease.cfm in the my_app directory.</li><li>Remove any lines of code that your editor added.</li><li>Add the following code:</li><pre>&lt;!---Routine to increase trip price by 10% ---&gt;
+&lt;cfquery name=&quot;TripQuery&quot; dataSource=&quot;CompassTravel&quot;&gt;
+    UPDATE trips SET price = price * 1.1
+&lt;/cfquery&gt;
+&lt;cfoutput&gt; New prices are now in effect.&lt;/cfoutput&gt;</pre> 
+<li>Save the page then test the page by doing the following tasks:</li><ol><li>	Use the Trip Maintenance application to take note of the price of any trip by viewing tripdetail.cfm in a browser.</li><li>Test by opening the priceincrease.cfmpage in your browser. This page automatically updates the prices in the trips table.</li><li>Use the Trip Maintenance application to verify that the query successfully increased the price of the trip by 10%. To do this, navigate to the tripdetail.cfm and locate the trip you noted in step 4a. The price of this trip is now 10% higher.</li></ol></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_up14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

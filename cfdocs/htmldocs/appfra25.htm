@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Flushing cached pages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Flushing cached pages</h1>
+<p>ColdFusion automatically flushes any cached page if you change the code on the page. It also automatically flushes pages after the expiration timespan passes.</p>
+<p>You can use the <a  href="tags-pa8.htm#wp1097532"><code>cfcache</code></a> tag with the <code>action=&quot;flush&quot;</code> attribute to immediately flush one or more cached pages. You can optionally specify the directory that contains the cached pages to be flushed and a URL pattern that identifies the pages to flush. If you do not specify a URL pattern, all pages in the directory are flushed. The URL pattern can include asterisk (*) wildcards to specify parts of the URL that can vary.</p>
+<p>When you use the <code>cfcache</code> tag to flush cached pages, ColdFusion deletes the pages cached on the server. If a flushed page is cached on the client system, it is deleted, and a new copy gets cached, the next time the client tries to access the ColdFusion page.</p>
+<p>The following example flushes all the pages in the e:/temp/page_cache/monthly directory that start with HR:</p>
+<pre>&lt;cfcache action=&quot;flush&quot; directory=&quot;e:/temp/page_cache/monthly&quot; expirURL=&quot;HR*&quot;&gt;
+</pre><p>If you have a ColdFusion page that updates data you use in cached pages, the page that does the updating includes a <code>cfcache</code> tag that flushes all pages that use the data.</p>
+<p>For more information on the <a  href="tags-pa8.htm#wp1097532"><code>cfcache</code></a> tag, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appfra25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Usage notes for the preservedata attribute</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Usage notes for the preservedata attribute</h1>
+<p>When using the <code>preservedata</code> attribute, follow these guidelines: </p>
+<ul><li>In <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a>, the <code>preservedata</code> attribute causes the tree to expand the tree to the previously selected element. For this to work correctly, you must also set the <code>completePath</code> attribute to True.</li>
+<li>The <code>preservedata</code> attribute has no effect on <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a>. If you populate the control from a query, you must update the data source with the new data (typically by using <a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a>) before redisplaying the grid. The grid then displays the updated database information.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynamic6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

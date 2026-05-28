@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructSort</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructSort</h1>
+<h4></h4>
+<p>Returns a sorted array of the top level keys in a structure. Sorts using alphabetic or numeric sorting, and can sort based on the values of any structure element.</p>
+<h4></h4>
+<p>An array of top-level key names (strings), sorted by the value of the specified subelement. </p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructSort</strong></code>(<i>base, sortType, sortOrder, pathToSubElement</i>)
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>base</p>
+</td>
+<td><p>A ColdFusion struct with one field (an associative array).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sortType </p>
+</td>
+<td><ul><li>numeric</li>
+<li>text: case sensitive (all lower-case letters precede the first upper-case letter). Default.</li>
+<li>textnocase</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>sortOrder</p>
+</td>
+<td><ul><li>asc: ascending (a to z) sort order. Default.</li>
+<li>desc: descending (z to a) sort order</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>pathToSubElement</p>
+</td>
+<td><p>String or a variable that contains one.</p>
+<p>Path to apply to each top-level key, to reach element value by which to sort. Default: nothing (top-level entries sorted by their own values).</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>pathToSubElement</code> string does not support array notation, and only supports substructures of structures.</p>
+<p>This function does not sort or change the structure.</p>
+<h4></h4>
+<pre>&lt;cfscript&gt;
+   salaries = StructNew() ;
+   employees = StructNew() ;
+   departments = StructNew() ;
+   for ( i=1; i lt 6; i=i+1 )
+   {
+      salary = 120000 - i*10000 ;
+      salaries[&quot;employee#i#&quot;] = salary ;
+      
+      employee = StructNew() ;
+      employee[&quot;salary&quot;] = salary ; 
+      // employee.salary = salary ;
+      employees[&quot;employee#i#&quot;] = employee ;
+      
+      departments[&quot;department#i#&quot;] = StructNew() ;
+      departments[&quot;department#i#&quot;].boss = employee ;      
+   }
+&lt;/cfscript&gt;
+
+&lt;cfoutput&gt;
+&lt;p&gt;list of employees based on the salary (text search): &lt;br&gt;
+1) #ArrayToList( StructSort( salaries ) )#&lt;br&gt;
+2) #ArrayToList( StructSort( salaries, &quot;text&quot;, &quot;ASC&quot; ) )#&lt;br&gt;
+3) #ArrayToList( StructSort( salaries, &quot;textnocase&quot;, &quot;ASC&quot; ) )#&lt;br&gt;
+4) #ArrayToList( StructSort( salaries, &quot;text&quot;, &quot;DESC&quot; ) )#&lt;br&gt;
+&lt;p&gt;list of employees based on the salary (numeric search): &lt;br&gt;
+5) #ArrayToList( StructSort( salaries, &quot;numeric&quot;, &quot;ASC&quot; ) )#&lt;br&gt;
+6) #ArrayToList( StructSort( salaries, &quot;numeric&quot;, &quot;DESC&quot; ) )#&lt;br&gt;
+&lt;p&gt;list of employees based on the salary (subfield search): &lt;br&gt;
+7) #ArrayToList( StructSort( employees, &quot;numeric&quot;, &quot;DESC&quot;, &quot;salary&quot; ) )#&lt;br&gt;
+8) #ArrayToList( StructSort( employees, &quot;text&quot;, &quot;ASC&quot;,  &quot;salary&quot; ) )#&lt;br&gt;
+&lt;p&gt;list of departments based on the salary (sub-sub-field search): &lt;br&gt;
+9) #ArrayToList( StructSort( departments, &quot;text&quot;, &quot;ASC&quot;, &quot;boss.salary&quot; ) )#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;!--- add an invalid element and test that it throws an error ---&gt;
+&lt;p&gt;&lt;p&gt;
+&lt;cfset employees[ &quot;employee4&quot; ] = StructNew()&gt;
+&lt;cftry&gt;
+   &lt;cfset temp = StructSort( employees, &quot;text&quot;, &quot;ASC&quot;, &quot;salary&quot; )&gt;
+   &lt;cfoutput&gt;We have a problem - this was supposed to throw an exception!&lt;br&gt;<br />&lt;/cfoutput&gt;
+&lt;cfcatch type=&quot;any&quot;&gt;
+   &lt;cfoutput&gt;
+      ERROR: &lt;b&gt;This error was expected!&lt;/b&gt;&lt;br&gt;
+      #cfcatch.message# - #cfcatch.detail#&lt;br&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfcatch&gt;
+&lt;/cftry&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca104.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

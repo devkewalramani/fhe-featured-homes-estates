@@ -1,0 +1,146 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-loglevel</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-loglevel</h1>
+<p><strong>Syntax</strong>: <code>-loglevel [nostdout] argument</code></p>
+<p>Specifies the types of messages to log. By default, messages are written to standard output and to various log files in the subdirectory named /log beneath the Verity Spider job directory. If you add nostdout to the <code>-loglevel</code> option, messages are not written to standard output. Log files, however, are still created.</p>
+<p>The following table describes valid message types:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Message type
+</th>
+<th>Description 
+</th>
+</tr>
+<tr valign="top">
+<td><p>information</p>
+</td>
+<td><p>Licensing information written to info.log. Included with all arguments. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>warning</p>
+</td>
+<td><p>Warning messages written to warning.log. Included with all arguments. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error</p>
+</td>
+<td><p>Error messages written to error.log. Included with all arguments. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>badkey</p>
+</td>
+<td><p>Messages regarding keys that could not be indexed due to invalid documents, written to badkey.log. Included with all arguments. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>progress</p>
+</td>
+<td><p>Current state of a document key written to progress.log. Note that a key with a progress of &quot;inserting&quot; might be a badkey and therefore skipped, rather than an indexed key. Included with all arguments. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>summary</p>
+</td>
+<td><p>Inserted, indexed, and ignored messages written to summary.log. Included with all arguments except skip. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>skip</p>
+</td>
+<td><p>Skipped documents, with explanation, written to skip.log. Included with all arguments, except summary. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>debug</p>
+</td>
+<td><p>Internal Verity Spider processing messages, such as enqueued, written to debug.log. Included with both debug and trace arguments. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>trace</p>
+</td>
+<td><p>Internal Verity Spider processing messages written to debug.log. Included only with the trace argument. </p>
+</td>
+</tr>
+</table>
+<p>Choose one of the following arguments to determine which message types are logged:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Loglevel <br />arguments
+</th>
+<th><br />Description 
+</th>
+</tr>
+<tr valign="top">
+<td><p>summary</p>
+</td>
+<td><p>Includes the following message types:</p>
+<p>information, warning, error, badkey, progress, summary</p>
+<p>Use this option only if you do not want skip type messages. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>skip</p>
+</td>
+<td><p>Includes the following message types:</p>
+<p>information, warning, error, badkey, progress, skip</p>
+<p>Use this option only if you do not want summary type messages. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>verbose</p>
+</td>
+<td><p>Includes the following message types:</p>
+<p>information, warning, error, badkey, progress, summary, skip </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>debug</p>
+</td>
+<td><p>Includes the following message types:</p>
+<p>information, warning, error, badkey, progress, summary, skip, debug</p>
+<p>Note: Only use this argument at the direction of Verity technical support or for troubleshooting indexing problems. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>trace</p>
+</td>
+<td><p>Includes the following message types:</p>
+<p>information, warning, error, badkey, progress, summary, skip, debug, trace</p>
+<p>Note: Only use this argument at the direction of Verity technical support or for troubleshooting indexing problems. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide94.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

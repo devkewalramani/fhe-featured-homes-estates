@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using cfinvoke to consume a web service</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using cfinvoke to consume a web service</h1>
+<p>This section describes how to consume a web service using the <code>cfinvoke</code> tag. With the <a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a> tag, you reference the WSDL file and invoke an operation on the web service with a single tag. </p>
+<p>The <code>cfinvoke</code> tag has the following syntax:</p>
+<pre>&lt;cfinvoke 
+   webservice = &quot;<code><i>URLtoWSDL</i></code>&quot; 
+   method = &quot;<code><i>operationName</i></code>&quot;
+   <code><i>inputParam1 = &quot;val1&quot;</i></code>
+   <code><i>inputParam2 = &quot;val2&quot;</i></code>
+   ...
+   returnVariable = &quot;<code><i>varName</i></code>&quot;
+&gt;
+</pre><p>where:</p>
+<ul><li><code>webservice</code> specifies the URL to the WSDL file for the web service.</li>
+<li><code>method</code> specifies the operation of the web service to invoke.</li>
+<li><code><i>inputParamN</i></code> specifies an input parameter passed to the operation. </li>
+<li><code>returnVariable</code> specifies the name of the variable that contains any results returned from the web service. </li>
+</ul><h4>To access a web service using cfinvoke:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;cfinvoke 
+   webservice = &quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;
+   method = &quot;BabelFish&quot;
+   translationmode = &quot;en_es&quot; 
+   sourcedata = &quot;Hello world, friend&quot;
+   returnVariable = &quot;foo&quot;&gt;
+&lt;cfoutput&gt;#foo#&lt;/cfoutput&gt;</pre> 
+<li>Save the page as wscfc.cfm in your web root directory.</li><li>View the page in your browser.</li><p>The following string appears in your browser:</p>
+<pre>Hola mundo, amigo</pre></ol><p>You can pass parameters to web services using two other mechanisms: the <a  href="tags-p68.htm#wp3014048"><code>cfinvokeargument</code></a> tag and the <code>argumentCollection</code> attribute of the <a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a> tag. </p>
+<p>To pass parameters using the <code>cfinvokeargument</code> tag, you write your call to the web service, as the following code shows: </p>
+<pre>&lt;cfinvoke
+   webservice =&quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;
+   method =&quot;BabelFish&quot;
+   returnVariable = &quot;varName&quot; &gt;
+<strong>      &lt;cfinvokeargument name=&quot;translationmode&quot; value=&quot;en_es&quot;&gt;</strong>
+<strong>      &lt;cfinvokeargument name=&quot;sourcedata&quot; value=&quot;Hello world, friend&quot;&gt;</strong>
+&lt;/cfinvoke&gt;
+&lt;cfoutput&gt;#varName#&lt;/cfoutput&gt;   
+</pre><p>The <code>cfinvokeargument</code> tag is a nested tag of the <code>cfinvoke</code> tag that lets you specify the name and value of a parameter passed to the web service. </p>
+<p>You can also use an attribute collection to pass parameters. An attribute collections is a structure where each structure key corresponds to a parameter name and each structure value is the parameter value passed for the corresponding key. The following example shows an invocation of a web service using an attribute collection: </p>
+<pre>&lt;cfscript&gt;
+   stArgs = structNew();
+   stArgs.translationmode = &quot;en_es&quot;;
+   stArgs.sourceData= &quot;Hello world, friend&quot;;
+&lt;/cfscript&gt;
+
+&lt;cfinvoke
+   webservice = &quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;
+   method     = &quot;BabelFish&quot;
+<strong>   argumentCollection = &quot;#stArgs#&quot;</strong>
+   returnVariable = &quot;varName&quot; &gt; 
+&lt;cfoutput&gt;#varName#&lt;/cfoutput&gt;   
+</pre><p>In this example, you create the structure in a CFScript block, but you can use any ColdFusion method to create the structure. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>URLDecode</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>URLDecode</h1>
+<h4></h4>
+<p>Decodes a URL-encoded string. </p>
+<h4></h4>
+<p>A copy of a string, decoded.</p>
+<h4></h4>
+<p><a  href="functio5.htm#wp1098761">Conversion functions</a>, <a  href="functi15.htm#wp3493621">Other functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>URLDecode</strong></code>(urlEncodedString[, charset])
+</pre><h4></h4>
+<p><a  href="funca114.htm#wp1114140"><code>URLEncodedFormat</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed the default charset: the default charset is the character encoding of the URL scope.</p>
+<p>ColdFusion MX: </p>
+<ul><li>Changed Unicode support: ColdFusion supports the Java UCS-2 representation of Unicode character values 0-65535. (Earlier releases supported ASCII values.) </li>
+<li>Added the <code>charset</code> parameter.</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>urlEncodedString</p>
+</td>
+<td><p>URL-encoded string or a variable that contains one.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>charset</p>
+</td>
+<td><p>The character encoding in which the URL is encoded. Optional.</p>
+<p>The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>For more information on character encoding, see:<br />www.w3.org/International/O-charset.html. </p>
+<p>Default: the character encoding of the URL scope. See <a  href="functa79.htm#wp4567695">SetEncoding</a>.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>URL encoding formats some characters with a percent sign and the two-character hexadecimal representation of the character. For example, a character whose code is 129 is encoded as <code>%81</code>. A space is encoded with a plus sign. </p>
+<p>Query strings in HTTP are always URL-encoded. </p>
+<h4></h4>
+<p>This example creates, encodes, and decodes a string that contains ASCII character codes.</p>
+<pre>&lt;cfscript&gt;
+   // Build string
+   s = &quot;&quot;;
+   for (c = 1; c lte 256; c = c + 1)
+   {
+      s = s &amp; chr(c);
+   }
+   // Encode string and display result
+   enc = URLEncodedFormat(s);
+   WriteOutput(&quot;Encoded string is: &#39;#enc#&#39;.&lt;br&gt;&quot;);
+   // Decode and compare result with original
+   dec = URLDecode(enc);
+   if (dec neq s)
+   {
+      WriteOutput(&quot;Decoded is not the same as encoded.&quot;);
+   }
+   else
+   {
+      WriteOutput(&quot;All&#39;s quiet on the Western front.&quot;);
+   }
+&lt;/cfscript&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca113.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>How user edits are returned</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>How user edits are returned</h1>
+<p>ColdFusion creates the following arrays as Form variables to return edits to grid rows and cells:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Array reference
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>gridname.colname[change_index]</p>
+</td>
+<td><p>Stores the new value of an edited cell.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>gridname.Original.colname [change_index]</p>
+</td>
+<td><p>Stores the original value of the edited grid cell.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>gridname.RowStatus.Action [change_index]</p>
+</td>
+<td><p>Stores the edit type made to the edited grid row: D for delete, I for insert, or U for update. </p>
+</td>
+</tr>
+</table>
+<p>When a user selects and changes data in a row, ColdFusion creates arrays to store the following information for rows that are updated, inserted, or deleted:</p>
+<ul><li>The original values for all columns</li>
+<li>The new column values</li>
+<li>The type of change</li>
+</ul><p>For example, the following arrays are created if you update a <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> called &quot;mygrid&quot; consisting of two displayable columns, (col1, col2) and one hidden column (col3): </p>
+<pre>Form.mygrid.col1[ change_index ]
+Form.mygrid.col2[ change_index ]
+Form.mygrid.col3[ change_index ]
+Form.mygrid.original.col1[ change_index ]
+Form.mygrid.original.col2[ change_index ]
+Form.mygrid.original.col3[ change_index ]
+Form.mygrid.RowStatus.Action[ change_index ]
+</pre><p>The value of change_index increments for each row that changes, and does not indicate the specific row number. When the user updates data or inserts or deletes rows, the action page gets one array for each changed column, and the RowStatus.Action array. The action page does not get arrays for unchanged columns. </p>
+<p>If the user makes a change to a single cell in col2, you can access the edit operation, the original cell value, and the edited cell value in the following arrays:</p>
+<pre>Form.mygrid.RowStatus.Action[1]<br />Form.mygrid.col2[1]<br />Form.mygrid.original.col2[1]
+</pre><p>If the user changes the values of the cells in col1 and col3 in one row and the cell in col2 in another row, the information about the original and changed values is in the following array entries:</p>
+<pre>Form.mygrid.RowStatus.Action[1]<br />Form.mygrid.col1[1]<br />Form.mygrid.original.col1[1]<br />Form.mygrid.col3[1]<br />Form.mygrid.original.col3[1]
+Form.mygrid.RowStatus.Action[2]<br />Form.mygrid.col2[2]<br />Form.mygrid.original.col2[2]
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

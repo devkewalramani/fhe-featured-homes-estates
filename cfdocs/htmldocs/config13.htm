@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuring Netscape Enterprise or iPlanet web server in Windows</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuring Netscape Enterprise or iPlanet web server in Windows</h1>
+<p>This section describes how to configure Netscape Enterprise web server 3.6x or iPlanet web server (4.x or 6.x) for ColdFusion MX in Windows, and how to verify your configuration. You configure Netscape or iPlanet using the Web Server Configuration Tool in either GUI or command-line mode. This discussion describes how to use GUI mode. To use the command line, open the batch files located in <i>cf_root</i>\bin\connectors. For more information, see the Web Server Management chapter of <i>Configuring and Administering ColdFusion MX</i>.</p>
+<h4>To configure Netscape or iPlanet for ColdFusion MX in Windows:</h4>
+<ol><li>Start the Web Server Configuration Tool by selecting <strong>Start &gt; Programs &gt; Macromedia ColdFusion MX &gt; Web Server Configuration Tool</strong> from the Start menu.</li><li>Click Add.</li><li>In the Server drop-down list box, select the host name and the server or cluster name to configure. For the ColdFusion MX server configuration, this is always default. Clustering support is only available on the JRun J2EE configuration.</li><p><strong>Note: </strong>The server or cluster does not have to reside on the web server computer.</p><li>In the Web Server Properties area, select Netscape Enterprise Server/iPlanet and specify the path to the directory that contains the obj.conf file.</li><li>Select <strong>Configure web server for ColdFusion MX applications</strong>. </li><p><strong>Caution: </strong>Omitting the previous step causes your web server to serve ColdFusion MX source code.</p><li>Click OK.</li><li>Copy the CFIDE and cfdocs directories from <i>cf_root</i>\wwwroot to your web server root directory. In addition, copy your application's CFM pages from <i>cf_root</i>\wwwroot to your web server root directory.</li></ol><h4>To verify your Netscape or iPlanet configuration:</h4>
+<ol><li>Verify that the following file was created: <i>cf_root</i>\runtime\lib\wsconfig\<i>number</i>\jrun_nsapi35.dll (server configuration) or <i>jrun_root</i>/lib/wsconfig/<i>number</i>/jrun_nsapi35.dll (JRun J2EE configuration).</li><li>Open the Netscape configuration file, obj.conf, in the web server directory (for example, in C:\iPlanet\Servers\https-<i>yourserver</i>\config\obj.conf).</li><li>Verify that the following line was added to the file:</li><pre>NameTrans fn=&quot;jrunfilter&quot;</pre><li>Verify that <i>#JRun</i> prefixes the following <code>NameTrans</code> line in the file:</li><pre>#JRun NameTrans fn=&quot;pfx2dir&quot; from=&quot;/servlet&quot; <br />dir=&quot;$docroot/servlet&quot; name=&quot;ServletByExt&quot;</pre><li>Verify that the following object element is at the end of the file:</li><pre>&lt;Object name=&quot;jrun&quot;&gt;
+PathCheck fn=&quot;jrunfilter&quot;
+Service fn=&quot;jrunservice&quot;
+&lt;/Object&gt;</pre> 
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

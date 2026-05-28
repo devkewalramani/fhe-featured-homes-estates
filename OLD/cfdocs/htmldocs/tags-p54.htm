@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfgridrow</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfgridrow</h1>
+<h4></h4>
+<p>Lets you define a cfgrid that does not use a query as source for row data. If a query attribute is specified in cfgrid, the cfgridrow tags are ignored.</p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cfgridrow <br />   data = &quot;col1, col2, ...&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a><code>, </code><a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code>, </code><a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a><code>, </code><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>data</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Delimited list of column values. If a value contains a comma, it must be escaped with another comma.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following code shows how to populate a grid from a list with the <code>cfgridrow</code> tag: </p>
+<pre>&lt;cfset MyList1 = &quot;Rome,Athens,Perth,Brasilia&quot;&gt;
+&lt;cfset MyList2 = &quot;Italy,Greece,Australia,Brazil&quot;&gt;
+&lt;cfform
+   name = &quot;someform&quot; action = &quot;cfform.cfm&quot;&gt;
+&lt;cfgrid name=&quot;GeoGrid&quot; autowidth = &quot;yes&quot; vspace = &quot;4&quot; <br />height = &quot;120&quot; font=&quot;tahoma&quot; gridlines=&quot;yes&quot; <br />rowheaders=&quot;yes&quot; rowheaderalign=&quot;left&quot; colheaders=&quot;yes&quot; &gt;
+
+   &lt;cfgridcolumn NAME=&quot;City&quot; header=&quot;City&quot;&gt;
+   &lt;cfgridcolumn NAME=&quot;Country&quot; header=&quot;Country&quot;&gt;
+
+   &lt;cfloop index=&quot;Counter&quot; from=&quot;1&quot; to=&quot;#ListLen(MyList1)#&quot;&gt;
+      &lt;cfgridrow data =<br />&quot;#ListGetAt(MyList1,Counter)#,#ListGetAt(MyList2,(Counter))#&quot;&gt;
+   &lt;/cfloop&gt;   
+&lt;/cfgrid&gt;
+&lt;/cfform&gt;
+</pre><h4></h4>
+<p>For a code example, see <a  href="tags-p46.htm#wp1836171">cfgrid</a>.</p>
+<p>The following example populates two grids from the results of a query, as follows:</p>
+<ul><li>One uses <code>cfgridrow</code> within the <code>cfquery</code> tag, using the query to generate rows</li>
+<li>One uses <code>cfgridrow</code> outside the <code>cfquery</code> tag, using a <code>cfloop</code> tag to generate rows. </li>
+</ul><pre>&lt;!--- This example shows cfgrid, cfgridcolumn, cfgridrow, cfgridupdate tags ---&gt;
+&lt;!--- If the gridEntered form field has been tripped, perform the gridupdate <br />on the table specified in the database. Using the default value<br />keyonly=yes lets us change only the information that differs from<br />the previous grid ---&gt;
+&lt;cfif isdefined(&quot;form.gridentered&quot;) is true&gt;
+&lt;cfgridupdate grid=&quot;FirstGrid&quot; datasource=&quot;cfsnippets&quot; 
+   tablename=&quot;CourseList&quot; keyonly=&quot;Yes&quot;&gt;
+&lt;/cfif&gt;
+&lt;!--- query the database to fill up the grid ---&gt;
+&lt;cfquery name=&quot;GetCourses&quot; datasource=&quot;cfsnippets&quot;&gt;
+   select   Course_ID, Dept_ID, CorNumber, CorName, CorLevel, CorDesc
+   FROM     CourseList
+   ORDER by Dept_ID ASC, CorNumber ASC
+&lt;/cfquery&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;cfgridrow example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;cfgridrow Example&lt;/h3&gt;
+&lt;I&gt;Try adding a course to the database, and then deleting it.&lt;/I&gt;
+&lt;!--- call the cfform to allow us to use cfgrid controls ---&gt;
+&lt;cfform action=&quot;cfgridrow.cfm&quot;&gt;
+
+&lt;!--- When inserting rows while running under UNIX, you must also specify <br />a value for Course_ID ---&gt;
+&lt;!--- cfgridcolumn tags are used to change the parameters involved in <br />displaying each data field in the table---&gt;
+
+&lt;cfgrid name=&quot;FirstGrid&quot; width=&quot;600&quot; query=&quot;GetCourses&quot; insert=&quot;yes&quot;
+   delete=&quot;yes&quot; sort=&quot;yes&quot; font=&quot;tahoma&quot; bold=&quot;no&quot; italic=&quot;no&quot;
+   appendkey=&quot;no&quot; highlighthref=&quot;no&quot; griddataalign=&quot;left&quot; gridlines=&quot;yes&quot;
+   rowheaders=&quot;yes&quot; rowheaderalign=&quot;left&quot; rowheaderitalic=&quot;no&quot;
+   rowheaderbold=&quot;no&quot; colheaders=&quot;yes&quot; colheaderalign=&quot;left&quot;
+   colheaderitalic=&quot;no&quot; colheaderbold=&quot;no&quot; selectcolor=&quot;red&quot;
+   selectmode=&quot;edit&quot; picturebar=&quot;no&quot; insertbutton=&quot;to insert&quot;
+   deletebutton=&quot;to delete&quot; sortascendingbutton=&quot;sort asc&quot;
+   sortdescendingbutton=&quot;sort desc&quot;&gt;
+   &lt;cfgridcolumn name=&quot;Dept_ID&quot; header=&quot;Department&quot; headeralign=&quot;left&quot;<br />dataalign=&quot;left&quot; bold=&quot;yes&quot; italic=&quot;no&quot; select=&quot;yes&quot; <br />display=&quot;yes&quot; headerbold=&quot;no&quot; headeritalic=&quot;yes&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorNumber&quot; header=&quot;Course ##&quot; headeralign=&quot;left&quot;<br />dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot; <br />display=&quot;yes&quot; headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorName&quot; header=&quot;Name&quot; headeralign=&quot;left&quot; <br />dataalign=&quot;left&quot; font=&quot;times&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot;<br />display=&quot;yes&quot; headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorLevel&quot; header=&quot;Level&quot; headeralign=&quot;left&quot; <br />dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot; display=&quot;yes&quot;<br />headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorDesc&quot; header=&quot;Description&quot; headeralign=&quot;left&quot;<br />dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot; display=&quot;yes&quot;<br />headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;Course_ID&quot; header=&quot;Course ID (Do Not Specify on NT)&quot;<br />dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot; display=&quot;yes&quot;<br />headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+&lt;/cfgrid&gt;
+
+&lt;!--- send the grid back to this page, where we  determine whether anything has<br />changed, and thus whether to run the cfgridupdate ---&gt;
+&lt;input type=&quot;Submit&quot; name=&quot;submit&quot; value=&quot;Apply Changes&quot;&gt;
+&lt;input type=&quot;hidden&quot; name=&quot;gridEntered&quot; value=&quot;yes&quot;&gt;
+
+&lt;h3&gt;Example Two&lt;/h3&gt;
+&lt;p&gt;This grid shows how the same grid can be built using cfgridrow with cfloop<br />(i.e., defining query external to cfgrid, rather than within cfgrid).&lt;/p&gt;
+&lt;!--- cfgridcolumn is used to define  container columns. 
+     cfgridrow is used to define the data put into those containers ---&gt;
+&lt;cfgrid name=&quot;SecondGrid&quot; width=600 insert=&quot;no&quot; 
+   delete=&quot;no&quot; sort=&quot;yes&quot; bold=&quot;no&quot; italic=&quot;no&quot; 
+   appendkey=&quot;no&quot; highlighthref=&quot;no&quot; griddataalign=&quot;left&quot; gridlines=&quot;yes&quot; 
+   rowheaders=&quot;no&quot; rowheaderalign=&quot;left&quot; rowheaderitalic=&quot;no&quot; 
+   rowheaderbold=&quot;no&quot; colheaders=&quot;yes&quot; colheaderalign=&quot;left&quot; 
+   colheaderitalic=&quot;no&quot; colheaderbold=&quot;no&quot; selectmode=&quot;browse&quot; 
+   picturebar=&quot;yes&quot;&gt;
+   &lt;cfgridcolumn name=&quot;Course_ID&quot; dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot;<br />select=&quot;no&quot; display=&quot;no&quot; headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;Dept_ID&quot; header=&quot;Department&quot; headeralign=&quot;left&quot;<br />dataalign=&quot;left&quot; bold=&quot;yes&quot; italic=&quot;no&quot; select=&quot;yes&quot; <br />display=&quot;yes&quot; headerbold=&quot;no&quot; headeritalic=&quot;yes&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorNumber&quot; header=&quot;Course ##&quot; headeralign=&quot;left&quot;<br />dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot; <br />display=&quot;yes&quot; headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorName&quot; header=&quot;Name&quot; headeralign=&quot;left&quot; <br />dataalign=&quot;left&quot; font=&quot;times&quot; bold=&quot;no&quot; italic=&quot;no&quot; <br />select=&quot;yes&quot; display=&quot;yes&quot; headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorLevel&quot; header=&quot;level&quot; headeralign=&quot;left&quot; <br />dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot; <br />display=&quot;yes&quot; headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+   &lt;cfgridcolumn name=&quot;CorDesc&quot; header=&quot;Description&quot; headeralign=&quot;LEFT&quot;<br />dataalign=&quot;left&quot; bold=&quot;no&quot; italic=&quot;no&quot; select=&quot;yes&quot; display=&quot;yes&quot;<br />headerbold=&quot;no&quot; headeritalic=&quot;no&quot;&gt;
+&lt;!--- use cfloop, loop through query, define cfgridrow data each time through ---&gt;
+   &lt;cfloop query=&quot;GetCourses&quot;&gt;
+      <code><strong>&lt;cfgridrow data=&quot;#Course_ID#,#Dept_ID#,#CorNumber#,#CorName#,<br />#CorLevel#,#CorDesc#&quot;&gt;</strong></code>
+   &lt;/cfloop&gt;   
+&lt;/cfgrid&gt;
+&lt;/cfform&gt;
+&lt;/body&gt;
+&lt;/html&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p54.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

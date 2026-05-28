@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Calling the CFX tag from a ColdFusion page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Calling the CFX tag from a ColdFusion page</h1>
+<p>You call Java CFX tags from within ColdFusion pages by using the name of the CFX tag that is registered on the ColdFusion MX Administrator CFX tags page. This name should be the prefix <code>cfx_</code> followed by the class name (without the .class extension). </p>
+<h4>To register a Java CFX tag in the ColdFusion MX Administrator:</h4>
+<ol><li>On the ColdFusion MX Administrator Server tab, select <strong>Extensions &gt; CFX Tags</strong> to open the CFX Tags page.</li><li>Click Register Java CFX.</li><li>Enter the tag name (for example, <code>cfx_MyHelloColdFusion</code>).</li><li>Enter the class name without the .class extension (for example, <code>MyHelloColdFusion</code>).</li><li>(Optional) Enter a description.</li><li>Click Submit.</li></ol><p>You can now call the tag from a ColdFusion page.</p>
+<h4>To call a CFX tag from a ColdFusion page:</h4>
+<ol><li>Create a ColdFusion page (.cfm) in your editor with the following content to call the HelloColdFusion custom tag:</li><pre>&lt;html&gt;
+&lt;body&gt;
+   &lt;cfx_MyHelloColdFusion NAME=&quot;Les&quot;&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file in a directory configured to serve ColdFusion pages. For example, you can save the file as C:\inetpub\wwwroot\cfdocs\testjavacfx.cfm on Windows or /home/docroot/cfdocs/testjavacfx.cfm on UNIX.</li><li>If you have not already done so, register the CFX tag in the ColdFusion MX Administrator (see <a  href="cfxtag31.htm#wp1096674">Registering CFX tags</a>).</li><li>Request the page from your browser using the appropriate URL; for example:</li><p>http://localhost/cfdocs/testjavacfx.cfm</p>
+</ol><p>ColdFusion processes the page and returns a page that displays the text &quot;Hello, Les.&quot; If an error is returned instead, check the source code to make sure you have entered it correctly.</p>
+<h4>To delete a CFX tag in the ColdFusion MX Administrator:</h4>
+<ol><li>On the ColdFusion MX Administrator Server tab, select <strong>Extensions &gt; CFX Tags</strong> to open the CFX Tags page.</li><li>For the tag you want to delete, click the Delete icon in the Controls column of the Registered CFX Tags list.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxtags9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

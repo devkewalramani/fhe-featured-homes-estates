@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example: Application.cfm</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example: Application.cfm</h1>
+<p>The Application.cfm page consists of the following:</p>
+<pre>&lt;cfapplication name=&quot;Orders&quot; sessionmanagement=&quot;Yes&quot; loginStorage=&quot;Session&quot;&gt;
+
+&lt;cfif IsDefined(&quot;Form.logout&quot;)&gt;
+   &lt;cflogout&gt;
+&lt;/cfif&gt;
+
+&lt;cflogin&gt;
+   &lt;cfif NOT IsDefined(&quot;cflogin&quot;)&gt;
+      &lt;cfinclude template=&quot;loginform.cfm&quot;&gt;
+      &lt;cfabort&gt;
+   &lt;cfelse&gt;
+      &lt;cfif cflogin.name IS &quot;&quot; OR cflogin.password IS &quot;&quot;&gt;
+         &lt;cfoutput&gt;
+            &lt;H2&gt;You must enter text in both the User Name and Password fields&lt;/H2&gt;
+         &lt;/cfoutput&gt;
+         &lt;cfinclude template=&quot;loginform.cfm&quot;&gt;
+         &lt;cfabort&gt;
+      &lt;cfelse&gt;
+         &lt;cfquery name=&quot;loginQuery&quot; dataSource=&quot;CompanyInfo&quot;&gt;
+         SELECT UserID, Roles
+         FROM LoginInfo
+         WHERE
+            UserID = &#39;#cflogin.name#&#39;
+            AND Password = &#39;#cflogin.password#&#39;
+         &lt;/cfquery&gt;
+         &lt;cfif loginQuery.Roles NEQ &quot;&quot;&gt;
+            &lt;cfloginuser name=&quot;#cflogin.name#&quot; Password = &quot;#cflogin.password#&quot;
+               roles=&quot;#loginQuery.Roles#&quot;&gt;
+         &lt;cfelse&gt;
+            &lt;cfoutput&gt;
+               &lt;H2&gt;Your login information is not valid.&lt;br&gt;
+               Please Try again&lt;/H2&gt;
+            &lt;/cfoutput&gt;   
+            &lt;cfinclude template=&quot;loginform.cfm&quot;&gt;
+            &lt;cfabort&gt;
+         &lt;/cfif&gt;
+      &lt;/cfif&gt;   
+   &lt;/cfif&gt;
+&lt;/cflogin&gt;
+
+
+&lt;cfif GetAuthUser() NEQ &quot;&quot;&gt;
+   &lt;cfoutput&gt;
+       &lt;form action=&quot;MyApp/index.cfm&quot; method=&quot;Post&quot;&gt;
+         &lt;input type=&quot;submit&quot; Name=&quot;Logout&quot; value=&quot;Logout&quot;&gt;
+      &lt;/form&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The Application.cfm page executes before the code in each ColdFusion page in an application. For more information on the Application.cfm page and when it is executed, see <a  href="appframe.htm#wp1101532">Designing and Optimizing a ColdFusion Application</a>.</p>
+<p>The following table describes the CFML code in Application.cfm and its function:<code>.</code></p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfapplication name=&quot;Orders&quot;
+   sessionmanagement=&quot;Yes&quot;
+&gt;   loginStorage=&quot;Session&quot;
+</pre></td>
+<td><p>Identifies the application, enables the Session scope, and enables storing login information in the Session scope.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfif IsDefined(&quot;Form.logout&quot;)&gt;
+   &lt;cflogout&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>If the user just submitted the logout form, logs out the user. The following <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a><code> </code>tag runs as a result.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cflogin&gt;
+   &lt;cfif NOT IsDefined(&quot;cflogin&quot;)&gt;
+      &lt;cfinclude template=&quot;loginform.cfm&quot;&gt;
+      &lt;cfabort&gt;
+
+</pre></td>
+<td><p>Executes if there is no logged-in user.</p>
+<p>Tests to see if the user has submitted a login form. If not, uses <code>cfinclude</code> to display the form. The built-in <code>cflogin</code> variable exists and contains the user name and password only if the login form used <code>j_username</code> and <code>j_password</code> for the input fields.</p>
+<p>The <a  href="tags-pt1.htm#wp3400401"><code>cfabort</code></a> tag prevents processing of any code that follows on this page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfelse&gt;
+   &lt;cfif cflogin.name IS &quot;&quot; OR
+      cflogin.password IS &quot;&quot;&gt;
+      &lt;cfoutput&gt;
+      &#160;&#160;&lt;H2&gt;You must enter text in both the
+      &#160;&#160;User Name and Password fields&lt;/H2&gt;
+      &lt;/cfoutput&gt;
+      &lt;cfinclude template=&quot;loginform.cfm&quot;&gt;
+      &lt;cfabort&gt;
+</pre></td>
+<td><p>Executes if the user submitted a login form. </p>
+<p>Tests to make sure that both name and password have data. If either variable is empty, displays a message, followed by the login form. </p>
+<p>The <code>cfabort</code> tag prevents processing of any code that follows on this page.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfelse&gt;
+   &lt;cfquery name=&quot;loginQuery&quot;
+         dataSource=&quot;CompanyInfo&quot;&gt;
+      SELECT UserID, Roles
+      FROM LoginInfo
+      WHERE
+         UserID = &#39;#cflogin.name#&#39;
+         AND Password = &#39;#cflogin.password#&#39;
+   &lt;/cfquery&gt;
+</pre></td>
+<td><p>Executes if the user submitted a login form and both fields contain data. </p>
+<p>Uses the cflogin structure's <code>name</code> and <code>password</code> entries to find the user record in the database and get the user's roles.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfif loginQuery.Roles NEQ &quot;&quot;&gt;
+   &lt;cfloginuser name=&quot;#cflogin.name#&quot;
+      Password = &quot;#cflogin.password#&quot;
+      roles=&quot;#loginQuery.Roles#&quot;&gt;
+</pre></td>
+<td><p>If the query returns data in the Roles field, logs in the user using the user's name and password and the Roles field from the database. In this application, every user must be in some role.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfelse&gt;
+   &lt;cfoutput&gt;
+      &lt;H2&gt;Your login information is not
+         valid.&lt;br&gt;
+      Please Try again&lt;/H2&gt;
+   &lt;/cfoutput&gt;   
+   &lt;cfinclude template=&quot;loginform.cfm&quot;&gt;
+   &lt;cfabort&gt;
+</pre></td>
+<td><p>Executes if the query did not return a role. If the database is valid, this means there was no entry matching the user ID and password. Displays a message, followed by the login form. </p>
+<p>The <code>cfabort</code> tag prevents processing of any code that follows on this page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>         &lt;/cfif&gt;
+      &lt;/cfif&gt;   
+   &lt;/cfif&gt;
+&lt;/cflogin&gt;
+</pre></td>
+<td><p>Ends the loginquery.Roles test code.</p>
+<p>Ends the form entry empty value test.</p>
+<p>Ends the form entry existence test.</p>
+<p>Ends the <code>cflogin</code> tag body.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif GetAuthUser() NEQ &quot;&quot;&gt;
+   &lt;cfoutput&gt;
+      &lt;form action=&quot;MyApp/index.cfm&quot;
+            method=&quot;Post&quot;&gt;
+         &lt;input type=&quot;submit&quot; Name=&quot;Logout&quot;
+            value=&quot;Logout&quot;&gt;
+      &lt;/form&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>If a user is logged-in, displays the Logout button.</p>
+<p>If the user clicks the button, posts the form to the application's (theoretical) entry page, index.cfm. </p>
+<p>Application.cfm then logs out the user and displays the login form. If the user logs in again, ColdFusion displays index.cfm.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

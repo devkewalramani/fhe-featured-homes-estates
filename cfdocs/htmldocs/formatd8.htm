@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Dynamically generating SQL statements</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Dynamically generating SQL statements</h1>
+<p>As described in previous chapters, you can retrieve a record for every employee in a database table by composing a query like the following:</p>
+<pre>&lt;cfquery name=&quot;GetEmployees&quot; datasource=&quot;CompanyInfo&quot;&gt;  
+   SELECT  FirstName, LastName, Contract
+   FROM   Employee
+&lt;/cfquery&gt;
+</pre><p>But when you want to return information about employees that matches user search criteria, you use the SQL WHERE clause with a SQL SELECT statement. When the WHERE clause is processed, it filters the query data based on the results of the comparison.</p>
+<p>For example, to return employee data for only employees with the last name of Smith, you build a query that looks like the following:</p>
+<pre>&lt;cfquery name=&quot;GetEmployees&quot; datasource=&quot;CompanyInfo&quot;&gt;  
+   SELECT FirstName, LastName, Contract
+   FROM    Employee
+<code><strong>   WHERE  LastName = &#39;Smith&#39;</strong></code>
+&lt;/cfquery&gt;
+</pre><p>However, instead of putting the LastName directly in the SQL WHERE clause, you can use the text that the user entered in the form for comparison:</p>
+<pre>&lt;cfquery name=&quot;GetEmployees&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT FirstName, LastName, Salary
+   FROM Employee
+   <strong>WHERE LastName=&lt;cfqueryparam value=&quot;#Form.LastName#&quot; <br />CFSQLType=&quot;CF_SQL_VARCHAR&quot;&gt;</strong> 
+&lt;/cfquery&gt;
+</pre><p>For security, this example encapsulates the form variable within the <a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a> tag to ensure that the user passed a valid string value for the LastName. For more information on using the <code>cfqueryparam</code> tag with queries and on Dynamic SQL, see <a  href="querydb.htm#wp1127430">Accessing and Retrieving Data</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/formatd8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

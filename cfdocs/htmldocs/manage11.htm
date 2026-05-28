@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Reading a text file </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Reading a text file </h1>
+<p>You can use <code>cffile</code> to read an existing text file. The file is read into a local variable that you can use anywhere in the application page. For example, you could read a text file and then insert its contents into a database, or you could read a text file and then use one of the string replacement functions to modify the contents.</p>
+<h4>To read a text file:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Read a Text File&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+Ready to read the file:&lt;br&gt;
+&lt;cffile action=&quot;read&quot;
+   file=&quot;C:\inetpub\wwwroot\mine\message.txt&quot;
+   variable=&quot;Message&quot;&gt;
+
+&lt;cfoutput&gt;
+   #Message#
+&lt;/cfoutput&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Replace C:\inetpub\wwwroot\mine\message.txt with the location and name of a text file on the server.</li><li>Save the file as readtext.cfm in the myapps directory under your <i>web_root</i> and view it in the browser.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/manage11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

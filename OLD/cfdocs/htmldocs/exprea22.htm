@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Selecting how to create variable names</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Selecting how to create variable names</h1>
+<p>The following two examples describes cases when you need dynamic variable names:</p>
+<ul><li>Form applications where the number and names of fields on the form vary dynamically. In this case, the form posts only the names and values of its fields to the action page. The action page does not know all the names of the fields, although it does know how the field names (that is, the variable names) are constructed.</li>
+<li>If the following are true:</li>
+<ul><li>ColdFusion calls a custom tag multiple times.</li>
+<li>The custom tag result must be returned to different variables each time.</li>
+<li>The calling code can specify the variable in which to return the custom tag result.</li>
+<p>In this case, the custom tag does not know the return variable name in advance, and gets it as an attribute value.</p>
+</ul></ul><p>In both cases, it might appear that dynamic expressions using the <a  href="functi76.htm#wp1104252"><code>Evaluate</code></a> function are needed to construct the variable names. However, you can achieve the same ends more efficiently by using dynamic variable naming, as shown in <a  href="exprea33.htm#wp2735530">Example: a dynamic shopping cart</a>. </p>
+<p>This does not mean that you must always avoid dynamic evaluation. However, given the substantial performance costs of dynamic evaluation, you should first ensure that one of the following techniques cannot serve your purpose:</p>
+<ul><li>An array (using index variables)</li>
+<li>Associative array references containing expressions to access structure elements</li>
+<li>Dynamically generated variable names</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

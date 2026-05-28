@@ -1,0 +1,117 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Constructing the initial Trip Search Results page </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Constructing the initial Trip Search Results page </h1>
+<p>The following code shows how to construct the tripLocation SQL WHERE subclause. Specifically, it uses a dynamic SQL SELECT statement built from parameters from the Trip Search page to display the search results. </p>
+<pre>&lt;!--- Create Where clause for query from data entered thru search form ---&gt;   
+   &lt;cfset WhereClause = &quot; 0=0 &quot;&gt; 
+&lt;!--- Build subclause for trip location ---&gt;      
+   &lt;cfif Form.tripLocationValue GT &quot;&quot;&gt;         
+      &lt;cfif Form.tripLocationOperator EQ &quot;EQUALS&quot;&gt;         
+         &lt;cfset WhereClause = WhereClause &amp; &quot; and tripLocation = &#39;&quot; &amp;<br />form.tripLocationValue &amp; &quot;&#39;&quot; &gt;
+      &lt;cfelse&gt;
+         &lt;cfset WhereClause = WhereClause &amp; &quot; and tripLocation like &#39;&quot; &amp; form.tripLocationValue &amp; &quot;%&#39;&quot; &gt;
+      &lt;/cfif&gt;
+   &lt;/cfif&gt; 
+&lt;!--- Query returning search results ---&gt;
+      &lt;cfquery name=&quot;TripResult&quot; datasource=&quot;compasstravel&quot;&gt;
+         SELECT tripName, tripLocation, departureDate, returnDate, price, tripID
+         FROM trips
+         WHERE #PreserveSingleQuotes(WhereClause)#
+      &lt;/cfquery&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Trip Maintenance - Search Results&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+   &lt;img src=&quot;images/tripsearchresults.gif&quot;&gt;
+   &lt;table border=&quot;0&quot; cellpadding=&quot;3&quot; cellspacing=&quot;0&quot;&gt;
+      &lt;tr bgcolor=&quot;Gray&quot;&gt;
+         &lt;td&gt;   Trip Name
+         &lt;/td&gt;
+         &lt;td&gt;   Location
+         &lt;/td&gt;
+         &lt;td&gt;   Departure Date
+         &lt;/td&gt;
+         &lt;td&gt;   Return Date
+         &lt;/td&gt;
+         &lt;td&gt;   Price
+         &lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;cfoutput query=&quot;TripResult&quot;&gt;
+         &lt;tr&gt;  
+            &lt;td&gt;   #tripName#
+            &lt;/td&gt;
+            &lt;td&gt;   #tripLocation#
+            &lt;/td&gt;
+            &lt;td&gt;   #departureDate#
+            &lt;/td&gt;
+            &lt;td&gt;   #returnDate#
+            &lt;/td&gt;
+            &lt;td&gt;   #price#
+            &lt;/td&gt;
+         &lt;/tr&gt;
+      &lt;/cfoutput&gt;
+&lt;/table&gt;
+&lt;/body
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code used to build the tripLocation WHERE subclause:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfset WhereClause = &quot; 0=0 &quot;&gt; 
+</pre></td>
+<td><p>The <code>cfset</code> tag initializes the WhereClause variable to hold the WHERE clause to be constructed. The initial value is set to &quot;0=0&quot;, so that the WHERE clause has at least one subclause in case the user enters no search criteria.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfif Form.tripLocationValue GT &quot;&quot;&gt;         
+</pre></td>
+<td><p><code>The </code><code>cfif</code> tag tests to see if user entered anything in the Value input box for tripLocation criterion. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>SELECT tripName,  tripLocation, 
+departureDate, returnDate, price, tripID 
+FROM trips
+WHERE #PreserveSingleQuotes(WhereClause)#
+</pre></td>
+<td><p>SQL query to execute. <code>PreserveSingleQuotes</code> ColdFusion function ensures that quotation marks will passed to the database server as intended.</p>
+</td>
+</tr>
+</table>
+<p>Note that the preceding code only builds the tripLocation subclause. In the following exercise you will add code for the other two queryable columns, departureDate and price.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/builda17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

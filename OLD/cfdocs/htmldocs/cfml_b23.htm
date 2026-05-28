@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Form processing</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Form processing</h1>
+<p>Every form that you create in ColdFusion consist of two parts: the form page and the action page.These two pages work together to process user input. The <i>form page</i> contains the user interface elements, such as input fields, and radio buttons. The <i>action page</i> handles the processing of the form page data. </p>
+<p>When a user submits a form, the form values are stored in form variables and sent to the action page for processing. The following figure shows the relationship between the form page and action page: </p>
+<br />
+<img src="images/cfml_bb3.jpg" alt="This image shows the relationship between the form page and action page." border="0" hspace="0" vspace="0"/>
+<br />
+<p>In order for the form page to find its corresponding action page, the action statement in the form tag must be correct. The form tag includes the information that tells the server where to send the data that it collects. It also tells the server how to send it. To processes these instructions to the server, the form tag uses the following syntax:</p>
+<pre>&lt;form action=&quot;actionpagename.cfm&quot; method=&quot;Post&quot;&gt;
+   HTML and CFML form tags
+&lt;/form&gt;
+</pre><p>The first attribute (<code>action</code>) in the form tag lets you specify where to send the data. The page that you specify where to send the data is the name of the action page. The second attribute in the form tag is <code>method</code>. The only method that ColdFusion supports is <code>post</code>. All ColdFusion forms must set the method attribute to <code>post</code>. </p>
+<p>In Part II of this book, you will use ColdFusion form tags to create forms and write collected values to a database. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfml_b23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

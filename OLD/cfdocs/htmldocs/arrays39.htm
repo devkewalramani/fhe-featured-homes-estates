@@ -1,0 +1,159 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Structure functions </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Structure functions </h1>
+<p>You can use the following functions to create and manage structures in ColdFusion applications. The table describes each function's purpose and provides specific, but limited, information that can assist you in determining whether to use the function instead of other techniques:<code> </code></p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Function
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi74.htm#wp1104156">Duplicate</a></p>
+</td>
+<td><p>Returns a complete copy of the structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funct141.htm#wp1106910">IsStruct</a></p>
+</td>
+<td><p>Returns True if the specified variable is a ColdFusion structure or a Java object that implements the java.util.Map interface.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa89.htm#wp2978710">StructAppend</a></p>
+</td>
+<td><p>Appends one structure to another.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa90.htm#wp2978386">StructClear</a></p>
+</td>
+<td><p>Removes all data from the specified structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa91.htm#wp3875612">StructCopy</a></p>
+</td>
+<td><p>Returns a &quot;shallow&quot; copy of the structure. All embedded objects are references to the objects in the original structure. The <code>Duplicate</code> function has replaced this function for most purposes.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa92.htm#wp1112768">StructCount</a></p>
+</td>
+<td><p>Returns the number of keys in the specified structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa93.htm#wp1112839">StructDelete</a></p>
+</td>
+<td><p>Removes the specified item from the specified structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa94.htm#wp1112935">StructFind</a></p>
+</td>
+<td><p>Returns the value associated with the specified key in the specified structure. This function is redundant with accessing structure elements using associative array notation.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa95.htm#wp3003045">StructFindKey</a></p>
+</td>
+<td><p>Searches through a structure for the specified key name and returns an array containing data on the found key or keys.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa96.htm#wp3005152">StructFindValue</a></p>
+</td>
+<td><p>Searches through a structure for the specified simple data value (for example, a string or number) and returns an array containing information on the value location in the structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa97.htm#wp2999086">StructGet</a></p>
+</td>
+<td><p>Returns a reference to a substructure contained in a structure at the specified path. This function is redundant with using direct reference to a structure. If you accidentally use this function on a variable that is not a structure, it replaces the value with an empty structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa98.htm#wp1113006">StructInsert</a></p>
+</td>
+<td><p>Inserts the specified key-value pair into the specified structure. Unlike a direct assignment statement, this function generates an error by default if the specified key exists in the structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa99.htm#wp1113111">StructIsEmpty</a></p>
+</td>
+<td><p>Indicates whether the specified structure contains data. Returns True if the structure contains no data, and False if it does contain data.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funca100.htm#wp1113183">StructKeyArray</a></p>
+</td>
+<td><p>Returns an array of keys in the specified structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funca101.htm#wp1113317">StructKeyExists</a></p>
+</td>
+<td><p>Returns True if the specified key is in the specified structure. You can use this function in place of the <code>IsDefined</code> function to check for the existence of variables in scopes that are available as structures.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funca102.htm#wp1113381">StructKeyList</a></p>
+</td>
+<td><p>Returns a list of keys in the specified structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funca103.htm#wp1113520">StructNew</a></p>
+</td>
+<td><p>Returns a new structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funca104.htm#wp3001123">StructSort</a></p>
+</td>
+<td><p>Returns an array containing the key names of a structure in the order determined by the sort criteria.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funca105.htm#wp1113595">StructUpdate</a></p>
+</td>
+<td><p>Updates the specified key with the specified value. Unlike a direct assignment statement, this function generates an error if the structure or key does not exist.</p>
+</td>
+</tr>
+</table>
+<p>All functions except <code>StructDelete</code> throw an exception if a referenced key or structure does not exist.</p>
+<p>For more information on these functions, see <i>CFML Reference</i>.</p>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays39.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

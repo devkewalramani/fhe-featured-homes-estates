@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-pathlen</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-pathlen</h1>
+<p><strong>Syntax</strong>: <code>-pathlen num_pathsegments</code></p>
+<p>Limits indexing to the specified number of path segments in the URL or file system path. The path length is determined as follows:</p>
+<ul><li>The host name and drive letter are not included; for example, neither www.spider.com:80/ nor C:\ would be included in determining the path length. </li>
+<li>All elements following the host name are included. </li>
+<li>The actual filename, if present, is included; for example, /world.html would be included in determining the path length. </li>
+<li>Any directory paths between the host and the actual filename are included. </li>
+</ul><h4>Example</h4>
+<p>For the following URL, the path length would be four: </p>
+<pre>http://www.spider:80/comics/fun/funny/world.html
+       &lt;-1-&gt;          &lt;2&gt;  &lt;-3-&gt; &lt;---4---&gt;
+</pre><p>For the following file system path, the path length would be three:</p>
+<pre>C:\files\docs\datasheets
+    &lt;-1-&gt;&lt;-2-&gt;&lt;---3---&gt;
+</pre><p>The default value is 100 path segments.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide66.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

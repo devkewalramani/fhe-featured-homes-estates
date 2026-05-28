@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Tags</h1>
+<p>You can think of tags as commands that you use to instruct the ColdFusion server to perform operations. These operations might include selecting data from a database, reading a file that resides on the server, or showing the results of processing.</p>
+<h4>Tag syntax</h4>
+<p>As discussed in <a  href="introa.htm#wp1141005">Introducing ColdFusion MX</a>, ColdFusion tags are similar to HTML tags. ColdFusion tags are enclosed in angle brackets and often have a start and end tag. The start tag encloses the tag name in brackets, like this:</p>
+<pre>&lt;tagname&gt;
+</pre><p>Most often the end tag encloses the tag name in brackets and includes a slash (/), like this:</p>
+<pre>&lt;/tagname&gt;
+</pre><p>The information processed by ColdFusion is placed between the start and end tag, like this:</p>
+<pre>&lt;tagname&gt;
+info to be processed ...
+&lt;/tagname&gt;
+</pre><p>ColdFusion tags, for the most part, share these common characteristics:</p>
+<ul><li>All start with <code>cf</code>.</li>
+<li>A start and end tag.</li>
+<li>Use of attributes (like html tags), and most attributes have values.</li>
+</ul><p>Some ColdFusion tags, such as <code>cfset</code>, omit the closing tag. This type of tag uses one set of angle brackets and places all the required information between the left (&lt;) and right (&gt;) angle brackets, like this:</p>
+<pre>&lt;cfset name=&quot;bob&quot;&gt;
+</pre><p>For a complete list of tags and their syntax, see <i>CFML Reference</i>. </p>
+<h4>Tag attributes</h4>
+<p>Tag attributes instruct the ColdFusion server about the details of an operation. For example, to update a database table, the server needs to know specifics about the database, such as the database name and the table name. The code required to write this type of statement might look like this: </p>
+<pre>&lt;cfupdate datasource=&quot;mydb&quot; tablename=&quot;mytable&quot;&gt;
+</pre><p>where <code>datasource </code>and <code>tablename</code> are attributes of the <code>cfupdate</code> tag and <code>&quot;mydb&quot;</code> and <code>&quot;mytable&quot;</code> are attribute values.</p>
+<p>For a complete list of tags and their attributes, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfml_ba7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Invoking objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Invoking objects</h1>
+<p>The <code>cfobject</code> tag makes Java objects available in ColdFusion MX. It can access any Java class that is available on the JVM classpath or in either of the following locations:</p>
+<ul><li>In a Java archive (.jar) file in <i>web_root</i>/WEB-INF/lib</li>
+<li>In a class (.class) file in <i>web_root</i>/WEB-INF/classes</li>
+</ul><p>For example:</p>
+<pre>&lt;<code>cfobject</code> type=&quot;Java&quot; class=&quot;MyClass&quot; name=&quot;myObj&quot;&gt;
+</pre><p>Although the <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag loads the class, it does <strong>not</strong> create an instance object. Only static methods and fields are accessible immediately after the call to <code>cfobject</code>. </p>
+<p>If you call a public non-static method on the object without first calling the <code>init</code> method, there ColdFusion makes an implicit call to the default constructor.</p>
+<p>To call an object constructor explicitly, use the special ColdFusion <code>init</code> method with the appropriate arguments after you use the <code>cfobject tag</code>; for example:</p>
+<pre>&lt;<code>cfobject</code> type=&quot;Java&quot; class=&quot;MyClass&quot; name=&quot;myObj&quot;&gt;
+&lt;cfset ret=myObj.init(arg1, arg2)&gt;
+</pre><p><strong>Note: </strong>The <code>init</code> method is <i>not</i> a method of the object, but a ColdFusion identifier that calls the <code>new</code> function on the class constructor. So, if a Java object has an <code>init</code> method, a name conflict exists and you cannot call the object's <code>init</code> method.</p><p>To have persistent access to an object, you must use the <code>init</code> function, because it returns a reference to an instance of the object, and <code>cfobject</code> does not.</p>
+<p>An object created using <code>cfobject</code> or returned by other objects is implicitly released at the end of the ColdFusion page execution.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CFScript</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CFScript</h1>
+<p><i>CFScript</i> is a language within a language. CFScript is a scripting language that is similar to JavaScript but is simpler to use. Also, unlike JavaScript CFScript only runs on the ColdFusion server; it does not run on the client system. A CFScript script can use all ColdFusion functions and all ColdFusion variables that are available in the script's scope.</p>
+<p>CFScript provides a compact and efficient way to write ColdFusion logic. Typical uses of CFScript include:</p>
+<ul><li>Simplifying and speeding variable setting</li>
+<li>Building compact flow control structures</li>
+<li>Encapsulating business logic in user-defined functions</li>
+</ul><p>The following sample script populates an array and locates the first array entry that starts with the word &quot;key&quot;. It shows several of the elements of CFScript, including setting variables, loop structures, script code blocks, and function calls. Also, the code uses a <code>cfoutput</code> tag to display its results. While you can use CFScript for output, the <code>cfoutput</code> tag is usually easier to use.</p>
+<pre>&lt;cfscript&gt;
+strings = ArrayNew(1);
+strings[1]=&quot;the&quot;;
+strings[2]=&quot;key to our&quot;;
+strings[4]=&quot;idea&quot;;
+for( i=1 ; i LE 4 ; i = i+1 )
+{
+   if(Find(&quot;key&quot;,strings[i],1))
+      break; }
+&lt;/cfscript&gt;
+&lt;cfoutput&gt;Entry #i# starts with &quot;key&quot;&lt;/cfoutput&gt;&lt;br&gt;
+</pre><p>You use CFScript to create user-defined functions. </p>
+<p>For more information on CFScript, see <a  href="cfscript.htm#wp1119878">Extending ColdFusion Pages with CFML Scripting</a>. For more information on user-defined functions, see <a  href="udfs.htm#wp1167055">Writing and Calling User-Defined Functions</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/elemen17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

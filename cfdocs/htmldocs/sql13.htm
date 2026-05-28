@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Case sensitivity with databases</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Case sensitivity with databases</h1>
+<p>ColdFusion MX is a case-insensitive programming environment. <i>Case insensitivity</i> means the following statements are equivalent:</p>
+<pre>&lt;cfset foo=&quot;bar&quot;&gt;
+&lt;CFSET FOO=&quot;BAR&quot;&gt;
+&lt;CfSet FOO=&quot;bar&quot;&gt;
+</pre><p>However, many databases, especially UNIX databases, are case-sensitive. <i>Case sensitivity</i> means that you must match exactly the case of all column and table names in SQL queries. </p>
+<p>For example, the following queries are not equivalent in a case-sensitive database:</p>
+<pre>SELECT LastName FROM EMPLOYEES
+SELECT LASTNAME FROM employees
+</pre><p>In a case-sensitive database, employees and EMPLOYEES are two different tables. </p>
+<p>For information on how your database handles case, see the product documentation. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/sql13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

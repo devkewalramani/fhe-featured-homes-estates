@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using nested loops for 2D and 3D arrays </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using nested loops for 2D and 3D arrays </h1>
+<p>To output values from 2D and 3D arrays, you must employ nested loops to return array data. With a one-dimensional (1D) array, a single <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a> is sufficient to output data, as in the previous example. With arrays of dimension greater than one, you need to maintain separate loop counters for each array level.</p>
+<h4>Nesting cfloop tags for a 2D array</h4>
+<p>The following example shows how to handle nested <code>cfloop</code> tags to output data from a 2D array. It also uses nested <code>cfloop</code> tags to populate the array:</p>
+<pre>&lt;cfset my2darray=arraynew(2)&gt;
+&lt;cfloop index=&quot;loopcount&quot; from=1 to=12&gt;
+   &lt;cfloop index=&quot;loopcount2&quot; from=1 to=2&gt;
+      &lt;cfset my2darray[loopcount][loopcount2]=(loopcount * loopcount2)&gt;
+   &lt;/cfloop&gt;
+&lt;/cfloop&gt;
+
+&lt;p&gt;The values in my2darray are currently:&lt;/p&gt;
+
+&lt;cfloop index=&quot;OuterCounter&quot; from=&quot;1&quot; to=&quot;#ArrayLen(my2darray)#&quot;&gt;
+   &lt;cfloop index=&quot;InnerCounter&quot; from=&quot;1&quot;<br />         to=&quot;#ArrayLen(my2darray[OuterCounter])#&quot;&gt;
+      &lt;cfoutput&gt;
+         &lt;b&gt;[#OuterCounter#][#InnerCounter#]&lt;/b&gt;:
+         #my2darray[OuterCounter][InnerCounter]#&lt;br&gt;
+      &lt;/cfoutput&gt;
+   &lt;/cfloop&gt;
+&lt;/cfloop&gt;
+</pre><h4>Nesting cfloop tags for a 3D array</h4>
+<p>For 3D arrays, you simply nest an additional <code>cfloop</code> tag. (This example does not set the array values first to keep the code short.)</p>
+<pre>&lt;cfloop index=&quot;Dim1&quot; from=&quot;1&quot; to=&quot;#ArrayLen(my3darray)#&quot;&gt;
+   &lt;cfloop index=&quot;Dim2&quot; from=&quot;1&quot; to=&quot;#ArrayLen(my3darray[Dim1])#&quot;&gt;
+      &lt;cfloop index=&quot;Dim3&quot; from=&quot;1&quot;<br />            to=&quot;#ArrayLen(my3darray[Dim1][Dim2])#&quot;&gt;
+         &lt;cfoutput&gt;
+            &lt;b&gt;[#Dim1#][#Dim2#][#Dim3#]&lt;/b&gt;:<br />            #my3darray[Dim1][Dim2][Dim3]#&lt;br&gt;
+         &lt;/cfoutput&gt;
+      &lt;/cfloop&gt;
+   &lt;/cfloop&gt;
+&lt;/cfloop&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

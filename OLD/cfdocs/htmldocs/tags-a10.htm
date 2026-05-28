@@ -1,0 +1,452 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfcatch</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfcatch</h1>
+<h4></h4>
+<p>Used inside a <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a> tag. Together, they catch and process exceptions in ColdFusion pages. <i>Exceptions</i> are events that disrupt the normal flow of instructions in a ColdFusion page, such as failed database operations, missing include files, and developer-specified events.</p>
+<h4></h4>
+<p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a></p>
+<h4></h4>
+<pre>&lt;cfcatch type = &quot;exceptiontype&quot;&gt;<br />   Exception processing code here<br />&lt;/cfcatch&gt;
+</pre><h4></h4>
+<p><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a><code>, </code><a  href="tags-p24.htm#wp2022557"><code>cferror</code></a><code>, </code><a  href="tags-a27.htm#wp1102913"><code>cfrethrow</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="errors.htm#wp1096654">Handling Errors</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<p>ColdFusion MX:</p>
+<ul><li>Changed SQLSTATE value behavior: the SQLSTATE return value in a <code>cfcatch</code> tag depends on the database driver type:</li>
+<ul><li>Type 1 (JDBC-ODBC bridge): the value is the same as in ColdFusion 5</li>
+<li>Type 4 (100% Java, no native methods): the value might be different</li>
+<p>If your application depends on SQLSTATE values for flow control, the application might produce unexpected behavior with ColdFusion MX. </p>
+</ul><li>Changed the behavior of this tag when <code>type=&quot;any&quot;</code>: it is not necessary, when you include a <code>cfcatch</code> tag with <code>type=&quot;any&quot;</code>, to do so in the last <code>cfcatch</code> tag in the block, to ensure that all other tests are executed before it. ColdFusion finds the best-match <code>cfcatch</code> block. </li>
+<li>Changed the behavior of the <a  href="tags-a31.htm#wp1103056"><code>cfscript</code></a> tag: it includes <code>try</code> and <code>catch</code> statements that are equivalent to the <code>cftry</code> and <code>cfcatch</code> tags.</li>
+<li>Changed object modification: you cannot modify the object returned by <code>cfcatch</code>. </li>
+<li>Changed thrown exceptions: the <a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a>, <a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a>, and <a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a> tags can throw the SEARCHENGINE exception. In earlier releases, an error in processing these tags threw only an UNKNOWN exception.</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Any</p>
+</td>
+<td><ul><li>application: catches application exceptions</li>
+<li>database: catches database exceptions</li>
+<li>template: catches ColdFusion page exceptions</li>
+<li>security: catches security exceptions</li>
+<li>object: catches object exceptions</li>
+<li>missingInclude: catches missing include file exceptions</li>
+<li>expression: catches expression exceptions</li>
+<li>lock: catches lock exceptions</li>
+<li><i>custom_type</i>: catches the specified custom exception type that is defined in a <code>cfthrow</code> tag</li>
+<li>searchengine: catches Verity search engine exceptions</li>
+<li>any: catches all exception types </li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>You must code at least one <code>cfcatch</code> tag within a <code>cftry</code> block. Put <code>cfcatch</code> tags at the end of a <code>cftry</code> block. ColdFusion MX tests <code>cfcatch</code> tags in the order in which they appear. This tag requires an end tag.</p>
+<p>If <code>type=&quot;any&quot;</code>, ColdFusion MX catches exceptions from any CFML tag, data source, or external object. To get the exception type use code such as the following:</p>
+<pre>   #cfcatch.type#
+</pre><p>Applications can use the <code>cfthrow</code> tag to throw developer-defined exceptions. Catch these exceptions with any of these <code>type</code> options:</p>
+<ul><li><code>&quot;</code><i>custom_type</i><code>&quot;</code></li>
+<li><code>&quot;Application&quot;</code></li>
+<li><code>&quot;Any&quot;</code></li>
+</ul><p>The <i>custom_type</i> type is a developer-defined type specified in a <code>cfthrow</code> tag. If you define a custom type as a series of strings concatenated by periods (for example, &quot;<code>MyApp.BusinessRuleException.InvalidAccount</code>&quot;), ColdFusion MX can catch the custom type by its character pattern. ColdFusion MX searches for a <code>cfcatch</code> tag in the <code>cftry</code> block with a matching exception type, starting with the most specific (the entire string), and ending with the least specific. </p>
+<p>For example, you could define a type as follows:</p>
+<pre>&lt;cfthrow type = &quot;MyApp.BusinessRuleException.InvalidAccount&quot;&gt;
+</pre><p>If you have the following <code>cfcatch</code> tag, it will handle the exception:</p>
+<pre>&lt;cfcatch type = &quot;MyApp.BusinessRuleException.InvalidAccount&quot;&gt; 
+</pre><p>Otherwise, if you have the following <code>cfcatch</code> tag, it will handle the exception:</p>
+<pre>&lt;cfcatch type = &quot;MyApp.BusinessRuleException&quot;&gt; 
+</pre><p>Finally, if you have the following <code>cfcatch</code> tag, it will handle the exception:</p>
+<pre><code>&lt;cfcatch type = &quot;MyApp&quot;&gt; </code>
+</pre><p>You can code <code>cfcatch</code> tags in any order to catch a custom exception type.</p>
+<p>If you specify <code>type = &quot;Application&quot;</code>, the <code>cfcatch</code> tag catches only custom exceptions that have the <code>Application</code> type in the <code>cfthrow</code> tag that defines them.</p>
+<p>The <code>cfinclude</code>, <code>cfmodule</code>, and <code>cferror</code> tags throw an exception of <code>type = &quot;template&quot;</code>.</p>
+<p>An exception that is thrown within a <code>cfcatch</code> block cannot be handled by the <code>cftry</code> block that immediately encloses the <code>cfcatch</code> tag. However, you can rethrow the currently active exception with the <a  href="tags-a27.htm#wp1102913"><code>cfrethrow</code></a> tag.</p>
+<p>The <code>cfcatch</code> variables provide the following exception information: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>cfcatch variable&#160;
+</th>
+<th>Content
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.type
+</pre></td>
+<td><p>Type: Exception type, as specified in <code>cfcatch</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.message 
+</pre></td>
+<td><p>Message: Exception&#39;s diagnostic message, if provided; otherwise, an empty string; in the cfcatch.message variable</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.detail 
+</pre></td>
+<td><p>Detailed message from the CFML interpreter or specified in a <code>cfthrow</code> tag. When the exception is generated by ColdFusion (and not <code>cfthrow</code>), the message can contain HTML formatting and can help determine which tag threw the exception.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.tagcontext 
+</pre></td>
+<td><p>An array of tag context structures, each representing one level of the active tag context at the time of the exception.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.NativeErrorCode
+</pre></td>
+<td><p>Applies to <code>type</code><code> </code><code>= &quot;database&quot;</code>. Native error code associated with exception. Database drivers typically provide error codes to diagnose failing database operations. Default: -1. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.SQLState
+</pre></td>
+<td><p>Applies to <code>type</code><code> </code><code>=&quot;database&quot;</code>. SQLState associated with exception. Database drivers typically provide error codes to help diagnose failing database operations. Default: -1. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.Sql
+</pre></td>
+<td><p>Applies to <code>type =&quot;database&quot;</code>. The SQL statement sent to the data source.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.queryError
+</pre></td>
+<td><p>Applies to <code>type</code><code> </code><code>=&quot;database&quot;</code>. The error message as reported by the database driver.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.where
+</pre></td>
+<td><p>Applies to <code>type</code><code> </code><code>=&quot;database&quot;</code>. If the query uses the <code>cfqueryparam</code> tag, query parameter name-value pairs.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.ErrNumber
+</pre></td>
+<td><p>Applies to <code>type=&quot;expression&quot;</code>. Internal expression error number.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.MissingFileName 
+</pre></td>
+<td><p>Applies to <code>type=&quot;missingInclude&quot;</code>. Name of file that could not be included.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.LockName
+</pre></td>
+<td><p>Applies to <code>type=&quot;lock&quot;</code>. Name of affected lock (if the lock is unnamed, the value is <code>&quot;anonymous</code>&quot;).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.LockOperation
+</pre></td>
+<td><p>Applies to <code>type=&quot;lock&quot;</code>. Operation that failed (Timeout, Create Mutex, or Unknown).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfcatch.ErrorCode
+</pre></td>
+<td><p>Applies to <code>type=&quot;custom&quot;</code>. String error code.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfcatch.ExtendedInfo
+</pre></td>
+<td><p>Applies to <code>type=&quot;application&quot;</code> and <code>&quot;custom&quot;</code>. Custom error message; information that the default exception handler does not display.</p>
+</td>
+</tr>
+</table>
+<h4>Advanced Exception types</h4>
+<p>You can specify the following advanced exception types in the <code>type</code> attribute:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>ColdFusion advanced exception type
+</th>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.CFEXECUTE.OutputError</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.CFEXECUTE.Timeout</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.FileException</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPAccepted</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPAuthFailure</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPBadGateway</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPBadRequest</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPCFHTTPRequestEntityTooLarge</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPCGIValueNotPassed</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPConflict</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPContentLengthRequired</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPContinue</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPCookieValueNotPassed</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPCreated</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPFailure</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPFileInvalidPath</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPFileNotFound</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPFileNotPassed</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPFileNotRenderable</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPForbidden</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPGatewayTimeout</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPGone</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPMethodNotAllowed</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPMovedPermanently</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPMovedTemporarily</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPMultipleChoices</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPNoContent</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPNonAuthoritativeInfo</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPNotAcceptable</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPNotFound</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPNotImplemented</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPNotModified</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPPartialContent</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPPaymentRequired</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPPreconditionFailed</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPProxyAuthenticationRequired</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPRequestURITooLarge</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPResetContent</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPSeeOther</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPServerError</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPServiceUnavailable</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPSwitchingProtocols</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPUnsupportedMediaType</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPUrlValueNotPassed</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.HTTPUseProxy</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.HTTPVersionNotSupported</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.POPAuthFailure</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.POPConnectionFailure</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.POPDeleteError</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COM.Allaire.ColdFusion.Request.Timeout</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>COM.Allaire.ColdFusion.SERVLETJRunError</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COMCOM.Allaire.ColdFusion.HTTPConnectionTimeout</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;!--- cftry example, using TagContext to display the tag stack. ---&gt;
+&lt;h3&gt;cftry Example&lt;/h3&gt;
+&lt;!--- open a cftry block ---&gt;
+&lt;cftry&gt;
+   &lt;!--- note misspelled tablename &quot;employees&quot; as &quot;employeeas&quot; ---&gt;
+   &lt;cfquery name = &quot;TestQuery&quot; dataSource = &quot;cfsnippets&quot;&gt;
+      SELECT *
+      FROM EMPLOYEEAS
+   &lt;/cfquery&gt;
+
+   &lt;!--- &lt;p&gt;... other processing goes here ---&gt;
+   &lt;!--- specify the type of error for which we search ---&gt;
+   &lt;cfcatch type = &quot;Database&quot;&gt;
+   &lt;!--- the message to display ---&gt;
+      &lt;h3&gt;You&#39;ve Thrown a Database &lt;b&gt;Error&lt;/b&gt;&lt;/h3&gt;
+      &lt;cfoutput&gt;
+         &lt;!--- and the diagnostic message from the ColdFusion server ---&gt;
+         &lt;p&gt;#cfcatch.message#&lt;/p&gt;
+         &lt;p&gt;Caught an exception, type = #CFCATCH.TYPE# &lt;/p&gt;
+         &lt;p&gt;The contents of the tag stack are:&lt;/p&gt;
+         &lt;cfloop index = i from = 1 
+               to = #ArrayLen(CFCATCH.TAGCONTEXT)#&gt;
+            &lt;cfset sCurrent = #CFCATCH.TAGCONTEXT[i]#&gt;
+            &lt;br&gt;#i# #sCurrent[&quot;ID&quot;]# 
+               (#sCurrent[&quot;LINE&quot;]#,#sCurrent[&quot;COLUMN&quot;]#) 
+               #sCurrent[&quot;TEMPLATE&quot;]#
+         &lt;/cfloop&gt;
+      &lt;/cfoutput&gt;
+   &lt;/cfcatch&gt;
+&lt;/cftry&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

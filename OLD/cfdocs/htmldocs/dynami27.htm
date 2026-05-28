@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Editing data in cfgrid</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Editing data in cfgrid</h1>
+<p>To enable grid editing, specify the <code>selectmode=&quot;edit&quot;</code> attribute. When enabled, a user can edit cell data and insert or delete grid rows. When the user submits a <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag containing a <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> tag, data about changes to grid cells gets returned in the one-dimensional arrays described in the preceding section. You can reference these arrays as you would any other ColdFusion array.</p>
+<p><strong>Note: </strong>For code brevity, the following example handles only three of the fields in the Employee table. A more realistic example would include, at a minimum, all seven table fields. You might also consider hiding the contents of the Emp_ID column and automatically generating its value for new records, and displaying the Department name, from the Departmt table, in place of the Department ID.</p><h4>To make the grid editable:</h4>
+<ol><li>Create a new ColdFusion page with the following contents: </li><pre>&lt;cfquery name=&quot;empdata&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT * FROM Employee
+&lt;/cfquery&gt;
+
+&lt;cfform name=&quot;GridForm&quot;
+   action=&quot;handle_grid.cfm&quot;&gt;
+
+   &lt;cfgrid name=&quot;employee_grid&quot;
+      height=425
+      width=300
+      vspace=10
+      selectmode=&quot;edit&quot;
+      query=&quot;empdata&quot;
+      insert=&quot;Yes&quot;
+      delete=&quot;Yes&quot;&gt;
+      
+      &lt;cfgridcolumn name=&quot;Emp_ID&quot;
+         header=&quot;Emp ID&quot;
+         width=50
+         headeralign=&quot;center&quot;
+         headerbold=&quot;Yes&quot;
+         select=&quot;No&quot;&gt;
+
+      &lt;cfgridcolumn name=&quot;LastName&quot;
+         header=&quot;Last Name&quot;
+         width=100
+         headeralign=&quot;center&quot;
+         headerbold=&quot;Yes&quot;&gt;
+
+      &lt;cfgridcolumn name=&quot;Dept_ID&quot;
+         header=&quot;Dept&quot;
+         width=35
+         headeralign=&quot;center&quot;
+         headerbold=&quot;Yes&quot;&gt;
+
+   &lt;/cfgrid&gt;
+   &lt;br&gt;
+   &lt;input type=&quot;Submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/cfform&gt;</pre> 
+<li>Save the file as grid2.cfm and view it in your browser. </li><p>The following figure shows the output of this code:</p>
+<br />
+<img src="images/grid211.jpg" alt="Editable grid" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p>The following sections describe how to write handle_grid.cfm to process user edits to the grid. </p>
+<h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfgrid name=&quot;employee_grid&quot;
+   height=425
+   width=300
+   vspace=10
+   selectmode=&quot;edit&quot;
+   query=&quot;empdata&quot;
+   insert=&quot;Yes&quot;
+   delete=&quot;Yes&quot;&gt;
+</pre></td>
+<td><p>Populates a <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> control with data from the empdata query. Selecting a grid cell enables you to edit it. You can insert and delete rows. The grid is 425 X 300 pixels and has 10 pixels of space above and below it.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfgridcolumn name=&quot;Emp_ID&quot;
+   header=&quot;Emp ID&quot;
+   width=50
+   headeralign=&quot;center&quot;
+   headerbold=&quot;Yes&quot;
+   select=&quot;No&quot;&gt;
+</pre></td>
+<td><p>Creates a 50-pixel wide column for the data in the Emp_ID column of the data source. Center a header named Emp ID and make it bold. </p>
+<p>Does not allow users to select fields in this column for editing. Since this field is the table's primary key, users should not be able to change it for existing records and the DBMS should generate this field as an autoincrement value.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfgridcolumn name=&quot;LastName&quot;
+   header=&quot;Last Name&quot;
+   width=100
+   headeralign=&quot;center&quot;
+   headerbold=&quot;Yes&quot;&gt;
+</pre></td>
+<td><p>Creates a 100-pixel wide column for the data in the LastName column of the data source. Center a header named Last Name and make it bold. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfgridcolumn name=&quot;Dept_ID&quot;
+   header=&quot;Dept&quot;
+   width=35
+   headeralign=&quot;center&quot;
+   headerbold=&quot;Yes&quot;&gt;
+</pre></td>
+<td><p>Creates a 35-pixel wide column for the data in the Dept_ID column of the data source. Center a header named Dept and make it bold. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

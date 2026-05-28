@@ -1,0 +1,98 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CORBA Connectors page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CORBA Connectors page</h1>
+<p>You use the CORBA Connectors page of the Administrator to register, edit, and delete CORBA connectors. You must register CORBA connectors before using them in your ColdFusion applications. You must also restart the server when you are done with the CORBA Connector configuration.</p>
+<p>ColdFusion MX loads ORB libraries dynamically using a connector, which does not restrict ColdFusion developers to a specific ORB vendor. The connectors depend on the ORB runtime libraries provided by the vendor. A connector for Borland Visibroker is embedded within ColdFusion MX. Make sure that the ORB runtime libraries are in <i>cf_root</i>/runtime/lib.</p>
+<p>The following table contains information about the libraries and connectors: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Operating 
+System
+</th>
+<th><br />Vendor
+</th>
+<th><br />ORB
+</th>
+<th>ColdFusion
+connector
+</th>
+<th><br />ORB library
+</th>
+</tr>
+<tr valign="top">
+<td><p>Windows NT and later</p>
+</td>
+<td><p>Borland</p>
+</td>
+<td><p>VisiBroker 4.5</p>
+</td>
+<td><p>coldfusion.runtime.corba.VisibrokerConnector (embedded)</p>
+</td>
+<td><p>vbjorb.jar</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Solaris</p>
+</td>
+<td><p>Borland</p>
+</td>
+<td><p>VisiBroker 4.5</p>
+</td>
+<td><p>coldfusion.runtime.corba.VisibrokerConnector (embedded)</p>
+</td>
+<td><p>vbjorb.jar</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>HP-UX</p>
+</td>
+<td><p>Borland</p>
+</td>
+<td><p>VisiBroker 4.5</p>
+</td>
+<td><p>coldfusion.runtime.corba.VisibrokerConnector (embedded)</p>
+</td>
+<td><p>vbjorb.jar</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Macromedia will provide implementations of the connectors for some of the popular ORBs. For those that are not supported, Macromedia will make the source available under NDA to a select group of third-party candidates and/or ORB vendors.</p><p>The following lines are an example of a CORBA connector configuration for VisiBroker:</p>
+<pre>ORB Name                     visibroker
+ORB Class Name                     coldfusion.runtime.corba.VisibrokerConnector
+ORB Property File                     c:\cfusionmx\runtime\cfusion\lib\vbjorb.properties
+Classpath                     [blank]
+</pre><p>ColdFusion includes the vbjorb.properties file, which contains the following properties that configure the ORB:</p>
+<pre>org.omg.CORBA.ORBClass=com.inprise.vbroker.orb.ORB
+org.omg.CORBA.ORBSingletonClass=com.inprise.vbroker.orb.ORB
+SVCnameroot=namingroot
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basico36.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

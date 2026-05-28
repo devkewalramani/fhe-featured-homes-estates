@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Types of regular expression technologies</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Types of regular expression technologies</h1>
+<p>Many types of regular expression technologies are available to programmers. JavaScript, Perl, and POSIX are all examples of different regular expression technologies. Each technology has its own syntax specifications and is not necessarily compatible with other technologies.</p>
+<p>ColdFusion supports regular expressions that are Perl compliant with a few exceptions:</p>
+<ul><li>A period, ., always matches newlines.</li>
+<li>In replacement strings, use \n instead of $n for backreference variables. ColdFusion escapes all $ in the replacement string.</li>
+<li>You do not have to escape backslashes in replacement strings. ColdFusion escapes them, with the exception of case conversion sequences or escaped versions (e.g. \u or \\u).</li>
+<li>Embedded modifiers ( (?i), etc. ) always affect the entire expression, even if they are inside a group.</li>
+<li>\Q and the combinations \u\L and \l\U are not supported in replacement strings.</li>
+</ul><p>The following Perl statements are not supported:</p>
+<ul><li>Lookbehind (?&lt;=) (&lt;?!)</li>
+<li>\x{hhhh} </li>
+<li>\N </li>
+<li>\p </li>
+<li>\C </li>
+</ul><p>An excellent reference on regular expressions is Mastering Regular Expressions, by Jeffrey E. F. Friedl, O&#39;Reilly &amp; Associates, Inc., 1997, ISBN: 1-56592-257-3, available at www.oreilly.com.</p>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

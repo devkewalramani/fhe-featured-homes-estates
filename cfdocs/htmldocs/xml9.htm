@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The element structure</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The element structure</h1>
+<p>Each XML element has the following entries:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Entry name
+</th>
+<th>Type
+</th>
+<th>Description 
+</th>
+</tr>
+<tr valign="top">
+<td><p>XmlName</p>
+</td>
+<td><p>String</p>
+</td>
+<td><p>The name of the element. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>XmlNsPrefix</p>
+</td>
+<td><p>String</p>
+</td>
+<td><p>The prefix of the Namespace.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>XmlNsURI</p>
+</td>
+<td><p>String</p>
+</td>
+<td><p>The URI of the Namespace. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>XmlText or</p>
+<p>XmlCdata</p>
+</td>
+<td><p>String</p>
+</td>
+<td><p>A string made of the concatenation of all text and CData text in the element, but not inside any child elements. When you assign a value to the XmlCdata element, ColdFusion puts the text inside a CDATA information item. When you retrieve information from document object, these element names return identical values.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>XmlComment</p>
+</td>
+<td><p>String</p>
+</td>
+<td><p>A string made of the concatenation of all comments inside the XML element, but not inside any child elements.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>XmlAttributes</p>
+</td>
+<td><p>Structure</p>
+</td>
+<td><p> All of this element's attributes, as name-value pairs.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>XmlChildren</p>
+</td>
+<td><p>Array</p>
+</td>
+<td><p> All this element's children elements.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>XmlParent</p>
+</td>
+<td><p>XmlNode</p>
+</td>
+<td><p>The parent DOM node of this element. </p>
+<p>This entry does not appear when cfdump displays an XML element structure.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>XmlNodes</p>
+</td>
+<td><p>Array</p>
+</td>
+<td><p>An array of all the XmlNode DOM nodes contained in this element.</p>
+<p>This entry does not appear when <a  href="tags-p21.htm#wp1734655"><code>cfdump</code></a> displays an XML element structure. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

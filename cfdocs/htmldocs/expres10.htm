@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Application and session variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Application and session variables</h1>
+<p>To enable application and session variables, use the <code>cfapplication</code> tag. Reference them as follows:</p>
+<pre>Application.<code><i>myvariable</i></code>
+Session.<code><i>myvariable</i></code>
+</pre><p>To ensure that modifications to shared data occur in the intended sequence, use the <code>cflock</code> tag. For more information, see <a  href="tags-p71.htm#wp1100787">cflock</a>.</p>
+<p>The predefined application and session variables are as follows:</p>
+<pre>Application.ApplicationName
+Session.CFID
+Session.CFToken
+Session.URLToken
+</pre><a name="wp2712029"> </a><h1>Custom tag variables</h1>
+<p>A ColdFusion custom tag returns the following variables:</p>
+<pre><code><i>ThisTag</i></code>.ExecutionMode
+<code><i>ThisTag</i></code>.HasEndTag
+<code><i>ThisTag</i></code>.GeneratedContent
+<code><i>ThisTag</i></code>.AssocAttribs[index]
+</pre><p>A custom tag can set a Caller variable to provide information to the caller. The Caller variable is set as follows:</p>
+<pre>&lt;cfset Caller.variable_name = &quot;value&quot;&gt;
+</pre><p>The calling page can access the variable with the <code>cfoutput</code> tag, as follows:</p>
+<pre>&lt;cfoutput&gt;#Caller.variable_name#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/expres10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

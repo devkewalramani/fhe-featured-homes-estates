@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using server variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using server variables</h1>
+<p>Server variables are associated with a single ColdFusion server. They are available to all applications that run on the server. Use server variables for data that must be accessed across clients and applications, such as global server hit counts.</p>
+<p>Server variables do not time out, but they are lost when the server shuts down. You can delete server variables.</p>
+<p>Server variables are stored on a single server. As a result, you should not use server variables if you use ColdFusion on a server cluster.</p>
+<p>You access and manipulate server variables the same way use Session and application variables, except you use the variable prefix Server. </p>
+<p><strong>Caution: </strong>To preserve data integrity, put code that uses server variables inside <code>cflock</code> tags. You do not have to lock access to built-in server variables.</p><p>ColdFusion provides the following standard built-in read-only server variables:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Server.ColdFusion.AppServer</p>
+</td>
+<td><p>The name of the J2EE application server ColdFusion is using. For ColdFusion MX server editions, which have an integrated application server, the name is JRun4.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server.ColdFusion.Expiration</p>
+</td>
+<td><p>The date, in ODBC date format, on which the ColdFusion MX license expires. (A null string in all but trial versions of ColdFusion.)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server.ColdFusion.ProductLevel</p>
+</td>
+<td><p>The server product level, such as Enterprise.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server.ColdFusion.ProductName</p>
+</td>
+<td><p>The name of the product (ColdFusion MX).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server.ColdFusion.ProductVersion</p>
+</td>
+<td><p>The version number for the server that is running, such as 6,0,0.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server.ColdFusion.Rootdir</p>
+</td>
+<td><p>Directory under which ColdFusion is installed, such as C:\cfusion.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server.ColdFusion.SerialNumber</p>
+</td>
+<td><p>The serial number assigned to this server installation.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server.ColdFusion.SupportedLocales</p>
+</td>
+<td><p>The locales, such as English (US) and Spanish (Standard), supported by the server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server.OS.AdditionalInformation</p>
+</td>
+<td><p>Additional information provided by the operating system, such as the Service Pack number.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server.OS.arch</p>
+</td>
+<td><p>The processor architecture, such as x86 for Intel Pentium processors.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server.OS.BuildNumber</p>
+</td>
+<td><p>The specific operating system build, such as 1381</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server.OS.Name</p>
+</td>
+<td><p>The name of the operating system, such as Windows NT.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server.OS.Version</p>
+</td>
+<td><p>The version number of the operating system, such as 4.0.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared43.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

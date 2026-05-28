@@ -1,0 +1,35 @@
+<areasColor>
+	<areaColor areaId="AL" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="AZ" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="AR" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="CA" colorNormal="0xFF0000" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="CO" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="CT" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="FL" colorNormal="0xFF3333" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="GA" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="IL" colorNormal="0xFF3333" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="IN" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="IA" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="KS" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="KY" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="LA" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="MD" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="MA" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="MI" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="MN" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="MS" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="MO" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="NJ" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="NY" colorNormal="0xFF3333" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="NC" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="OH" colorNormal="0xFF3333" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="OK" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="OR" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="PA" colorNormal="0xFF3333" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="SC" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="TN" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="TX" colorNormal="0xFF3333" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="VA" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="WA" colorNormal="0xFF6666" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+	<areaColor areaId="WI" colorNormal="0xFFCCCC" colorOver="0xCCCCCC" colorPress="0x999999" colorText="0x000000" />
+</areasColor>

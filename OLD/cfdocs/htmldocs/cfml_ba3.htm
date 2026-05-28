@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating a ColdFusion page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating a ColdFusion page</h1>
+<p>Creating a ColdFusion page involves using tags and functions. The best way to understand this process is to create a ColdFusion page. </p>
+<p>In the following procedure, you will create a simple ColdFusion page by using HTML tags, one ColdFusion tag, and two ColdFusion functions. The following table briefly explains the ColdFusion tags and functions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Element
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>Now() 
+</pre></td>
+<td><p>A function supported in CFML that you can use to retrieve information from your system.</p>
+<p>You will use the <code>Now()</code> function in the following procedure to return the current date that is retrieved from your system.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>DateFormat()
+</pre></td>
+<td><p>A function that instructs ColdFusion to format the date returned by the <code>Now()</code> function.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfoutput
+</pre></td>
+<td><p>A ColdFusion tag that you use to return dynamic data (data retrieved from a database) to a web page.</p>
+<p>You will use the <code>cfoutput</code> tag in the following procedure to display the current date retrieved from your system.</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>ColdFusion tags and functions are considered primary elements of CFML. You will learn more about these elements and others later in this book.</p><h4>To create a ColdFusion page:</h4>
+<ol><li>Open your editor and create a blank file.</li><li>Enter the following code on the page:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;A ColdFusion Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;strong&gt;Hello world, this is a ColdFusion page.&lt;/strong&gt; 
+&lt;br&gt;
+&lt;cfoutput&gt; Today's date is #DateFormat(Now())# &lt;/cfoutput&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfml_ba3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Basic regular expression syntax</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Basic regular expression syntax</h1>
+<p>The simplest regular expression contains only a literal characters. The literal characters must match exactly the text being searched. For example, you can use the regular expression function <a  href="functa63.htm#wp1111015"><code>REFind</code></a> to find the string pattern &quot; BIG &quot;, just as you can with the <code>Find</code> function: </p>
+<pre>&lt;cfset IndexOfOccurrence=<strong>REFind</strong>(&quot;<strong> BIG </strong>&quot;, &quot;Some BIG string&quot;)&gt;
+&lt;!--- The value of IndexOfOccurrence is 5 ---&gt;
+</pre><p>In this example, <code>REFind</code> must match the exact string pattern &quot; BIG &quot;. </p>
+<p>To use the full power of regular expressions, combine literal characters with character sets and special characters, as in the following example: </p>
+<pre>&lt;cfset IndexOfOccurrence=REFind(&quot;<strong> [A-Z]+ </strong>&quot;, &quot;Some BIG string&quot;)&gt;
+&lt;!--- The value of IndexOfOccurrence is 5 ---&gt;
+</pre><p>The literal characters of the regular expression consists of the space characters at the beginning and end of the regular expression. The character set consists of that part of the regular expression in square brackets. This character set specifies to find a single uppercase letter from A to Z, inclusive. The plus sign (+) after the square brackets is a special character specifying to find one or more occurrences of the character set.</p>
+<p>If you removed the + from the regular expression in the previous example, &quot;&#160;[A-Z]&#160;&quot; matches a literal space, followed by any single uppercase letter, followed by a single space. This regular expression matches &quot;&#160;B&#160;&quot; but not &quot;&#160;BIG&#160;&quot;. The <code>REFind</code> function returns 0 for the regular expression, meaning that it did not find a match. </p>
+<p>You can construct very complicated regular expressions containing literal characters, character sets, and special characters. Like any programming language, the more you work with regular expressions, the more you can accomplish with them. The examples in this section are fairly basic. For more examples, see <a  href="regexp21.htm#wp1143849">Regular expression examples</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CCFXRequest::GetQuery</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CCFXRequest::GetQuery</h1>
+<h4></h4>
+<pre><strong>CCFXQuery* CCFXRequest::GetQuery(void)</strong>
+</pre><h4></h4>
+<p>Retrieves a query that was passed to a tag. To pass a query to a custom tag, you use the <code>QUERY</code> attribute. This attribute should be set to the name of a query (created using the CFQUERY tag or another custom tag). The <code>QUERY</code> attribute is optional and should be used only by tags that process an existing data set.</p>
+<h4></h4>
+<p>Returns an object of the <a  href="cfxref_8.htm#wp1098035">CCFXQuery class</a> that represents the query passed to the tag. If no query was passed to the tag, <code>NULL</code> is returned. The memory allocated for the returned query is freed automatically by ColdFusion after the request is completed.</p>
+<h4></h4>
+<p>The following example retrieves the query that was passed to the tag. If no query was passed, an exception is thrown:</p>
+<pre>CCFXQuery* pQuery = pRequest-&gt;GetQuery() ;<br />if ( pQuery == NULL )<br />{<br />               pRequest-&gt;ThrowException(<br />                  &quot;Missing QUERY parameter&quot;,<br />                  &quot;You must pass a QUERY parameter in &quot;<br />                  &quot;order for this tag to work correctly.&quot; ) ;<br />}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxref25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

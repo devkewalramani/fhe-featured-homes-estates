@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the Flash Remoting service with ColdFusion Java objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the Flash Remoting service with ColdFusion Java objects</h1>
+<p>You can run various kinds of Java objects with ColdFusion MX, including JavaBeans, Java classes, and Enterprise JavaBeans. You can use the ColdFusion MX Administrator to add additional directories to the classpath. </p>
+<h4>To add a directory to ColdFusion classpath:</h4>
+<ol><li>Open the ColdFusion MX Administrator.</li><li>In the Server Settings menu, click the Java and JVM link.</li><li>Add your directory to the Class Path form field.</li><li>Click Submit Changes.</li><li>Restart ColdFusion.</li></ol><p>When you place your Java files in the classpath, the public methods of the class instance are available to your Flash movie. </p>
+<p>For example, assume the Java class <code>utils.UIComponents</code> exists in a directory in your ColdFusion classpath. The Java file contains the following code:</p>
+<pre>package utils;
+public class UIComponents
+{
+ public String sayHello()
+ {
+  return &quot;Hello&quot;;
+ }
+}
+</pre><p><strong>Note: </strong>You cannot call constructors with Flash Remoting. You must use the default constructor.</p><p>In ActionScript, the following <code>getService</code> call invokes the <code>sayHello</code> public method of the <code>utils.UIComponents</code> class:</p>
+<pre>#include &quot;NetServices.as&quot;
+NetServices.setDefaultGatewayUrl(&quot;http://localhost:8500/flashservices/gateway&quot;);
+gatewayConnection = NetServices.createGatewayConnection();
+javaService = gatewayConnection.getService(&quot;utils.UIComponents&quot;, this);
+<code><strong>javaService.sayHello();</strong></code>
+function sayHello_Result(result)
+{
+   trace(result);
+}
+</pre><p><strong>Note: </strong>For more information about using Java objects with ColdFusion, see <a  href="java22.htm#wp1177942">Using Java objects</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usings11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

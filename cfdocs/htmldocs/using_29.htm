@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using aggregate functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using aggregate functions</h1>
+<p>Aggregate functions operate on a set of data and return a single value. Use these functions for retrieving summary information from a table, as opposed to retrieving an entire table and then operating on the record set of the entire table.</p>
+<p>Consider using aggregate functions to perform the following operations:</p>
+<ul><li>To display the average of a column</li>
+<li>To count the number of rows for a column</li>
+<li>To find the earliest date in a column</li>
+</ul><p>Since not every relational database management system (RDBMS) supports all aggregate functions, refer to your database's documentation. The following table lists the aggregate functions that ColdFusion supports:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Function
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>AVG()</p>
+</td>
+<td><p>Returns the average (mean) for a column.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>COUNT()</p>
+</td>
+<td><p>Returns the number of rows in a column.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>MAX()</p>
+</td>
+<td><p>Returns the largest value of a column.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>MIN()</p>
+</td>
+<td><p>Returns the lowest value of a column.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>SUM()</p>
+</td>
+<td><p>Returns the sum of values of a column.</p>
+</td>
+</tr>
+</table>
+<h4>Syntax</h4>
+<pre>aggregate_func ::= &lt;COUNT&gt;(* | column_name) | AVG | SUM | MIN | MAX)
+([ALL | DISTINCT] numeric_exp)
+</pre><h4>Example</h4>
+<p>The following example uses the <code>AVG()</code> function to retrieve the average IQ of all terriers:</p>
+<pre>SELECT dog_name, AVG(dog_IQ) AS avg_IQ
+FROM Dogs
+WHERE breed LIKE &#39;%Terrier&#39;;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>LIKE conditional</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>LIKE conditional</h1>
+<p>This conditional lets you perform wildcard searches, in which you compare your data to search patterns. This strategy differs from other conditionals, such as BETWEEN or IN, because the LIKE conditional compares your data to a value that is partially unknown.</p>
+<h4>Syntax</h4>
+<pre>like_cond ::= left_string_exp [NOT] LIKE right_string_exp [ESCAPE escape_char] 
+</pre><p>The left_string_exp can be either a constant string, or a column reference to a string column. The right_string_exp can be either a column reference to a string column, or a search pattern. A <i>search pattern</i> is a search condition that consists of literal text and at least one wildcard character. A <i>wildcard character</i> is a special character that represents an unknown part of a search pattern, and is interpreted as follows: </p>
+<ul><li>The underscore (_) represents any single character. </li>
+<li>The percent sign (%) represents zero or more characters.</li>
+<li>Square brackets ([ ]) represents any character in the range.</li>
+<li>Square brackets with a caret [^] represent any character not in the range.</li>
+<li>All other characters represent themselves. </li>
+</ul><p><strong>Note: </strong>Earlier versions of ColdFusion do not support bracketed ranges.</p><h4>Examples</h4>
+<p>The following example uses the LIKE conditional to retrieve only those dogs of the breed Terrier, whether the dog is a Boston Terrier, Jack Russell Terrier, Scottish Terrier, and so on:</p>
+<pre>SELECT dog_name, dog_IQ, breed
+FROM Dogs
+WHERE breed LIKE &#39;%Terrier&#39;;
+</pre><p>The following examples are select statements that use bracketed ranges:</p>
+<pre>SELECT lname FROM Suspects WHERE lname LIKE &#39;A[^c]%&#39;;
+SELECT lname FROM Suspects WHERE lname LIKE &#39;[a-m]%&#39;;
+SELECT lname FROM Suspects WHERE lname LIKE &#39;%[]&#39;;
+SELECT lname FROM Suspects WHERE lname LIKE &#39;A[%]%&#39;;
+SELECT lname FROM Suspects WHERE lname LIKE &#39;A[^c-f]%&#39;;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

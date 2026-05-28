@@ -1,0 +1,461 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: General
+
+Locale: English (en)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="default_pagename">ColdFusion Administrator</cfcase>
+
+<cfcase value="statmess">サーバーの更新に成功しました</cfcase>
+
+<cfcase value="click_normal">更新する場合は、右側のボタンをクリックします:</cfcase>
+
+<cfcase value="alert">警告: </cfcase>
+
+<cfcase value="important_notice">最後の送信に関する重要な通知</cfcase>
+
+<cfcase value="click_return">変更を送信しないで戻る場合は、左側の矢印をクリックします</cfcase>
+
+<cfcase value="submit">変更の送信</cfcase>
+
+<cfcase value="lic_dev">デベロッパー</cfcase>
+
+<cfcase value="lic_eva">評価</cfcase>
+
+<cfcase value="lic_pro">プロフェッショナル</cfcase>
+
+<cfcase value="lic_standard">スタンダード</cfcase>
+
+<cfcase value="lic_ent">エンタープライズ</cfcase>
+
+<cfcase value="productname_ibm">ColdFusion MX for IBM WebSphere</cfcase>
+
+<cfcase value="productname_j2ee">ColdFusion MX</cfcase>
+
+<cfcase value="productname_standalone">ColdFusion MX</cfcase>
+
+<cfcase value="cfmxtrial"><cfoutput>#CALLER.productName# トライアル版</cfoutput></cfcase>
+
+<cfcase value="cfmxdeved"><cfoutput>#CALLER.productName# デベロッパー版</cfoutput></cfcase>
+
+<cfcase value="cfmxedued"><cfoutput>#CALLER.productName# #CALLER.getEdition()#</cfoutput></cfcase>
+
+<cfcase value="cfmxcomed"><cfoutput>#CALLER.productName# #CALLER.getEdition()#</cfoutput></cfcase>
+
+<cfcase value="fd_selectdir">サーバーのディレクトリの選択</cfcase>
+
+<cfcase value="fs_selectfile">サーバーのファイルの選択</cfcase>
+
+<cfcase value="fd_caption">ColdFusion サーバー</cfcase>
+
+<cfcase value="fd_applet_tip">
+このアプレットによりサーバーのファイルツリーが表示されるため、ユーザーはそのコンテンツをブラウズできます。ご使用のブラウザは、Java アプレットを使用するように正しく設定されていません。Java Runtime Environment (JRE) をインストールし、ブラウザプラグインがインストールされていることを確認してください。
+</cfcase>
+
+<cfcase value="fd_pagename">サーバーのブラウズ</cfcase>
+
+<cfcase value="button_apply">適用</cfcase>
+
+<cfcase value="button_cancel">キャンセル</cfcase>
+
+<cfcase value="cfadmin_about">ColdFusion Administrator について</cfcase>
+
+<cfcase value="coldfusionmx">ColdFusion MX</cfcase>
+
+<cfcase value="version6">バージョン: </cfcase>
+
+<cfcase value="ssnumabout">シリアル番号: </cfcase>
+
+<cfcase value="copyright">Copyright (c) 1995-2003 Macromedia, Inc. All rights reserved.<br/>Macromedia、Macromedia ロゴ、Macromedia ColdFusion および ColdFusion は<br/>Macromedia, Inc. の商標または登録商標です。</cfcase>
+
+<cfcase value="ContributingMembers">寄与メンバー</cfcase>
+
+<cfcase value="launchmigrationwizard">
+別のウィンドウで、インストール後のセットアップウィザードを起動するようになりました。<br/>それが表示されない場合は、ポップアップウィンドウがソフトウェアをブロックしていると考えられます。<br/>ここをクリックして、セットアップウィザードを起動してください。<a href="setup/index.cfm">ウィザードの起動</a>
+</cfcase>
+
+<cfcase value="cfadmin_title">ColdFusion Administrator</cfcase>
+
+<cfcase value="home">ホーム</cfcase>
+
+<cfcase value="logout">ログアウト</cfcase>
+
+<cfcase value="productname_ibm_extended"><cfoutput>Macromedia &reg; ColdFusion MX for #CALLER.getEdition()# &reg;、WebSphere Application Server 製品グループの一員</cfoutput></cfcase>
+
+<cfcase value="productname_extended"><cfoutput>Macromedia &reg; #CALLER.productName# &reg;</cfoutput></cfcase>
+
+<cfcase value="cfmx">ColdFusion MX</cfcase>
+
+<cfcase value="daysleft"><cfoutput>お試し期間に、あと <font color="ff6600">#CALLER.days#</font> 日残っています</cfoutput></cfcase>
+
+<cfcase value="trialtextifedition">
+ColdFusion MX デベロッパー版をトライアルモードで使用しています。トライアルモードには複数の IP アドレスからアクセスでき、30 日のお試し期間中、ColdFusion MX エンタープライズ版のフル機能を評価できます。<br/><br/>
+</cfcase>
+
+<cfcase value="trialtext"><cfoutput>
+お試し期間に、あと <font color="ff6600">#CALLER.days#</font> 日残っています30 日のお試し期間後、ソフトウェアは自動的にトライアルモードを解除します。その後、単一の IP アドレスからデベロッパー版にアクセスして、スタンドアローンのワークステーション上で ColdFusion アプリケーションを開発できます。<br/><br/>ColdFusion アプリケーションをデプロイするために、ColdFusion MX エディションのいずれかのライセンスをご購入いただくか、ColdFusion ホスティングサービスをご利用いただく必要があります。
+</cfoutput></cfcase>
+
+<cfcase value="hpdevdescifedition">
+最短時間で Web アプリケーションを構築<br/><br/>ColdFusion MX デベロッパー版をご使用いただいております。この無料版には ColdFusion エンタープライズ版の機能がありますが、ローカルマシンともう 1 つの IP アドレスからのみアクセスできます。<br/><br/>デベロッパー版を使用して、スタンドアローンワークステーション上で ColdFusion アプリケーションを学び、開発できます。ColdFusion アプリケーションをデプロイするために、ColdFusion MX エディションのいずれかのライセンスをご購入いただくか、ColdFusion ホスティングサービスをご利用いただく必要があります。  
+</cfcase>
+
+<cfcase value="websphrenttxt">Macromedia &reg; ColdFusion MX for IBM WebSphere &reg; は WebSphere Application Server 製品グループの一員です。ColdFusion MX for IBM WebSphere により、ColdFusion アプリケーションは WebSphere のリソースへアクセスできるようになり、より柔軟な開発を実現します。</cfcase>
+
+<cfcase value="ibmenttext">下のリンクをクリックすると、ColdFusion MX for IBM WebSphere の機能の利用方法が表示されます。 </cfcase>
+
+<cfcase value="enttextifedition">ColdFusion のライセンスバージョンを使用して、最短時間で ColdFusion アプリケーションの構築、テスト、デプロイを行うことができます。</cfcase>
+
+<cfcase value="enttext">ColdFusion MX の他のエディションや機能についてお知りになりたい方は、次のリンクをご利用ください。</cfcase>
+
+<cfcase value="learneditions"><cfoutput>#CALLER.productName# に関する情報</cfoutput></cfcase>
+
+<cfcase value="learnhosting">ColdFusion MX ホストパートナー情報</cfcase>
+
+<cfcase value="techsupprtwebsphr">カスタマーテクニカルサポート</cfcase>
+
+<cfcase value="websphrcsent">
+ColdFusion MX for IBM WebSphere のこのバージョン用の遠隔カスタマーテクニカルサポートの提供者は IBM です。下のリンクから、IBM の提供するサポート、トレーニング、その他の製品情報などの詳細にアクセスしてください。さらに、Macromedia の Web サイトでは、ヒントになるその他の情報への直接リンクがあります。
+</cfcase>
+
+<cfcase value="learncfmxwebsphrsupport">利用可能なサポートの詳細を入手</cfcase>
+
+<cfcase value="hpgetstart">はじめに</cfcase>
+
+<cfcase value="newwebsphr">新利用者のための ColdFusion MX for WebSphere</cfcase>
+
+<cfcase value="hpgetstartwin">開発のスタート情報</cfcase>
+
+<cfcase value="hpgetstartwinIBM">開発のスタート情報</cfcase>
+
+<cfcase value="hpexwin">サンプルアプリケーション</cfcase>
+
+<cfcase value="hpwelcomewin">ColdFusion MX へようこそ</cfcase>
+
+<cfcase value="hpprodreg">製品登録</cfcase>
+
+<cfcase value="prodregtext">今すぐ登録した方には、無料の『ColdFusion MX アプリケーションの開発』および『CFML リファレンス』マニュアルをお送りします。</cfcase>
+
+<cfcase value="onlineregcfmx">オンライン登録</cfcase>
+
+<cfcase value="printregcfmx">登録用紙の印刷</cfcase>
+
+<cfcase value="hpprodpurchase">COLDFUSION MX の購入</cfcase>
+
+<cfcase value="prodbuytext">今すぐ ColdFusion MX を購入し、ご使用のアプリケーションを扱いやすい本番環境に移動しませんか。</cfcase>
+
+<cfcase value="hpbuycfmx">ColdFusion MX の購入</cfcase>
+
+<cfcase value="hpprodup">製品の更新</cfcase>
+
+<cfcase value="produptext">ColdFusion MX のパフォーマンスを最大限に保つため、最新の製品更新、ホットフィックス、サービスパックを常に入手できます。</cfcase>
+
+<cfcase value="checkprodup">製品更新のチェック</cfcase>
+
+<cfcase value="hptechsup">テクニカルサポートとトレーニング</cfcase>
+
+<cfcase value="cfmxtechdocs">ColdFusion テックドキュメント</cfcase>
+
+<cfcase value="cfmxtechnotes">ColdFusion テクニカルノート</cfcase>
+
+<cfcase value="supcenter">ColdFusion サポートセンター</cfcase>
+
+<cfcase value="cfmxforums">ColdFusion フォーラム</cfcase>
+
+<cfcase value="hplatedoc">追加のマニュアル</cfcase>
+
+<cfcase value="hptrainingbooks">オンライン/クラスのトレーニング</cfcase>
+
+<cfcase value="hpbooks">ColdFusion 書籍</cfcase>
+
+<cfcase value="hpcommunity">コミュニティ</cfcase>
+
+<cfcase value="hptechart">ColdFusion 開発センター</cfcase>
+
+<cfcase value="hpdevex">CF 開発者エクスチェンジ</cfcase>
+
+<cfcase value="hpnewsletters">ニュースレター</cfcase>
+
+<cfcase value="hpusergroups">ユーザーグループ</cfcase>
+
+<cfcase value="hpprodinfo">製品情報</cfcase>
+
+<cfcase value="prodinfotext">ColdFusion MX 開発ツール、関連製品、セミナー、イベントなどについて調べ、製品の最新情報を入手できます。</cfcase>
+
+<cfcase value="prodlnews">最新の製品ニュースの表示</cfcase>
+
+<cfcase value="hpseczone">セキュリティゾーン</cfcase>
+
+<cfcase value="keepsecure">ご使用のサーバーを安全に保つ方法</cfcase>
+
+<cfcase value="secemail">セキュリティ情報を受け取る方法</cfcase>
+
+<cfcase value="hpcontactus">連絡先</cfcase>
+
+<cfcase value="enhreq">IBM への連絡</cfcase>
+
+<cfcase value="enhreq2">ご要望</cfcase>
+
+<cfcase value="lclsalesrp">Macromedia 問い合わせ先</cfcase>
+
+<cfcase value="copyrightinforhp"><cfoutput>
+Copyright &copy; 1995-2003 Macromedia, Inc. およびそのライセンス所有者。All rights reserved.<hr noshade="true" size="1"/>サードパーティのソフトウェアを入手するための通告、条項と条件は <a href="http://www.macromedia.com/go/thirdparty#CALLER.golocale#" target="extwebsite">http://www.macromedia.com/go/thirdparty/</a> に掲載されており、その内容に制限されます。
+</cfoutput></cfcase>
+
+<cfcase value="ibmcopyright"> &reg; IBM と WebSphere は、合衆国および諸国における IBM Corp. の商標または登録商標です。</cfcase>
+
+<cfcase value="frmnavttle">ナビゲーション</cfcase>
+
+<cfcase value="frmmainttle">メインウィンドウ</cfcase>
+
+<cfcase value="browser_warning">
+ColdFusion MX Administrator では、フレームをサポートするブラウザが必要です。<br/>HTML 3.0 準拠かそれ以降のブラウザを入手してください。
+</cfcase>
+
+<cfcase value="frmhomettle">ホームとログアウト</cfcase>
+
+<cfcase value="documentation">マニュアル</cfcase>
+
+<cfcase value="ld_electdoc"><cfoutput><p class="sentance">オンラインマニュアルはこのシステムにインストールされていません。</p> <p class="sentance"><a href="#CALLER.doclink#" target="macromedia website">ここをクリック</a>すると、Macromedia.com のオンラインマニュアルが開きます。
+<br/><br/>
+</p></cfoutput></cfcase>
+
+<cfcase value="ld_exmples"><cfoutput><p class="sentance">サンプルは現在インストールされていません。</p> <p class="sentance"><a href="http://www.macromedia.com/go/prod_examples#CALLER.golocale#" target="macromedia website">ここをクリック</a>すると、ColdFusion 用のサンプルアプリケーションがダウンロードされます。<br/></p></cfoutput></cfcase>
+
+<cfcase value="ld_studio"><p class="sentance">ColdFusion Studio Tag Upgrade はインストールされていません。<br/> このアップデートはオンラインマニュアルに含まれています。</p>
+
+<p class="sentance"><a href="http://www.allaire.com/developer/REFERENCEDESK/ProductUpdates.cfm">ここをクリック</a>すると、ColdFusion Studio タグアップグレードがダウンロードされます。<br/></p></cfcase>
+
+<cfcase value="cfadmin_login">ColdFusion Administrator ログイン</cfcase>
+
+<cfcase value="enterpasswordlogin">ColdFusion Administrator のパスワードを以下に入力してください</cfcase>
+
+<cfcase value="required_password">パスワードが必要です</cfcase>
+
+<cfcase value="password_button">ログイン</cfcase>
+
+<cfcase value="invalid_password">無効なパスワードです。もう一度入力してください。</cfcase>
+
+<cfcase value="cfcbrowser_login">コンポーネントブラウザログイン</cfcase>
+
+<cfcase value="componentbrowser">コンポーネントブラウザ</cfcase>
+
+<cfcase value="enterrdsoradminpasswordlogin">RDS または Admin のパスワードを以下に入力してください</cfcase>
+
+<cfcase value="configAndSettingsWizard">移行ウィザードの設定</cfcase>
+
+<cfcase value="configAndSettingsWizardDesc">
+ColdFusion MX 6.1 のインストールに成功しました。 このウィザードは残りのサーバー設定手順を案内します。また、必要に応じて、以前のバージョンの ColdFusion の設定を移行します。</cfcase>
+
+<cfcase value="configAndSettingsWizardSecurity">サーバーのセキュリティを確保するために、ColdFusion Administrator パスワードを入力してください。</cfcase>
+
+<cfcase value="l10n_nav_serversettings">サーバーの設定</cfcase>
+
+<cfcase value="l10n_nav_settings">設定</cfcase>
+
+<cfcase value="l10n_nav_caching">キャッシュ機能</cfcase>
+
+<cfcase value="l10n_nav_cvariables">クライアント変数</cfcase>
+
+<cfcase value="l10n_nav_mvariables">メモリ変数</cfcase>
+
+<cfcase value="l10n_nav_mappings">マッピング</cfcase>
+
+<cfcase value="l10n_nav_mailserver">メール</cfcase>
+
+<cfcase value="l10n_nav_charting">チャート</cfcase>
+
+<cfcase value="l10n_nav_java">Java と JVM</cfcase>
+
+<cfcase value="l10n_nav_managearch">アーカイブとデプロイ</cfcase>
+
+<cfcase value="l10n_nav_serversum">設定要約</cfcase>
+
+<cfcase value="l10n_nav_dataserv">データとサービス</cfcase>
+
+<cfcase value="l10n_nav_data">データソース</cfcase>
+
+<cfcase value="l10n_nav_verity">Verity コレクション</cfcase>
+
+<cfcase value="l10n_nav_k2">Verity K2 サーバー</cfcase>
+
+<cfcase value="l10n_nav_webservices">Web サービス</cfcase>
+
+<cfcase value="l10n_nav_debug">デバッグとロギング</cfcase>
+
+<cfcase value="l10n_nav_debugset">デバッグの設定</cfcase>
+
+<cfcase value="l10n_nav_dbugip">デバッグする IP アドレス</cfcase>
+
+<cfcase value="l10n_nav_logset">ロギングの設定</cfcase>
+
+<cfcase value="l10n_nav_log">ログファイル</cfcase>
+
+<cfcase value="l10n_nav_sched">スケジュールされたタスク</cfcase>
+
+<cfcase value="l10n_nav_sysprobe">システムプローブ</cfcase>
+
+<cfcase value="l10n_nav_anyzr">コードアナライザ</cfcase>
+
+<cfcase value="l10n_nav_exten">拡張機能</cfcase>
+
+<cfcase value="l10n_nav_applets">Java アプレット</cfcase>
+
+<cfcase value="l10n_nav_cfx">CFX タグ</cfcase>
+
+<cfcase value="l10n_nav_customtag">カスタムタグのパス</cfcase>
+
+<cfcase value="l10n_nav_corba">CORBA コネクタ</cfcase>
+
+<cfcase value="l10n_nav_security">セキュリティ</cfcase>
+
+<cfcase value="l10n_nav_secset">設定</cfcase>
+
+<cfcase value="l10n_nav_adminpass">CF Admin パスワード</cfcase>
+
+<cfcase value="l10n_nav_studiopass">RDS パスワード</cfcase>
+
+<cfcase value="l10n_nav_ressec">リソースセキュリティ</cfcase>
+
+<cfcase value="l10n_nav_sandbox">サンドボックスセキュリティ</cfcase>
+
+<cfcase value="mm_extensions">Macromedia</cfcase>
+
+<cfcase value="custom_extensions">カスタム拡張機能</cfcase>
+
+<cfcase value="frmresttle">リソースリンク</cfcase>
+
+<cfcase value="tabs">タブ</cfcase>
+
+<cfcase value="knowledge_base">テクニカルノート</cfcase>
+
+<cfcase value="ibmtechdocs">テックドキュメント</cfcase>
+
+<cfcase value="release_notes">リリースノート</cfcase>
+
+<cfcase value="version_information">システム情報</cfcase>
+
+<cfcase value="help">ヘルプ</cfcase>
+
+<cfcase value="wlcwelcometitle">ColdFusion MX へようこそ</cfcase>
+
+<cfcase value="cfmxlogo">ColdFusion MX</cfcase>
+
+<cfcase value="regcfmxwlc">ColdFusion MX の登録</cfcase>
+
+<cfcase value="regbonustext">登録した方には、無料の D<font style="font-size:85%;">EVELOPING </font>C<font style="font-size:85%;">OLD</font>F<font style="font-size:85%;">USION </font>A<font style="font-size:85%;">PPLICATIONS</font> および CFML R<font style="font-size:85%;">EFERENCE</font> ドキュメントをお送りします。</cfcase>
+
+<cfcase value="gswcfmxwlcm">初めての ColdFusion MX</cfcase>
+
+<cfcase value="usetuttextwlcm">これらの記事、チュートリアル、機能ツアーなどを使用して、ColdFusion MX について学ぶことができます。</cfcase>
+
+<cfcase value="exapswlcmtttl">サンプルアプリケーション</cfcase>
+
+<cfcase value="exapwltxt">ColdFusion MX のサンプルアプリケーションには、ColdFusion の基本概念および ColdFusion MX の新機能に関する実際に使用できる簡単なサンプルがあります。</cfcase>
+
+<cfcase value="dcttlwlcm195">マニュアル</cfcase>
+
+<cfcase value="495930txtwlc">ColdFusion MX マニュアルは、ColdFusion を使用する際にあらゆる面で助けとなるように、細心の注意を払って作成されています。</cfcase>
+
+<cfcase value="wlcdctitle1">ColdFusion MX マニュアル</cfcase>
+
+<cfcase value="wlcdocdoc">マニュアル</cfcase>
+
+<cfcase value="docdoctext">
+ColdFusion MX マニュアルは、ColdFusion を使用する際にあらゆる面で助けとなるように、細心の注意を払って作成されています。マニュアルはリリースに合わせてあらゆる面で大幅に改訂されました。</cfcase>
+
+<cfcase value="getdoc">Macromedia.com から ColdFusion MX マニュアルを入手</cfcase>
+
+<cfcase value="checkdocs">このサーバーにインストールされているマニュアルをご覧ください</cfcase>
+
+<cfcase value="acslclmchn123">ローカルマシンからのアクセスが必要です。</cfcase>
+
+<cfcase value="wlcexaptitle">ColdFusion MX サンプルアプリケーション</cfcase>
+
+<cfcase value="exapplic">サンプルアプリケーション</cfcase>
+
+<cfcase value="exappltext">
+ColdFusion MX のサンプルアプリケーションでは、ColdFusion の基本概念および ColdFusion MX の新機能についての実例が簡潔に示されています。このサンプルでは、主要な CFML タグと関数が説明され、実際のアプリケーションで使用するためのソースコードが示されます。ColdFusion の以前のバージョンのサンプルアプリケーションも含まれています。</cfcase>
+
+<cfcase value="getexampleapps">Macromedia.com からサンプルアプリケーションを入手</cfcase>
+
+<cfcase value="checkexamples">このサーバーにインストールされているサンプルアプリケーションをご覧ください</cfcase>
+
+<cfcase value="acslclmchn">ローカルマシンからのアクセスが必要です。</cfcase>
+
+<cfcase value="shwmess">次回開いたときにもこのメッセージを表示</cfcase>
+
+<cfcase value="wlcgsttitle">初めての ColdFusion MX</cfcase>
+
+<cfcase value="wlcgetstartcfmx">初めての ColdFusion MX</cfcase>
+
+<cfcase value="gtsrtdtext">
+動的アプリケーションを構築する方法を初めて学びたい、あるいは、ColdFusion MX の新しい強力な機能を体験してみたい方に、弊社のオンラインリソースセンターがお役に立ちます。最適なカテゴリをお選びください。</cfcase>
+
+<cfcase value="wlchtmlauth">HTML 開発者</cfcase>
+
+<cfcase value="htmlauttext">
+Dreamweaver や HomeSite のような製品を使用して、静的 HTML を書きたい</cfcase>
+
+<cfcase value="getstartlink">開始</cfcase>
+
+<cfcase value="wlccfdev">COLDFUSION 開発者</cfcase>
+
+<cfcase value="cfdevtext">
+ColdFusion を既に使用しており、ColdFusion MX の新しい機能を体験したい
+</cfcase>
+
+<cfcase value="wlcmmflashuse">MACROMEDIA FLASH ユーザー</cfcase>
+
+<cfcase value="mmflashtext">
+Flash を使用しており、Flash と ColdFusion による動的なリッチインターネットアプリケーションの作成法を学びたい</cfcase>
+
+<cfcase value="wlcwbappdev">Web アプリケーション開発者</cfcase>
+
+<cfcase value="wbappdevtext">
+ASP、PHP、Perl、JSP、その他の言語を使用しており、ColdFusion MX が扱いやすく、強力で柔軟である理由を知りたい
+</cfcase>
+
+<cfcase value="wlcnvtitle1">ナビゲーションの開始</cfcase>
+
+<cfcase value="wlcnvwelc">ColdFusion MX へようこそ</cfcase>
+
+<cfcase value="wlcnvgetstrt">初めての CFMX</cfcase>
+
+<cfcase value="wlcnvexap">サンプルアプリケーション</cfcase>
+
+<cfcase value="wlcnvdoc">マニュアル</cfcase>
+
+<cfcase value="wlctitle">ColdFusion MX へようこそ</cfcase>
+
+<cfcase value="welcomecontent">目次</cfcase>
+
+<cfcase value="welcomenav">ナビゲーション</cfcase>
+
+<cfcase value="weclomefooter">フッター</cfcase>
+
+<cfcase value="errormsg_goback">戻る</cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

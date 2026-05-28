@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the CF.http Post method</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the CF.http Post method</h1>
+<p>You use the <code>Post</code> method to send cookie, form field, CGI, URL, and file variables to a specified ColdFusion page or CGI program for processing. For POST operations, you must use the <code>params</code> argument for each variable that you post. The <code>Post</code> method passes data to a specified ColdFusion page or an executable that interprets the variables being sent, and returns data.</p>
+<p>For example, when you build an HTML form using the <code>Post</code> method, you specify the name of the page to which form data is passed. You use the <code>Post</code> method in the <code>CF.http</code> function in a similar way. However, with the <code>CF.http</code> function, the page that receives the Post does not display anything. See the following example:</p>
+<pre>function postWithParams()
+{
+   // Set up the array of Post parameters. These are just like cfhttpparam tags.
+   // This example passes formfield data to a specified URL.
+   params = new Array();
+   params[1] = {name:&quot;Formfield1&quot;, type:&quot;FormField&quot;, value:&quot;George&quot;};
+   params[2] = [name:&quot;Formfield2&quot;, type:&quot;FormField&quot;, value:&quot;Brown&quot;};
+
+   url = &quot;http://localhost:8500/&quot;;
+
+   // Invoke CF.http with the method, url, and params
+   result = CF.http(&quot;post&quot;, url, params);
+   return result.get(&quot;Filecontent&quot;);
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

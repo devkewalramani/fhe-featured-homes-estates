@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Returning file information</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Returning file information</h1>
+<p>When you use the <code>action=&quot;list&quot;</code> attribute setting, <a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a> returns a query object as specified in the <code>name</code> attribute. The <code>name</code> attribute is required when you use the <code>action=&quot;list&quot;</code> attribute setting. This query object contains five result columns that you can reference in a <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> tag, using the <code>name</code> attribute:</p>
+<ul><li><strong>name</strong>&#160;Directory entry name.</li>
+<li><strong>size</strong>&#160;Directory entry size.</li>
+<li><strong>type</strong>&#160;File type: File or Dir.</li>
+<li><strong>dateLastModified</strong>&#160;Date an entry was last modified.</li>
+<li><strong>attributes</strong>&#160;(Windows only) File attributes, if applicable.</li>
+<li><strong>mode</strong>&#160;(UNIX only) The octal value representing the permissions setting for the specified directory.</li>
+</ul><p><strong>Note: </strong>ColdFusion supports the ReadOnly and Hidden values for the <code>attributes</code> attribute for <code>cfdirectory</code> sorting.</p><p>Depending on whether your server is on a UNIX system or a Windows system, either the Attributes column or the Mode column is empty. Also, you can specify a filename in the <code>filter</code> attribute to get information on a single file.</p>
+<p>The following procedure describes how to create a ColdFusion page in which to view directory information.</p>
+<h4>To view directory information:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;List Directory Information&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h3&gt;List Directory Information&lt;/h3&gt;
+&lt;cfdirectory
+   directory=&quot;c:\inetpub\wwwroot\mine&quot;
+   name=&quot;mydirectory&quot;
+   sort=&quot;size ASC, name DESC, datelastmodified&quot;&gt;
+
+&lt;table cellspacing=1 cellpadding=10&gt;
+&lt;tr&gt;
+   &lt;th&gt;Name&lt;/th&gt;
+   &lt;th&gt;Size&lt;/th&gt;
+   &lt;th&gt;Type&lt;/th&gt;
+   &lt;th&gt;Modified&lt;/th&gt;
+   &lt;th&gt;Attributes&lt;/th&gt;
+   &lt;th&gt;Mode&lt;/th&gt;
+&lt;/tr&gt;
+&lt;cfoutput query=&quot;mydirectory&quot;&gt;
+&lt;tr&gt;
+   &lt;td&gt;#mydirectory.name#&lt;/td&gt;
+   &lt;td&gt;#mydirectory.size#&lt;/td&gt;
+   &lt;td&gt;#mydirectory.type#&lt;/td&gt;
+   &lt;td&gt;#mydirectory.dateLastModified#&lt;/td&gt;
+   &lt;td&gt;#mydirectory.attributes#&lt;/td&gt;
+   &lt;td&gt;#mydirectory.mode#&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+&lt;/table&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Modify the path C:\inetpub\wwwroot\mine so that it points to a directory on your server.</li><li>Save the file as directoryinfo.cfm in the myapps directory under your <i>web_root</i> and view it in the browser:</li><br />
+<img src="images/cfdir_fi.jpg" alt="Results of viewing directoryinfo.cfm in a browser." border="0" hspace="0" vspace="0"/>
+<br />
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/manage15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

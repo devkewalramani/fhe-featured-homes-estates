@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Designing the search criteria page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Designing the search criteria page</h1>
+<p>When designing the search criteria page, it is a good idea to develop a list of possible queries the user might issue when searching for the records. Since most Compass Travel customers are primarily concerned with trip locations, departure dates, and price, the following is a list of the types of queries the agents are likely to issue at Compass Travel:</p>
+<ul><li>List the trips located in Hawaii.</li>
+<li>Identify the trips with a price greater than $3,000.</li>
+<li>Show the trips departing after 11/11/2002 that are priced less than $2,000.</li>
+</ul><p>There are a number of considerations to take into account, when you design a search page to capture the user's search criteria. Two of the most important considerations are as follows:</p>
+<ul><li>For which database columns will the user be allowed to specify a search condition?</li>
+<li>Should the user be allowed to identify which database columns to include in the record set?</li>
+</ul><p>In this lesson, the Compass Travel trip coordinator will search the trips based on tripLocation, departureDate, and price. These queryable columns, therefore, will be the only ones contained in the WHERE clause of the generated SQL Statement. Further, the coordinator will have no control over which columns are returned in the record set. The query will always return the same columns to identify a trip:</p>
+<ul><li>tripName</li>
+<li>tripLocation</li>
+<li>departureDate</li>
+<li>returnDate</li>
+<li>price</li>
+<li>tripID</li>
+</ul><p>In later exercises, you will reference these columns when you build the SQL SELECT statement for the <code>cfquery</code> in the search action page. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/builda13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

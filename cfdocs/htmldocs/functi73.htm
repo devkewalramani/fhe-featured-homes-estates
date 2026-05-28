@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>DollarFormat</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>DollarFormat</h1>
+<h4></h4>
+<p>Formats a string in U.S. format. (For other currencies, use <a  href="functa27.htm#wp1108537"><code>LSCurrencyFormat</code></a> or <a  href="functa29.htm#wp1108755"><code>LSEuroCurrencyFormat</code></a><code>.)</code></p>
+<h4></h4>
+<p>A number as a string, formatted with two decimal places, thousands separator, and dollar sign. If <i>number</i> is negative, the return value is enclosed in parentheses. If <i>number</i> is an empty string, returns zero.</p>
+<h4></h4>
+<p><a  href="functio8.htm#wp1099219">Display and formatting functions</a></p>
+<h4></h4>
+<pre><code><strong>DollarFormat</strong></code>(<i>number</i>)
+</pre><h4></h4>
+<p><a  href="functi68.htm#wp1103887"><code>DecimalFormat</code></a><code>, </code><a  href="functa48.htm#wp1110053"><code>NumberFormat</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>number</p>
+</td>
+<td><p>Number to format</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of DollarFormat ---&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;DollarFormat Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;DollarFormat Example&lt;/h3&gt;
+&lt;cfloop from = 8 to = 50 index = counter&gt;
+   &lt;cfset full = counter&gt;
+   &lt;cfset quarter = Evaluate(counter + (1/4))&gt;
+   &lt;cfset half = Evaluate(counter + (1/2))&gt;
+   &lt;cfset threefourth = Evaluate(counter + (3/4))&gt;
+   &lt;cfoutput&gt;
+   &lt;pre&gt;
+   bill   #DollarFormat(full)#   #DollarFormat(quarter)#
+    #DollarFormat(half)# #DollarFormat(threefourth)#
+   18% tip   #DollarFormat(Evaluate(full * (18/100)))#
+    #DollarFormat(Evaluate(quarter * (18/100)))#
+    #DollarFormat(Evaluate(half * (18/100)))#
+    #DollarFormat(Evaluate(threefourth * (18/100)))#
+   &lt;/pre&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+&lt;/body&gt;
+&lt;/html&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi73.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

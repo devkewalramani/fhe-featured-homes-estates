@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructDelete</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructDelete</h1>
+<h4></h4>
+<p>Removes an element from a structure. </p>
+<h4></h4>
+<p>Boolean value. The value depends on the <code>indicatenotexisting</code> parameter value.</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructDelete</strong></code>(<i>structure</i>, <i>key</i> [, <i>indicatenotexisting</i> ])
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: this function can be used on XML objects.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>structure</p>
+</td>
+<td><p>Structure or a variable that contains one. Contains element to remove</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>key</p>
+</td>
+<td><p>Element to remove</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>indicatenotexisting</p>
+</td>
+<td><ul><li>True: return Yes if <i>key</i> exists; No if it does not.</li>
+<li>False: return Yes regardless of whether <i>key</i> exists. Default.</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;StructDelete Function&lt;/h3&gt;
+&lt;!--- Delete the surrounding comments to make this page work
+&lt;p&gt;This example uses the StructInsert and StructDelete functions. 
+&lt;!--- Establish params for first time through ---&gt;
+&lt;cfparam name = &quot;firstname&quot; default = &quot;Mary&quot;&gt;
+&lt;cfparam name = &quot;lastname&quot; default = &quot;Sante&quot;&gt;
+&lt;cfparam name = &quot;email&quot; default = &quot;msante@allaire.com&quot;&gt;
+&lt;cfparam name = &quot;phone&quot; default = &quot;777-777-7777&quot;&gt;
+&lt;cfparam name = &quot;department&quot; default = &quot;Documentation&quot;&gt; 
+
+ &lt;cfif IsDefined(&quot;FORM.Delete&quot;)&gt;
+     &lt;cfoutput&gt;
+     Field to be deleted: #form.field#
+    &lt;/cfoutput&gt;
+    &lt;p&gt;
+    &lt;CFScript&gt;
+       employee = StructNew();
+       StructInsert(employee, &quot;firstname&quot;, firstname);
+       StructInsert(employee, &quot;lastname&quot;, lastname);
+       StructInsert(employee, &quot;email&quot;, email);
+       StructInsert(employee, &quot;phone&quot;, phone);
+       StructInsert(employee, &quot;department&quot;, department); 
+    &lt;/CFScript&gt;
+     Before deletion, employee structure looks like this: 
+    &lt;cfdump var=&quot;#employee#&quot;&gt;
+    &lt;br&gt;
+    &lt;cfset rc = StructDelete(employee, &quot;#form.field#&quot;, &quot;True&quot;)&gt;
+    &lt;cfoutput&gt;
+       Did I delete the field &quot;#form.field#&quot;? The code indicates: #rc#&lt;br&gt;
+        The structure now looks like this:&lt;br&gt;
+        &lt;cfdump var=&quot;#employee#&quot;&gt;
+        &lt;br&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;form method=&quot;post&quot; action = &quot;#CGI.Script_Name#&quot;&gt;
+   &lt;p&gt;Select the field to be deleted:&amp;nbsp;
+   &lt;select name = &quot;field&quot;&gt;
+   &lt;option value = &quot;firstname&quot;&gt;first name
+   &lt;option value = &quot;lastname&quot;&gt;last name
+   &lt;option value = &quot;email&quot;&gt;email
+   &lt;option value = &quot;phone&quot;&gt;phone
+   &lt;option value = &quot;department&quot;&gt;department
+   &lt;/select&gt;
+   &lt;input type = &quot;submit&quot; name = &quot;Delete&quot; value = &quot;Delete&quot;&gt;
+&lt;/form&gt;
+Delete this comment to make this page work ---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa93.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

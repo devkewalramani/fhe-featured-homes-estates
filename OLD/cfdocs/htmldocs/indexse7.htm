@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating a search tool for ColdFusion applications</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating a search tool for ColdFusion applications</h1>
+<p>There are three main tasks in creating a search tool for your ColdFusion application:</p>
+<ol><li>Create a collection.</li><li>Index the collection.</li><li>Design a search interface.</li></ol><p>You can perform each task programmatically-that is, by writing CFML code. Alternatively, you can use the ColdFusion MX Administrator to create and index the collection. Also, HomeSite+ has a Verity Wizard that generates ColdFusion pages that index the collection and design a search interface. The following table summarizes the steps and available methods for creating the search tool:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th><br />Step
+</th>
+<th><br />CFML
+</th>
+<th>ColdFusion MX Administrator
+</th>
+<th><br />Verity Wizard
+</th>
+</tr>
+<tr valign="top">
+<td><p>Creating a collection</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>No</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Indexing a collection</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>Yes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Designing a search interface</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>No</p>
+</td>
+<td><p>Yes</p>
+</td>
+</tr>
+</table>
+<p>This chapter presents the non-code methods for developing a search tool, followed by code examples that perform the same task. If you have HomeSite+ and access to the ColdFusion MX Administrator, the fastest development method is as follows:</p>
+<ol><li>Create the collection with the ColdFusion MX Administrator.</li><li>Use the Verity Wizard to index the collection and design a search interface.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexse7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

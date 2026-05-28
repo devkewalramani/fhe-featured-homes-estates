@@ -1,0 +1,64 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+<!--
+L10N Resource File
+Units (used by reports section)
+Locale: Japanese (ja)
+Find the requested resource by id
+-->
+</cfsilent>
+
+<cfswitch expression="#attributes.id#">
+
+<cfcase value="yes">はい</cfcase>
+
+<cfcase value="no">いいえ</cfcase>
+
+<cfcase value="years">年</cfcase>
+
+<cfcase value="months">月</cfcase>
+
+<cfcase value="days">日</cfcase>
+
+<cfcase value="horus">時間</cfcase>
+
+<cfcase value="minutes">分</cfcase>
+
+<cfcase value="seconds">秒</cfcase>
+
+<cfcase value="milliseconds">ミリ秒</cfcase>
+
+<cfcase value="milliseconds_abbrev">ミリ秒</cfcase>
+
+<cfcase value="severity_debug">デバッグ</cfcase>
+
+<cfcase value="severity_information">情報</cfcase>
+
+<cfcase value="severity_warning">警告</cfcase>
+
+<cfcase value="severity_error">エラー</cfcase>
+
+<cfcase value="once">1 回</cfcase>
+
+<cfcase value="daily">毎日</cfcase>
+
+<cfcase value="weekly">毎週</cfcase>
+
+<cfcase value="monthly">毎月</cfcase>
+
+<cfcase value="custom">カスタム</cfcase>
+
+<cfcase value="kilobytes_abbrev">KB</cfcase>
+
+<cfcase value="megabytes_abbreb">MB</cfcase>
+
+<cfcase value="memory_cache">メモリキャッシュ</cfcase>
+
+<cfcase value="disk_cache">ディスクキャッシュ</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>

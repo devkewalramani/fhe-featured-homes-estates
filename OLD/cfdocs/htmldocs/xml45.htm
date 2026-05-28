@@ -1,0 +1,253 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>WDDX data type support</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>WDDX data type support</h1>
+<p>The following sections describe the data types that WDDX supports. This information is a distillation of the description in the WDDX DTD. For more detailed information, see the DTD at www.openwddx.org.</p>
+<h4>Basic data types</h4>
+<p>WDDX can represent the following basic data types:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Data type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Null</p>
+</td>
+<td><p>Null values in WDDX are not associated with a type such as number or string. The <a  href="tags-c20.htm#wp2682044">cfwddx</a> tag converts WDDX Nulls to empty strings.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Numbers</p>
+</td>
+<td><p>WDDX documents use floating point numbers to represent all numbers. The range of numbers is restricted to +/-1.7E+/-308. The precision is restricted to 15 digits after the decimal point.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Date-time values</p>
+</td>
+<td><p>Date-time values are encoded according to the full form of ISO8601; for example, 2002-9-15T09:05:32+4:0. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Strings</p>
+</td>
+<td><p>Strings can be of arbitrary length and must not contain embedded nulls. Strings can be encoded using double-byte characters.</p>
+</td>
+</tr>
+</table>
+<h4>Complex data types</h4>
+<p>WDDX can represent the following complex data types:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Data type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Array</p>
+</td>
+<td><p>Arrays are integer-indexed collections of objects of arbitrary type. Because most languages start array indexes at 0, while CFML array indexes start at 1, working with array indices can lead to nonportable data.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Structure</p>
+</td>
+<td><p>Structures are string-indexed collections of objects of arbitrary type, sometimes called associative arrays. Because some of the languages supported by WDDX are not case-sensitive, no two variable names in a structure can differ only in their case.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Recordset</p>
+</td>
+<td><p>Recordsets are tabular rows of named fields, corresponding to ColdFusion query objects. Only simple data types can be stored in recordsets. Because some of the languages supported by WDDX are not case-sensitive, no two field names in a recordset can differ only in their case. Field names must satisfy the regular expression [_A-Za-z][_.0-9A-Za-z]* where the period (.) stands for a literal period character, not &quot;any character&quot;.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Binary</p>
+</td>
+<td><p>The binary data type represents strings (blobs) of binary data. The data is encoded in MIME base64 format.</p>
+</td>
+</tr>
+</table>
+<h4>Data type comparisons</h4>
+<p>The following table compares the basic WDDX data types with the data types to which they correspond in the languages and technologies commonly used on the web:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>
+WDDX
+</th>
+<th>
+CFML
+</th>
+<th>XML
+Schema
+</th>
+<th>
+Java
+</th>
+<th>ECMAScript/
+JavaScript
+</th>
+<th>
+COM
+</th>
+</tr>
+<tr valign="top">
+<td><p>null</p>
+</td>
+<td><p>N/A</p>
+</td>
+<td><p>N/A</p>
+</td>
+<td><p>null</p>
+</td>
+<td><p>null</p>
+</td>
+<td><p>VT_NULL</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>boolean</p>
+</td>
+<td><p>Boolean</p>
+</td>
+<td><p>boolean</p>
+</td>
+<td><p>java.lang.Boolean</p>
+</td>
+<td><p>boolean</p>
+</td>
+<td><p>VT_BOOL</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>number</p>
+</td>
+<td><p>Number</p>
+</td>
+<td><p>number</p>
+</td>
+<td><p>java.lang.Double</p>
+</td>
+<td><p>number</p>
+</td>
+<td><p>VT_R8</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>dateTime</p>
+</td>
+<td><p>DateTime</p>
+</td>
+<td><p>dateTime</p>
+</td>
+<td><p>java.lang.Date</p>
+</td>
+<td><p>Date</p>
+</td>
+<td><p>VT_DATE</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>String</p>
+</td>
+<td><p>string</p>
+</td>
+<td><p>java.lang.String</p>
+</td>
+<td><p>string</p>
+</td>
+<td><p>VT_BSTR</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>array</p>
+</td>
+<td><p>Array</p>
+</td>
+<td><p>N/A</p>
+</td>
+<td><p>java.lang.Vector</p>
+</td>
+<td><p>Array</p>
+</td>
+<td><p>VT_ARRAY | VT_VARIANT</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>struct</p>
+</td>
+<td><p>Structure</p>
+</td>
+<td><p>N/A</p>
+</td>
+<td><p>java.lang.</p>
+<p>Hashtable</p>
+</td>
+<td><p>Object</p>
+</td>
+<td><p>IWDDXStruct</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>recordset</p>
+</td>
+<td><p>Query object</p>
+</td>
+<td><p>N/A</p>
+</td>
+<td><p>coldfusion.run<br />time.QueryTable</p>
+</td>
+<td><p>WddxRecordset</p>
+</td>
+<td><p>IWDDXRecordset</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>binary</p>
+</td>
+<td><p>Binary</p>
+</td>
+<td><p>binary</p>
+</td>
+<td><p>byte[]</p>
+</td>
+<td><p>WddxBinary</p>
+</td>
+<td><p>V_ARRAY | UI1 </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml45.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: use FileExists function to verify the existence of photo filename</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: use FileExists function to verify the existence of photo filename</h1>
+<p>In this exercise, you will use the Cold Fusion <code>FileExists</code> function to ensure that the photo filename entered in the Trip Edit page exists in the location specified.</p>
+<h4>To verify that the photo filename exists:</h4>
+<ol><li>Open the tripeditaction.cfm in the my_app directory in your editor.</li><li>In the tripeditaction.cfm page, do the following:</li><ol><li>Add logic to check that the user entered a valid photo filename by copying the code from the photofilecheck.txt file in the solutions directory pasting it immediately following the first &lt;cfset isOk = &quot;Yes&quot;&gt; statement.</li><li>Verify that code you copied in <a  href="bus_ru21.htm#wp1172584">step a</a> is pointing to the correct photolocation path. The path is specified in the &lt;cfset PhotoLocation = &quot;C:...&quot;&gt; tag.</li><p>For example, depending on your web server configuration, the photolocation path might be: </p>
+</ol><ul><li>For MS Windows systems:</li>
+<pre><code>   &lt;cfset PhotoLocation</code>
+<code>   &quot;C:\cfusionmx\wwwroot\cfdocs\getting_started\photos\&quot;&gt;</code></pre> 
+<p>or</p>
+<code>   &lt;cfset PhotoLocation =</code>
+<code>   &quot;C:\Inetpub\wwwroot\cfdocs\getting_started\photos\&quot;&gt;</code></pre> 
+<li>For Linux or Solaris systems:</li>
+<pre><code>   &lt;cfset PhotoLocation =</code>
+<code>   &quot;/opt/cfusionmx/wwwroot/cfdocs/getting_started/photos/&quot;&gt;</code></pre> 
+<p>or</p>
+<code>   &lt;cfset PhotoLocation =</code>
+<code>   &quot;/&lt;webserverdocroot&gt;/cfdocs/getting_started/photos/&quot;&gt;</code></pre> 
+</ul><li>Save the page and test it by opening the tripedit.cfm page in your browser.</li><p>Testing recommendations:</p>
+<ol><li>In the Trip Edit page, enter valid information in all the required fields but the Photo File field.</li><li>In the Photo File field, enter nowhere.jpg and click Save.</li><p>The following error message appears: Trip photo does not exist.</p>
+<li>To avoid the error, replace the invalid photo filename in the Trip Edit page with somewhere.jpg and click Save.</li><p>The following message appears: Trip added. </p>
+</ol></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

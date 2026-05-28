@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the command-line interface</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the command-line interface</h1>
+<p>You can also run the Web Server Configuration Tool through a command-line interface. To run the command-line interface, open a console window, change to the <i>cf_root</i>/runtime/lib (server configuration) or <i>jrun_root</i>/lib (J2EE configuration with JRun) directory, and use the following command-line syntax: </p>
+<pre><code><i>java_home</i></code>/bin/java -jar wsconfig.jar [-options]
+</pre><p>The following table lists the options:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>-ws
+</pre></td>
+<td><p>Specifies the web server, as follows:</p>
+<ul><li>IIS </li>
+<li>Apache </li>
+<li>NES </li>
+<li>iPlanet </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-dir 
+</pre></td>
+<td><p>Path to the configuration directory (Apache conf or NES/iPlanet config)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-site
+</pre></td>
+<td><p>Specifies the IIS website name. Specify All or 0 to configure the connector at a global level, which applies to all IIS websites.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-host 
+</pre></td>
+<td><p>Specifies the ColdFusion server address. The default is localhost. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-server
+</pre></td>
+<td><p>Specifies the ColdFusion server name. The default is default. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-username
+</pre></td>
+<td><p>Specifies a username defined to the JRun server.The default is guest<i> </i>account.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-password
+</pre></td>
+<td><p>Specifies a password that corresponds to <code>-username</code>. The default is guest account.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-norestart
+</pre></td>
+<td><p>Do not restart the web server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-cluster
+</pre></td>
+<td><p>Specifies the JRun cluster name. Use this option to define a connection to a JRun cluster instead of a single server.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-l
+</pre></td>
+<td><p>Enables verbose logging for the connector.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-a
+</pre></td>
+<td><p>Enables native OS memory allocation. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-s
+</pre></td>
+<td><p>Enables SSL between the connector and JRun server. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><code>-map</code> <code>.cfm,.cfc,.cfml,.jsp,.jws</code></p>
+</td>
+<td><p>Specifies the extension mappings list (to use the webserver connector with ColdFusion MX, you should specify .cfm,.cfc,.cfml,.jsp,.jws) </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-filter-prefix-only
+</pre></td>
+<td><p>Sets ignoresuffixmap=true in the jrun.ini file. This means that the connector module runs as an IIS extension. (IIS only).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-coldfusion
+</pre></td>
+<td><p>In conjunction with <code>-upgrade</code>, forces the replace of the connector module regardless of version or date stamp and starts the web server if it is down. Always use this option when configuring a web server for use with ColdFusion MX.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-upgrade
+</pre></td>
+<td><p>Upgrades existing configured connectors with newer modules from a newer wsconfig.jar. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-service
+</pre></td>
+<td><p>Specifies the Apache Windows service name. The default is <i>Apache</i>. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-bin
+</pre></td>
+<td><p>Path to Apache server binary file (apache.exe in Windows, httpd on Unix).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-script
+</pre></td>
+<td><p>Path to Apache UNIX control script file (apachectl, slightly different with certain Apache variants, such as Stronghold).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-v
+</pre></td>
+<td><p>Enables verbose output from the Web Server Configuration Tool.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-list
+</pre></td>
+<td><p>Lists all configured web servers.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-list -host server-host
+</pre></td>
+<td><p>Lists all JRun servers on the specified host.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-remove
+</pre></td>
+<td><p>Removes a configuration. Requires <code>-ws</code> and either <code>-dir</code> or <code>-site</code>. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-uninstall
+</pre></td>
+<td><p>Uninstalls all configured connectors.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-h 
+</pre></td>
+<td><p>Lists all parameters. </p>
+</td>
+</tr>
+</table>
+<a name="wp103741"> </a><h3>Using the batch files and shell scripts</h3>
+<p>ColdFusion MX ships with batch files and shell scripts that implement typical command-line connector configurations. These files are in <i>cf_root</i>/bin/connectors. For example, IIS_connector.bat configures all sites in IIS to site 0, which establishes a globally defined connector so that all sites inherit the filter and mappings. </p>
+<p>If you use Apache or iPlanet, use these files as prototypes, editing and saving them, as appropriate for your site.</p>
+<a name="wp103748"> </a><h3>Command-line interface examples</h3>
+<p>This section provides examples of multiple use-cases for different web servers:</p>
+<ul><li>Configure a specific IIS site:</li>
+<pre><code><i>java_home</i></code>/bin/java -jar wsconfig.jar -ws iis -site &quot;web31&quot; -filter-prefix-only -map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre><p>On systems where all sites are .cfm, there is generally no need to configure an individual site. </p>
+<li>Configure all existing IIS sites: (ISPs):</li>
+<pre><code><i>java_home</i></code>/bin/java -jar wsconfig.jar -ws iis -site 0 -filter-prefix-only <br />-map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre><p>This does not automatically configure newly added sites after the first &quot;-site 0&quot; run but you can rerun with &quot;-site 0&quot; at a later time and the Web Server Configuration Tool configures new sites only.</p>
+<li>Netscape on UNIX:</li>
+<pre><code><i>java_home</i></code>/bin/java -jar /opt/coldfusionmx/runtime/lib/wsconfig.jar -ws nes <br />-dir [path to config] -map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre><li>SunOne Web Server on UNIX:</li>
+<pre><i>java_home</i>/bin/java -jar /opt/coldfusionmx/runtime/lib/wsconfig.jar -ws iplanet -dir [path to config] -map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion <br />-v</pre><li>Apache on UNIX:</li>
+<pre><code><i>java_home</i></code>/bin/java -jar /opt/coldfusionmx/runtime/lib/wsconfig.jar -ws Apache -bin /opt/apache2/bin/httpd -script /opt/apache2/bin/apachectl -dir /opt/apache2/conf -map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre><li>Apache in Windows:</li>
+<pre><code><i>java_home</i></code>/bin/java -jar wsconfig.jar  -ws apache -dir &quot;c:\program&#160;files\apache&#160;group\apache2\conf&quot; -map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre></ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websera7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Comments</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Comments</h1>
+<p>ColdFusion comments have a similar format to HTML comments. However, they use three dash characters instead of two; for example:</p>
+<pre>&lt;!--- This is a ColdFusion Comment. Browsers do not receive it. ---&gt;
+</pre><p>The ColdFusion server removes all ColdFusion comments from the page before returning it to the web server. As a result, the page that a user browser receives does not include the comment, and users cannot see it even if they view the page source.</p>
+<p>You can embed CFML comments in begin tags (not just tag bodies), functions calls, and variable text in pound signs. ColdFusion ignores the text in comments such as the following:</p>
+<pre>&lt;cfset MyVar = var1 &lt;!--- &amp; var2 ---&gt;&gt;
+&lt;cfoutput&gt;#Dateformat(now() &lt;!---, &quot;dddd, mmmm yyyy&quot; ---&gt;)#&lt;/cfoutput&gt; 
+</pre><p>This technique can be useful if you want to temporarily comment out parts of expressions or optional attributes or arguments.</p>
+<p><strong>Note: </strong>You cannot embed comments inside a tag name or function name, such as <code>&lt;cf_My&lt;!--- New ---&gt;CustomTag&gt;</code>. You also cannot embed comments inside strings, as in the following example: <code>IsDefined(&quot;My&lt;!--- New ---&gt;Variable&quot;)</code>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/elemen25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

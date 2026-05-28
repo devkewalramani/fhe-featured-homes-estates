@@ -1,0 +1,564 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfchart</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfchart</h1>
+<h4></h4>
+<p>Generates and displays a chart.</p>
+<h4></h4>
+<p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>, <a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfchart <br />   format = &quot;flash, jpg, png&quot; <br />   chartHeight = &quot;integer number of pixels&quot; <br />   chartWidth = &quot;integer number of pixels&quot; <br />   scaleFrom = &quot;integer minimum value&quot; <br />   scaleTo = &quot;integer maximum value&quot; <br />   showXGridlines = &quot;yes&quot; or &quot;no&quot; <br />   showYGridlines = &quot;yes&quot; or &quot;no&quot; <br />   gridlines = &quot;integer number of lines&quot; <br />   seriesPlacement = &quot;default, cluster, stacked, percent&quot; <br />   foregroundColor = &quot;Hex value or Web color&quot; <br />   dataBackgroundColor = &quot;Hex value or Web color&quot; <br />   showBorder = &quot;yes&quot; or &quot;no&quot; <br />   font = &quot;font name&quot; <br />   fontSize = &quot;integer font size&quot; <br />   fontBold = &quot;yes&quot; or &quot;no&quot; <br />   fontItalic = &quot;yes&quot; or &quot;no&quot; <br />   labelFormat = &quot;number, currency, percent, date&quot; <br />   xAxisTitle = &quot;title text&quot; <br />   yAxisTitle = &quot;title text&quot; <br />   xAxisType = &quot;scale or category&quot;<br />   yAxisType = &quot;scale or category&quot;<br />   sortXAxis = &quot;yes/no&quot; <br />   show3D = &quot;yes&quot; or &quot;no&quot; <br />   xOffset = &quot;number between -1 and 1&quot; <br />   yOffset = &quot;number between -1 and 1&quot; <br />   rotated = &quot;yes/no&quot; <br />   showLegend = &quot;yes/no&quot; <br />   tipStyle = &quot;MouseDown, MouseOver, none&quot;<br />   tipBGColor = &quot;hex value or web color&quot; <br />   showMarkers = &quot;yes&quot; or &quot;no&quot; <br />   markerSize = &quot;integer number of pixels&quot; <br />   pieSliceStyle = &quot;solid, sliced&quot; <br />   url = &quot;onClick destination page&quot; <br />   name = &quot;String&quot;<br />   &lt;/cfchart&gt;
+</pre><h4></h4>
+<p><a  href="tags-a12.htm#wp2748541"><code>cfchartdata</code></a><code>, </code><a  href="tags-a13.htm#wp2741830"><code>cfchartseries</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: </p>
+<ul><li>Added the <code>xAxisType</code> and <code>yAxisType</code> attributes.</li>
+<li>Changed interpolation behavior: the tag now interpolates data points on line charts with multiple series.</li>
+</ul><p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>format</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>flash</p>
+</td>
+<td><p>File format in which to save graph.</p>
+<ul><li>flash</li>
+<li>jpg</li>
+<li>png</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>chartHeight</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>240</p>
+</td>
+<td><p>Chart height; integer number of pixels</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>chartWidth</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>320</p>
+</td>
+<td><p>Chart width; integer number of pixels</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>scaleFrom</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Determined by data</p>
+</td>
+<td><p>Y-axis minimum value; integer.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>scaleTo</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Determined by data</p>
+</td>
+<td><p>Y-axis maximum value; integer</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>showXGridlines</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>no</p>
+</td>
+<td><ul><li>yes: display X-axis gridlines </li>
+<li>no: hide X-axis gridlines</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>showYGridlines</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><ul><li>yes: display Y-axis gridlines</li>
+<li>no: hide Y-axis gridlines</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>gridlines</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>10, including top and bottom</p>
+</td>
+<td><p>Number of grid lines to display on value axis, including axis; positive integer.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>seriesPlacement</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>default </p>
+</td>
+<td><p>Applies to charts that have more than one data series. Relative positions of series.</p>
+<ul><li>default: ColdFusion determines relative positions, based on graph types</li>
+<li>cluster</li>
+<li>stacked</li>
+<li>percent</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>foregroundColor</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>black</p>
+</td>
+<td><p>Color of text, gridlines, and labels.</p>
+<p>Hex value or supported named color; see name list in the Usage section.</p>
+<p>For a hex value, use the form <code>&quot;##xxxxxx&quot;</code>, where x = 0-9 or A-F; use two pound signs or none. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>dataBackgroundColor</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>white</p>
+</td>
+<td><p>Color of area around chart data.</p>
+<p>Hex value or supported named color; see name list in the Usage section.</p>
+<p>For a hex value, use the form <code>&quot;##xxxxxx&quot;</code>, where x = 0-9 or A-F; use two pound signs or none. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>showBorder</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>no</p>
+</td>
+<td><ul><li>yes</li>
+<li>no</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>font</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>arial </p>
+</td>
+<td><p>Name of text font</p>
+<ul><li>arial</li>
+<li>times</li>
+<li>courier</li>
+<li>arialunicodeMS. This option is required, if you are using a double-byte character set on UNIX, or using a double-byte character set on Windows with a file type of Flash.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fontSize</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>11</p>
+</td>
+<td><p>Font size; integer</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>fontBold</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>no</p>
+</td>
+<td><ul><li>yes</li>
+<li>no</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fontItalic</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>no</p>
+</td>
+<td><ul><li>Yes</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>labelFormat</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>number</p>
+</td>
+<td><p>Format for Y-axis labels.</p>
+<ul><li>number</li>
+<li>currency</li>
+<li>percent</li>
+<li>date</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>xAxisTitle</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>text; X-axis title</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>yAxisTitle</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>text; Y-axis title</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>xAxisType</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>category</p>
+</td>
+<td><ul><li>category&#160;The axis indicates the data category. Data is sorted according to the <code>sortXAxis</code> attribute.</li>
+<li>scale&#160;The axis is numeric. All <code>cfchartdata</code> <code>item</code> attribute values must numeric. The X axis is automatically sorted numerically.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>yAxisType</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>category</p>
+</td>
+<td><p>Currently has no effect, as Y axis is always used for data values. Valid values are category and scale</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sortXAxis</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;no</p>
+</td>
+<td><ul><li>yes: display column labels in alphabetic order along X-axis</li>
+<li>no</li>
+</ul><p>Ignored if <code>xAxisType</code> attribute is <code>scale</code><code>.</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>show3D</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>no</p>
+</td>
+<td><ul><li>yes: display chart with three-dimensional appearance</li>
+<li>no</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>xOffset</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>0.1</p>
+</td>
+<td><p>Applies if <code>show3D=&quot;yes&quot;</code>. Number of units by which to display the chart as angled, horizontally. </p>
+<ul><li>A number in the range -1 - 1, where &quot;-1&quot; specifies 90 degrees left and &quot;1&quot; specifies 90 degrees right </li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>yOffset</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>0.1 </p>
+</td>
+<td><p>Applies if <code>show3D=&quot;yes&quot;</code>. Number of units by which to display the chart as angled, vertically.</p>
+<ul><li>A number in the range -1 - 1, where &quot;-1&quot; specifies 90 degrees down, and &quot;1&quot; specifies 90 degrees up</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>rotated</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>no</p>
+</td>
+<td><ul><li>yes: rotate chart 90 degrees. For a horizontal bar chart, use this option.</li>
+<li>no</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>showLegend</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>yes</p>
+</td>
+<td><ul><li>yes: if chart contains more than one data series, display legend</li>
+<li>no</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>tipStyle</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>mouseOver</p>
+</td>
+<td><p>Determines the action that opens a popup window to display information about the current chart element.</p>
+<ul><li>mouseDown: displays if the user positions the cursor at the element and clicks the mouse down. Applies only to Flash format graph file. (For other formats, this option functions the same as <code>mouseOver</code>.)</li>
+<li>mouseOver: displays if the user positions the cursor at the element</li>
+<li>none: suppresses display</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>tipbgcolor</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>white</p>
+</td>
+<td><p>Applies only to Flash format graph file. </p>
+<p>Hex value or supported named color; see name list in the Usage section.</p>
+<p>For a hex value, use the form <code>&quot;##xxxxxx&quot;</code>, where x = 0-9 or A-F; use two pound signs or none.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>showMarkers</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>yes </p>
+</td>
+<td><p>Applies to <code>chartseries</code> <code>type</code> attribute values <code>line</code>, <code>curve</code> and <code>scatter</code>.</p>
+<ul><li>yes: display markers at data points</li>
+<li>no</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>markerSize</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>(Automatic)</p>
+</td>
+<td><p>Size of data point marker. in pixels. Integer.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>pieSliceStyle</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>sliced</p>
+</td>
+<td><p>Applies to <code>chartseries</code> <code>type</code> attribute value <code>pie</code><code>.</code></p>
+<ul><li>solid: displays pie as if unsliced</li>
+<li>sliced: displays pie as if sliced </li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>url</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>URL to open if the user clicks item in a data series; the onClick destination page.</p>
+<p>You can specify variables within the URL string; ColdFusion passes current values of the variables.</p>
+<ul><li><code>$VALUE$</code>: value of selected row. If none, value is empty string.</li>
+<li><code>$ITEMLABEL$</code>: label of selected item. If none, value is empty string.</li>
+<li><code>$SERIESLABEL$</code>: label of selected series. If none, value is empty string. </li>
+</ul><p>For example:</p>
+<pre>&quot;somepage.cfm?item=$ITEMLABEL$&amp;series=$SERIESLABEL$&amp;value=$VALUE$&quot;
+</pre><ul><li>&quot;javascript:...&quot;: executes a client-side script</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Page variable name. String. Generates the the graph as binary data and assigns it to the specified variable. Suppresses chart display. You can use the <code>name</code> value in the <code>cffile</code> tag to write the chart to a file.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>cfchart</code> tag defines a <i>container</i> in which a graph displays: its height, width, background color, labels, and so on. The <code>cfchartseries</code> tag defines the style in which data displays: bar, line, pie, and so on. The <code>cfchartdata</code> tag defines a data point.</p>
+<p>Data is passed to the <code>cfchartseries</code> tag in the following ways:</p>
+<ul><li>As a query </li>
+<li>As data points, using the <code>cfchartdata</code> tag </li>
+</ul><p>For the <code>font</code> attribute value &quot;<code>ArialUnicodeMS</code>&quot;, the following rules apply:</p>
+<ul><li>On Windows: to permit Flash charts (<code>type = &quot;flash&quot;</code>) to render double-byte character set, you must select this value</li>
+<li>On UNIX: for all <code>type</code> values, to render a double-byte character set, you must select this value. </li>
+<li>If this value is selected, the <code>fontbold</code> <code>andfontitalic</code> attributes have no effect</li>
+</ul><p>The color attributes accept the following W3C HTML 4 named color value or hex values: <table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Color name
+</th>
+<th>RGB value 
+</th>
+</tr>
+<tr valign="top">
+<td><p>Black </p>
+</td>
+<td><p>#000000</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Green</p>
+</td>
+<td><p>##008000</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Silver</p>
+</td>
+<td><p>##C0C0C0</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Lime</p>
+</td>
+<td><p>##00FF00</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Gray</p>
+</td>
+<td><p>##808080</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Olive </p>
+</td>
+<td><p>##808000</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>White</p>
+</td>
+<td><p>##FFFFFF</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Yellow</p>
+</td>
+<td><p>##FFFF00</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Maroon</p>
+</td>
+<td><p>##800000</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Navy</p>
+</td>
+<td><p>##000080</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Red</p>
+</td>
+<td><p>##FF0000</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Blue</p>
+</td>
+<td><p>##0000FF</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Purple</p>
+</td>
+<td><p>##800080</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Teal</p>
+</td>
+<td><p>##008080</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Fuchsia</p>
+</td>
+<td><p>##FF00FF</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Aqua</p>
+</td>
+<td><p>##00FFFF</p>
+</td>
+</tr>
+</table></p>
+<p>For all other color values, you must enter the hex value. </p>
+<p>For more color names that are supported by popular browsers, see www.w3.org/TR/css3-color </p>
+<p>Flash does not conform fully to UNIX X11 naming conventions. </p>
+<p>You can specify whether charts are cached in memory, the number of charts to cache, and the number of chart requests that ColdFusion can process concurrently. To set these options: in the ColdFusion Administrator, select <strong>Server Settings </strong>&gt; <strong>Charting</strong>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating variables with the cfset tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating variables with the cfset tag</h1>
+<p>ColdFusion lets you create variables as you need them. You create the variable (name and value) using the <code>cfset</code> tag. The syntax for this tag is:</p>
+<pre>&lt;cfset variable_name = value&gt;
+</pre><p>In the following examples, the variables are assigned a string literal value. All string literal values are surrounded by double quotation marks.</p>
+<pre>&lt;cfset my_first_name = &quot;Kaleigh&quot;&gt;
+&lt;cfset my_last_name = &quot;Smith&quot;&gt;
+</pre><p>In the next example, ColdFusion uses the values of the <code>my_first_name</code> and <code>my_last_name</code> variables to set the value for the <code>my_full_name</code> variable in the last line of code. The ampersand (<code>&amp;</code>) string operator joins the variables, and the space surrounded by double quotation marks (<code>&quot; &quot;</code>) adds a space between the variables.</p>
+<pre>&lt;cfset my_first_name = &quot;Kaleigh&quot;&gt;
+&lt;cfset my_last_name = &quot;Smith&quot;&gt;
+&lt;cfset my_full_name = variables.my_first_name &amp; &quot; &quot; &amp; variables.my_last_name&gt;
+</pre><p><strong>Tip: </strong>String values assigned to a variable must be enclosed in single (&#39;) or double (&quot;) quotation marks. Numeric or Boolean values assigned to a variable do not require single or double quotation marks.</p><p>So far all the variable examples shown have been about local variables.<strong> </strong><i>Local variables</i> are variables that you can use only on the current ColdFusion page. As shown in the previous example, a Variables prefix was used to reference an existing variable on the page. Using a prefix when referencing a variable is important because ColdFusion supports many types of variables. The syntax for referencing a local variable is as follows:</p>
+<pre>variables.variablename
+</pre><p>Because ColdFusion lets you use the same name with variables of more than one type, ColdFusion relies on <i>scope referencing</i>. In scope referencing, you preface the variable's name with the scope when you refer to that variable. </p>
+<h4>Other variables and their scope</h4>
+<p>ColdFusion supports many types of variables. Each type has it own scope, or where it can be referenced, and its own way of referencing that variable type. The following table identifies some of the more common types of variables and their prefixes: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Scope
+</th>
+<th>Prefix
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>variables</p>
+<p>(local variable)</p>
+</td>
+<td><p>Variables</p>
+</td>
+<td><p>Variables created using <code>cfset</code> or <code>cfparam</code>. Most often you define the variable on the current page or on a page that you include using <code>cfinclude</code>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Form</p>
+</td>
+<td><p>Form</p>
+</td>
+<td><p>Data entered in tags in an HTML form or ColdFusion form and processed on the action page.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>URL</p>
+</td>
+<td><p>URL</p>
+</td>
+<td><p>Variables passed to a page as URL string parameters.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Query</p>
+</td>
+<td><p>QueryName</p>
+</td>
+<td><p>Variables that are named based on the column names that you select in the database table. The values are created when you execute the query that selects data from the database.</p>
+</td>
+</tr>
+</table>
+<p>You will use these other types of variables in Part II of this book. For additional information about variables, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfml_b12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

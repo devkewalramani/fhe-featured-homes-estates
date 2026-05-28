@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Overview of services</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Overview of services</h1>
+<p>The ColdFusion MX server configuration installation creates the following service in Windows NT, Windows 2000, Windows XP, and Windows 2003:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Service
+</th>
+<th>Purpose
+</th>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion&#160;MX Application Server</p>
+</td>
+<td><p>The main ColdFusion service. ColdFusion pages cannot be processed if this service is not running. </p>
+</td>
+</tr>
+</table>
+<p>The JRun 4 with ColdFusion MX J2EE configuration installation creates the following services in Windows NT, Windows 2000, Windows XP, and Windows 2003:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Service
+</th>
+<th>Purpose
+</th>
+</tr>
+<tr valign="top">
+<td><p>Macromedia JRun Admin Server</p>
+</td>
+<td><p>Runs the JRun admin server, used by the JRun Management Console (JMC). </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Macromedia JRun CFusion Server</p>
+</td>
+<td><p>Runs the JRun cfusion server. Contains ColdFusion MX deployed as an enterprise application. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Macromedia JRun Default Server</p>
+</td>
+<td><p>Runs the JRun default server. If you don't use this server, set this service to manual to conserve resources. </p>
+</td>
+</tr>
+</table>
+<p>All Windows configurations install the following services for ODBC support:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Service
+</th>
+<th>Purpose
+</th>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion&#160;MX ODBC Agent</p>
+</td>
+<td><p>The service used to configure data sources for the ColdFusion MX ODBC Server. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ColdFusion&#160;MX ODBC Server</p>
+</td>
+<td><p>The middle-tier service for ODBC connections that use the ColdFusion MX DataDirect drivers for Microsoft Access and ODBC Socket. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/configu5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

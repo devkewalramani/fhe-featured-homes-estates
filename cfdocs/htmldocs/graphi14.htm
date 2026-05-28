@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Setting x-axis and y-axis characteristics</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Setting x-axis and y-axis characteristics</h1>
+<p>You can specify the following additional characteristics to control the look of the x-axis and y-axis of charts, except for pie charts:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Chart <br />characteristic
+</th>
+<th><br />Attributes used
+</th>
+<th><br />Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Value axis</p>
+</td>
+<td><p>scaleFrom<br />scaleTo</p>
+</td>
+<td><p>The minimum and maximum points on the data axis. </p>
+<p>By default the minimum is 0 or the lowest negative chart data value, and the maximum is the largest data value.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Axis type</p>
+</td>
+<td><p>XAxisType<br />sortXAxis</p>
+</td>
+<td><p>Specify whether the X axis corresponds to a numeric scale or identifies different categories, and how to sort the items on the axis.</p>
+<p>If the <code>XAxisType</code> attribute value is <code>scale</code>, the X axis is numeric. All <code>cfchartdata</code> <code>item</code> attribute values must numeric, and the axis is automatically sorted numerically. The <code>scale</code> attribute lets you create graphs of numeric relationships, such as population against age.</p>
+<p>If the attribute value is <code>category</code> (the default), the axis indicates the data category. The <code>cfchartdata</code> <code>item</code> attribute values are treated as text, and the order of the items is determined by the <code>sortXAxis</code> attribute. By default, the items are displayed in the order they are entered in the first chart series. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Grid lines</p>
+</td>
+<td><p>showXGridlines<br />showYGridlines<br />gridLines</p>
+</td>
+<td><p><code>showXGridlines</code> and <code>showYGridlines</code> specify to display <br />x-axis and y-axis grid lines. Default no for x-axis gridlines, and yes for y-axis gridlines.</p>
+<p><code>gridLines</code> specifies the total number of grid lines on the value axis, including the axis itself. The value of each grid line appears along the value axis. The <code>cfchart</code> tag displays horizontal grid lines only. A value of 0 (the default) means no grid lines.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphi14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

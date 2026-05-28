@@ -1,0 +1,352 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cftextinput</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cftextinput</h1>
+<h4></h4>
+<p>Puts a single-line text entry box in a <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag and controls its display characteristics. </p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cftextinput <br />   name = &quot;name&quot;<br />   value = &quot;text&quot;<br />   required = &quot;Yes&quot; or &quot;No&quot;<br />   range = &quot;min_value, max_value&quot;<br />   validate = &quot;data_type&quot;<br />   pattern = &quot;Java regular expression&quot;<br />   onValidate = &quot;script_name&quot;<br />   message = &quot;text&quot;<br />   onError = &quot;text&quot;<br />   size = &quot;integer&quot;<br />   font = &quot;font_name&quot;<br />   fontSize = &quot;integer&quot;<br />   italic = &quot;Yes&quot; or &quot;No&quot;<br />   bold = &quot;Yes&quot; or &quot;No&quot;<br />   height = &quot;integer&quot;<br />   width = &quot;integer&quot;<br />   vSpace = &quot;integer&quot;<br />   hSpace = &quot;integer&quot;<br />   align = &quot;alignment&quot;<br />   bgColor = &quot;color&quot;<br />   textColor = &quot;color&quot;<br />   maxLength = &quot;integer&quot;<br />   notSupported = &quot;text&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a><code>, </code><a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code>, </code><a  href="tags-p54.htm#wp1099725"><code>cfgridrow</code></a><code>, </code><a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a><code>, </code><a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed the <code>validate</code> = <code>&quot;creditcard&quot;</code> option requirements: the text entry must have 13-16 digits.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name for the <code>cftextinput</code> control.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Initial value to display in text control.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>required</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: the user must enter or change text</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>range</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Minimum-maximum value range, delimited by a comma. Valid only for numeric data. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>validate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>date: verifies format mm/dd/yy. </li>
+<li>eurodate: verifies date format dd/mm/yyyy. </li>
+<li>time: verifies time format hh:mm:ss. </li>
+<li>float: verifies floating point format. </li>
+<li>integer: verifies integer format. </li>
+<li>telephone: verifies telephone format ###-###-####. The separator can be a blank. Area code and exchange must begin with digit 1 - 9.</li>
+<li>zipcode: verifies, in U.S. formats only, 5- or 9-digit format #####-####. The separator can be a blank.</li>
+<li>creditcard: strips blanks and dashes; verifies number using mod10 algorithm. Number must have 13-16 digits.</li>
+<li>social_security_number: verifies format ###-##-####. The separator can be a blank.</li>
+<li>regular_expression: matches input against <code>pattern</code> attribute. </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>onValidate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom JavaScript function to validate user input. The form object, input object, and input object value are passed to routine, which should return True if validation succeeds, False otherwise. The <code>validate</code> attribute is ignored.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>pattern</p>
+</td>
+<td><p>Required if validate = &quot;regular_<br />expression&quot;</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>JavaScript regular expression pattern to validate input. Omit leading and trailing slashes. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>message</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message text to display if validation fails.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>onError</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom JavaScript function to execute if validation fails. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>size</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Number of characters displayed before horizontal scroll bar displays.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>font</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font name for text.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font size for text.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>italic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: italics text</li>
+<li>No: normal text</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>bold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: bold text</li>
+<li>No: medium text</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>height</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>40</p>
+</td>
+<td><p>Height of the control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>width</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>200</p>
+</td>
+<td><p>Width of the control, in pixels. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>vSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Vertical spacing of the control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Horizontal spacing of the control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>align</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Alignment of text entry box with respect to adjacent HTML content:</p>
+<ul><li>top</li>
+<li>left</li>
+<li>bottom</li>
+<li>baseline</li>
+<li>texttop</li>
+<li>absbottom</li>
+<li>middle</li>
+<li>absmiddle</li>
+<li>right</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>bgColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Background color of control. For a hex value, use the form: <code>textColor = &quot;##xxxxxx&quot;</code>, where x = 0-9 or A-F; use two pound signs or none.</p>
+<ul><li>any color, in hex format</li>
+<li>black</li>
+<li>red</li>
+<li>blue</li>
+<li>magenta</li>
+<li>cyan</li>
+<li>orange</li>
+<li>darkgray</li>
+<li>pink</li>
+<li>gray</li>
+<li>white</li>
+<li>lightgray</li>
+<li>yellow</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>textColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Text color for control. </p>
+<p>Options: same as for <code>bgcolor</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>maxLength</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>The maximum length of text entered.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>notSupported</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Text to display if a page that contains a Java applet-based <code>cfform</code> control is opened by a browser that does not support Java, or has Java support disabled. For example:</p>
+<p><code>notSupported = &quot;&lt;b&gt; Browser must support Java to view ColdFusion Java Applets&lt;/b&gt;&quot;</code></p>
+<p>If no message is specified, this message displays:</p>
+<p>&lt;b&gt;Browser must support Java to &lt;br&gt; view ColdFusion Java Applets!&lt;/b&gt;</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag requires the client to download a Java applet. Downloading an applet takes time; therefore, using this tag might be slightly slower than using an HTML form element or the <code>cfinput</code> tag to get the same information. </p>
+<p>For this tag to work properly. the browser must be JavaScript-enabled. </p>
+<p>If the following conditions are true, a user's selection from query data that populates this tag's options continues to display after the user submits the form: </p>
+<ul><li>The <code>cfform</code> <code>preserveData</code> attribute is set to &quot;<code>Yes</code>&quot;</li>
+<li>The <code>cfform</code> <code>action</code> attribute posts to the same page as the form itself (this is the default), or the action page has a form that contains controls with the same names as corresponding controls on the user entry form</li>
+</ul><p>For more information, see <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a>. </p>
+<p>If the <code>cfform preserveData</code> attribute is <code>&quot;yes&quot;</code>, and the form posts back to the same page, the posted value (not the value of the <code>value</code> attribute) of the <code>cftextinput</code> control is used.</p>
+<h4></h4>
+<pre>&lt;h3&gt;cftextinput Example&lt;/h3&gt;
+cftextinput provides simple validation for text fields in cfform and <br />control over font information displayed in cfform input boxes <br />for text. For example, the field below must not be blank, and <br />provides a client-side message upon erring.
+&lt;cfform action = &quot;cftextinput.cfm&quot; method = &quot;post&quot;&gt;
+&lt;cfif IsDefined(&quot;form.myInput&quot;)&gt;
+   &lt;h3&gt;You entered 
+      &lt;cfoutput&gt;
+         #form.myInput#&lt;/cfoutput&gt; into the text box &lt;/h3&gt;
+&lt;/cfif&gt;
+
+&lt;cftextinput name = &quot;myInput&quot; 
+   font = &quot;Courier&quot; fontSize = 12
+   value = &quot;Look, this text is red!&quot; 
+   textColor = &quot;FF0000&quot; 
+   message = &quot;This field must not be blank&quot; 
+   required = &quot;Yes&quot;&gt;
+
+&lt;input type = &quot;Submit&quot; name = &quot;&quot; value = &quot;submit&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

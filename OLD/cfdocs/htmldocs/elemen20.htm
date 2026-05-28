@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfswitch, cfcase, and cfdefaultcase</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfswitch, cfcase, and cfdefaultcase</h1>
+<p>The <a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a>, <a  href="tags-pa9.htm#wp2664410"><code>cfcase</code></a>, and <a  href="tags-a19.htm#wp2664493"><code>cfdefaultcase</code></a> tags let you select among different code blocks based on the value of an expression. ColdFusion processes these tags as follows: </p>
+<ol><li>The <code>cfswitch</code> tag evaluates an expression. The <code>cfswitch</code> tag body contains one or more <code>cfcase</code> tags and optionally includes <code>cfdefaultcase</code> tag.</li><li>Each <code>cfcase</code> tag in the <code>cfswitch</code> tag body specifies a value or set of values. If a value matches the value determined by the expression in the <code>cfswitch</code> tag, ColdFusion runs the code in the body of the <code>cfcase</code> tag and then exits the <code>cfswitch</code> tag. If two <code>cfcase</code> tags have the same condition, ColdFusion generates an error.</li><li>If none of the <code>cfcase</code> tags match the value determined by the <code>cfswitch</code> tag, and the <code>cfswitch</code> tag body includes a <code>cfdefaultcase</code> tag, ColdFusion runs the code in the <code>cfdefaultcase</code> tag body.</li></ol><p><strong>Note: </strong>Although the <code>cfdefaultcase</code> tag does not have to follow all <code>cfcase</code> tags, it is good programming practice to put it at the end of the <code>cfswitch</code> statement.</p><p>The <code>cfswitch</code> tag provides better performance than a <code>cfif</code> tag with multiple <code>cfelseif</code> tags, and is easier to read. Switch processing is commonly used when different actions are required based on a a string variable such as a month or request identifier.</p>
+<p>The following example shows switch processing:</p>
+<pre>&lt;cfoutput query = &quot;GetEmployees&quot;&gt;
+&lt;cfswitch expression = #Department#&gt;
+   &lt;cfcase value = &quot;Sales&quot;&gt;
+      #FirstName# #LastName# is in &lt;b&gt;Sales&lt;/b&gt;&lt;br&gt;&lt;br&gt;
+   &lt;/cfcase&gt;
+   &lt;cfcase value = &quot;Accounting&quot;&gt;
+      #FirstName# #LastName# is in &lt;b&gt;Accounting&lt;/b&gt;&lt;br&gt;&lt;br&gt;
+   &lt;/cfcase&gt;
+   &lt;cfcase value = &quot;Administration&quot;&gt;
+      #FirstName# #LastName# is in &lt;b&gt;Administration&lt;/b&gt;&lt;br&gt;&lt;br&gt;
+   &lt;/cfcase&gt;
+   &lt;cfdefaultcase&gt;#FirstName# #LastName# is not in Sales,
+      Accounting, or Administration.&lt;br&gt;
+   &lt;/cfdefaultcase&gt;
+&lt;/cfswitch&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/elemen20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

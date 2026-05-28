@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling numeric values </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling numeric values </h1>
+<p>Suppose you want a user to select one or more departments using check boxes. You then query the database to retrieve detailed information on the selected department(s). The code for a simple set of check boxes that lets the user select departments looks like the following:</p>
+<pre>&lt;input type=&quot;checkbox&quot;
+   name=&quot;SelectedDepts&quot;
+   value=&quot;1&quot;&gt;
+   Training&lt;br&gt;
+
+&lt;input type=&quot;checkbox&quot;
+   name=&quot;SelectedDepts&quot;
+   value=&quot;2&quot;&gt;
+   Marketing&lt;br&gt;
+
+&lt;input type=&quot;checkbox&quot;
+   name=&quot;SelectedDepts&quot;
+   value=&quot;3&quot;&gt;
+   HR&lt;br&gt;
+
+&lt;input type=&quot;checkbox&quot;
+   name=&quot;SelectedDepts&quot;
+   value=&quot;4&quot;&gt;
+   Sales&lt;br&gt;
+&lt;/html&gt;
+</pre><p>The user sees the name of the department, but the <code>value</code> attribute of each check box is a number that corresponds to the underlying database primary key for the department&#39;s record.</p>
+<p>If the user checks the Marketing and Sales items, the value of the SelectedDepts form field is &quot;2,4&quot; and you use the SelectedDepts in the following SQL statement:</p>
+<pre>SELECT *<br />   FROM Departmt<br />   WHERE Dept_ID IN ( #Form.SelectedDepts# )
+</pre><p>The ColdFusion server sends the following statement to the database:</p>
+<pre>SELECT *<br />   FROM Departmt<br />   WHERE Dept_ID IN ( 2,4 )
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

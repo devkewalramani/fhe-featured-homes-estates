@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>numberFormat mask characters</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>numberFormat mask characters</h1>
+<p>You can use the following <code>numberFormat</code> attribute mask characters, which correspond to those in the <a  href="functa48.htm#wp1110053"><code>NumberFormat</code></a> function, to format output in U.S. numeric and currency styles. For more information, see <a  href="functa48.htm#wp1110053">NumberFormat</a>. (This tag does not support international number formatting.) </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Character
+</th>
+<th>Meaning
+</th>
+</tr>
+<tr valign="top">
+<td><p>_ </p>
+</td>
+<td><p>(Underscore) Digit placeholder.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>9</p>
+</td>
+<td><p> Digit placeholder. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>.</p>
+</td>
+<td><p>(Period) Location of mandatory decimal point. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>0</p>
+</td>
+<td><p>Located to left or right of mandatory decimal point; pads with zeros. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>( )</p>
+</td>
+<td><p>Puts parentheses around mask if number is less than 0.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>+</p>
+</td>
+<td><p>Puts plus sign before positive numbers, minus sign before negative numbers.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>-</p>
+</td>
+<td><p>Puts space before positive numbers, minus sign before negative numbers. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>,</p>
+</td>
+<td><p>(Comma) Separates every third decimal-place with a comma. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>L,C</p>
+</td>
+<td><p>Left-justify or center-justify number within width of mask column. First character of mask must be L or C. Default: right-justified. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>$</p>
+</td>
+<td><p>Puts dollar sign before formatted number. Must be the first character of mask.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>^</p>
+</td>
+<td><p>(Caret) Separates left from right formatting.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>For a code example, see <a  href="tags-p46.htm#wp1836171">cfgrid</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p53.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

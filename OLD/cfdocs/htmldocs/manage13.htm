@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Appending a text file </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Appending a text file </h1>
+<p>You can use <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> to append additional text to the end of a text file; for example, when you create log files. </p>
+<h4>To append a text file:</h4>
+<ol><li>Open the writetextfileaction.cfm file.</li><li>Change the value for the <code>action</code> attribute from <code>write</code> to <code>append</code> so that the file appears as follows:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Append a Text File&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;cffile action=&quot;append&quot;
+   file=&quot;C:\inetpub\wwwroot\mine\message.txt&quot;
+   output=&quot;Appended By: #Form.Name#&quot;&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as writetextfileaction.cfm in the myapps directory under your <i>web_root</i>.</li><li>View the file in the browser, enter values, and submit the form.</li><p>The appended information displays at the end of the text file.</p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/manage13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

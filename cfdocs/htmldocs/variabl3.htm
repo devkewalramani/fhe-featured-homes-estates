@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Variable naming rules</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Variable naming rules</h1>
+<p>ColdFusion variable names, including form field names and custom function and ColdFusion component argument names, must conform to Java naming rules and the following guidelines:</p>
+<ul><li>A variable name must begin with a letter, underscore, or Unicode currency symbol.</li>
+<li>The initial character can by followed by any number of letters, numbers, underscore characters, and Unicode currency symbols.</li>
+<li>A variable name cannot contain spaces.</li>
+<li>A query result is a type of variable, so it cannot have the same name as another local variable in the current ColdFusion application page.</li>
+<li>ColdFusion variables are not case-sensitive. However, consistent capitalization makes the code easier to read.</li>
+<li>When creating a form with fields that are used in a query, match form field names with the corresponding database field names.</li>
+<li>Periods separate the components of structure or object names. They also separate a variable scope from the variable name. You cannot use periods in simple variable names, with the exception of variables in the Cookie and Client scopes. For more information on using periods, see <a  href="variab21.htm#wp1190273">Using periods in variable references</a>.</li>
+</ul><p>The following rule applies to variable names, but does not apply to form field and argument names:</p>
+<ul><li>Prefix each variable's name with its scope. Although some ColdFusion programmers do not use the Variables prefix for local variable names, you should use prefixes for all other scopes. Using scope prefixes makes variable names clearer and increases code efficiency. In many cases, you must prefix the scope. For more information, see <a  href="variab34.htm#wp1100240">About scopes</a>. </li>
+</ul><p><strong>Note: </strong>In some cases, when you use an existing variable name, you must enclose it with pound signs (#) to allow ColdFusion to distinguish it from string or HTML text, and to insert its value, as opposed to its name. For more information, see <a  href="exprea13.htm#wp2708421">Using pound signs</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variabl3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

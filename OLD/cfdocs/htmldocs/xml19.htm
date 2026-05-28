@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating a new XML document object using the XmlNew function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating a new XML document object using the XmlNew function</h1>
+<p>The <a  href="funca124.htm#wp4279953"><code>XmlNew</code></a> function creates a new XML document object, which you must then populate. The following example creates and displays the same ColdFusion document object as in <a  href="xml18.htm#wp1127782">Creating a new XML document object using the cfxml tag</a>:</p>
+<pre>&lt;cfset testVar = True&gt;
+&lt;cfscript&gt;
+   MyDoc = XmlNew();
+   MyDoc.xmlRoot = XmlElemNew(MyDoc,&quot;MyRoot&quot;);
+   if (testVar IS TRUE)
+      MyDoc.MyRoot.XmlText = &quot;The value of testVar is True.&quot;;
+   else 
+      MyDoc.MyRoot.XmlText = &quot;The value of testVar is False.&quot;;
+   for (i = 1; i LTE 4; i = i + 1)
+      {
+      MyDoc.MyRoot.XmlChildren[i] = XmlElemNew(MyDoc,&quot;childNode&quot;);
+      MyDoc.MyRoot.XmlChildren[i].XmlText = &quot;This is Child node &quot; &amp; i &amp;&quot;.&quot;;
+      }
+&lt;/cfscript&gt;
+&lt;cfdump var=#MyDoc#&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

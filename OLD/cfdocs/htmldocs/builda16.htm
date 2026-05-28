@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building the WHERE Clause with the cfif and cfset</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building the WHERE Clause with the cfif and cfset</h1>
+<p>The WHERE clause in a SQL SELECT is a string. You use the CFML <code>cfset</code> and <code>cfif</code> tags to conditionally build the WHERE clause depending on values passed to the search action page. The <code>cfset</code> statement creates a new variable or changes the value of an existing variable. For example, to create a variable named <code>color</code> and initialize its value to <code>red</code>, you use the following statement:</p>
+<pre>&lt;cfset color = &quot;red&quot;&gt;
+</pre><p>The <code>cfif</code> tag instructs the program to branch to different parts of the code depending on whether a test evaluates to True or False. For example, to have some code execute if the <code>color</code> variable is equal to <code>red,</code> and other code execute if it is not, you use the following pseudocode:</p>
+<pre>&lt;cfif color EQ &quot;red&quot;&gt;
+... statements for color red
+&lt;cfelse&gt;
+... statements for other than red
+&lt;/cfif&gt;
+</pre><p>Building a SQL WHERE clause in code is largely an exercise in string concatenation. The <code>&amp;</code> operator combines two strings in ColdFusion. For example, the following code snippet:</p>
+<pre>&lt;cfset FirstName = &quot;Dylan&quot;&gt;
+&lt;cfset LastName = &quot;Smith&quot;&gt;
+&lt;cfset FullName = FirstName &amp; &quot; &quot; &amp; LastName&gt;
+&lt;cfoutput&gt;My name is #FullName#.&lt;/cfoutput&gt;
+</pre><p>results in the following text:</p>
+<pre>My name is Dylan Smith.
+</pre><p>For each search criterion on the Trip Search form, the code within the Trip Search Results page must do the following: </p>
+<ul><li>Verify that the user entered data in the search criterion's value field using the <code>cfif</code> tag; for example <code>&lt;cfif Form.tripLocationValue GT &quot;&quot;&gt;	</code></li>
+<li>If data was entered, construct a WHERE subclause by concatenating the following: </li>
+<ul><li>The SQL keyword AND</li>
+<li>The corresponding SQL column name (in the Trip Search example, tripLocation) for the search criterion. </li>
+<li>The SQL operator equivalent of the search query operator </li>
+<li>The test value entered by the user</li>
+</ul></ul><p>The following code shows the creation of the WHERE subclause:</p>
+<pre>&lt;cfif Form.tripLocationOperator EQ &quot;EQUALS&quot;&gt;         
+   &lt;cfset WhereClause = WhereClause &amp; &quot; AND tripLocation = &#39;&quot; &amp; form.tripLocationValue &amp; &quot;&#39;&quot; &gt;
+&lt;cfelse&gt;
+   &lt;cfset WhereClause = WhereClause &amp; &quot; AND tripLocation like &#39;&quot; &amp; form.tripLocationValue &amp; &quot;%&#39;&quot; &gt;
+&lt;/cfif&gt;
+</pre><p>When you test for a string column within the WHERE clause of the SQL SELECT statement, you must enclose the test value in quotation marks. </p>
+<p>When you use a variable to construct a WHERE clause you must preserve the quotation marks so that the database server does not return an error. To preserve the quotation marks, you must use the ColdFusion <code>PreserveSingleQuotes</code> function. The <code>PreserveSingleQuotes</code> function prevents ColdFusion from automatically escaping single quotation marks contained in the variable string passed to the function.</p>
+<p><strong>Note: </strong>The <code>cfqueryparam</code> tag also escapes single quotation marks. For more information, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/builda16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

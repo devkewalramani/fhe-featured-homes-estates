@@ -1,0 +1,129 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: CFC
+
+Locale: Japanese (ja)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="export_exportclientvarsettings">エクスポートされたクライアント変数ストレージ設定</cfcase>
+
+<cfcase value="export_exportregistryclientvars">エクスポートされたレジストリ内にストアされたクライアント変数</cfcase>
+
+<cfcase value="export_dsnverificationchecks">DO 確認が DSN プロパティを調べる際のエラー</cfcase>
+
+<cfcase value="export_debugsettingsexported">エクスポートされたデバッグ設定</cfcase>
+
+<cfcase value="export_generalsettingsexported">エクスポートされた一般設定</cfcase>
+
+<cfcase value="export_cachesettingsexported">エクスポートされたキャッシュ設定</cfcase>
+
+<cfcase value="export_memoryvariablesexported">エクスポートされたメモリ変数設定</cfcase>
+
+<cfcase value="export_logdirsystemdefault">ログディレクトリはシステムデフォルトです。エクスポートされませんでした</cfcase>
+
+<cfcase value="export_logdirexported">エクスポートされたログディレクトリ</cfcase>
+
+<cfcase value="export_tagrestrictions">エクスポートされたタグ制限</cfcase>
+
+<cfcase value="export_verity"><cfoutput>エクスポートされた Verity コレクション '#CALLER.col#'</cfoutput></cfcase>
+
+<cfcase value="import_clientregvars">クライアントレジストリ変数が移行されました。</cfcase>
+
+<cfcase value="import_generalSettings">インポートされた一般設定。</cfcase>
+
+<cfcase value="import_sessionVars">インポートされたセッション変数設定。</cfcase>
+
+<cfcase value="import_appliationVars">インポートされたアプリケーション変数設定。</cfcase>
+
+<cfcase value="import_tasks_importtask"><cfoutput>インポートされたスケジュールされたタスク '#CALLER.task#'。</cfoutput></cfcase>
+
+<cfcase value="import_verity_copyK2ini"><cfoutput>k2server.ini を '#CALLER.cf5ini#' から '#CALLER.cf6ini#' へコピーしました。</cfoutput></cfcase>
+
+<cfcase value="import_verity_updateVDKHome"><cfoutput>k2server.ini vdkHome を '#CALLER.vdkHome#' へ更新しました。</cfoutput></cfcase>
+
+<cfcase value="import_verity_collectionExists"><cfoutput>'#CALLER.collection#':  コレクションは既に存在します。修正されませんでした。</cfoutput></cfcase>
+
+<cfcase value="import_verity_collectionCopied"><cfoutput>'#CALLER.collection#' は '#CALLER.newdir#\#CALLER.collection#' へコピーされました。</cfoutput></cfcase>
+
+<cfcase value="import_verity_updatek2server_ini"><cfoutput>k2server.ini セッション #CALLER.section# パスを '#CALLER.newK2Path#' へ更新しました。</cfoutput></cfcase>
+
+<cfcase value="import_verity_collectionMapped"><cfoutput>'#CALLER.collection#' は '#CALLER.arguments.collections[collection].TopLevelDirectory#' へマップされました。</cfoutput></cfcase>
+
+<cfcase value="import_verity_collectionMapped2"><cfoutput>'#CALLER.collection#' は '#CALLER.arguments.collections[collection].TopLevelDirectory#' へマップされました。</cfoutput></cfcase>
+
+<cfcase value="baddir">無効なディレクトリ名が入力されました。</cfcase>
+
+<cfcase value="map_no_name">マッピング用の有効な名前を入力してください。</cfcase>
+
+<cfcase value="map_invalid_path">マッピング用の有効なパスを入力してください。</cfcase>
+
+<cfcase value="security_invalidTag">このタグを制限されたタグリストに追加できません。</cfcase>
+
+<cfcase value="error_verify"><cfoutput>
+データソース用の接続確認に失敗しました: #CALLER.dsn#<br/> #CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="doc_ErrorOpeningRegBranch"><cfoutput>レジストリブランチ #CALLER.arguments.branch#\#CALLER.arguments.key# を開く際のエラー。こられの項目は移行されません。</cfoutput></cfcase>
+
+<cfcase value="export_errorGettingProps">この DSN 用のプロパティを取り出す際のエラー</cfcase>
+
+<cfcase value="import_cfxcplusError">C++ CFX タグをインポートできません</cfcase>
+
+<cfcase value="import_cfxjavaError">Java CFX タグをインポートできません</cfcase>
+
+<cfcase value="import_clientregvarsettings_error">クライアント変数設定をインポートできませんでした。</cfcase>
+
+<cfcase value="import_clientregvars_error">クライアント登録設定をインポートできませんでした。</cfcase>
+
+<cfcase value="import_generalSettings_error">一般設定の一部を移行できません</cfcase>
+
+<cfcase value="import_sessionVars_error">一般設定の一部を移行できません。</cfcase>
+
+<cfcase value="import_appliationVars_error">一般設定の一部を移行できません。</cfcase>
+
+<cfcase value="import_requiresessionvars_error">このセットアップウィザードではセッション変数を使用する必要があるため、無効化されたセッション変数設定を移行できません。</cfcase>
+
+<cfcase value="import_logSlowPages_error">処理時間の遅いページのロギング設定をインポートする際に、エラーがありました。</cfcase>
+
+<cfcase value="import_logdir_error">ログディレクトリをインポートする際に、エラーがありました</cfcase>
+
+<cfcase value="import_logscheduledtasks_error">スケジュールされたタスクのロギングを有効化する際に、エラーがありました</cfcase>
+
+<cfcase value="import_mail_error">メール設定をインポートする際に、エラーがありました。</cfcase>
+
+<cfcase value="import_tasks_importtaskerror"><cfoutput>スケジュールされたタスク '#CALLER.task#' をインポートできません。</cfoutput></cfcase>
+
+<cfcase value="cfx_invalid_tagname_error">
+CFX 名は無効です。
+</cfcase>
+
+<cfcase value="error_invalidseverity">
+無効な厳格度タイプです。有効なタイプは 'warning,error,information,debug' です
+</cfcase>
+
+<cfcase value="access_registry_error"><cfoutput>
+NT レジストリを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

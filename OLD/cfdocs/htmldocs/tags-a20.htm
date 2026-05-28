@@ -1,0 +1,207 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfdirectory</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfdirectory</h1>
+<h4></h4>
+<p>Manages interactions with directories.</p>
+<h4></h4>
+<p><a  href="tags-pt9.htm#wp2459859">File management tags</a></p>
+<h4></h4>
+<pre>&lt;cfdirectory <br />   action = &quot;directory action&quot;<br />   directory = &quot;directory name&quot;<br />   name = &quot;query name&quot;<br />   filter = &quot;list filter&quot;<br />   mode = &quot;permission&quot;<br />   sort = &quot;sort specification&quot;<br />   newDirectory = &quot;new directory name&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p27.htm#wp1098395"><code>cffile</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<ul><li>Changed behavior for <code>action = &quot;list&quot;: </code></li>
+<ul><li>On Windows, <a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a> <code>action = &quot;list&quot;</code> no longer returns the directory entries <code>&quot;.&quot;</code> (dot) or <code>&quot;..&quot;</code> (dot dot), which represent &quot;the current directory&quot; and &quot;the parent directory.&quot;</li>
+<li>On Windows, <a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a> <code>action = &quot;list&quot;</code> no longer returns the values of the Archive and System attributes.</li>
+<li>On UNIX and Linux, <a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a> <code>action = &quot;list&quot;</code> does not return any information in the <code>mode</code> column.</li>
+</ul></ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>List</p>
+</td>
+<td><ul><li>list: returns a query record set of the files in the specified directory. The directory entries &quot;.&quot; (dot) and &quot;..&quot; (dot dot), which represent the current directory and the parent directory, are not returned. </li>
+<li>create</li>
+<li>delete</li>
+<li>rename</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>directory</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Absolute pathname of directory against which to perform action. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required if <code>action = &quot;list&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name for output record set. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>filter</p>
+</td>
+<td><p>Optional if <code>action = &quot;list&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>File extension filter applied to returned names. For example: *.cfm. One filter can be applied. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>mode</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Used with <code>action = &quot;create&quot;</code>. Permissions. Applies only to UNIX and Linux. Octal values of chmod command. Assigned to owner, group, and other, respectively. For example: </p>
+<ul><li>644: Assigns read/write permission to owner; read permission to group and other</li>
+<li>777: Assigns read/write/execute permission to all</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sort</p>
+</td>
+<td><p>Optional; used if <code>action = &quot;list&quot;</code></p>
+</td>
+<td><p>ASC</p>
+</td>
+<td><p>Query column(s) by which to sort directory listing. Delimited list of columns from query output. </p>
+<p>To qualify a column, use:</p>
+<ul><li>ac: ascending (a to z) sort order </li>
+<li>desc: descending (z to a) sort order </li>
+</ul><p>For example:</p>
+<p>sort = &quot;dirname ASC, file2 DESC, size, datelastmodified&quot;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>newDirectory</p>
+</td>
+<td><p>Required if <code>action = &quot;rename&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>New name for directory</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p><strong>Note: </strong>For this tag execute, it must be enabled in the ColdFusion Administrator. For more information, see <i>Configuring and Administering ColdFusion MX</i>.</p><p>If you put ColdFusion applications on a server that is used by multiple customers, you must consider the security of files and directories that could be uploaded or otherwise manipulated with this tag by unauthorized users. For more information about securing ColdFusion tags, see <i>Configuring and Administering ColdFusion MX</i>.</p>
+<p>If <code>action = &quot;list&quot;</code>, <code>cfdirectory</code> returns these result columns, which you can reference in a <code>cfoutput</code> tag:</p>
+<ul><li><code>name</code>: directory entry name. The entries <code>&quot;.&quot;</code> and <code>&quot;..&quot; </code>are not returned. </li>
+<li><code>size</code>: directory entry size</li>
+<li><code>type</code>: file type: File, for a file; Dir, for a directory</li>
+<li><code>dateLastModified</code>: the date that an entry was last modified</li>
+<li><code>attributes</code>: file attributes, if applicable</li>
+<li><code>mode</code>: Empty column; retained for backward compatibility with ColdFusion 5 applications on UNIX.</li>
+</ul><p>You can use the following result columns in standard CFML expressions, preceding the result column name with the query name:</p>
+<pre>#mydirectory.name#
+#mydirectory.size#
+#mydirectory.type#
+#mydirectory.dateLastModified#
+#mydirectory.attributes#
+#mydirectory.mode# 
+</pre><p><strong>Note: </strong>If the <code>cfdirectory</code> tag does not appear to work, for example, if a <code>list</code> operation returns an empty result set, make sure that you have correct permissions to access the directory. For example, if you run ColdFusion as a service on Windows, it operates by default as System, and cannot access directories on a remote system or mapped drive; to resolve this issue, do not run ColdFusion using the local system account.</p><p>The <code>filter</code> attribute specifies a pattern of one or more characters. All names that match that pattern are included in the list. On Windows systems, pattern matching ignores text case, on UNIX and Linux, pattern matches are case-sensitive. </p>
+<p>The following 2 characters have special meaning in the pattern and are called metacharacters: </p>
+<ul><li>*&#160;matches any zero or more characters</li>
+<li>?&#160;matches any single character</li>
+</ul><p>The following table shows examples of patterns and file names that they match:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Pattern
+</th>
+<th>Matches
+</th>
+</tr>
+<tr valign="top">
+<td><p>foo.*</p>
+</td>
+<td><p>any file called foo with any extention i.e. foo.html, foo.cfm, foo.xml, ...</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>*.html</p>
+</td>
+<td><p>all files with the suffix .html, but not files with the suffix .htm.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>??</p>
+</td>
+<td><p>all files with 2 character names.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;cfdirectory Example&lt;/h3&gt;
+&lt;!--- use cfdirectory to give the contents of the directory that contains<br />this page order by name and size ---&gt;
+&lt;cfdirectory 
+   directory=&quot;#GetDirectoryFromPath(GetTemplatePath())#&quot; 
+   name=&quot;myDirectory&quot; 
+   sort=&quot;name ASC, size DESC&quot;&gt;
+&lt;!---- Output the contents of the cfdirectory as a cftable -----&gt; 
+&lt;cftable 
+   query=&quot;myDirectory&quot; 
+   htmltable 
+   colheaders&gt; 
+   &lt;cfcol 
+      header=&quot;NAME:&quot; 
+      text=&quot;#Name#&quot;&gt; 
+   &lt;cfcol 
+      header=&quot;SIZE:&quot; 
+      text=&quot;#Size#&quot;&gt; 
+&lt;/cftable&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

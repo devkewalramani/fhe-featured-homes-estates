@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfregistry action = &quot;get&quot;</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfregistry action = &quot;get&quot;</h1>
+<h4></h4>
+<p>Accesses a registry value and stores it in a ColdFusion variable. </p>
+<h4></h4>
+<pre>&lt;cfregistry <br />   action = &quot;get&quot;<br />   branch = &quot;branch&quot;<br />   entry = &quot;key or value&quot;<br />   variable = &quot;variable&quot;<br />   type = &quot;data type&quot;&gt;
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>get</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>branch</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of a registry branch.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>entry</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Registry value to access.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>variable</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Variable into which to put value.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>string</p>
+</td>
+<td><ul><li>string: return string value</li>
+<li>dWord: return DWord value</li>
+<li>key: return key's default value</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>If the value does not exist, <code>cfregistry</code> does not create an entry.</p>
+<h4></h4>
+<pre>&lt;!--- This example uses cfregistry with the Get Action ---&gt;
+&lt;cfregistry action = &quot;get&quot;
+ branch = &quot;HKEY_LOCAL_MACHINE\Software\Microsoft\Java VM&quot; 
+ entry = &quot;ClassPath&quot; type = &quot;String&quot; variable = &quot;RegValue&quot;&gt;
+&lt;h1&gt;cfregistry action = &quot;get&quot;&lt;/h1&gt;
+&lt;cfoutput&gt;
+   &lt;p&gt;Java ClassPath value is #RegValue#
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

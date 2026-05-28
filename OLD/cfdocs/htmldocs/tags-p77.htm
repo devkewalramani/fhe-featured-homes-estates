@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfloop: index loop</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfloop: index loop</h1>
+<h4></h4>
+<p>An index loop repeats for a number of times that is determined by a numeric value. An index loop is also known as a FOR loop. </p>
+<h4></h4>
+<pre>&lt;cfloop <br />   index = &quot;parameter_name&quot;<br />   from = &quot;beginning_value&quot;<br />   to = &quot;ending_value&quot;<br />   step = &quot;increment&quot;&gt;<br />   ... HTML or CFML code ...<br />&lt;/cfloop&gt;
+</pre><h4></h4>
+<p><a  href="tags-pt1.htm#wp3400401"><code>cfabort</code></a><code>, </code><a  href="tags-pa7.htm#wp1097484"><code>cfbreak</code></a><code>, </code><a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p26.htm#wp1098252"><code>cfexit</code></a><code>, </code><a  href="tags-p60.htm#wp1100123"><code>cfif</code></a><code>, </code><a  href="tags-p70.htm#wp1100753"><code>cflocation</code></a><code>, </code><a  href="tags-a27.htm#wp1102913"><code>cfrethrow</code></a><code>, </code><a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>index</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Index value. ColdFusion sets it to <code>from</code> value and increments or decrements by <code>step</code> value, until it equals <code>to</code> value.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>from</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Beginning value of index.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>to</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Ending value of index.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>step</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>Step by which to increment or decrement the index value.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Using anything other than integer values in the <code>from</code> and <code>to</code> attributes of an index loop can product unexpected results. For example, if you increment through an index loop from 1 to 2, with a step of 0.1, ColdFusion outputs &quot;1,1.1,1.2,...,1.9&quot;, but not &quot;2&quot;. This is a programming language problem regarding the internal representation of floating point numbers. </p>
+<p><strong>Note: </strong>The <code>to</code> value is evaluated once, when the <code>cfloop</code> tag is encountered. Any change to this value within the loop block, or within the expression that evaluates to this value, does not affect the number of times the loop is executed. </p><h4></h4>
+<p>In this example, the code loops five times, displaying the <code>index</code> value each time:</p>
+<pre>&lt;cfloop index = &quot;LoopCount&quot; from = &quot;1&quot; to = &quot;5&quot;&gt;
+   The loop index is &lt;cfoutput&gt;#LoopCount#&lt;/cfoutput&gt;.&lt;br&gt;
+&lt;/cfloop&gt;
+</pre><p>The output of this loop is as follows: </p>
+<pre>The loop index is 1. 
+The loop index is 2. 
+The loop index is 3. 
+The loop index is 4. 
+The loop index is 5. </pre> 
+<p>In this example, the code loops four times, displaying the <code>index</code> value each time. The value of <code>j</code> is decreased by one for each iteration. This does not affect the value of <code>to</code>, because it is a copy of <code>j</code> that is made before entering the loop. </p>
+<pre>&lt;cfset j = 4&gt;
+&lt;cfloop index = &quot;LoopCount&quot; from = &quot;1&quot; to = #j#&gt;
+   &lt;cfoutput&gt;The loop index is #LoopCount#&lt;/cfoutput&gt;.&lt;br&gt;
+   &lt;cfset j = j - 1&gt;
+&lt;/cfloop&gt;
+</pre><p>The output of this loop is as follows: </p>
+<pre>The loop index is 1. 
+The loop index is 2. 
+The loop index is 3. 
+The loop index is 4. </pre> 
+<p>As before, the value of <code>j</code> is decremented by one for each iteration, but this does not affect the value of <code>to</code>, because its value is a copy of <code>j</code> that is made before the loop is entered.</p>
+<p>In this example, <code>step</code> has the default value, 1. The code decrements the index:</p>
+<pre>&lt;cfloop index = &quot;LoopCount&quot; 
+   from = &quot;5&quot; 
+   to = &quot;1&quot; 
+   step = &quot;-1&quot;&gt;
+The loop index is &lt;cfoutput&gt;#LoopCount#&lt;/cfoutput&gt;.&lt;br&gt;
+&lt;/cfloop&gt;
+</pre><p>The output of this loop is as follows: </p>
+<pre>The loop index is 5. 
+The loop index is 4. 
+The loop index is 3. 
+The loop index is 2. 
+The loop index is 1. </pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p77.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

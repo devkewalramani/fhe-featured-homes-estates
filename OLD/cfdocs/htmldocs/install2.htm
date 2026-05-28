@@ -1,0 +1,216 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Installing ColdFusion MX 6.1</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Installing ColdFusion MX 6.1</h1>
+<p>This section provides installation instructions for the ColdFusion MX 6.1 server configuration on Windows and UNIX. When installing the server configuration, you have the following options:</p>
+<ul><li><strong>New installation</strong>&#160;Select this option if you do not have ColdFusion MX on the computer or if you have ColdFusion 4.5 or 5 on the computer.</li>
+<li><strong>Update existing ColdFusion MX</strong>&#160;Select this option if ColdFusion MX is already installed on the computer. You must update the existing version; ColdFusion MX and ColdFusion MX 6.1 cannot co-exist on the same computer.</li>
+</ul><p>Although the ColdFusion MX 6.1 installer provides an intuitive interface, it helps to plan your answers to the questions asked by the installer:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Question
+</th>
+<th>Answer
+</th>
+</tr>
+<tr valign="top">
+<td colspan="2" rowspan="1"><p><strong>All installation types</strong></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Platform-specific installer name?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>New installation or ColdFusion MX update?</p>
+</td>
+<td><p>New install | ColdFusion MX update</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Planned location of new ColdFusion MX directory?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Will you configure an external web server (such as Apache or IIS)?</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>(Apache and iPlanet) Configuration directory?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>(Apache) Path to server binary?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>If using an external web server, location of your web root directory?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion MX Administrator password?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="2" rowspan="1"><p><strong>Upgrade from ColdFusion 4.5 or ColdFusion 5</strong></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Co-exist or upgrade?</p>
+</td>
+<td><p>Co-exist | Upgrade</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Location of existing ColdFusion 4.5 or 5 directory</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>If using the built-in web server, what port number will you use? The default is 8500. You don't typically change this.</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="2" rowspan="1"><p><strong>Update from ColdFusion MX</strong></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Location of CFIDE directory?<br />(The update install renames your existing CFIDE and cfdocs directories to CFIDE_old and cfdocs_old.)</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="2" rowspan="1"><p><strong>UNIX</strong></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Runtime user</p>
+</td>
+<td><p>Default is nobody (HP-UX must change this value).</p>
+<p>For security reasons, it is crucial that you do not use root for the runtime user.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Start at system startup (Solaris and RedHat Linux only)</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+</tr>
+</table>
+<p>After running the installer, you must complete the installation process by running the Configuration Wizard. You start the Configuration Wizard by opening the ColdFusion MX Administrator. You should also plan your answers to the questions asked by the Configuration Wizard. </p>
+<p><strong>Note: </strong>If you exit the browser before completing the Configuration Wizard, it continues from where you stopped the next time the ColdFusion MX Administrator is opened.</p><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Question
+</th>
+<th>Answer
+</th>
+<th>Comment
+</th>
+</tr>
+<tr valign="top">
+<td colspan="2" rowspan="1"><p><strong>Upgrade from ColdFusion MX</strong></p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="3" rowspan="1"><p>When upgrading from ColdFusion MX, the Configuration Wizard updates the ODBC services, but does not ask any questions.</p>
+</td>
+</tr>
+<tr valign="top">
+<td colspan="3" rowspan="1"><p><strong>All other installation types</strong></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Enable RDS?</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+<td><p>RDS allows the server to interact with remotely connected developers. It's best to disable RDS for production servers.</p>
+<p>Disabling RDS also disables the directory browsing applets in the ColdFusion MX Administrator.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>If enabling RDS, RDS password?</p>
+</td>
+<td><p>________________________</p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Install example applications and getting started tutorial application?</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+<td><p>ColdFusion MX ships with a variety of example applications. Installing the example applications also installs the supporting files used by the <i>Getting Started Building ColdFusion MX Applications</i> tutorial lessons. Do not use the example applications if you are installing into a production environment.</p>
+</td>
+</tr>
+<tr valign="top">
+<td colspan="3" rowspan="1"><p><strong>Upgrade from ColdFusion 4.5 or ColdFusion 5</strong></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Migrate existing settings?</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Migrate client variables in registry?</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+<td><p>Unless you are storing client data that must be preserved, Macromedia recommends that you do not migrate these variables.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/install2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

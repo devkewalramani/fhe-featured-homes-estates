@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Finding a specific key and its value</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Finding a specific key and its value</h1>
+<p>To determine whether a specific key exists in a structure, use the <a  href="funca101.htm#wp1113317"><code>StructKeyExists</code></a> function, as follows:</p>
+<pre>StructKeyExists(structure_name, &quot;key_name&quot;)
+</pre><p>Do <i>not</i> put the name of the structure in quotation marks, but you do put the key name in quotation marks. For example, the following code displays the value of the MyStruct.MyKey only if it exists:</p>
+<pre>&lt;cfif StructKeyExists(myStruct, &quot;myKey&quot;)&gt;
+&lt;cfoutput&gt; #mystruct.myKey#&lt;/cfoutput&gt;&lt;br&gt;
+&lt;/cfif&gt;
+</pre><p>You can use the <code>StructKeyExists</code> function to dynamically test for keys by using a variable to represent the key name. In this case, you do not put the variable in quotes. For example, the following code loops through the records of the GetEmployees query and tests the myStruct structure for a key that matches the query's LastName field. If ColdFusion finds a matching key, it displays the Last Name from the query and the corresponding entry in the structure.</p>
+<pre>&lt;cfloop query=&quot;GetEmployees&quot;&gt;
+&lt;cfif StructKeyExists(myStruct, LastName)&gt;
+&lt;cfoutput&gt;#LastName#: #mystruct[LastName]#&lt;/cfoutput&gt;&lt;br&gt;
+&lt;/cfif&gt;
+&lt;/cfloop&gt;
+</pre><p>If the name of the key is known in advance, you can also use the ColdFusion <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function, as follows:</p>
+<pre>IsDefined(&quot;structure_name.key&quot;)&gt;
+</pre><p>However, if the key is dynamic, or contains special characters, you must use the <code>StructKeyExists</code> function.</p>
+<p><strong>Note: </strong>Using <code>StructKeyExists</code> to test for the existence of a structure entry is more efficient than using <code>IsDefined</code>. ColdFusion scopes are available as structures and you can improve efficiency by using <code>StructKeyExists</code> to test for the existence of variables.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

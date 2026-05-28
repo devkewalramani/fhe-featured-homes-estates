@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using scopes as structures</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using scopes as structures</h1>
+<p>ColdFusion makes all named scopes available as structures. You cannot access the function-local scope for user defined functions (UDFs) that you define using CFScript as a structure. (In ColdFusion 4.5 and 5, the following scopes are <i>not</i> available as structures: Variables, Caller, Client, and Server.)</p>
+<p>You can reference the variables in named scopes as elements of a structure. To do so, specify the scope name as the structure name and the variable name as the key. For example, if you have a MyVar variable in the Request scope, you can refer to it in either of the following ways:</p>
+<pre>Request.MyVar
+Request[&quot;MyVar&quot;]
+</pre><p>Similarly, you can use CFML structure functions to manipulate the contents of the scope. For more information on using structures, see <a  href="arraystr.htm#wp1101236">Using Arrays and Structures</a>.</p>
+<p><strong>Caution: </strong>Do not call <a  href="functa90.htm#wp2978386"><code>StructClear</code></a><code>(Session)</code> to clear session variables. This deletes the <code>SessionID</code>, <code>CFID</code>, and <code>CFtoken</code> built-in variables, effectively ending the session. If you want to use <code>StructClear</code> to delete your application variables, put those variables in a structure in the Session scope, then clear that structure. For example, put all your application variables in Session.MyVars and then call <code>StructClear(Session.MyVars)</code> to clear the variables.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab40.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

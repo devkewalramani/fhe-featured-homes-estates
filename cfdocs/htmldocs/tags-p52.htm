@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using expressions in textColor and bgColor attributes</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using expressions in textColor and bgColor attributes</h1>
+<p>The <code>textColor</code> and <code>bgColor</code> attributes accept the following kinds of values:</p>
+<ul><li>A color value literal</li>
+<li>A hex value</li>
+<li>An expression that selects a text color based on the evaluation of a Boolean expression </li>
+</ul><p>The syntax for an expression is as follows:</p>
+<pre>(CX operator string ? true_condition : false_condition)
+</pre><p>The symbol meanings are as follows:</p>
+<ul><li><code>CX</code>: the column that contains the value to test. For the current column, use <code>CX</code>; if <i>n</i> is the column to evaluate, use <code>C</code><i>n</i>; for example, <code>C2</code></li>
+<li><code>operator</code>: One of these operators: <code>EQ</code> (equal), <code>GT</code> (greater than), <code>LT</code> (less than)</li>
+<li><code>string</code>: Value to compare against. A literal, such as <code>(C2 EQ Johnson ? blue : green);</code> or numeric: <code>(C2 LT 0 ? red : black)</code></li>
+<li><code>true_condition</code>: Value for <code>textColor</code> if condition evaluates to <code>&quot;true&quot;</code></li>
+<li><code>false_condition</code>: Value for <code>textColor</code> if condition evaluates to <code>&quot;false&quot;</code></li>
+</ul><p>If the string in the expression can be interpreted as a number, the comparisons in the expression are interpreted as numeric. Otherwise, the comparison is a string comparison.</p>
+<p>This code shows an expression that displays the grid element in blue if the grid element contains the string &quot;Pam&quot;; or black, otherwise:</p>
+<pre>&lt;cfgridcolumn name = &quot;FirstName&quot; textColor = &quot;(CX EQ Pam ? blue : black)&quot;&gt;
+</pre><p>This example displays the text in red if the value in column 1 is greater than four; or black, otherwise:</p>
+<pre>&lt;cfgridcolumn name = &quot;FirstName&quot; textColor = &quot;(C1 GT 4 ? blue : black)&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p52.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Calling JavaBean get and set methods</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Calling JavaBean get and set methods</h1>
+<p>ColdFusion can automatically invoke get<i>PropertyName</i>() and set<i>PropertyName</i>(<i>value</i>) methods if a Java class conforms to the JavaBeans pattern. As a result, you can set or get the property by referencing it directly, without having to explicitly invoke a method.</p>
+<p>For example, if the myFishTank class is a JavaBean, the following code returns the results of calling the getTotalFish() method on the myFish object:</p>
+<pre>&lt;cfoutput&gt;
+   There are currently #myFish.TotalFish# fish in the tank.
+&lt;/cfoutput&gt;
+</pre><p>The following example adds one guppy to a myFish object by implicitly calling the setGuppyCount(int <i>number</i>) method:</p>
+<pre>&lt;cfset myFish.GuppyCount = myFish.GuppyCount + 1&gt;
+</pre><p><strong>Note: </strong>You can use the direct reference method to get or set values in some classes that have <i>getProperty</i> and <i>setProperty</i> methods but do not conform fully to the JavaBean pattern. However, you cannot use this technique for all classes that have <i>getProperty</i> and <i>setProperty</i> methods. For example, you cannot directly reference any of the following standard Java classes, or classes derived from them: Date, Boolean, Short, Integer, Long, Float, Double, Char, Byte, String, List, Array.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

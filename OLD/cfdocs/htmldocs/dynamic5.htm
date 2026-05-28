@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Preserving input data with preservedata</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Preserving input data with preservedata</h1>
+<p>The <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> attribute <code>preservedata</code> tells ColdFusion to continue displaying the data that a user entered in the form after the user submits the form. Data is preserved in the <a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a>, <a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a>, <a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a>, and <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a> controls and in <a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a> controls populated by queries. If you specify a default value for a control, and a user overrides that default in the form, the user input is preserved. </p>
+<p>You can retain data on the form when the form's action posts to the same ColdFusion page as the form itself, and the control names are the same.</p>
+<p>For example, if you save this form as preserve.cfm, it continues to display any text that you enter after you submit it, as follows:</p>
+<pre>&lt;cfform action=&quot;preserve.cfm&quot; preservedata=&quot;Yes&quot;&gt;
+   &lt;p&gt;Please enter your name:
+   &lt;cfinput type=&quot;Text&quot; name=&quot;UserName&quot; required=&quot;Yes&quot;&gt;&lt;p&gt;
+   &lt;input type=&quot;Submit&quot; name=&quot;&quot;&gt; &lt;input type=&quot;RESET&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynamic5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

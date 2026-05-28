@@ -1,0 +1,232 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Use the Code Analyzer</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=617>
+<meta name=layout-width content=671>
+<meta name=x-ignored-words content="mail.company.com;cf_root\Mail\Log;cf_root;n;C;finance\payroll;copytext;CFFORM;jvm.dll;jvm.so;path(s;c;foo;d;Xint;Xincgc;cf_root\runtime\bin;jvm.bak.;jvm.bak;jvm.config_BAD;jvm.config;jvm.config.;cfx_prefix;cfx_;dll;DLL;cf_root\bin;index.cfm;myindex.htm;cf_root\verity\collections;www.ibm.com;CFusionMX\runtime\jre;Settings\Default;Dir;CFusionMX\runtime\;lib\cfusion.jar;CFusionMX\runtime\lib\jrun.jar;Ext;Dirs;CFusionMX\runtime\jre\lib\ext;Uninstalling">
+
+
+<!--(Links)=========================================================-->
+
+<link rel="StyleSheet" href="cfstyles.css">
+
+
+
+<style type="text/css">
+<!--
+ul.whs1 {list-style: disc;}
+p.whs2 {text-align: right;}
+hr.whs3 {float: alignleft; width: 100.145%; height: 1px;}
+ol.whs4 {list-style: decimal;}
+p.whs5 {font-weight: normal;}
+p.whs6 {font-weight: bold;}
+p.whs7 {margin-left: 0px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs7 {margin-left:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+  p.WebHelpNavBar {text-align:right;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whtopic.js"></script>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("cfadminhelp.htm");
+addTocInfo("Debugging & Logging\nCode Analyzer");
+addAvenueInfo("Untitled","code_anal_results.htm","javaapplet.htm");
+addButton("prev",BTN_TEXT,"<<","","","","",0,0,"whd_prev0.gif","whd_prev2.gif","whd_prev1.gif");
+addButton("next",BTN_TEXT,">>","","","","",0,0,"whd_next0.gif","whd_next2.gif","whd_next1.gif");
+
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(4);
+//-->
+</script>
+<ul type="disc" class="whs1">
+	
+	<li class=kadov-p><p align="right" class="whs2"><a href="overview_of_debugging_settings.htm" title="overview_of_debugging_settings.htm">Overview</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="100.145%" size="1" class="whs3">
+
+
+<h1>Use the Code Analyzer</h1>
+
+<p>The CFML Code Analyzer isolates any potential compatibility issues between 
+ ColdFusion MX and code from an earlier version of ColdFusion. The analyzer 
+ validates CFML templates to detect unsupported or deprecated CFML features, 
+ and CFML features that may produce different behaviors in ColdFusion MX 
+ and earlier versions of ColdFusion.</p>
+
+<h3 class=Procedure>To use the analyzer:</h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>In the left navigation 
+ pane, select <span style="font-weight: bold;"><B>Debugging &amp; Logging 
+ &gt; Code Analyzer</B></span>.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Enter or browse to a directory 
+ that contains the ColdFusion pages to analyze.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>(Optional) Click <span 
+ style="font-weight: bold;"><B>Advanced Options</B></span> to specify the following 
+ items:</p></li>
+</ol>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Whether to 
+ analyze subdirectories.</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p-CNormalIndented><p class=NormalIndented>The file 
+ types to analyze (separate multiple files with semi-colons).</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Whether to 
+ filter by severity.</p></li>
+	
+	<li style="list-style: circle;"
+		type=circle
+		class=kadov-p-CNormalIndented><p class=NormalIndented>All: Reports 
+ Error and Info data.</p></li>
+	
+	<li style="list-style: circle;"
+		type=circle
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Error: Reports 
+ code that will not execute properly.</p></li>
+	
+	<li style="list-style: circle;"
+		type=circle
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Info: Reports 
+ that you should consider editing, but will execute properly; for example, 
+ deprecated tags.</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p-CNormalIndented><p class=NormalIndented>Whether to 
+ validate CFML.</p></li>
+</ul>
+
+<p class=NormalIndented
+	style="margin-left: 24px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reports 
+ invalid syntax in your CFML; for example, a comment that has an opening 
+ ColdFusion <br>
+ &nbsp;&nbsp;&nbsp;comment 
+ tag, and a closing HTML tag.</p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p-CNormalIndented><p class=NormalIndented>The product 
+ features to analyze.</p></li>
+</ul>
+
+<ol start="4" type="1" class="whs4">
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click <span style="font-weight: bold;"><B>Run 
+ Analyzer</B></span> to display a report of the results.</p></li>
+</ol>
+
+<p class=RelatedTopics
+	style="font-weight: normal;"><span style="font-weight: normal;"><span 
+ style="font-weight: bold;"><B>Note:</B></span> When you run the Code Analyzer 
+ using the Basic Options, the default settings are as follows:</span></p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Analyze subdirectories</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Analyze file types 
+ of *.cfm</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Filter by severity: 
+ errors</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs6"><span style="font-weight: normal;">Validate 
+ CFML</span></p></li>
+</ul>
+
+<p class=RelatedTopics>Related topic</p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="code_anal_results.htm" title="About the code compatibility analyzer results">About 
+ the Code Analyzer results</a></p></li>
+</ul>
+
+<p class="whs6">&nbsp;</p>
+
+<p class="whs7">&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.autoSync)
+	autoSync(0);
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

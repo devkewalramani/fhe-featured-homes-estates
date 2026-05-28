@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Changing element properties</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Changing element properties</h1>
+<p>To change an element's properties, including its text and comment, use a standard assignment expression. For example, use the following line to add &quot;in the MyCompany Documentation Department&quot; to the mydoc.employee XML comment:</p>
+<pre>&lt;cfset mydoc.employee.XmlComment = mydoc.employee.XmlComment &amp; &quot;in the
+MyCompany Documentation Department&quot;&gt;
+</pre><h4>Changing an element name</h4>
+<p>The XML DOM does not support changing an element name directly. To change the name of an element, you must create a new element with the new name, insert it into the XML document object before or after the original element, copy all the original element's contents to the new element, and then delete the original element.</p>
+<h4>Clearing an element property value</h4>
+<p>To clear an element property value, either assign the empty string to the property or use the <a  href="functa93.htm#wp1112839">StructDelete</a> function. For example, each of the following lines clears the comment string from mydoc.employee:</p>
+<pre>&lt;cfset mydoc.employee.XmlComment = &quot;&quot;&gt;
+&lt;cfset StructDelete(mydoc.employee, &quot;XmlComment&quot;)&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

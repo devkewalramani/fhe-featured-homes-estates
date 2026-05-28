@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Custom error type name hierarchy</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Custom error type name hierarchy</h1>
+<p>You can name custom exception types using a method that is similar to Java class naming conventions: domain name in reverse order, followed by project identifiers, as in the following example:</p>
+<pre>&lt;cfthrow
+   type=&quot;com.myCompany.myApp.Invalid_field.codeValue&quot;
+   errorcode=&quot;Dodge14B&quot;&gt;
+</pre><p>This fully qualified naming method is not required; you can use shorter naming rules, for example, just myApp.Invalid_field.codeValue, or even codeValue. </p>
+<p>This naming method is <i>not</i> just a convention, however; ColdFusion MX uses the naming hierarchy to select from a possible hierarchy of error handlers. For example, assume you use the following <code>cfthrow</code> statement:</p>
+<pre>&lt;cfthrow type=&quot;MyApp.BusinessRuleException.InvalidAccount&quot;&gt;
+</pre><p>Any of the following <code>cfcatch</code> error handlers would handle this error:</p>
+<pre>&lt;<code>cfcatch</code> <code>type</code>=&quot;MyApp.BusinessRuleException.InvalidAccount&quot;&gt;
+&lt;<code>cfcatch</code> <code>type</code>=&quot;MyApp.BusinessRuleException&quot;&gt;
+&lt;<code>cfcatch</code> <code>type</code>=&quot;MyApp&quot;&gt;
+</pre><p>The handler that most exactly matches handles the error. Therefore, in this case, the <code>MyApp.BusinessRuleException.InvalidAccount</code> handler gets invoked. However, if you used the following <code>cfthrow</code> tag:</p>
+<pre>&lt;cfthrow type=&quot;MyApp.BusinessRuleException.InvalidVendorCode
+</pre><p>the <code>MyApp.BusinessRuleException</code> handler receives the error.</p>
+<p>The type comparison is no case-sensitive. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors35.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IsLeapYear</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IsLeapYear</h1>
+<h4></h4>
+<p>Determines whether a year is a leap year.</p>
+<h4></h4>
+<p>True, if <i>year</i> is a leap year; otherwise, False.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a>, <a  href="functio7.htm#wp3485787">Decision functions</a></p>
+<h4></h4>
+<pre><code><strong>IsLeapYear</strong></code>(<i>year</i>)
+</pre><h4></h4>
+<p><a  href="functi66.htm#wp1103759"><code>DaysInYear</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>year</p>
+</td>
+<td><p>Number representing a year</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;IsLeapYear Example&lt;/h3&gt;
+
+&lt;cfif IsDefined(&quot;FORM.theTestValue&quot;)&gt;
+   &lt;cfif <strong>IsLeapYear(FORM.theTestValue)</strong>&gt;
+      &lt;h3&gt;The year value &lt;cfoutput&gt;#DE(FORM.theTestValue)#&lt;/cfoutput&gt; is a Leap Year&lt;/h3&gt;
+   &lt;cfelse&gt;
+      &lt;h3&gt;The year value &lt;cfoutput&gt;#DE(FORM.theTestValue)#&lt;/cfoutput&gt; is not a Leap Year&lt;/h3&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+
+&lt;form action = &quot;isLeapYear.cfm&quot;&gt;
+&lt;p&gt;Enter a year value, and find out whether it is a Leap Year.
+&lt;p&gt;&lt;input type = &quot;Text&quot; name = &quot;TheTestValue&quot; value = &quot;<br />&lt;cfoutput&gt;#Year(Now())#&lt;/cfoutput&gt;&quot;&gt;
+&lt;input type = &quot;Submit&quot; value = &quot;Is it a Leap Year?&quot; name = &quot;&quot;&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct134.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

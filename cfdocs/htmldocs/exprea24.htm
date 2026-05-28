@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using pound signs to construct a variable name in assignments</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using pound signs to construct a variable name in assignments</h1>
+<p>You can combine text and variable names to construct a variable name on the left side of a <a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a> assignment. For example, the following code sets the value of the variable Product12 to the string &quot;Widget&quot;:</p>
+<pre>&lt;cfset ProdNo = 12&gt;
+&lt;cfset &quot;Product#ProdNo#&quot; = &quot;Widget&quot;&gt;
+</pre><p>To construct a variable name this way, all the text on the left side of the equal sign must be in quotation marks.</p>
+<p>This usage is less efficient than using arrays. The following example has the same purpose as the previous one, but requires less processing:</p>
+<pre>&lt;cfset MyArray=ArrayNew(1)&gt;
+&lt;cfset prodNo = 12&gt;
+&lt;cfset myArray[prodNo] = &quot;Widget&quot;&gt;
+</pre><h4>Dynamic variable limitation</h4>
+<p>When you use a dynamic variable name in quotes on the left side of an assignment, the name must be either a simple variable name or a complex name that uses object.property notation (such as MyStruct.#KeyName#). You cannot use an array as part of a dynamic variable name. For example, the following code generates an error:</p>
+<pre>&lt;cfset MyArray=ArrayNew(1)&gt;
+&lt;cfset productClassNo = 1&gt;
+&lt;cfset productItemNo = 9&gt;
+&lt;cfset &quot;myArray[#productClassNo##productItemNo#]&quot; = &quot;Widget&quot;&gt;
+</pre><p>However, you can construct an array index value dynamically from variables without using quotes on the left side of an assignment. For example, the preceding sample code works if you replace the final line with the following line:</p>
+<pre>&lt;cfset myArray[#productClassNo# &amp; #productItemNo#] = &quot;Widget&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

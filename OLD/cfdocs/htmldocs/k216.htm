@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>rck2 command options</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>rck2 command options</h1>
+<p>The following table describes rck2 command options:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>rck2 command
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>p &lt;sortspec&gt;
+</pre></td>
+<td><p>The sort specification for the search results. By default, results are sorted by Score. Multiple fields must be specified in a space-separated list using asc or desc to indicate ascending or descending order. For example: <code>p score desc title asc</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>m &lt;maxdocs&gt;
+</pre></td>
+<td><p>The maximum number of documents to return in the results list.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>c &lt;collections&gt;
+</pre></td>
+<td><p>The list of collections to search. Multiple collections must be specified in a space-separated list. For example: <code>c coll1 coll2 coll3</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>f &lt;fields&gt;
+</pre></td>
+<td><p>The list of fields to retrieve. For example:<code> f k2dockey title date</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>s &lt;query text&gt;
+</pre></td>
+<td><p>The query (or question) to be used to process the search. The query can be expressed as words and phrases separated by commas. Additionally, the query can include Verity query language, operators and modifiers.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>g &lt;collection&gt;
+</pre></td>
+<td><p>Display collection information.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>d &lt;k2dockey&gt;
+</pre></td>
+<td><p>Display fields for the K2 document key specified.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>v &lt;k2dockey&gt;
+</pre></td>
+<td><p>Stream the document and display it with highlights.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>r &lt;docstart&gt;
+</pre></td>
+<td><p>Display results starting with the first result in the results list. Fields specified using the f command are displayed. Docstart indicates the first result to be displayed. For example, <code>r 10</code> displays results starting with the 10th document in the results list.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>b &lt;docstart&gt;
+</pre></td>
+<td><p>Display results based on the last field selection.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>i
+</pre></td>
+<td><p>Display information about K2 Server, including nodes and collections.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>x &lt;score precision&gt;
+</pre></td>
+<td><p>Set score precision to 8- or 16-bit. By default, 16-bit precision is used.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>h or ?
+</pre></td>
+<td><p>Display online Help for the rck2 command options.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/k216.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

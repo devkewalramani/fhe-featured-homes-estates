@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Lesson 5: Implementing the Browsing and Maintenance Database Functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Lesson 5: Implementing the Browsing and Maintenance Database Functions</h1>
+<p>In this lesson, you will enhance the Compass Travel ColdFusion application by providing code to implement the navigation and maintenance database functions.</p>
+<p>This lesson explains how to do the following tasks:</p>
+<ul><li>Use SQL SELECT to move to the first, last, next and previous rows in the trips table</li>
+<li>Add code to the main application page to browse the trips table</li>
+<li>Use SQL DELETE to delete rows in the trips table</li>
+<li>Use <code>cflocation</code> to link the search facility built in <a  href="build_1s.htm#wp1141005">Lesson 2: Writing Your First ColdFusion Application</a> to the main Trip Maintenance application page.</li>
+</ul><h4>ColdFusion tags and functions introduced in this lesson</h4>
+<p>The following table identifies the ColdFusion tag and structure that you use in this lesson to enhance the Trip Maintenance application:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Element
+</th>
+<th>Type
+</th>
+<th>Brief description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>cflocation
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Opens a ColdFusion page or HTML file. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>URL
+</pre></td>
+<td><p> Structure</p>
+</td>
+<td><p>Structure to hold the variables within a URL.</p>
+</td>
+</tr>
+</table></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/browse_m.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructGet</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructGet</h1>
+<h4></h4>
+<p>Gets a structure(s) from a specified path. </p>
+<h4></h4>
+<p>An alias to the variable in the <i>pathDesired</i> parameter. If necessary, <code>StructGet</code> creates structures or arrays to make <i>pathDesired</i> a valid variable &quot;path.&quot;</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a> </p>
+<h4></h4>
+<pre><code><strong>StructGet</strong></code>(<i>pathDesired</i>) 
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<p>ColdFusion MX:</p>
+<ul><li>Changed behavior: this function can be used on XML objects.</li>
+<li>Changed behavior: if there is no structure or array present in <i>oathDesired</i>, this function creates structures or arrays to make <i>pathDesired</i> a valid variable &quot;path.&quot;</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>pathDesired</p>
+</td>
+<td><p>Pathname of variable that contains structure or array from which ColdFusion retrieves structure.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You can inadvertently create invalid structures using this function. For example, if array notation is used to expand an existing array, the specified new element is created, regardless of the type currently held in the array.</p>
+<h4></h4>
+<pre>&lt;!--- GetStruct() test ---&gt;
+&lt;cfset test = StructGet( &quot;dog.myscope.test&quot; )&gt;
+&lt;cfset test.foo = 1&gt; 
+&lt;cfif NOT IsDefined(&quot;dog&quot;)&gt;
+   Dog is not defined&lt;br&gt;
+&lt;/cfif&gt;
+&lt;cfif NOT IsDefined(&quot;dog.myscope&quot;)&gt;
+   Dog.Myscope is not defined&lt;br&gt;
+&lt;/cfif&gt;
+&lt;cfif NOT Isdefined(&quot;dog.myscope.test&quot;)&gt;
+   Dog.Myscope.Test is not defined&lt;br&gt;
+&lt;/cfif&gt;
+&lt;cfif NOT Isdefined(&quot;dog.myscope.test.foo&quot;)&gt;
+   Dog.Myscope.Test.Foo is not defined&lt;br&gt;
+&lt;/cfif&gt;
+&lt;cfoutput&gt;
+   #dog.myscope.test.foo#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;cfset test = StructGet( &quot;request.myscope[1].test&quot; )&gt;
+&lt;cfset test.foo = 2&gt;
+&lt;cfoutput&gt;
+   #request.myscope[1].test.foo#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;cfset test = StructGet( &quot;request.myscope[1].test[2]&quot; )&gt;
+&lt;cfset test.foo = 3&gt;
+&lt;cfoutput&gt;
+   #request.myscope[1].test[2].foo#&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa97.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

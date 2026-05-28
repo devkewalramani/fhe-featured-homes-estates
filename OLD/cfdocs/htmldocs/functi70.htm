@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Decrypt</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Decrypt</h1>
+<h4></h4>
+<p>Decrypts a string that is encrypted with the <code>Encrypt</code> function.</p>
+<h4></h4>
+<p>String, unencrypted. </p>
+<h4></h4>
+<p><a  href="functi15.htm#wp3493621">Other functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Decrypt</strong></code>(<i>encrypted_string</i>, <i>seed</i>)
+</pre><h4></h4>
+<p><a  href="functi74.htm#wp1104156"><code>Duplicate</code></a><code>, </code><a  href="functi75.htm#wp1104201"><code>Encrypt</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>encrypted_string</p>
+</td>
+<td><p>String or a variable that contains one. String to decrypt</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>seed</p>
+</td>
+<td><p>String. The 32-bit key that was used to encrypt the string.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of Encrypt and Decrypt ---&gt;
+&lt;h3&gt;Decrypt Example&lt;/h3&gt;
+&lt;p&gt;This function encrypts/decrypts a string. Enter a string and a key.
+&lt;cfif IsDefined(&quot;FORM.myString&quot;)&gt;
+   &lt;cfset string = FORM.myString&gt;
+   &lt;cfset key = FORM.myKey&gt;
+   &lt;cfset encrypted = encrypt(string, key)&gt;
+   &lt;cfset decrypted = decrypt(encrypted, key)&gt;
+   &lt;cfoutput&gt;
+      &lt;h4&gt;&lt;B&gt;The string:&lt;/B&gt;&lt;/h4&gt; #string# &lt;br&gt;
+      &lt;h4&gt;&lt;B&gt;The key:&lt;/B&gt;&lt;/h4&gt; #key#&lt;br&gt;
+      &lt;h4&gt;&lt;B&gt;Encrypted:&lt;/B&gt;&lt;/h4&gt; #encrypted#&lt;br&gt;
+      &lt;h4&gt;&lt;B&gt;Decrypted:&lt;/B&gt;&lt;/h4&gt; #decrypted#&lt;br&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;form action = &quot;encrypt.cfm&quot;&gt;
+&lt;p&gt;Input your key:
+&lt;p&gt;&lt;input type = &quot;Text&quot; name = &quot;myKey&quot; value = &quot;foobar&quot;&gt;
+&lt;p&gt;Enter string to encrypt:
+&lt;p&gt;&lt;textArea name = &quot;myString&quot; cols = &quot;40&quot; rows = &quot;5&quot; WRAP = &quot;VIRTUAL&quot;&gt;
+This string will be encrypted (try typing some more)&lt;/textArea&gt;
+&lt;input type = &quot;Submit&quot; value = &quot;Encrypt my String&quot;&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi70.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

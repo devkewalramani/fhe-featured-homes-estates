@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The This scope</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The This scope</h1>
+<p>The This scope is available within the CFC and is shared by all CFC methods. It is also available in the page that instantiates the CFC and all CFML pages included by the CFC.</p>
+<p><strong>Note: </strong>If you use component inheritance, you cannot use the This scope in the base (parent) component, only in the component that extends it. For more information, see<a  href="buildi52.htm#wp1178587">Using component inheritance</a>.</p><p>Inside the CFC, you define and access This scope variables by using the prefix <i>This</i>, as in the following line:</p>
+<pre>&lt;cfset This.color=&quot;green&quot;&gt;
+</pre><p>In the calling page, you can define and access CFC This scope variables by using the CFC instance name as the prefix. For example, if you create a CFC instance named <i>car</i> and within the car CFC, specify <code>&lt;cfset &quot;This.color=green&quot;&gt;</code>, then a ColdFusion page that instantiates the CFC could refer to the component's color property as <code>#car.color#</code>.</p>
+<p>Variable values in the This scope last as long as the CFC instance exists, and therefore can persist between calls to methods of a CFC instance. </p>
+<p><strong>Note: </strong>The This scope identifier corresponds to the This keyword of JavaScript and ActionScript. CFCs do not follow the Java class model, and the This keyword behaves differently in ColdFusion MX than in Java. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi46.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

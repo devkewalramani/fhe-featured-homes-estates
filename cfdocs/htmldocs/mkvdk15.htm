@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Bulk submit options</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Bulk submit options</h1>
+<p>The mkvdk utility provides a variety of bulk submit options, as described in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>-bulk
+</pre></td>
+<td><p>Interprets filespec as a bulk submit file. You can use this option with the <code>-insert</code>, <br /><code>-update</code>, and <code>-delete</code> options.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-offset num
+</pre></td>
+<td><p>Specifies the offset into a bulk submit file or files. If you specify multiple bulk submit files and use the <code>-offset</code> option, the offset is applied to all of the bulk submit files.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-numdocs num
+</pre></td>
+<td><p>Specifies the number of documents to insert or delete from the bulk insert file or files. If you specify multiple bulk insert or delete files and use the <code>-numdocs</code> option, the <code>-numdocs</code> setting is applied to all of the bulk insert or delete files.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-autodel
+</pre></td>
+<td><p>Deletes the bulk submit file or files when the bulk submission work is finished.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/mkvdk15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

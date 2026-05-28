@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ZipBrowser example </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ZipBrowser example </h1>
+<p>The following example shows the use of the <code>Request</code>, <code>Response</code>, and <code>Query</code> objects. The example uses the java.util.zip package to implement a Java CFX tag called <code>cfx_ZipBrowser</code>, which is a zip file browsing tag. </p>
+<p><strong>Note: </strong>The Java source file that implements cfx_ZipBrowser, ZipBrowser.java, is included in the <i>cf_root</i>\cfx\java\distrib\examples directory. Compile ZipBrowser.java to implement the tag. </p><p>The tag's <code>archive</code> attribute specifies the fully qualified path of the zip archive to browse. The tag's <code>name</code> attribute must specify the query to return to the calling page. The returned query contains three columns: Name, Size, and Compressed.</p>
+<p>For example, to query an archive at the path C:\logfiles.zip for its contents and output the results, you use the following CFML code:</p>
+<pre>&lt;cfx_ZipBrowser
+      archive=&quot;C:\logfiles.zip&quot;
+      name=&quot;LogFiles&quot; &gt;
+
+&lt;cfoutput query=&quot;LogFiles&quot;&gt;
+#Name#,  #Size#, #Compressed# &lt;BR&gt;
+&lt;/cfoutput&gt;      
+</pre><p>The Java implementation of ZipBrowser is as follows:</p>
+<pre>import com.allaire.cfx.* ;
+import java.util.Hashtable ;
+import java.io.FileInputStream ;
+import java.util.zip.* ;
+
+public class ZipBrowser implements CustomTag&#160;{
+   public void processRequest( Request request, Response response ) 
+      throws Exception&#160;{
+      // validate that required attributes were passed
+      if (  !request.attributeExists( &quot;ARCHIVE&quot; ) ||
+            !request.attributeExists( &quot;NAME&quot; ) )&#160;{
+         throw new Exception( 
+            &quot;Missing attribute (ARCHIVE and NAME are both &quot; +
+            &quot;required attributes for this tag)&quot; ) ;
+      }
+    // get attribute values
+      String strArchive = request.getAttribute( &quot;ARCHIVE&quot; ) ;      
+      String strName = request.getAttribute( &quot;NAME&quot; ) ;       
+   
+   // create a query to use for returning the list of files
+      String[] columns = { &quot;Name&quot;, &quot;Size&quot;, &quot;Compressed&quot; } ;
+      int iName = 1, iSize = 2, iCompressed = 3 ;
+      Query files = response.addQuery( strName, columns ) ;  
+      
+   // read the zip file and build a query from its contents
+      ZipInputStream zin = 
+         new ZipInputStream( new FileInputStream(strArchive) ) ;     
+      ZipEntry entry ;
+      while ( ( entry = zin.getNextEntry()) != null )&#160;{
+         // add a row to the results
+         int iRow = files.addRow() ;
+         
+         // populate the row with data
+         files.setData( iRow, iName, 
+            entry.getName() ) ;
+         files.setData( iRow, iSize, 
+            String.valueOf(entry.getSize()) ) ;
+         files.setData( iRow, iCompressed, 
+            String.valueOf(entry.getCompressedSize()) ) ;
+         
+         // finish up with entry
+         zin.closeEntry() ;
+      }
+
+      // close the archive
+      zin.close() ;
+   }
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxtag17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

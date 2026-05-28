@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cffile</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cffile</h1>
+<h4></h4>
+<p>Manages interactions with server files. </p>
+<p>The following sections describe the actions of the <code>cffile</code> tag:</p>
+<ul><li><a  href="tags-p28.htm#wp3541517">cffile action = &quot;append&quot;</a></li>
+<li><a  href="tags-p29.htm#wp3542558">cffile action = &quot;copy&quot;</a></li>
+<li><a  href="tags-p30.htm#wp3542637">cffile action = &quot;delete&quot;</a></li>
+<li><a  href="tags-p31.htm#wp1098645">cffile action = &quot;move&quot;</a></li>
+<li><a  href="tags-p32.htm#wp3545217">cffile action = &quot;read&quot;</a></li>
+<li><a  href="tags-p33.htm#wp3545306">cffile action = &quot;readBinary&quot;</a></li>
+<li><a  href="tags-p34.htm#wp1098668">cffile action = &quot;rename&quot;</a></li>
+<li><a  href="tags-p35.htm#wp3540091">cffile action = &quot;upload&quot;</a></li>
+<li><a  href="tags-p36.htm#wp1098764">cffile action = &quot;write&quot;</a></li>
+</ul><p><strong>Note: </strong>To execute, this tag must be enabled in the ColdFusion Administrator. For more information, see <i>Configuring and Administering ColdFusion MX</i>.</p><p>If your ColdFusion applications run on a server used by multiple customers, consider the security of the files that could be uploaded or manipulated by <code>cffile</code>. For more information, see <i>Configuring and Administering ColdFusion MX</i>.</p>
+<h4></h4>
+<p><a  href="tags-pt9.htm#wp2459859">File management tags</a></p>
+<h4></h4>
+<p>The tag syntax depends on the <code>action</code> attribute value. See the following sections.</p>
+<h4></h4>
+<p><a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: </p>
+<ul><li>Changed file path requirements: if you do not specify an absolute file path, the path is relative to the ColdFusion temporary directory, which is returned by the <a  href="funct107.htm#wp1105302">GetTempDirectory</a> function.</li>
+<li>Changed behavior for <code>action=&quot;read&quot;</code>: if the file starts with a byte order mark (BOM) ColdFusion uses it to determine the character encoding.</li>
+<li>Changed behavior for <code>action=&quot;upload&quot;</code> <code>nameConflict=&quot;MakeUnique&quot;</code> ColdFusion now makes filenames unique by appending a incrementing number, 1 for the first file, 2 for the second and so on, to the name. In ColdFusion MX filenames were made unique by appending an additional &quot;1&quot; for each file, as in 1, 11, 111, and so on.</li>
+</ul><p>ColdFusion MX:</p>
+<ul><li>Changed use of slashes in paths: you can use forward (/) or backward (\) slashes in paths on both UNIX and Windows systems.</li>
+<li>Changed file hierarchy requirements: ColdFusion does not require that you put files and directories that you manipulate with this tag below the root of the web server document directory. </li>
+<li>Changed directory path requirements for the <code>destination</code> attribute: a directory path that you specify in the <code>destination</code> attribute does not require a trailing slash. </li>
+<li>Deprecated the <code>system</code> value of the <code>attributes</code> attribute. </li>
+<li>Deprecated the <code>temporary</code> value of the <code>attributes</code> attribute. In ColdFusion MX, it is a synonym for <code>normal</code>. It might not work in later releases. </li>
+<li>Changed the <code>action</code> attribute options <code>read</code>, <code>write</code>, <code>append</code> and <code>move</code>: they support a new attribute, <code>charset</code>.</li>
+<li>The <code>archive</code> value of the <code>attributes</code> attribute is obsolete and has no effect.</li>
+</ul><h4></h4>
+<pre>&lt;!--- This shows how to write, read, update, and delete a file using CFFILE ---&gt;
+This is a view-only example. 
+&lt;!--- 
+&lt;cfif IsDefined(&quot;form.formsubmit&quot;) is &quot;Yes&quot;&gt; 
+   &lt;!--- form has been submitted, now do the action ---&gt; 
+   &lt;cfif form.action is &quot;new&quot;&gt; 
+      &lt;!--- make a new file ---&gt; 
+      &lt;cffile          action=&quot;Write&quot; 
+         file=&quot;#GetTempDirectory()#foobar.txt&quot; 
+         output=&quot;#form.the_text#&quot;&gt; 
+   &lt;/cfif&gt; 
+   &lt;cfif form.action is &quot;read&quot;&gt; 
+      &lt;!--- read existing file ---&gt; 
+      &lt;cffile          action=&quot;Read&quot; 
+            file=&quot;#GetTempDirectory()#foobar.txt&quot; 
+            variable=&quot;readText&quot;&gt; 
+   &lt;/cfif&gt; 
+
+   &lt;cfif form.action is &quot;add&quot;&gt; 
+      &lt;!--- update existing file ---&gt; 
+      &lt;cffile          action=&quot;Append&quot; 
+         file=&quot;#GetTempDirectory()#foobar.txt&quot; 
+         output=&quot;#form.the_text#&quot;&gt; 
+   &lt;/cfif&gt; 
+
+   &lt;cfif form.action is &quot;delete&quot;&gt; 
+      &lt;!--- delete existing file ---&gt; 
+      &lt;cffile       action=&quot;Delete&quot; 
+         file=&quot;#GetTempDirectory()#foobar.txt&quot;&gt; 
+   &lt;/cfif&gt; 
+&lt;/cfif&gt; 
+&lt;!--- set some variables ---&gt; 
+&lt;cfparam    name=&quot;fileExists&quot;    default=&quot;no&quot;&gt; 
+&lt;cfparam name=&quot;readText&quot; default=&quot;&quot;&gt; 
+&lt;!--- first, check if canned file exists ---&gt; 
+&lt;cfif FileExists(&quot;#GetTempDirectory()#foobar.txt&quot;) is &quot;Yes&quot;&gt; 
+   &lt;cfset fileExists=&quot;yes&quot;&gt; 
+&lt;/cfif&gt; 
+&lt;!--- now, make the form that runs the example ---&gt; 
+&lt;form action=&quot;index.cfm&quot; method=&quot;POST&quot;&gt; 
+&lt;h4&gt;Type in some text to include in your file:&lt;/h4&gt; &lt;p&gt; 
+&lt;cfif fileExists is &quot;yes&quot;&gt; 
+   A file exists (foobar.txt, in &lt;cfoutput&gt;#GetTempDirectory()#&lt;/cfoutput&gt;). 
+   You may add to it, read from it, or delete it. 
+&lt;/cfif&gt; &lt;
+!--- if reading from a form, let that information display in textarea ---&gt; 
+&lt;textarea name=&quot;the_text&quot; cols=&quot;40&quot; rows=&quot;5&quot;&gt; 
+   &lt;cfif readText is not &quot;&quot;&gt; 
+      &lt;cfoutput&gt;#readText#&lt;/cfoutput&gt; 
+   &lt;/cfif&gt;&lt;/textarea&gt; 
+&lt;!--- select from the actions depending on whether the file exists ---&gt; 
+&lt;select name=&quot;action&quot;&gt; 
+&lt;cfif fileExists is &quot;no&quot;&gt; 
+   &lt;option value=&quot;new&quot;&gt;Make new file 
+&lt;/cfif&gt; 
+&lt;cfif fileExists is &quot;yes&quot;&gt; 
+   &lt;option value=&quot;add&quot;&gt;Add to existing file 
+   &lt;option value=&quot;delete&quot;&gt;Delete file 
+   &lt;option value=&quot;read&quot;&gt;Read existing file 
+&lt;/cfif&gt; 
+&lt;/select&gt; 
+&lt;input type=&quot;Hidden&quot; name=&quot;formsubmit&quot; value=&quot;yes&quot;&gt; 
+&lt;input type=&quot;Submit&quot; name=&quot;&quot; value=&quot;make my changes&quot;&gt; 
+&lt;/form&gt; ---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

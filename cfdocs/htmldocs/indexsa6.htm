@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using explicit queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using explicit queries</h1>
+<p>In an explicit query, the Verity search engine literally interprets your search terms. The following are two ways to perform an explicit query:</p>
+<ul><li>On a search form, use quotation marks around your search term(s).</li>
+<li>In CFML, use <code>type=&quot;explicit</code>&quot; in the <a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a> tag.</li>
+</ul><p>When you put a search term in quotation marks Verity does not use the STEM operator. For example, a search for &quot;instructional&quot;-enclosed in quotation marks, as shown in <a  href="indexsa5.htm#wp1212862">Preventing stemming</a>-does not return files that contain instruct, instructs, instructions, and so on (unless the files also contain instructional).</p>
+<p>When you specify <code>type=&quot;explicit</code>&quot; the search expression must be a valid Verity Query Language expression. As a result, an individual search term must be in explicit quotation marks. The following table shows valid and invalid criteria. </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Effect
+</th>
+</tr>
+<tr valign="top">
+<td><pre>criteria=&quot;government&quot;
+</pre></td>
+<td><p>Generates an error </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>criteria=&quot;&#39;government&#39;&quot; or
+criteria=&#39;&quot;government&quot;&#39;
+</pre></td>
+<td><p>Finds only government</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>criteria=&quot;&lt;WORD&gt;government&quot; 
+</pre></td>
+<td><p>Finds only government</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>criteria=&quot;&lt;STEM&gt;government&quot;
+</pre></td>
+<td><p>Finds government, governments,  and governmenta</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>criteria=&quot;&lt;MANY&gt;&lt;STEM&gt;government&quot;
+</pre></td>
+<td><p>Finds government, governments, and governmental ranked by relevance</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>criteria=&quot;&lt;WILDCARD&gt;governmen*&quot;
+</pre></td>
+<td><p>Finds government, governments,  and governmental</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexsa6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Displaying the query result using cfoutput</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Displaying the query result using cfoutput</h1>
+<p>In <a  href="cfml_bas.htm#wp1141005">CFML Basics</a>, you learned that the ColdFusion <code>cfoutput</code> tag is an easy mechanism to display literal text and the contents of variables. Additionally, the <code>cfoutput</code> tag significantly simplifies displaying the results of queries. When used to display the results from a query, the <code>cfoutput</code> tag automatically loops through the record set for you. You simply specify the name of the query in the QUERY attribute of the <code>cfoutput</code> tag: </p>
+<pre>&lt;cfoutput query=&quot;TripResult&quot;&gt;
+</pre><p>All the code between the <code>cfoutput</code> start and end tags is the <i>output code block</i>. The output code block executes repeatedly, once for each row in the record set. However, if the query returns no rows, ColdFusion skips the code contained in the output code block.</p>
+<pre>&lt;cfoutput query = &quot;xxx&quot;&gt;
+   ...output code block...
+&lt;/cfoutput&gt;
+</pre><h4>Displaying the column contents from the SQL statement</h4>
+<p>In CFML you surround variables with pound signs (#) to display their contents using the <code>cfoutput</code> tag. You also use this approach with column names specified in the SELECT statement of a <code>cfquery</code>. For instance, when you want to display the trip names from the SQL query, you would simply use <code>#tripName#</code> within the output code block.</p>
+<pre>&lt;cfoutput query=&quot;TripResult&quot;&gt;
+   #tripname# 
+&lt;/cfoutput&gt;
+</pre><p>For additional information about using SQL with <code>cfquery</code> and <code>cfoutput</code>, see <i>Developing ColdFusion MX Applications</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/build_18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

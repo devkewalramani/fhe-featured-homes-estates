@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Writing queries using Dreamweaver MX</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Writing queries using Dreamweaver MX</h1>
+<p>This section describes how to define a query using the Dreamweaver MX Recordset dialog box, which allows you to create a record set without having to manually enter SQL statements. Defining a record set using this method can be as easy as selecting a database connection and table from the pop-up menus. </p>
+<h4>To define a record set without writing SQL: </h4>
+<ol><li>In the Dreamweaver Document window, open the page that will use the record set.</li><li>To open the Data Bindings panel, select <strong>Window &gt; Data Bindings</strong>.</li><li>In the Data Bindings panel, click the Plus (+) button and choose Recordset (Query) from the pop-up menu. </li><p>The Simple Recordset dialog box appears: </p>
+<br />
+<img src="images/dw_simp2.jpg" alt="The Dreamweaver MX Simple Recordset dialog box" border="0" hspace="0" vspace="0"/>
+<br />
+<li>Complete the dialog box.</li><li>Click the Test button to execute the query and ensure that it retrieves the information you intended.</li><p>If you defined a filter that uses parameters input by users, the Test button displays the Test Value dialog box. Enter a value in the Test Value text box and click OK. If an instance of the record set is successfully created, a table displaying the data from your record set appears. </p>
+<li>Click OK to add the record set to the list of available content sources in the Data bindings panel.</li></ol><p>If you prefer to write your own SQL statements, or need to create more complex queries then the Simple Recordset dialog box allows, you can define record sets using the Advanced Recordset dialog box </p>
+<h4>Creating an advanced record set by writing SQL :</h4>
+<ol><li>In the Dreamweaver MX Document window, open the page that will use the record set.</li><li>Choose <strong>Windows &gt; Data Bindings</strong> to display the Data Bindings panel.</li><li>In the Data Bindings panel, click the Plus (+) button and select Recordset (Query) from the pop-up menu.</li><p>If the Simple Recordset dialog box appears, switch to the Advanced Recordset dialog box by clicking the Advanced button. </p>
+<p>The Advanced Recordset dialog box appears: </p>
+<br />
+<img src="images/dw_adv_q.jpg" alt="The Dreamweaver MX Advanced Recordset dialog box" border="0" hspace="0" vspace="0"/>
+<br />
+<li>Complete the dialog box.</li><li>Click the Test button to execute the query and ensure that it retrieves the information you intended.</li><p>If you defined a filter that uses parameters input by users, the Test button displays the Test Value dialog box. Enter a value in the Test Value text field and click OK. If an instance of the record set is successfully created, a table displaying the data from your record set appears. </p>
+<li>Click OK to add the record set to the list of available content sources in the Data Bindings panel.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/sql28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

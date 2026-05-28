@@ -1,0 +1,13 @@
+﻿<POIS>
+	<POI poiId="1" poiLabel="Phoenix" poiCategory="major" poiLon="-112.0763" poiLat="33.52837" />
+	<POI poiId="2" poiLabel="Los Angeles" poiCategory="major" poiLon="-118.37598" poiLat="34.086159" />
+	<POI poiId="3" poiLabel="San Diego" poiCategory="major" poiLon="-117.14634" poiLat="32.779641" />
+	<POI poiId="4" poiLabel="Chicago" poiCategory="major" poiLon="-87.67936" poiLat="41.840675" />
+	<POI poiId="5" poiLabel="Indianapolis" poiCategory="major" poiLon="-86.14768" poiLat="39.790942" />
+	<POI poiId="6" poiLabel="Detroit" poiCategory="major" poiLon="-83.10264" poiLat="42.387137" />
+	<POI poiId="7" poiLabel="New York" poiCategory="major" poiLon="-73.91792" poiLat="40.704234" />
+	<POI poiId="8" poiLabel="Philadelphia" poiCategory="major" poiLon="-75.14479" poiLat="39.998012" />
+	<POI poiId="9" poiLabel="Dallas" poiCategory="major" poiLon="-96.78716" poiLat="32.799528" />
+	<POI poiId="10" poiLabel="Houston" poiCategory="major" poiLon="-95.38317" poiLat="29.762895" />
+	<POI poiId="11" poiLabel="San Antonio" poiCategory="major" poiLon="-98.51268" poiLat="29.451532" />			
+</POIS>

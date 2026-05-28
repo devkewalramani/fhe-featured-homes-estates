@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Regular expression examples</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Regular expression examples</h1>
+<p>The following examples show some regular expressions and describe what they match:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Expression
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>[\?&amp;]value=
+</pre></td>
+<td><p>A URL parameter value in a URL.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>[A-Z]:(\\[A-Z0-9_]+)+
+</pre></td>
+<td><p>An uppercase DOS/Windows path in which (a) is not the root of a drive, and (b) has only letters, numbers, and underscores in its text.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>[A-Za-z][A-Za-z0-9_]*
+</pre></td>
+<td><p>A ColdFusion variable with no qualifier.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>([A-Za-z][A-Za-z0-9_]*)(\.[A-Za-z]<br />[A-Za-z0-9_]*)?
+</pre></td>
+<td><p>A ColdFusion variable with no more than one qualifier; for example, Form.VarName, but not Form.Image.VarName.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>(\+|-)?[1-9][0-9]*
+</pre></td>
+<td><p>An integer that does not begin with a zero and has an optional sign.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>(\+|-)?[1-9][0-9]*(\.[0-9]*)?
+</pre></td>
+<td><p>A real number.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>(\+|-)?[1-9]\.[0-9]*E(\+|-)?[0-9]+
+</pre></td>
+<td><p>A real number in engineering notation.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>a{2,4}</p>
+</td>
+<td><p>Two to four occurrences of &quot;a&quot;: aa, aaa, aaaa.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>(ba){3,}</p>
+</td>
+<td><p>At least three &quot;ba&quot; pairs: bababa, babababa, and so on.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

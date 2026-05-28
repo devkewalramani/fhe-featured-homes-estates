@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building text input boxes </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building text input boxes </h1>
+<p>The <a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a> tag in a <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag is similar to the HTML <code>input</code> <code>type=text</code> tag or the CFML <code>cfinput</code> <code>type=text</code> tag. With <code>cftextinput</code>, however, you can also specify font and alignment options, use the <code>validate</code> attribute to enable input validation using ColdFusion validation methods or your own JavaScript validation function, and use the <code>required</code> attribute to force the user to enter or change text.</p>
+<p>The following example shows a basic <code>cftextinput</code> control. This example validates a date entry, which means that a user must enter a valid date in the form mm/dd/yy (the year can be up to four digits). For a complete list of validation formats, see <i>CFML Reference</i>.</p>
+<ol><li>Create a ColdFusion page with the following content: </li><pre>Please enter a date:&lt;br&gt;
+&lt;cfform name=&quot;Form1&quot;
+   action=&quot;submit.cfm&quot;&gt;
+
+   &lt;cftextinput name=&quot;entertext&quot;
+      value=&quot;mm/dd/yy&quot;
+      maxlength=&quot;10&quot;
+      validate=&quot;date&quot;
+      width=100
+      font=&quot;Trebuchet MS&quot;&gt;
+   &lt;br&gt;
+   &lt;br&gt;
+   &lt;input type=&quot;Submit&quot;
+         value=&quot;Submit&quot;&gt;
+
+&lt;/cfform&gt;</pre> 
+<li>Save the file as textentry.cfm and view it in your browser. The following figure shows the output of this code:</li><br />
+<img src="images/textent3.jpg" alt="Example text input box" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p>To get the value of the input text in the action page, use the variable Form.<i>textinput_name</i>; in this case, Form.entertext.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

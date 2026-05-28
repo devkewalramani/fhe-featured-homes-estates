@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Accessing a web service</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Accessing a web service</h1>
+<p>In its simplest form, an access to a web service is similar to a function call. Instead of the function call referencing a library on your computer, it references remote functionality over the Internet. </p>
+<p>One feature of web services is that they are <i>self describing</i>. That means a person who makes a web service available also publishes a description of the API to the web service as a Web Services Description Language (WSDL) file. </p>
+<p>A WSDL file is an XML-formatted document that includes information about the web service, including the following information:</p>
+<ul><li>Operations that you can call on the web service</li>
+<li>Input parameters that you pass to each operation</li>
+<li>Return values from an operation</li>
+</ul><p>Consuming web services typically is a two-step process:</p>
+<ol><li>Parse the WSDL file of the web service to determine its interface. </li><p>A web service makes its associated WSDL file available over the Internet. You need to know the URL of the WSDL file defining the service. For example, you can access the WSDL file for the BabelFish web service at the following URL: </p>
+<p><a href="http://www.xmethods.net/sd/2001/BabelFishService.wsdl" target="_blank">www.xmethods.net/sd/2001/BabelFishService.wsdl</a></p>
+<p>For an overview of WSDL syntax, see <a  href="webserv8.htm#wp1173645">Working with WSDL files</a></p>
+<li>Make a request to the web service. </li><p>The following example invokes an operation on the BabelFish web service to translate the string &quot;Hello World&quot; from English into Spanish: </p>
+<pre>&lt;cfinvoke 
+   webservice=&#39;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&#39;
+   method=&#39;BabelFish&#39;
+   translationmode=&quot;en_es&quot; 
+   sourcedata=&quot;Hello World&quot;
+   returnVariable=&#39;foo&#39;&gt;
+&lt;cfoutput&gt;#foo#&lt;/cfoutput&gt;</pre> 
+<p>For more information on consuming web services, see <a  href="webser12.htm#wp1168676">Consuming web services</a>. </p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webserv3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Linking charts to URLs</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Linking charts to URLs</h1>
+<p>ColdFusion provides a data drill-down capability with charts. This means you can click on an area of a chart, both the data and the legend areas, to request a URL. For example, if you have a pie chart and want a user to be able to select a pie wedge for more information, you can build that functionality into your chart. </p>
+<p>You use the <code>url</code> attribute of the <a  href="tags-a11.htm#wp2619630"><code>cfchart</code></a> tag to specify the URL to open when a user clicks anywhere on the chart. For example, define a chart that opens the page moreinfo.cfm when a user clicks on the chart using the following code: </p>
+<pre>&lt;cfchart
+<code>   xAxisTitle=&quot;Department&quot;</code>
+<code>   yAxisTitle=&quot;Salary Average&quot;</code>
+<code>   </code><strong>url=&quot;moreinfo.cfm&quot;</strong>
+<code>   &gt;</code>
+
+<code>      &lt;cfchartseries </code>
+         seriesLable=&quot;Department Salaries&quot;
+<code>      ...</code>
+<code>      /&gt;</code>
+
+&lt;/cfchart&gt;
+</pre><p>You can use the following variables in the <code>url</code> attribute to pass additional information to the target page: </p>
+<ul><li><code>$VALUE$</code>&#160;The value of the selected item, or an empty string</li>
+<li><code>$ITEMLABEL$</code>&#160;The label of the selected item, or an empty string</li>
+<li><code>$SERIESLABEL$</code>&#160;The label of the selected series, or empty string</li>
+</ul><p>For example, to let users click on the graph to open the page moreinfo.cfm, and pass all three values to the page, you code the <code>url</code> attribute as follows: </p>
+<pre>url=&quot;moreinfo.cfm?Series=$SERIESLABEL$&amp;Item=$ITEMLABEL$&amp;Value=$VALUE$&quot;
+</pre><p>The variables are not enclosed in # signs like ordinary ColdFusion variables. They are enclosed in dollar signs. Clicking on a chart that uses this <code>url</code> attribute value could generate a URL in the following form: </p>
+<pre>http://localhost:8500/tests/charts/moreinfo.cfm?<br />Series=Department%20Salaries&amp;Item=Training&amp;Value=86000
+</pre><p>You can also use JavaScript in the URL to execute client-side scripts. For an example, see <a  href="graphi21.htm#wp1147929">Linking to JavaScript from a pie chart</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphi19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

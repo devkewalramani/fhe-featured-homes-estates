@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-jobpath</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-jobpath</h1>
+<p><strong>Syntax</strong>: <code>-jobpath path</code></p>
+<p>Specifies the location of the Verity Spider databases and the indexing job-related files and directories. </p>
+<p>The following are the job-related directories and their contents:</p>
+<ul><li><strong>log</strong>&#160;All Verity Spider log files. For descriptions of the log files, see <a  href="vspide94.htm#wp1000418">-loglevel</a>.</li>
+<li><strong>bif</strong>&#160;Bulk insert files. </li>
+<li><strong>temp</strong>&#160;Web pages cached for indexing. You can also specify the temp directory using the <br /><code>-temp</code> option. </li>
+<li><strong>admin</strong>&#160;Files created by the Information Server Admin Tool. </li>
+</ul><p>These directories are created for you under the last directory specified in path.</p>
+<p>Path values must be unique for all indexing jobs. If you do not use the <code>-jobpath</code> option, Verity Spider creates a /spider/job directory within the collection. For multiple-collection tasks, the first collection specified is used.</p>
+<p><strong>Note: </strong>You cannot use multiple job paths for multiple simultaneous indexing tasks for the same collection. Only one indexing task at a time can run for a given collection.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

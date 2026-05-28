@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CCFXRequest::ThrowException</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CCFXRequest::ThrowException</h1>
+<h4></h4>
+<pre>void CCFXRequest::ThrowException(LPCSTR lpszError, <br />LPCSTR lpszDiagnostics)
+</pre><h4></h4>
+<p>Throws an exception and ends processing of a request. Call this function when you encounter an error that does not allow you to continue processing the request. This function is almost always combined with the <a  href="cfxref26.htm#wp1098440">CCFXRequest::ReThrowException</a> to protect against resource leaks in extension code.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>lpszError</p>
+</td>
+<td><p>Short identifier for error</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>lpszDiagnostics</p>
+</td>
+<td><p>Error diagnostic information</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example throws an exception indicating that an unexpected error occurred while processing a request:</p>
+<pre>char buffError[512] ;<br />wsprintf( buffError,<br />      &quot;Unexpected Windows NT error number %ld &quot;<br />      &quot;occurred while processing request.&quot;, GetLastError() ) ;<br />&#160;<br />pRequest-&gt;ThrowException( &quot;Error occurred&quot;, buffError ) ;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxref29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

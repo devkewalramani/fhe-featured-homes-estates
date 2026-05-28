@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IsUserInRole</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IsUserInRole</h1>
+<h4></h4>
+<p>Determines whether an authenticated user belongs to the specified Role.</p>
+<h4></h4>
+<p>True, if the authenticated user, belongs to the specified Role; False, otherwise.</p>
+<h4></h4>
+<p><a  href="functio4.htm#wp3492579">Authentication functions</a>, <a  href="functio7.htm#wp3485787">Decision functions</a></p>
+<h4></h4>
+<pre><code><strong>IsUserInRole</strong></code>(&quot;<i>role_name</i>&quot;)
+</pre><h4></h4>
+<p><a  href="functi86.htm#wp4046631">GetAuthUser</a><code>, </code><a  href="tags-p73.htm#wp2991147">cflogin</a><code>, </code><a  href="tags-p74.htm#wp2873089">cfloginuser</a><code>, </code><a  href="appsecur.htm#wp1100022">Securing Applications</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<p>ColdFusion MX: Added this function. </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>role_name</p>
+</td>
+<td><p>Name of a security role</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Role names are case-sensitive.</p>
+<p>To check if a user is in multiple roles, specify them in a comma delimited list, such as &quot;Admin,HR&quot;. Lists with multiple roles cannot contain spaces as separators; for example, do not use &quot;Admin, HR&quot;.</p>
+<h4></h4>
+<pre>&lt;cfif IsUserInRole(&quot;Admin&quot;) &gt; 
+   &lt;cfoutput&gt;Authenticated user is an administrator&lt;/cfoutput&gt; 
+&lt;cfelse IsUserInRole(&quot;User&quot;) &gt; 
+   &lt;cfoutput&gt;Authenticated user is a user&lt;/cfoutput&gt; 
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct142.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

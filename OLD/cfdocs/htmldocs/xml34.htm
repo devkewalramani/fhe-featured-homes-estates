@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Converting XML to a ColdFusion query</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Converting XML to a ColdFusion query</h1>
+<p>The following example reads an XML document, converts it to a query object, and then performs a query of queries on the object to extract selected data:</p>
+<pre>&lt;!--- Read the file and convert it to an XML document object ---&gt; 
+&lt;cffile action=&quot;read&quot; file=&quot;C:\Neo\wwwroot\myexamples\employees.xml&quot; variable=&quot;myxml&quot;&gt;
+&lt;cfset mydoc = XmlParse(myxml)&gt;
+
+&lt;!--- get an array of employees ---&gt;
+&lt;cfset emp = mydoc.employee.XmlChildren&gt;
+&lt;cfset size = ArrayLen(emp)&gt;
+
+&lt;cfoutput&gt;
+Number of employees = #size#
+&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;br&gt;
+&lt;!--- create a query object with the employee data ---&gt;
+&lt;cfset myquery = QueryNew(&quot;fname, lname&quot;) &gt;
+&lt;cfset temp = QueryAddRow(myquery, #size#)&gt;
+&lt;cfloop index=&quot;i&quot; from = &quot;1&quot; to = #size#&gt;
+   &lt;cfset temp = QuerySetCell(myquery, &quot;fname&quot;, 
+      #mydoc.employee.name[i].first.XmlText#, #i#)&gt;
+   &lt;cfset temp = QuerySetCell(myquery, &quot;lname&quot;, 
+      #mydoc.employee.name[i].last.XmlText#, #i#)&gt;
+&lt;/cfloop&gt;
+
+&lt;!--- Dump the query object ---&gt;
+Contents of the myquery Query object: &lt;br&gt;
+&lt;cfdump var=#myquery#&gt;
+&lt;br&gt;&lt;br&gt;
+
+&lt;!--- Select entries with the last name starting with A and dump the result ---&gt;
+&lt;cfquery name=&quot;ImqTest&quot; dbType=&quot;query&quot;&gt;
+   SELECT lname, fname 
+   FROM myquery 
+   WHERE lname LIKE &#39;A%&#39;
+&lt;/cfquery&gt;
+&lt;cfdump var=#imqtest#&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml34.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cftable</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cftable</h1>
+<h4></h4>
+<p>Builds a table in a ColdFusion page. This tag renders data as preformatted text, or, with the <code>HTMLTable</code> attribute, in an HTML table. If you don&#39;t want to write HTML table tag code, or if your data can be presented as preformatted text, use this tag. </p>
+<p>Preformatted text (defined in HTML with the &lt;pre&gt; and &lt;/pre&gt; tags) displays text in a fixed-width font. It displays white space and line breaks exactly as they are written within the pre tags. For more information, see an HTML reference guide.</p>
+<p>To define table column and row characteristics, use the <code>cfcol</code> tag within this tag.</p>
+<h4></h4>
+<p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+<h4></h4>
+<pre>&lt;cftable <br />   query = &quot;query_name&quot;<br />   maxRows = &quot;maxrows_table&quot;<br />   colSpacing = &quot;number_of_spaces&quot;<br />   headerLines = &quot;number_of_lines&quot;<br />   HTMLTable<br />   border<br />   colHeaders<br />   startRow = &quot;row_number&quot;&gt;<br />   ...<br />&lt;/cftable&gt;
+</pre><h4></h4>
+<p><a  href="tags-a14.htm#wp1097607"><code>cfcol</code></a><code>, </code><a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a><code>, </code><a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a><code>, </code><a  href="tags-b15.htm#wp1102085"><code>cfprocessingdirective</code></a><code>, </code><a  href="tags-p72.htm#wp1842314"><code>cflog</code></a><code>, </code><a  href="tags-c11.htm#wp1103885"><code>cftable</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of <code>cfquery</code> from which to draw data.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>maxRows</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Maximum number of rows to display in the table.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>colSpacing</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>2</p>
+</td>
+<td><p>Number of spaces between columns </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>headerLines</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>2</p>
+</td>
+<td><p>Number of lines to use for table header (the default leaves one line between header and first row of table).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>HTMLTable</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Renders data in an HTML 3.0 table.</p>
+<p>If you use this attribute (regardless of its value), ColdFusion renders data in an HTML table. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>border</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Displays border around table. </p>
+<p>If you use this attribute (regardless of its value), ColdFusion displays a border around the table.</p>
+<p>Use this only if you use the <code>HTMLTable</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>colHeaders</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Displays column heads. If you use this attribute, you must also use the <a  href="tags-a14.htm#wp1097607"><code>cfcol</code></a> tag <code>header</code> attribute to define them. </p>
+<p>If you use this attribute (regardless of its value), ColdFusion displays column heads. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>startRow</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>The query result row to put in the first table row. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag aligns table data, sets column widths, and defines column heads. </p>
+<p>At least one <a  href="tags-a14.htm#wp1097607"><code>cfcol</code></a> tag is required within this tag. You must put <code>cfcol</code> and <code>cftable</code> tags adjacent in a page. The only tag that you can nest within this tag is the <code>cfcol</code> tag. You cannot nest <code>cftable</code> tags.</p>
+<p>To display the <code>cfcol</code> <code>header</code> text, you must specify the <code>cfcol</code> <code>header</code> and the <code>cftable</code> <code>colHeader</code> attribute. If you specify either attribute without the other, the header does not display and no error is thrown.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of cfcol and cftable to align information <br />returned from a query ---&gt;
+&lt;!--- This query selects employee information from cfsnippets datasource ---&gt;
+&lt;cfquery name = &quot;GetEmployees&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   SELECT Emp_ID, FirstName, LastName, EMail, Phone, Department
+   FROM Employees
+&lt;/cfquery&gt;
+
+&lt;html&gt;
+&lt;body&gt;
+&lt;h3&gt;cftable Example&lt;/h3&gt;
+
+&lt;!--- Note use of HTMLTable attribute to display cftable as an HTML table, <br />rather than as PRE formatted information ---&gt;
+&lt;cftable query = &quot;GetEmployees&quot; 
+   startRow = &quot;1&quot; colSpacing = &quot;3&quot; HTMLTable&gt;
+&lt;!--- each cfcol tag sets width of a column in table, and specifies header<br />information and text/CFML with which to fill cell ---&gt;
+   &lt;cfcol header = &quot;&lt;b&gt;ID&lt;/b&gt;&quot;
+      align = &quot;Left&quot;
+      width = 2
+      text  = &quot;#Emp_ID#&quot;&gt;
+      
+   &lt;cfcol header = &quot;&lt;b&gt;Name/Email&lt;/b&gt;&quot;   
+      align = &quot;Left&quot;
+      width = 15
+      text  = &quot;&lt;a href = 'mailto:#Email#'&gt;#FirstName# #LastName#&lt;/A&gt;&quot;&gt;
+
+   &lt;cfcol header = &quot;&lt;b&gt;Phone Number&lt;/b&gt;&quot;
+      align = &quot;Center&quot;
+      width = 15
+      text  = &quot;#Phone#&quot;&gt;
+&lt;/cftable&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

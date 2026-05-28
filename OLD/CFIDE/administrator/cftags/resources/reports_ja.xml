@@ -1,0 +1,145 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: reports
+
+Locale: Japanese (ja)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="Settings_Summary">設定要約</cfcase>
+
+<cfcase value="report_generated">生成されたレポート</cfcase>
+
+<cfcase value="settings_description">
+このレポートは、すべての ColdFusion 設定のステータスを示します。各項目についての設定を編集することができる ColdFusion Administrator のページを表示する場合は、レポート内の任意のグループ名をクリックしてください。
+</cfcase>
+
+<cfcase value="rendering">表示中</cfcase>
+
+<cfcase value="must_have_session_vars">申し訳ありませんが、このアプリケーションを使用するために、セッション変数を有効にする必要があります。「メモリ変数」ページでセッション変数を有効にして、これを行うことができます。</cfcase>
+
+<cfcase value="report_process">レポートを作成している間お待ちください。</cfcase>
+
+<cfcase value="yes">はい</cfcase>
+
+<cfcase value="no">いいえ</cfcase>
+
+<cfcase value="status_pagename">システムステータス</cfcase>
+
+<cfcase value="status_description">このページで、さまざまな ColdFusion MX 機能の操作ステータスを確認できます。詳細は、ColdFusion MX のインストールマニュアルを参照してください。</cfcase>
+
+<cfcase value="sqllink">ODBC サポート</cfcase>
+
+<cfcase value="nativeregistry">Windows レジストリアクセス</cfcase>
+
+<cfcase value="verity">Verity フルテキスト検索</cfcase>
+
+<cfcase value="graph">チャートとグラフ作成</cfcase>
+
+<cfcase value="cfx">CFX サポート</cfcase>
+
+<cfcase value="com">COM</cfcase>
+
+<cfcase value="feature">機能</cfcase>
+
+<cfcase value="enabled">有効?</cfcase>
+
+<cfcase value="max_requests">同時リクエスト制限</cfcase>
+
+<cfcase value="timeoutrequests">タイムアウトリクエスト</cfcase>
+
+<cfcase value="requesttimelimit">時間制限のリクエスト</cfcase>
+
+<cfcase value="default_store">デフォルトのクライアント変数ストア</cfcase>
+
+<cfcase value="clientstores">クライアントストア</cfcase>
+
+<cfcase value="type">タイプ</cfcase>
+
+<cfcase value="purgedata">時間制限後データを破棄</cfcase>
+
+<cfcase value="timelimit">時間制限</cfcase>
+
+<cfcase value="appvars">アプリケーション変数</cfcase>
+
+<cfcase value="sessvars">セッション変数</cfcase>
+
+<cfcase value="JDBCURL">JDBC URL</cfcase>
+
+<cfcase value="restricted_sql">制限された SQL オペレーション</cfcase>
+
+<cfcase value="k2_address">K2 サーバーアドレス</cfcase>
+
+<cfcase value="DocCountExceeded">ドキュメント数が制限を越えました</cfcase>
+
+<cfcase value="debug_format">形式の表示</cfcase>
+
+<cfcase value="execution_times">実行時間</cfcase>
+
+<cfcase value="times_format">実行時間形式</cfcase>
+
+<cfcase value="times_highlight">実行時間強調表示限度</cfcase>
+
+<cfcase value="log_slow">遅いページのロギング</cfcase>
+
+<cfcase value="log_slow_limit">遅いページの時間制限</cfcase>
+
+<cfcase value="proxy_port">プロキシポート</cfcase>
+
+<cfcase value="pub_path">パスのパブリッシュ</cfcase>
+
+<cfcase value="pub_filename">ファイル名のパブリッシュ</cfcase>
+
+<cfcase value="corba_selected">選択されたコネクタ</cfcase>
+
+<cfcase value="passwordsecurity">パスワードセキュリティ</cfcase>
+
+<cfcase value="securitysandboxes">セキュリティサンドボックス</cfcase>
+
+<cfcase value="read">読み込み</cfcase>
+
+<cfcase value="write">書き込み</cfcase>
+
+<cfcase value="execute">実行</cfcase>
+
+<cfcase value="delete">削除</cfcase>
+
+<cfcase value="enabledDS">有効化されたデータソース</cfcase>
+
+<cfcase value="disabledTags">無効化されたタグ</cfcase>
+
+<cfcase value="disabledFuncs">無効化された関数</cfcase>
+
+<cfcase value="filedir">ファイル/ディレクトリアクセス権</cfcase>
+
+<cfcase value="severport">サーバー/ポートアクセス権</cfcase>
+
+<cfcase value="none">なし</cfcase>
+
+<cfcase value="all">すべて</cfcase>
+
+<cfcase value="allfiledir">すべてのファイル/ディレクトリ</cfcase>
+
+<cfcase value="allserverport">すべてのサーバー/ポート</cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

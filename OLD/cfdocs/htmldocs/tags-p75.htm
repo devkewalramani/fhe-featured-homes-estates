@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cflogout</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cflogout</h1>
+<h4></h4>
+<p>Logs the current user out. Removes knowledge of the user ID, password, and roles from the server. If you do not use this tag, the user is automatically logged out when the session ends.</p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cflogout&gt;
+</pre><h4></h4>
+<p><a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a><code>, </code><a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a><code>, </code><a  href="appsecur.htm#wp1100022">Securing Applications</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed behavior: if the Session scope is enabled, a login remains in effect until the session expires or the user is logged out by the <code>cflogin</code> tag.</p>
+<p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<pre>&lt;cflogin&gt;
+   &lt;cfloginuser 
+      name = &quot;foo&quot;
+      password =&quot;bar&quot;
+      roles = &quot;admin&quot;&gt;
+&lt;/cflogin&gt;
+&lt;cfoutput&gt;Authorized user: #getAuthUser()#&lt;/cfoutput&gt;
+<strong>&lt;cflogout&gt;</strong>
+&lt;cfoutput&gt;Authorized user: #getAuthUser()#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p75.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

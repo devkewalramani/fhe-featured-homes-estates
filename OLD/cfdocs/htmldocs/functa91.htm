@@ -1,0 +1,248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructCopy</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructCopy</h1>
+<h4></h4>
+<p>Copies a structure. Copies top-level keys, values, and arrays in the structure by value; copies nested structures by reference. </p>
+<h4></h4>
+<p>A copy of a structure, with the same keys and values; if <i>structure</i> does not exist, throws an exception.</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructCopy</strong></code>(<i>structure</i>)
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>structure</p>
+</td>
+<td><p>Structure to copy</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following code shows how this function copies a structure that contains a string field, a number field, and a two-dimensional array at the top level: </p>
+<pre>&lt;cfoutput&gt;
+   &lt;cfset assignedCopy = StructNew()&gt;
+  &lt;cfset assignedCopy.string = #struct.string#&gt;
+   &lt;cfset assignedCopy.number = #struct.number#&gt;
+   &lt;cfset assignedCopy.array = ArrayNew(2)&gt;
+   &lt;cfset assignedCopy.array[1][1] = #struct.array[1][1]#&gt;
+   &lt;cfset assignedCopy.array[1][2] = #sruct.array[1][2]#&gt;
+&lt;/cfoutput&gt;
+</pre><p>The following code shows how <code>StructCopy</code> copies a nested structure:</p>
+<pre>&lt;cfoutput&gt;
+  &lt;cfset assignedCopy.nestedStruct = struct.nestedStruct&gt;
+&lt;/cfoutput&gt;
+</pre><p>To copy a structure entirely by value, use <a  href="functi74.htm#wp1104156">Duplicate</a>.</p>
+<p>The following table shows how variables are assigned:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable type
+</th>
+<th>Assigned by
+</th>
+</tr>
+<tr valign="top">
+<td><p>structure.any_simple_value</p>
+<p>Boolean</p>
+<p>Binary</p>
+<p>Base64</p>
+</td>
+<td><p>Value</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>structure.array</p>
+</td>
+<td><p>Value</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>structure.nested_structure</p>
+</td>
+<td><p>Reference</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>structure.object</p>
+</td>
+<td><p>Reference</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>structure.query</p>
+</td>
+<td><p>Reference</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;!--- This code shows assignment by-value and by-reference. ---&gt;
+// This script creates a structure that StructCopy copies by value. &lt;br&gt; 
+&lt;cfscript&gt;
+   // Create elements.
+   s = StructNew();
+   s.array = ArrayNew(2);
+
+   // Assign simple values to original top-level structure fields.
+   s.number = 99;
+   s.string = &quot;hello tommy&quot;;
+
+   // Assign values to original top-level array.
+   s.array[1][1] = &quot;one one&quot;;
+   s.array[1][2] = &quot;one two&quot;;
+&lt;/cfscript&gt;
+
+&lt;!--- Output original structure ---&gt;
+&lt;hr&gt;
+&lt;b&gt;Original Values&lt;/b&gt;&lt;br&gt;
+&lt;cfoutput&gt;
+   // Simple values &lt;br&gt;
+   s.number = #s.number#&lt;br&gt;
+   s.string = #s.string#&lt;br&gt;
+   // Array value &lt;br&gt;
+   s.array[1][1] = #s.array[1][1]#&lt;br&gt;
+   s.array[1][2] = #s.array[1][2]#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+// Copy this structure to a new structure. &lt;br&gt;
+&lt;cfset copied = StructCopy(s)&gt;
+
+&lt;cfscript&gt;
+// Change the values of the original structure. &lt;br&gt;
+   s.number = 100;
+   s.string = &quot;hello tommy (modified)&quot;;
+   s.array[1][1] = &quot;one one (modified)&quot;;
+   s.array[1][2] = &quot;one two (modified)&quot;;
+&lt;/cfscript&gt;
+&lt;hr&gt;
+&lt;b&gt;Modified Original Values&lt;/b&gt;&lt;br&gt;
+&lt;cfoutput&gt;
+   // Simple values &lt;br&gt;
+   s.number = #s.number#&lt;br&gt;
+   s.string = #s.string#&lt;br&gt;
+   // Array value &lt;br&gt;
+   s.array[1][1] = #s.array[1][1]#&lt;br&gt;
+   s.array[1][2] = #s.array[1][2]#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;hr&gt;
+&lt;b&gt;Copied structure values should be the same as the original.&lt;/b&gt;&lt;br&gt;
+&lt;cfoutput&gt;
+   // Simple values &lt;br&gt;
+   copied.number = #copied.number#&lt;br&gt;
+   copied.string = #copied.string#&lt;br&gt;
+   // Array value &lt;br&gt;
+   copied.array[1][1] = #copied.array[1][1]#&lt;br&gt;
+   copied.array[1][2] = #copied.array[1][2]#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+// This script creates a structure that StructCopy copies by reference. 
+&lt;cfscript&gt;
+   // Create elements.
+   s = StructNew();
+   s.nested = StructNew();
+   s.nested.array = ArrayNew(2);
+   // Assign simple values to nested structure fields.
+   s.nested.number = 99;
+   s.nested.string = &quot;hello tommy&quot;;
+   // Assign values to nested array.
+   s.nested.array[1][1] = &quot;one one&quot;;
+   s.nested.array[1][2] = &quot;one two&quot;;
+&lt;/cfscript&gt;
+
+&lt;!--- Output original structure ---&gt;
+&lt;hr&gt;
+&lt;b&gt;Original Values&lt;/b&gt;&lt;br&gt;
+&lt;cfoutput&gt;
+   // Simple values &lt;br&gt;
+   s.nested.number = #s.nested.number#&lt;br&gt;
+   s.nested.string = #s.nested.string#&lt;br&gt;
+
+   // Array values &lt;br&gt;
+   s.nested.array[1][1] = #s.nested.array[1][1]#&lt;br&gt;
+   s.nested.array[1][2] = #s.nested.array[1][2]#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+// Use StructCopy to copy this structure to a new structure. &lt;br&gt;
+&lt;cfset copied = StructCopy(s)&gt;
+// Use Duplicate to clone this structure to a new structure. &lt;br&gt;
+&lt;cfset duplicated = Duplicate(s)&gt;
+
+&lt;cfscript&gt;
+// Change the values of the original structure.
+   s.nested.number = 100;
+   s.nested.string = &quot;hello tommy (modified)&quot;;
+   s.nested.array[1][1] = &quot;one one (modified)&quot;;
+   s.nested.array[1][2] = &quot;one two (modified)&quot;;
+&lt;/cfscript&gt;
+&lt;hr&gt;
+&lt;b&gt;Modified Original Values&lt;/b&gt;&lt;br&gt;
+&lt;cfoutput&gt;
+   // Simple values &lt;br&gt;
+   s.nested.number = #s.nested.number#&lt;br&gt;
+   s.nested.string = #s.nested.string#&lt;br&gt;
+
+   // Array value &lt;br&gt;
+   s.nested.array[1][1] = #s.nested.array[1][1]#&lt;br&gt;
+   s.nested.array[1][2] = #s.nested.array[1][2]#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;hr&gt;
+&lt;b&gt;Copied structure values should reflect changes to original.&lt;/b&gt;&lt;br&gt;
+&lt;cfoutput&gt;
+   // Simple values &lt;br&gt;
+   copied.nested.number = #copied.nested.number#&lt;br&gt;
+   copied.nested.string = #copied.nested.string#&lt;br&gt;
+   // Array values &lt;br&gt;
+   copied.nested.array[1][1] = #copied.nested.array[1][1]#&lt;br&gt;
+   copied.nested.array[1][2] = #copied.nested.array[1][2]#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;hr&gt;
+&lt;b&gt;Duplicated structure values should remain unchanged.&lt;/b&gt;&lt;br&gt;
+&lt;cfoutput&gt;
+   // Simple values &lt;br&gt;
+   duplicated.nested.number = #duplicated.nested.number#&lt;br&gt;
+   duplicated.nested.string = #duplicated.nested.string#&lt;br&gt;
+   // Array value &lt;br&gt;
+   duplicated.nested.array[1][1] = #duplicated.nested.array[1][1]#&lt;br&gt;
+   duplicated.nested.array[1][2] = #duplicated.nested.array[1][2]#&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa91.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

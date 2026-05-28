@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using cfSqlType</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using cfSqlType</h1>
+<p>The following table lists the available SQL types against which you can evaluate the <code>value</code> attribute of the <a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a> tag:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>BIGINT</p>
+</td>
+<td><p>BIT</p>
+</td>
+<td><p>CHAR</p>
+</td>
+<td><p>DATE</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>DECIMAL</p>
+</td>
+<td><p>DOUBLE</p>
+</td>
+<td><p>FLOAT</p>
+</td>
+<td><p>IDSTAMP</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>INTEGER</p>
+</td>
+<td><p>LONGVARCHAR</p>
+</td>
+<td><p>MONEY</p>
+</td>
+<td><p>MONEY4</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>NUMERIC</p>
+</td>
+<td><p>REAL</p>
+</td>
+<td><p>REFCURSOR</p>
+</td>
+<td><p>SMALLINT</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>TIME</p>
+</td>
+<td><p>TIMESTAMP</p>
+</td>
+<td><p>TINYINT</p>
+</td>
+<td><p>VARCHAR</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Specifying the <code>cfsqltype</code> attribute causes the DBMS to use bind variables, which can greatly enhance performance.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/queryd15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

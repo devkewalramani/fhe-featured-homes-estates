@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>SetEncoding</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>SetEncoding</h1>
+<h4></h4>
+<p>Sets the character encoding (character set) of Form and URL scope variable values; used when the character encoding of the input to a form, or the character encoding of a URL, is not in UTF-8 encoding.</p>
+<h4></h4>
+<p>None</p>
+<h4></h4>
+<p><a  href="functi12.htm#wp1099325">International functions</a>, <a  href="functi19.htm#wp1100017">System functions</a></p>
+<h4></h4>
+<pre><code><strong>SetEncoding</strong></code>(scope_name,charset)
+</pre><h4></h4>
+<p><a  href="functi93.htm#wp4739516"><code>GetEncoding</code></a><code>, </code><a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a><code>, </code><a  href="tags-b15.htm#wp1102085"><code>cfprocessingdirective</code></a><code>, </code><a  href="funca113.htm#wp1114097"><code>URLDecode</code></a><code>, </code><a  href="funca114.htm#wp1114140"><code>URLEncodedFormat</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Added this function.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>scope_name</p>
+</td>
+<td><ul><li>url</li>
+<li>form</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>charset</p>
+</td>
+<td><p>The character encoding in which text in the scope variables is encoded. The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>Use this function when the character encoding of the input to a form or the character encoding of a URL is not in UTF-8 encoding. For example, Traditional Chinese characters are often in Big5 encoding. Before using URL or Form variables, call this function (typically, in the Application.cfm page) to set the encoding and avoid interpreting the characters of the variables incorrectly. </p>
+<p>For more information on character encoding, see the following web pages:</p>
+<ul><li>www.w3.org/International/O-charset.html provides general information on character encoding and the web, and has several useful links.</li>
+<li>www.iana.org/assignments/character-sets is a complete list of character sets names used on the Internet, maintained by the Internet Assigned Numbers Authority.</li>
+<li>java.sun.com/j2se/1.4.1/docs/guide/intl/encoding.doc.html lists the character encoding that Java 1.4.1, and therefore the default ColdFusion configuration, can interpret. If you use a JVM that does not conform to the Sun Java 2 Platform, Standard Edition, v 1.4.1, the supported locales may differ. The list uses Java internal names, not the IANA character encoding names that you normally use in the <code>SetEncoding</code> <code>charset</code> parameter and other ColdFusion attributes and parameters. Java automatically converts standard IANA names to its internal names as needed.</li>
+</ul><h4></h4>
+<pre>&lt;!--- This example sends and interprets the contents of two fields as
+      big5 encoded text. Note that the form fields are received as URL variables
+      because the form uses the GET method. ---&gt;
+&lt;cfcontent type=&quot;text/html; charset=big5&quot;&gt;
+&lt;form action=&#39;#cgi.script_name#&#39; method=&#39;get&#39;&gt;
+&lt;input name=&#39;xxx&#39; type=&#39;text&#39;&gt;
+&lt;input name=&#39;yyy&#39; type=&#39;text&#39;&gt;
+&lt;input type=&quot;Submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/form&gt;
+
+&lt;cfif IsDefined(&quot;URL.xxx&quot;)&gt;
+&lt;cfscript&gt;
+   SetEncoding(&quot;url&quot;, &quot;big5&quot;); 
+   WriteOutput(&quot;URL.XXX is &quot; &amp; URL.xxx &amp; &quot;&lt;br&gt;&quot;); 
+   WriteOutput(&quot;URL.YYY is &quot; &amp; URL.yyy &amp; &quot;&lt;br&gt;&quot;);
+    theEncoding = GetEncoding(&quot;URL&quot;);
+    WriteOutput(&quot;The URL variables were decoded using &#39;&quot; &amp;<br />theEncoding &amp; &quot;&#39; encoding.&quot;); 
+&lt;/cfscript&gt;
+&lt;/cfif&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa79.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

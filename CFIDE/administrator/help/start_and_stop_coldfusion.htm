@@ -1,0 +1,224 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Start and stop ColdFusion MX</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="04 30, 2001 9:57:10 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=868>
+<meta name=layout-width content=671>
+
+
+<!--(Links)=========================================================-->
+
+<link rel="StyleSheet" href="cfstyles.css">
+
+
+
+<style type="text/css">
+<!--
+ul.whs1 {list-style: disc;}
+h5.whs2 {text-align: right; font-weight: normal;}
+hr.whs3 {float: alignleft; width: 100.145%; height: 1px;}
+-->
+</style>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+  p.WebHelpNavBar {text-align:right;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whtopic.js"></script>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("cfadminhelp.htm");
+addTocInfo("Introduction\nGetting Started \nServices and Processes\nStart and stop ColdFusion");
+addAvenueInfo("Untitled","coldfusion_processes_on_unix.htm","uninstall_coldfusion_mx.htm");
+addButton("prev",BTN_TEXT,"<<","","","","",0,0,"whd_prev0.gif","whd_prev2.gif","whd_prev1.gif");
+addButton("next",BTN_TEXT,">>","","","","",0,0,"whd_next0.gif","whd_next2.gif","whd_next1.gif");
+
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(4);
+//-->
+</script>
+<ul type="disc" class="whs1">
+	
+	<li class=kadov-h5><h5 align="right" class="whs2"><a href="overview_of_services_and_processes.htm" title="overview_of_services_and_processes.htm">Overview</a></h5></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="100.145%" size="1" class="whs3">
+
+
+<h2>Start and stop ColdFusion MX</h2>
+
+<p><span style="font-weight: bold;"><B>Note</B></span>: This discussion does not 
+ apply when deploying ColdFusion MX on a J2EE server.</p>
+
+<p>&nbsp;</p>
+
+<p>During installation, you typically start ColdFusion MX services and 
+ processes, and configure them to start and run whenever you start your 
+ system. After you perform any of the following actions in the ColdFusion 
+ MX Administrator, stop and restart ColdFusion services: </p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Enable or disable security</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Change any option in the Java and JVM Settings 
+ page</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Enable performance monitoring options, which enable 
+ you to use the native Windows performance monitor</p></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p>The process to follow for starting and stopping ColdFusion services 
+ depends on the platform on which ColdFusion is running: <a href="#WindowsNT" title="#WindowsNT">Windows 
+ NT/2000/XP</a>, <a href="#Windows98" title="#Windows98">Windows 98/ME</a>, or <a href="coldfusion_processes_on_unix.htm" title="coldfusion_processes_on_unix.htm">UNIX</a>.</p>
+
+<h3><a name="WindowsNT" title="WindowsNT"></a>Windows NT, Windows 2000, Windows XP</h3>
+
+<p>During setup, ColdFusion is installed as a <a href="coldfusion_mx_services_in_windows.htm" title="coldfusion_mx_services_in_windows.htm">set 
+ of system services</a>, which typically start automatically at system 
+ startup.</p>
+
+<h3 class=Procedure>To stop or start ColdFusion MX server services manually:</h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Select<span style="font-weight: bold;"><B> 
+ Start &gt; Settings &gt; Control Panel &gt; Administrative Tools &gt; 
+ Services</B></span> (in Windows NT, select <span style="font-weight: bold;"><B>Start 
+ &gt; Settings &gt; Control Panel &gt; Services</B></span>).<br>
+	The Services window opens.<br>
+	If a service is running, its status is Started. If it is not running, 
+ no status appears.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To stop a service: select 
+ it and click <span style="font-weight: bold;"><B>Stop</B></span>. <br>
+	A prompt asks you to verify that you want to stop the service; click 
+ <span style="font-weight: bold;"><B>Yes</B></span>.<br>
+	The status of the service is no longer Started.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To start a service: select 
+ it and click <span style="font-weight: bold;"><B>Start</B></span>. Its status 
+ is Started.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>To restart a service: select 
+ it and click <span style="font-weight: bold;"><B>Restart</B></span>. This is 
+ identical to <span style="font-weight: bold;"><B>Stop</B></span> and <span style="font-weight: bold;"><B>Start</B></span>.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList>Click <span style="font-weight: bold;"><B>Close</B></span>. 
+ The Services window closes.</p></li>
+</ol>
+
+<h3 class=Procedure>To configure ColdFusion MX server to start automatically 
+ or manually:</h3>
+
+<ol>
+	
+	<li class=kadov-p-CNumList><p class=NumList>In t<span style="margin-bottom: 0;">he 
+ Services window, double-click a service. The window for the service opens. 
+ </span></p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList
+									style="margin-bottom: 0;">For Startup 
+ Type, select Automatic or Manual.</p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList
+									style="margin-bottom: 0;">Click<span 
+ style="font-weight: bold;"><B> OK</B></span>. The configuration is saved. </p></li>
+	
+	<li class=kadov-p-CNumList><p class=NumList
+									style="margin-bottom: 0;">Click <span 
+ style="font-weight: bold;"><B>Close</B></span>. The Services window closes.</p></li>
+</ol>
+
+<h3><a name="Windows98" title="Windows98"></a>Windows 98/ME</h3>
+
+<p>Because Windows 98/ME does not have a services architecture, ColdFusion 
+ MX runs as a process. When ColdFusion MX starts on Windows 98/ME, a DOS 
+ window appears in the system tray. </p>
+
+<p>&nbsp;</p>
+
+<p>To stop the ColdFusion MX process, close the DOS window.</p>
+
+<p>&nbsp;</p>
+
+<p>To run ColdFusion MX at startup, place a shortcut for ColdFusion MX 
+ in the Startup program group.</p>
+
+<p class=RelatedTopics>Related topics</p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="overview_of_services_and_processes.htm" title="overview_of_services_and_processes.htm">Services 
+ and processes overview</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="coldfusion_mx_services_in_windows.htm" title="coldfusion_mx_services_in_windows.htm">ColdFusion 
+ MX services in Windows</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="coldfusion_processes_on_unix.htm" title="coldfusion_processes_on_unix.htm">ColdFusion 
+ MX processes on UNIX</a></p></li>
+</ul>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.autoSync)
+	autoSync(0);
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

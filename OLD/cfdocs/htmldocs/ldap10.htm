@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using LDAP with ColdFusion</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using LDAP with ColdFusion</h1>
+<p>The <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> tag extends the ColdFusion query capabilities to LDAP network directory services. The <code>cfldap</code> tag lets you use LDAP in many ways, such as the following:</p>
+<ul><li>Create Internet White Pages so users can locate people and resources and get information about them.</li>
+<li>Provide a front end to manage and update directory entries.</li>
+<li>Build applications that incorporate data from directory queries in their processes.</li>
+<li>Integrate applications with existing organizational or corporate directory services.</li>
+</ul><p>The <code>cfldap</code> tag <code>action</code> attribute supports the following operations on LDAP directories:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Action
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Returns attribute values from a directory.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>add</p>
+</td>
+<td><p>Adds an entry to a directory.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>modify</p>
+</td>
+<td><p>Adds, deletes, or changes the value of an attribute in a directory entry.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>delete</p>
+</td>
+<td><p>Deletes an entry from a directory.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>modifyDN</p>
+</td>
+<td><p>Renames a directory entry (changes its distinguished name).</p>
+</td>
+</tr>
+</table>
+<p>The following table lists the attributes that are required and optional for each action. For more information on each attribute, see <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> in <i>CFML Reference</i>.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Action
+</th>
+<th>Required attributes
+</th>
+<th>Optional attributes
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>server, name, start, attributes</p>
+</td>
+<td><p>port, username, password, timeout, secure, rebind, referral, scope, filter, sort, sortControl startRow, maxRows, separator, delimiter</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>add</p>
+</td>
+<td><p>server, dn, attributes</p>
+</td>
+<td><p>port, username, password, timeout, secure, rebind, referral, separator, delimiter</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>modify</p>
+</td>
+<td><p>server, dn, attributes</p>
+</td>
+<td><p>port, username, password, timeout, secure, rebind, referral, modifyType, separator, delimiter</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>modifyDN</p>
+</td>
+<td><p>server, dn, attributes</p>
+</td>
+<td><p>port, username, password, timeout, secure, rebind, referral</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>delete</p>
+</td>
+<td><p>server, dn</p>
+</td>
+<td><p>port, username, password, timeout, secure, rebind, referral</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ldap10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

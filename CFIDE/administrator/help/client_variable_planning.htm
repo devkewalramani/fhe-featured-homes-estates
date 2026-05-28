@@ -1,0 +1,291 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Client variable planning</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="04 12, 2001 1:38:14 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=720>
+<meta name=layout-width content=671>
+<meta name=x-ignored-words content="mail.company.com;cf_root\Mail\Log;cf_root;n">
+
+
+<!--(Links)=========================================================-->
+
+<link rel="StyleSheet" href="cfstyles.css">
+
+
+
+<style type="text/css">
+<!--
+ul.whs1 {list-style: disc;}
+p.whs2 {text-align: right;}
+hr.whs3 {float: alignleft; width: 100.145%; height: 1px;}
+p.whs4 {font-size: 10pt;}
+p.whs5 {margin-left: 0px;}
+table.whs6 {x-cell-content-align: top; width: 100%; float: alignleft; border-spacing: 0px;}
+col.whs7 {width: 22%;}
+col.whs8 {width: 38%;}
+tr.whs9 {x-cell-content-align: top;}
+td.whs10 {width: 22%; padding-right: 10px; padding-left: 10px; border-left-color: #c0c0c0; border-top-style: Solid; border-top-color: #c0c0c0; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-color: #c0c0c0; border-bottom-style: Solid; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-left-style: solid; border-top-width: 1px;}
+p.whs11 {font-weight: bold; font-size: 10pt;}
+td.whs12 {width: 38%; padding-right: 10px; padding-left: 10px; border-top-color: #c0c0c0; border-top-style: Solid; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-color: #c0c0c0; border-bottom-style: Solid; border-bottom-width: 1px; border-right-width: 1px; border-top-width: 1px;}
+td.whs13 {width: 38%; padding-right: 10px; padding-left: 10px; border-top-color: #c0c0c0; border-top-style: Solid; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-color: #c0c0c0; border-bottom-style: Solid; border-bottom-width: 1px; border-top-width: 1px; border-right-width: 1px;}
+td.whs14 {width: 22%; padding-right: 10px; padding-left: 10px; border-left-color: #c0c0c0; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-color: #c0c0c0; border-bottom-style: Solid; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-left-style: solid;}
+td.whs15 {width: 38%; padding-right: 10px; padding-left: 10px; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-color: #c0c0c0; border-bottom-style: Solid; border-bottom-width: 1px; border-right-width: 1px;}
+td.whs16 {width: 22%; padding-right: 10px; padding-left: 10px; border-left-color: #c0c0c0; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-color: #c0c0c0; border-bottom-style: Solid; border-right-width: 1px; border-left-width: 1px; border-left-style: solid; border-bottom-width: 1px;}
+td.whs17 {width: 38%; padding-right: 10px; padding-left: 10px; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-color: #c0c0c0; border-bottom-style: Solid; border-right-width: 1px; border-bottom-width: 1px;}
+-->
+</style>
+<script type="text/javascript" language="JavaScript">
+<!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4))
+{
+  var strNSS = "<style type='text/css'>";
+  strNSS += "p.whs5 {margin-left:1; }";
+  strNSS +="</style>";
+  document.write(strNSS);
+}
+//-->
+</script>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+  p.WebHelpNavBar {text-align:right;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whtopic.js"></script>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("cfadminhelp.htm");
+addTocInfo("Introduction\nGetting Started \nOptional Configuration\nClient variable planning");
+addAvenueInfo("Untitled","overview_of_optional_configuration.htm","about_logical_aliases_for_physical_directories.htm");
+addButton("prev",BTN_TEXT,"<<","","","","",0,0,"whd_prev0.gif","whd_prev2.gif","whd_prev1.gif");
+addButton("next",BTN_TEXT,">>","","","","",0,0,"whd_next0.gif","whd_next2.gif","whd_next1.gif");
+
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(4);
+//-->
+</script>
+<ul type="disc" class="whs1">
+	
+	<li class=kadov-p><p align="right" class="whs2"><a href="#Related" title="#Related">Related topics</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="100.145%" size="1" class="whs3">
+
+
+<h2>Client variable planning</h2>
+
+<p class="whs4"><span><font size=2 style="font-size:10pt;">Using a series of methods and options, 
+ you can manage client variables in the following ways: </font></span></p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Use the system Registry 
+ to store client variables</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Use browser cookies</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Use an external data 
+ source of your choice</p></li>
+</ul>
+
+<p class="whs5">&nbsp;</p>
+
+<p>The method you use to store client variables depends on various factors. 
+ The following table describes some considerations:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<div align=left><table x-use-null-cells cellspacing="0" width="100%" summary=" &nbsp; " class="whs6">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table x-use-null-cells cellspacing='0' width='100%' border='1' bordercolor='silver' bordercolorlight='silver' bordercolordark='silver'>");
+//--></script>
+<col class="whs7">
+<col class="whs8">
+<col class="whs8">
+
+<tr valign="top" class="whs9">
+<td width="22%" class="whs10">
+<p class="whs11">Storage type</td>
+<td width="38%" class="whs12">
+<p class="whs11">Advantages</td>
+<td width="38%" class="whs13">
+<p class="whs11">Disadvantages</td></tr>
+
+<tr valign="top" class="whs9">
+<td width="22%" class="whs14">
+<p>System Registry</td>
+<td width="38%" class="whs15">
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Simple implementation</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Good performance</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Easy to export Registry 
+ to other systems</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p class="whs5">Server-side control</p></li>
+</ul></td>
+<td width="38%" class="whs15">
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>For Windows NT, have &nbsp;to 
+ be aware of the registry's maximum size limit as defined in the System 
+ Control Panel</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Tied to the host system; not practical for clustered 
+ servers or a round-robin DNS configuration</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Not recommended for production applications</p></li>
+</ul></td></tr>
+
+<tr valign="top" class="whs9">
+<td width="22%" class="whs14">
+<p>Browser Cookies</td>
+<td width="38%" class="whs15">
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Simple implementation</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Good performance</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Can set to expire automatically</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Client-side control</p></li>
+</ul></td>
+<td width="38%" class="whs15">
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Users can disallow cookies in their browser</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>ColdFusion limits individual cookie data to 4 
+ KB</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Netscape Navigator allows only 20 cookies from 
+ any host; ColdFusion uses 3 cookies to store read-only data, leaving 17 
+ cookies available</p></li>
+</ul></td></tr>
+
+<tr valign="top" class="whs9">
+<td width="22%" class="whs16">
+<p>External Repository</td>
+<td width="38%" class="whs17">
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Can use existing data source</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Portable: not tied to a server</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>OS portability in a mixed environment</p></li>
+</ul>
+<p>&nbsp;</td>
+<td width="38%" class="whs15">
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Requires database transactions to read/write variables</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Somewhat involved implementation</p></li>
+</ul></td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+</div><p class=RelatedTopics><a name="Related" title="Related"></a>Related topics</p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="overview_of_server_settings.htm" title="overview_of_server_settings.htm">Overview 
+ of server settings</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="about_coldfusion_data_sources.htm" title="about_coldfusion_data_sources.htm">About 
+ ColdFusion data sources</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="mgeclivar.htm" title="mgeclivar.htm">Manage client variables</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="migclivar.htm" title="migclivar.htm">Migrate client variable 
+ data</a></p></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.autoSync)
+	autoSync(0);
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

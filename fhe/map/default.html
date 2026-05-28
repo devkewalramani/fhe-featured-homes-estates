@@ -1,0 +1,35 @@
+<html>
+
+<head>
+
+<link rel="stylesheet" type="text/css" href="../images/styles.css">
+<!-- Flashmaps code begin -->
+<script language="JavaScript" src="include/fmAPI.js"></script>
+<script language="javascript">
+function areaLink(event_str, id_str) {
+	document.area.evento.value = event_str;
+	document.area.id.value = id_str;
+}
+</script>
+<!-- Flashmaps code end -->
+</head>
+
+<body>
+<object id="fmEngine" name="fmEngine" width="500" height="300" viewastext 
+classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"
+codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0">
+<param name="movie" value="fmEngine.swf" />
+<param name="allowScriptAccess" value="sameDomain" />
+<param name="quality" value="high" />
+<param name="bgcolor" value="#ffffff" />
+<embed name="fmEngine" width="500" height="300" src="fmEngine.swf"
+quality="high" allowScriptAccess="sameDomain" align="middle"
+pluginspage="http://www.macromedia.com/go/getflashplayer"
+type="application/x-shockwave-flash"></embed>
+</object>
+
+<script language="JavaScript" src="include/fmInitVars.js"></script>							
+</body>
+</html>
+
+

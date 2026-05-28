@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructInsert</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructInsert</h1>
+<h4></h4>
+<p>Inserts a key-value pair into a structure. </p>
+<h4></h4>
+<p>True, upon successful completion. If <code>structure</code> does not exist, or if <code>key</code> exists and <code>allowoverwrite = &quot;False&quot;</code>, ColdFusion throws an exception.</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructInsert</strong></code>(<i>structure</i>, <i>key</i>, <i>value [, allowoverwrite ]</i>)
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: this function can be used on XML objects.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>structure</p>
+</td>
+<td><p>Structure to contain the new key-value pair.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>key</p>
+</td>
+<td><p>Key that contains the inserted value.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Value to add.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>allowoverwrite</p>
+</td>
+<td><p>Optional. Whether to allow overwriting a key. Default: False.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>A structure's keys are unordered. </p>
+<h4></h4>
+<pre>&lt;h1&gt;Add New Employees&lt;/h1&gt;
+&lt;!--- Establish params for first time through ---&gt;
+&lt;cfparam name = &quot;FORM.firstname&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.lastname&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.email&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.phone&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.department&quot; default = &quot;&quot;&gt; 
+
+&lt;cfif FORM.firstname EQ &quot;&quot;&gt;
+ &lt;p&gt;Please fill out the form.
+&lt;cfelse&gt;
+ &lt;cfoutput&gt;
+  &lt;CFScript&gt;
+   employee = StructNew();
+   <strong>StructInsert(employee, &quot;firstname&quot;, FORM.firstname)</strong>;
+   <strong>StructInsert(employee, &quot;lastname&quot;, FORM.lastname)</strong>;
+   <strong>StructInsert(employee, &quot;email&quot;, FORM.email)</strong>;
+   <strong>StructInsert(employee, &quot;phone&quot;, FORM.phone)</strong>;
+   <strong>StructInsert(employee, &quot;department&quot;, FORM.department)</strong>;
+ &lt;/CFScript&gt; 
+
+ &lt;p&gt;First name is #StructFind(employee, &quot;firstname&quot;)#&lt;/p&gt;
+ &lt;p&gt;Last name is #StructFind(employee, &quot;lastname&quot;)#&lt;/p&gt;
+ &lt;p&gt;EMail is #StructFind(employee, &quot;email&quot;)#&lt;/p&gt;
+ &lt;p&gt;Phone is #StructFind(employee, &quot;phone&quot;)#&lt;/p&gt;
+ &lt;p&gt;Department is #StructFind(employee, &quot;department&quot;)#&lt;/p&gt;
+ &lt;/cfoutput&gt;
+
+ &lt;!--- Call the custom tag that adds employees ---&gt;
+ &lt;CF_ADDEMPLOYEE EMPINFO = &quot;#employee#&quot;&gt;
+&lt;/cfif&gt;
+
+&lt;Hr&gt;
+&lt;form action = &quot;structinsert.cfm&quot;&gt;
+   &lt;p&gt;First Name:&amp;nbsp;
+   &lt;input name = &quot;firstname&quot; type = &quot;text&quot; hspace = &quot;30&quot; maxlength = &quot;30&quot;&gt;
+   &lt;p&gt;Last Name:&amp;nbsp;
+   &lt;input name = &quot;lastname&quot; type = &quot;text&quot; hspace = &quot;30&quot; maxlength = &quot;30&quot;&gt;
+   &lt;p&gt;EMail:&amp;nbsp;
+   &lt;input name = &quot;email&quot; type = &quot;text&quot; hspace = &quot;30&quot; maxlength = &quot;30&quot;&gt;
+   &lt;p&gt;Phone:&amp;nbsp;
+   &lt;input name = &quot;phone&quot; type = &quot;text&quot; hspace = &quot;20&quot; maxlength = &quot;20&quot;&gt;
+   &lt;p&gt;Department:&amp;nbsp;
+   &lt;input name = &quot;department&quot; type = &quot;text&quot; hspace = &quot;30&quot; maxlength = &quot;30&quot;&gt;
+   &lt;p&gt;
+   &lt;input type = &quot;submit&quot; value = &quot;OK&quot;&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa98.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

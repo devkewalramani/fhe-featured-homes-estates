@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>SetVariable</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>SetVariable</h1>
+<h4></h4>
+<p>This function is no longer required in well-formed ColdFusion pages.</p>
+<p>Sets a variable in the <code>name</code> parameter to the value of the <code>value</code> parameter. </p>
+<h4></h4>
+<p>The new value of the variable.</p>
+<h4></h4>
+<p><a  href="functio9.htm#wp1099242">Dynamic evaluation functions</a></p>
+<h4></h4>
+<pre><code><strong>SetVariable</strong></code>(<i>name</i>, <i>value</i>)
+</pre><h4></h4>
+<p><a  href="functi67.htm#wp1103833"><code>DE</code></a><code>, </code><a  href="functi76.htm#wp1104252"><code>Evaluate</code></a><code>, </code><a  href="funct117.htm#wp1105815"><code>IIf</code></a><code> </code></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Variable name</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>A string, the name of a string, or a number</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Before this function is called, the client variable must exist, and the <code>cfapplication</code> tag <code>ClientManagement</code> attribute must be set to &quot;<code>Yes</code>&quot;.</p>
+<p>You can use direct assignment statements in place of this function to set values of dynamically named variables. To do so, put the dynamically named variable in quotation marks and pound signs (#); for example:</p>
+<pre>&lt;cfset DynamicVar2 = &quot;ABD&quot;&gt; 
+&lt;cfset &quot;#DynamicVar2#&quot; = &quot;Test Value2&quot;&gt; 
+</pre><p>Also, the following lines are equivalent:</p>
+<pre>&lt;cfset &quot;myVar#i#&quot; = myVal&gt;
+SetVariable(&quot;myVar&quot; &amp; i, myVal)
+</pre><p>For more information, see <a  href="expressa.htm#wp2689636">Using Expressions and Pound Signs</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4>	</h4>
+<pre>&lt;h3&gt;SetVariable Example&lt;/h3&gt;
+
+&lt;cfif IsDefined(&quot;FORM.myVariable&quot;)&gt;
+&lt;!--- strip out url, client., cgi., session., caller. ---&gt;
+&lt;!--- This example only lets you set form variables ---&gt;
+&lt;cfset myName = ReplaceList(FORM.myVariable,
+ &quot;url,client,cgi,session,caller&quot;, &quot;FORM,FORM,FORM,FORM,FORM&quot;)&gt;
+
+&lt;cfset temp = <strong>SetVariable(myName, FORM.myValue)</strong>&gt;
+&lt;cfset varName = myName&gt;
+&lt;cfset varNameValue = Evaluate(myName)&gt;
+&lt;cfoutput&gt;
+   &lt;p&gt;Your variable, #varName#
+   &lt;p&gt;The value of #varName# is #varNameValue#
+&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa82.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

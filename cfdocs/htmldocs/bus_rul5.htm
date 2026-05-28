@@ -1,0 +1,126 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Developing code to validate data and enforce business rules</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Developing code to validate data and enforce business rules</h1>
+<p>As described in <a  href="design_a.htm#wp1155250">Lesson 1: Preparing to Build the Sample Application</a>, it is important to define the right data type for each column on the tables in the database. A fundamental concern, therefore, is ensuring that the captured data is suitable for the column definitions in the Trips table. This type of validation on a single field is often referred to as a <i>single-field edit</i>.</p>
+<p>Compass Travel has other operating policies that involve evaluating the values from more than one field. These validations, referred to as <i>cross-field edits</i>, are usually more difficult to program. To assure that new trips are uniformly captured, Compass Travel has published cross-field validations and single-field edits in its Compass Travel business rules. </p>
+<p>The following table lists the Compass Travel business rules for capturing and editing trip information. This table identifies which rules require single-field or cross-field editing. </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th colspan="2" rowspan="1">Compass Travel new trip policy
+</th>
+<th>Edit type
+</th>
+</tr>
+<tr valign="top">
+<td><p>1</p>
+</td>
+<td><p>All trips must be named.</p>
+</td>
+<td><p>Single-field</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>2</p>
+</td>
+<td><p>All trips must be accompanied by a full description.</p>
+</td>
+<td><p>Single-field</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>3</p>
+</td>
+<td><p>Each trip must be categorized by event type. Only valid event types (1-surfing, 2-mountain climbing, and so on) are permissible </p>
+</td>
+<td><p>Single-field</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>4</p>
+</td>
+<td><p>Trip locations are required.</p>
+</td>
+<td><p>Single-field</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>5</p>
+</td>
+<td><p>The maximum number of people permitted on the trip must be specified.</p>
+</td>
+<td><p>Single-field</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>6</p>
+</td>
+<td><p>The trip departure and return dates must be specified for each trip.</p>
+<p>All trip dates must be valid future dates. Departure date must precede return date.</p>
+</td>
+<td><p>Single-field</p>
+<p>Cross-field</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>7</p>
+</td>
+<td><p>The trip's price and base cost are required. Both values are positive numeric values. The trip price must have at least a 20% markup over base cost.</p>
+</td>
+<td><p>Cross-field</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>8</p>
+</td>
+<td><p>Any trip priced over $750 requires a deposit. </p>
+</td>
+<td><p>Cross-field</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>9</p>
+</td>
+<td><p>A trip leader must be identified. </p>
+</td>
+<td><p>Single-field</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>10</p>
+</td>
+<td><p>A photo must accompany all new trips. The photo image file must reside within the images directory of the Compass Travel website.</p>
+</td>
+<td><p>Single-field</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_rul5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example: Application.cfm</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example: Application.cfm</h1>
+<p>The Application.cfm page consists of the following:</p>
+<pre>&lt;cfapplication name=&quot;Orders&quot;&gt;
+&lt;cflogin&gt;
+   &lt;cfif IsDefined( &quot;cflogin&quot; )&gt;
+      &lt;cfif cflogin.name eq &quot;admin&quot;&gt;
+         &lt;cfset roles = &quot;user,admin&quot;&gt;
+      &lt;cfelse&gt;
+            &lt;cfset roles = &quot;user&quot;&gt;
+         &lt;/cfif&gt;
+      &lt;cfloginuser name = &quot;#cflogin.name#&quot; password = &quot;#cflogin.password#&quot;
+         roles = &quot;#roles#&quot; /&gt;
+   &lt;cfelse&gt;
+      &lt;!--- this should never happen ---&gt;
+      &lt;h4&gt;Authentication data is missing.&lt;/h4&gt;
+         Try to reload the page or contact the site administrator.
+   &lt;cfabort&gt;
+   &lt;/cfif&gt;
+&lt;/cflogin&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The Application.cfm page executes before the code in each ColdFusion page in an application. For more information on the Application.cfm page and when it is executed, see <a  href="appframe.htm#wp1101532">Designing and Optimizing a ColdFusion Application</a>.</p>
+<p>The following table describes the CFML code in Application.cfm and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfapplication name=&quot;Orders&quot;
+</pre></td>
+<td><p>Identifies the application. The login information on this page only applies to this application.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cflogin&gt;
+   &lt;cfif IsDefined( &quot;cflogin&quot; )&gt;
+      &lt;cfif cflogin.name eq &quot;admin&quot;&gt;
+         &lt;cfset roles = &quot;user,admin&quot;&gt;
+      &lt;cfelse&gt;
+            &lt;cfset roles = &quot;user&quot;&gt;
+         &lt;/cfif&gt;
+</pre></td>
+<td><p>Executes if there is no logged-in user.</p>
+<p>Makes sure the user is correctly logged-in by the web server. (Otherwise, there would be no <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> variable.)</p>
+<p>Sets a roles variable based on the user's ID. Assigns users named &quot;admin&quot; to the admin role. Assigns all other users to the users role.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfloginuser name = &quot;#cflogin.name#&quot;
+   password = &quot;#cflogin.password#&quot;
+   roles = &quot;#roles#&quot; /&gt;
+</pre></td>
+<td><p>Logs the user into the ColdFusion security system and specifies the user's password, name, and roles. Gets the password and name directly from the cflogin structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfelse&gt;
+   &lt;!--- this should never happen ---&gt;
+   &lt;h4&gt;Authentication data is missing.&lt;/h4&gt;
+      Try to reload the page or contact the<br />         site administrator.
+   &lt;cfabort&gt;
+</pre></td>
+<td><p>This code should never run, but if the user somehow got to this page without logging in to the web server, this message would display and ColdFusion would stop processing the request.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>   &lt;/cfif&gt;
+&lt;/cflogin&gt;
+</pre></td>
+<td><p>Ends the if/else block.</p>
+<p>Ends the <code>cflogin</code> tag body.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: enabling the departure and price criteria on the Trip Search form</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: enabling the departure and price criteria on the Trip Search form</h1>
+<p>In this exercise you will modify the Trip Search Results page to add the criteria needed for the departure and price query. </p>
+<h4>To enable the departure and price criteria:</h4>
+<ol><li>In an editor, open the tripsearchresult.cfm page in the my_app directory, then locate the following comment line: </li><pre>&lt;!--- Query returning search results ---&gt;</pre><li>To build the <code>departureDate</code> WHERE subclause, enter the code in the following table immediately following the comment line.</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>For
+</th>
+<th>Enter this code
+</th>
+</tr>
+<tr valign="top">
+<td><p>Windows users, using the MS Access database file</p>
+</td>
+<td><pre>&lt;!--- Build subclause for departureDate ---&gt;
+&lt;cfif Form.departureValue GT &quot;&quot;&gt;
+&lt;cfif Form.departureOperator EQ &quot;EQUALS&quot;&gt;
+&lt;cfset WhereClause = WhereClause &amp; &quot; and departureDate = &quot; &amp; Form.departureValue&gt;
+&lt;cfelseif Form.departureOperator EQ &quot;AFTER&quot;&gt;
+&lt;cfset WhereClause = WhereClause &amp; &quot; and departureDate&#160; &gt; &quot; &amp; Form.departureValue&gt;
+&lt;cfelseif Form.departureOperator EQ &quot;BEFORE&quot;&gt;
+&lt;cfset WhereClause = WhereClause &amp; &quot; and departureDate &#160;&lt; &#160;&quot; &amp; Form.departureValue&gt;
+&lt;/cfif&gt;
+&lt;/cfif&gt;
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>UNIX users, using the PointBase database file</p>
+</td>
+<td><pre>&lt;!--- Build subclause for departureDate ---&gt;
+&lt;cfif Form.departureValue GT &quot;&quot;&gt;
+&lt;cfif Form.departureOperator EQ &quot;EQUALS&quot;&gt;
+&lt;cfset WhereClause = WhereClause &amp; &quot; and departureDate = Date &#39;&quot; &#160;&amp; &#160;Form.departureValue&#160; &amp; &#160;&quot;&#39;&quot;&gt; 
+&lt;cfelseif Form.departureOperator EQ &quot;AFTER&quot;&gt;
+&lt;cfset WhereClause = WhereClause &amp; &quot; and departureDate &gt; Date &#39;&quot; &#160;&amp;&#160;Form.departureValue &#160;&amp; &#160;&quot;&#39;&quot;&gt;
+&lt;cfelseif Form.departureOperator EQ &quot;BEFORE&quot;&gt;
+&lt;cfset WhereClause = WhereClause &amp; &quot; and departureDate &lt; Date &#39;&quot;&#160; &amp; &#160;Form.departureValue &#160;&amp;&#160; &quot;&#39;&quot;&gt;
+&lt;/cfif&gt;
+&lt;/cfif&gt;
+</pre></td>
+</tr>
+</table>
+<li>To build the <code>price</code> WHERE subclause, enter the following code after the code you entered in <a  href="build_20.htm#wp1153179">step 2</a>.</li><pre>&lt;!--- Build subclause for price---&gt;      
+&lt;cfif Form.priceValue GT &quot;&quot;&gt;         
+   &lt;cfif Form.priceOperator EQ &quot;EQUALS&quot;&gt;         
+      &lt;cfset WhereClause = WhereClause &amp; &quot; and price = &quot; &amp; form.priceValue&gt;
+   &lt;cfelseif Form.priceOperator EQ &quot;GREATER&quot;&gt;
+      &lt;cfset WhereClause = WhereClause &amp; &quot; and price &gt; &quot; &amp; form.priceValue&gt;
+   &lt;cfelseif Form.priceOperator EQ &quot;SMALLER&quot;&gt;
+      &lt;cfset WhereClause = WhereClause &amp; &quot; and price &lt; &quot; &amp; form.priceValue&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt; </pre> 
+<li>Verify that the <code>price</code> and <code>departureDate</code> are now considered in the query, as in <a  href="builda19.htm#wp1153171">step 4</a> in the previous exercise:</li><ol><li>Open the tripsearch.cfm page in the my_app directory in your browser.</li><li>In the Departure Date drop-down list box, select Before, enter 1/1/1900 as the date (specify 1900-1-1 on UNIX), and select Smaller Than 0 for the price. </li><li>Click the Search button. </li><p>Because the departure date is considered in the query, there are no rows returned.</p>
+<p><strong>Note: </strong>If you planned to use many more fields as search criteria, the approach used to add departure date and price criteria to the Trip Search form is not the most elegant solution. A generic routine to handle WHERE clause string construction based on specific data types could reduce the code and be a more extensible solution then the one presented here. This more extensible approach is beyond the scope of this tutorial, however.</p></ol></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/build_20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

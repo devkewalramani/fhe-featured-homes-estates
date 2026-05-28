@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Examples of using the improved ColdFusion form tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Examples of using the improved ColdFusion form tags</h1>
+<p>To use the improved form tags, you must replace the HTML form tag with the <code>cfform</code> tag. The following code snippets show the use of the improved ColdFusion form tags. The first code snippet shows how the duration field is validated on the server. The second code snippet shows how ColdFusion form tags simplify field validation on the client. </p>
+<h4>Server-side validation approach (no ColdFusion form tag)</h4>
+<p>The following code is on the server (tripeditaction.cfm page):</p>
+<pre>&lt;!--- Number of people is Required and must be Numeric ---&gt;
+&lt;cfif Form.numberPeople EQ &quot;&quot; or IsNumeric(Form.numberPeople) EQ False&gt;
+   &lt;CFSET IsOk = &quot;No&quot;&gt;
+   &lt;cfoutput&gt;The number of people must be a number and cannot be blank.
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif Form.numberPeople EQ &quot;&quot; or<br />IsNumeric(Form.numberPeople) EQ False&gt;
+</pre></td>
+<td><p>The <code>cfif</code> tag evaluates the value of the form variable <code>numberPeople</code> to determine if the user entered a value. The <code>IsNumeric</code> function checks whether the value entered on the form was a numeric value.</p>
+</td>
+</tr>
+</table>
+</pre><h4>Client-side validation approach using ColdFusion form tag</h4>
+<p>The following code is on the client (tripedit.cfm):</p>
+<pre>&lt;cfinput name=&quot;duration&quot; message=&quot;Duration must be a number and cannot be blank.&quot;<br />validate=&quot;integer&quot; required=&quot;Yes&quot; size=&quot;3&quot; maxlength=&quot;3&quot;&gt;
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfinput name=&quot;duration&quot;<br />message=&quot;Duration must be a number and<br />cannot be blank.&quot; validate=&quot;integer&quot;<br />required=&quot;Yes&quot; size=&quot;3&quot; maxlength=&quot;3&quot;&gt;
+</pre></td>
+<td><p>Use the <code>cfinput</code> tag to create the <code>duration</code> input entry field within a <code>cfform</code>. The <code>validate</code> attribute defines the field as an <code>integer</code>. The <code>required</code> attribute indicates that the field must have an entry. If the data is not entered or data entered is not an <code>integer</code>, the <code>message</code> attribute specifies that the message, &quot;Duration must be....&quot; appears.</p>
+</td>
+</tr>
+</table>
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

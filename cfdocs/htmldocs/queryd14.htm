@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using cfqueryparam with strings</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using cfqueryparam with strings</h1>
+<p>When passing a variable that contains a string to a query, specify a <code>cfsqltype</code> value of <code>cf_sql_char</code>, and specify the <code>maxLength</code> attribute, as in the following example:</p>
+<pre>&lt;cfquery name = &quot;getFirst&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   SELECT * FROM employees
+   WHERE LastName = <code><strong>&lt;cfqueryparam value = &quot;#LastName#&quot;</strong></code> 
+                        cfsqltype = &quot;cf_sql_char&quot; maxLength = &quot;17&quot;&gt;
+&lt;/cfquery&gt;
+</pre><p>In this case, <a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a> performs the following checks:</p>
+<ul><li>It ensures that LastName contains a string.</li>
+<li>It ensures that the string is 17 characters or less.</li>
+<li>It escapes the string with single-quotation marks so that it appears as a single value to the database. Even if a hacker passes a bad URL, it appears as follows:</li>
+<p>WHERE LastName = &#39;Anwar DELETE FROM MyCustomerTable&#39;.</p>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/queryd14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

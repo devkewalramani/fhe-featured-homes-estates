@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfinclude tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfinclude tag</h1>
+<p>When you use the <code>cfinclude</code> tag to include one ColdFusion page in another ColdFusion page, the page that includes another page is referred to as the <i>calling</i> page. When ColdFusion encounters a <code>cfinclude</code> tag it replaces the tag on the calling page with the output from processing the included page. The included page can also set variables in the calling page.</p>
+<p>The following line shows a sample <code>cfinclude</code> tag: </p>
+<pre>&lt;<code>cfinclude</code> template = &quot;header.cfm&quot;&gt;
+</pre><p><strong>Note: </strong>You cannot break CFML code blocks across pages. For example, if you open a <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> block in a ColdFusion page, you must close the block on the same page; you cannot include the closing portion of the block in an included page. </p><p>ColdFusion searches for included files as follows:</p>
+<ul><li>The <code>template</code> attribute specifies a path relative to the directory of the calling page.</li>
+<li>If the template value is prefixed with a forward slash (/), ColdFusion MX searches for the included file in directories that you specify on the Mappings page of the ColdFusion MX Administrator.</li>
+</ul><p><strong>Caution: </strong>A page must not include itself. Doing so causes an infinite processing loop, and you must stop the ColdFusion server to resolve the problem.</p><h4>To include code in a calling page:</h4>
+<ol><li>Create a ColdFusion page named header.cfm that displays your company's logo. Your page can consist of just the following lines, or it can include many lines to define an entire header:</li><pre>&lt;img src=&quot;mylogo.gif&quot;&gt;
+&lt;br&gt;</pre> 
+<p>(For this code to work, you must also put your company's logo as a GIF file in the same directory as the header.cfm file.)</p>
+<li>Create a ColdFusion page with the following content: </li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Test for Include&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+   <strong>&lt;cfinclude template=&quot;header.cfm&quot;&gt;</strong>
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as includeheader.cfm and view it in a browser.</li></ol><p>The header should appear along with the logo.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusein4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

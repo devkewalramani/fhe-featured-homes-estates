@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Collection sections</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Collection sections</h1>
+<p>The K2 Server initializes a separate search service for each collection that you identify in the server configuration file. To add one or more collections to the configuration file, enter a separate block of keywords for each collection, in the following format:</p>
+<pre>[Coll-n]
+collPath=&lt;pathname&gt;
+collAlias=&lt;value&gt;
+topicSet=&lt;topicset&gt;
+knowledgeBase=&lt;knowledgeBase&gt;
+numThreads=&lt;value&gt;
+maxFiles=&lt;value&gt;
+onLine=&lt;value&gt;
+maxColSize=&lt;value&gt;
+locale=&lt;language&gt;
+charMap=&lt;charmap&gt;
+inputDateFormat=&lt;format&gt;
+</pre><p>Increment the block label for each collection that you configure, starting with Coll-0. The following table describes the keywords used to configure each collection and search service:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Keyword
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>collPath</p>
+</td>
+<td><p>The pathname identifying the collection home directory.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>collAlias</p>
+</td>
+<td><p>An arbitrary name used to identify the collection.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>topicSet</p>
+</td>
+<td><p>The pathname to a directory for the default topic set, which is an indexed set of topics. The value of the topicSet parameter identifies the default topic set to make available to clients by every search service at startup. If not specified, the value of topicSet from the server section is used.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>knowledgeBase</p>
+</td>
+<td><p>The pathname to a knowledgeBase map file, which identifies numerous topic sets (indexed topics). The value of the knowledgeBase parameter identifies the topic sets (multiple) to make available to clients for every search service at startup. If not specified, the value of the knowledgeBase parameter from the [server] section is used.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>numThreads</p>
+</td>
+<td><p>The number of concurrent searches for the collection. If not specified, the value of numThreads from the [server] section is used.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>maxFiles</p>
+</td>
+<td><p>The maximum number of files that can be opened by a specific search thread for a collection. If not specified, the value of the maxFiles parameter from the server section is used. The maxfiles and numThreads values together can be used to tune system performance. The following values can be set for a collection:</p>
+<pre><code>[Coll-0]</code>
+<code>numThreads=4</code>
+<code>maxFiles=100</code>
+</pre><p>These entries for collection 0 cause K2 Server to support a maximum of 4 concurrent searches, with 100 file handles allocated for each search thread.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>onLine</p>
+</td>
+<td><p>A flag indicating whether the server starts up with the collection on-line. Valid values include:</p>
+<ul><li><strong>0</strong>&#160;Start the server with the collection offline</li>
+<li><strong>1</strong>&#160; Start the server with the collection in a hidden state</li>
+<li><strong>2</strong>&#160;Start the server with the collection online (default).</li>
+</ul><p>In the hidden state, collections can be primed and tested, but are not yet available for searching by users. When collections are set offline, any queries currently running complete using these resources; subsequent queries do not see the resource.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>maxColSize</p>
+</td>
+<td><p>The maximum width of the fields to return to the results list, in bytes. If not specified, the value of maxColSize from the server section is used. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>locale</p>
+</td>
+<td><p>The name of the locale (combination of language, dialect, and character set) to use for all internal Verity engine operations. This name must correspond to a subdirectory in the common directory where the configuration file for the locale is found and where the message database and other locale-specific files are located. If not specified, the value of the locale parameter from the server section is used.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>charMap</p>
+</td>
+<td><p>A string that names the character set to use for strings that are sent into the server and generated by the server. This string must match the name of a .cs file in the root of the common directory that configures a character set and its mappings. If not specified, the value of the charMap parameter from the server section is used.</p>
+<p>For example, if your application uses character set 8859 for all of its interactions with the server, set this charMap parameter to the string 8859. Valid values include, but are not limited to, the character sets supplied by Verity: 850 (default) for code page 850; 8859 for code page 8859</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>inputDateFormat</p>
+</td>
+<td><p>The input date format to be used. If there is no specified value for the inputDateFormat parameter, the default is MDY (Month-Day-Year), a numeric format. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/k213.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

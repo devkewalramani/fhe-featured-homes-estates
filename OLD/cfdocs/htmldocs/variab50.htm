@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Passing variables to CFML tags and UDFs</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Passing variables to CFML tags and UDFs</h1>
+<p>When you pass a variable to a CFML custom tag as an attribute, or to a user-defined function as an argument, the following rules determine whether the custom tag or function receives its own private copy of the variable or only gets a reference to the calling page's variable:</p>
+<ul><li>Simple variables and arrays are passed as copies of the data. If your argument is an expression that contains multiple simple variables, the result of the expression evaluation is copied to the function or tag.</li>
+<li>Structures, queries, and <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> objects are passed as references to the object.</li>
+</ul><p>If the tag or function gets a copy of the calling page's data, changes to the variable in the custom tag or function do not change the value of the variable on the calling page. If the variable is passed by reference, changes to the variable in the custom tag or function also change the value of the variable in the calling page.</p>
+<p>To pass a variable to a custom tag, you must enclose the variable name in pound signs. To pass a variable to a function, do <i>not</i> enclose the variable name in pound signs. For example, the following code calls a user-defined function using three Form variables:</p>
+<pre>&lt;cfoutput&gt;
+TOTAL INTEREST: #TotalInterest(Form.Principal, Form.AnnualPercent,<br />Form.Months)#&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre><p>The following example calls a custom tag using two variables, MyString and MyArray:</p>
+<pre>&lt;cf_testTag stringval=#MyString# arrayval=#MyArray#&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab50.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

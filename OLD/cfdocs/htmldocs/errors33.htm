@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfthrow tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfthrow tag</h1>
+<p>You can use the <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a> tag to raise your own, custom exceptions. When you use the <code>cfthrow</code> tag, you specify any or all of the following information:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Meaning
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>The type of error. It can be a custom type that has meaning only to your application, such as InvalidProductCode. You can also specify Application, the default type. You cannot use any of the predefined ColdFusion error types, such as Database or MissingTemplate.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>message</p>
+</td>
+<td><p>A brief text message indicating the error.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>detail</p>
+</td>
+<td><p>A more detailed text message describing the error.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>errorCode</p>
+</td>
+<td><p>An error code that is meaningful to the application. This field is useful if the application uses numeric error codes.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>extendedInfo</p>
+</td>
+<td><p>Any additional information of use to the application.</p>
+</td>
+</tr>
+</table>
+<p>All of these values are optional. You access the attribute values in <a  href="tags-a10.htm#wp3395038"><code>cfcatch</code></a> blocks and Exception type error pages by prefixing the attribute with either <code>cfcatch</code> or <code>error</code>, as in <code>cfcatch.extendedInfo</code>. The default ColdFusion error handler displays the message and detail values in the Message pane and the remaining values in the Error Diagnostic Information pane.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors33.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

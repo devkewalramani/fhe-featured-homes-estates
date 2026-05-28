@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Applet registration fields</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Applet registration fields</h1>
+<p>The following table explains the applet registration fields: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Codebase</p>
+</td>
+<td><p>Enter the base URL of the applet: the directory that contains the applet components. The applet class files must be located within the web browser root directory; for example:</p>
+<p>http://servername/classes</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Code</p>
+</td>
+<td><p>The name of the file that contains the compiled applet. The filename is relative to the code base URL. The *.class file extension is not required.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Method</p>
+</td>
+<td><p>Enter the name of a method in the applet that returns a string value. If you specify the method name in the <a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a> tag <code>name</code> attribute, the value returned by the method is available in the form's action page as Form.<i>name</i>. If the applet has no method, leave this field blank.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Height</p>
+</td>
+<td><p>Enter a measurement in pixels for the vertical space for the applet.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Width</p>
+</td>
+<td><p>Enter a measurement in pixels for the horizontal space for the applet.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Vspace</p>
+</td>
+<td><p>Enter a measurement in pixels for the space above and below the applet.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Hspace</p>
+</td>
+<td><p>Enter a measurement in pixels for the space on each side of the applet.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Align</p>
+</td>
+<td><p>Select the alignment. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Not Supported Message</p>
+</td>
+<td><p>This message is displayed by browsers that do not support Java applets. To override this message, you specify a different message in the <code>cfapplet notsupported</code> attribute. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Parameter Name</p>
+</td>
+<td><p>Enter a name for a required applet parameter. Your Java applet typically provides the parameter name needed to use the applet. Enter each parameter in a separate parameter field.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Value</p>
+</td>
+<td><p>For every parameter that you enter, define a default value. Your applet documentation provides guidelines on valid entries. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

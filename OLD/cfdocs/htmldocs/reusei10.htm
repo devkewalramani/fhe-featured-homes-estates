@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using custom CFML tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using custom CFML tags</h1>
+<p>Custom tags written in CFML behave like ColdFusion tags. They can do all of the following: </p>
+<ul><li>Take arguments.</li>
+<li>Have tag bodies with beginning and ending tags.</li>
+<li>Do specific processing when ColdFusion encounters the beginning tag.</li>
+<li>Do processing that is different from the beginning tag processing when ColdFusion encounters the ending tag.</li>
+<li>Have any valid ColdFusion page content in their bodies, including both ColdFusion built-in tags and custom tags (referred to as nested tags), or even JSP tags or JavaScript.</li>
+<li>Be called recursively; that is, a custom tag can, if designed properly, call itself in the tag body.</li>
+<li>Return values to the calling page in a common scope or the calling page's Variables scope, but custom tags do not return values directly, the way functions do.</li>
+</ul><p>Although a custom tag and a ColdFusion page that you include using the <a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a> tag are both ColdFusion pages, they differ in how they are processed. When a page calls a custom tag, it hands processing off to the custom tag page and waits until the custom tag page completes. When the custom tag finishes, it returns processing (and possibly data) to the calling page; the calling page can then complete its processing. The following figure shows how this works. The arrows indicate the flow of ColdFusion processing the pages.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusei10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

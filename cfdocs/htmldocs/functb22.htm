@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ListValueCount</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ListValueCount</h1>
+<h4></h4>
+<p>Counts instances of a specified value in a list. The search is case-sensitive. </p>
+<h4></h4>
+<p>The number of instances of <i>value</i> in the list.</p>
+<h4></h4>
+<p><a  href="functi13.htm#wp1099435">List functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>ListValueCount</strong></code>(<i>list, value </i>[, <i>delimiters</i> ])
+</pre><h4></h4>
+<p><a  href="functb23.htm#wp1108281"><code>ListValueCountNoCase</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>list</p>
+</td>
+<td><p>A list or a variable that contains one.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>String or number or a variable that contains one. Item for which to search. The search is case-sensitive. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>delimiters</p>
+</td>
+<td><p>A string or a variable that contains one. Character(s) that separate list elements. Default: comma. </p>
+<p>If this parameter contains more than one character, ColdFusion processes each occurrence of each character as a delimiter. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;cfquery name = &quot;SearchByDepartment&quot; datasource = &quot;cfsnippets&quot;&gt;
+SELECT    Department
+FROM    Employees
+&lt;/cfquery&gt;
+&lt;h3&gt;ListValueCount Example&lt;/h3&gt;
+&lt;p&gt;This example uses ListValueCount to count employees in a department.
+
+&lt;form action = &quot;listvaluecount.cfm&quot;&gt;
+&lt;p&gt;Select a department:&lt;/p&gt;
+   &lt;select name = &quot;departmentName&quot;&gt;
+         &lt;option value = &quot;Accounting&quot;&gt;
+            Accounting
+         &lt;/OPTION&gt;   
+         &lt;option value = &quot;Administration&quot;&gt;
+            Administration
+         &lt;/OPTION&gt;   
+         &lt;option value = &quot;Engineering&quot;&gt;
+            Engineering
+         &lt;/OPTION&gt;   
+         &lt;option value = &quot;Sales&quot;&gt;
+            Sales
+         &lt;/OPTION&gt;                     
+   &lt;/select&gt;
+&lt;input type = &quot;Submit&quot; name = &quot;Submit&quot; value = &quot;Search Employee List&quot;&gt;
+&lt;/form&gt;
+
+&lt;!--- wait to have a string for searching defined ---&gt;
+&lt;cfif IsDefined(&quot;FORM.Submit&quot;) and IsDefined(&quot;FORM.departmentName&quot;)&gt;
+   &lt;cfset myList = ValueList(SearchByDepartment.Department)&gt;
+   &lt;cfset numberInDepartment = ListValueCount(myList, FORM.departmentName)&gt; 
+       
+   &lt;cfif numberInDepartment is 0&gt;
+      &lt;h3&gt;There are no employees in &lt;cfoutput&gt;#FORM.departmentName#&lt;/cfoutput&gt;&lt;/h3&gt;
+   &lt;cfelseIf numberInDepartment is 1&gt;
+      &lt;cfoutput&gt;      &lt;p&gt;There is only one person in #FORM.departmentName#.
+      &lt;/cfoutput&gt;
+   &lt;cfelse&gt;
+      &lt;cfoutput&gt;      &lt;p&gt;There are #numberInDepartment# people in #FORM.departmentName#.
+      &lt;/cfoutput&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functb22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

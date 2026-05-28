@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Setting file and directory attributes</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Setting file and directory attributes</h1>
+<p>In Windows, you specify file attributes using the <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> <code>attributes</code> attribute. In UNIX, you specify file or directory permissions using the <code>mode</code> attribute of the <code>cffile</code> or <a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a> tag.</p>
+<h4>Windows</h4>
+<p>In Windows, you can set the following file attributes:</p>
+<ul><li>Hidden</li>
+<li>Normal</li>
+<li>ReadOnly</li>
+</ul><p>To specify several attributes in CFML, use a comma-separated list for the <code>attributes</code> attribute; for example, <code>attributes=&quot;ReadOnly,Hidden&quot;</code>. If you do not use the <code>attributes</code> attribute, the file's existing attributes are maintained. If you specify any other attributes in addition to Normal, the additional attribute overrides the Normal setting.</p>
+<h4>UNIX</h4>
+<p>In UNIX, you can individually set permissions on files and directories for each of three types of users-owner, group, and other. You use a number for each user type. This number is the sum of the numbers for the individual permissions allowed. Values for the <code>mode</code> attribute correspond to octal values for the UNIX <code>chmod</code> command:</p>
+<ul><li>4 = read</li>
+<li>2 = write</li>
+<li>1 = execute</li>
+</ul><p>You enter permissions values in the <code>mode</code> attribute for each type of user: owner, group, and other in that order. For example, use the following code to assign read permissions for everyone:</p>
+<pre>mode=444
+</pre><p>To give a file or directory owner read/write/execute permissions and read only permissions for everyone else:</p>
+<pre>mode=744
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/managef7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

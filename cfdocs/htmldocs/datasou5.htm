@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Adding data sources in the Administrator</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Adding data sources in the Administrator</h1>
+<p>You use the ColdFusion MX Administrator to quickly add a data source for use in your ColdFusion applications. When you add a data source, you assign it a data source name (DSN) and set all information required to establish a connection. </p>
+<p><strong>Note: </strong>ColdFusion MX includes several data sources that are configured by default, including cfsnippets, CompanyInfo, and exampleapps. This procedure should not be necessary to work with these data sources.</p><h4>To add a data source:</h4>
+<ol><li>In the ColdFusion MX Administrator, select Data &amp; Services &gt; Data Sources.</li><li>Under Add New Data Source, enter a Data Source Name; for example, MyTestDSN. The following names are reserved. You cannot use them for data source names:</li><ul><li>service</li>
+<li>jms_provider</li>
+<li>comp</li>
+<li>jms</li>
+</ul><li>Select a Driver from the drop-down list box; for example, Microsoft SQL Server.</li><li>Click Add.</li><p>A form for additional DSN information appears. The available fields in this form depend on the Driver that you selected.</p>
+<li>In the Database field, enter the name of the database; for example, Northwind.</li><li>In the Server field, enter the network name or IP address of the server that hosts the database, and enter any required Port value; for example, the bullwinkle server on the default port.</li><li>If your database requires login information, enter your Username and Password.</li><p><strong>Tip: </strong>The omission of required username and password information is a common reason why a data source fails to verify.</p><li>(Optional) Enter a Description.</li><li>(Optional) Click Show Advanced Settings to specify any ColdFusion-specific settings; for example, to configure which SQL commands can interact with this data source.</li><li>Create Submit to create the data source.</li><p>ColdFusion MX automatically verifies that it can connect to the data source.</p>
+<li>(Optional) To verify this data source later, click the verify icon:</li><p><strong>Note: </strong>To check the status of all data sources available to ColdFusion MX, click Verify All Connections.</p></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/datasou5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

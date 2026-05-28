@@ -1,0 +1,756 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ColdFusion Functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ColdFusion Functions</h1>
+<p>This chapter lists and categorizes ColdFusion Markup Language (CFML) functions. </p>
+<a name="wp3528928"> </a><h3>Contents</h3>
+<dl><dt><a  href="function.htm#wp3528979">Function list</a></dt>
+<dt><a  href="functio2.htm#wp3532194">Functions by category</a></dt>
+<dt><a  href="functi21.htm#wp3532493">Function changes since ColdFusion 5</a></dt>
+<dt><a  href="functioa.htm#wp1100121">Tag descriptions</a></dt>
+</dl><a name="wp3528979"> </a><h1>Function list</h1>
+<p>ColdFusion Markup Language (CFML) includes a set of functions that you use in ColdFusion pages to perform logical and arithmetic operations and manipulate data.</p>
+<p>The following table lists CFML functions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functioa.htm#wp1100121">Abs</a></p>
+</td>
+<td><p><a  href="functi98.htm#wp1953353">GetHttpTimeString</a></p>
+</td>
+<td><p><a  href="functa43.htm#wp1109805">Min</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functia2.htm#wp1100157">ACos</a></p>
+</td>
+<td><p><a  href="functi99.htm#wp4950812">GetK2ServerDocCount</a></p>
+</td>
+<td><p><a  href="functa44.htm#wp1109855">Minute</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functia3.htm#wp1100231">ArrayAppend</a></p>
+</td>
+<td><p><a  href="funct100.htm#wp3688443">GetK2ServerDocCountLimit</a></p>
+</td>
+<td><p><a  href="functa45.htm#wp1109899">Month</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functia4.htm#wp1100280">ArrayAvg</a></p>
+</td>
+<td><p><a  href="funct101.htm#wp4552309">GetLocale</a></p>
+</td>
+<td><p><a  href="functa46.htm#wp1109961">MonthAsString</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functia5.htm#wp1100366">ArrayClear</a></p>
+</td>
+<td><p><a  href="funct102.htm#wp1105179">GetMetaData</a></p>
+</td>
+<td><p><a  href="functa47.htm#wp1110012">Now</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functia6.htm#wp1100409">ArrayDeleteAt</a></p>
+</td>
+<td><p><a  href="funct103.htm#wp4099518">GetMetricData</a></p>
+</td>
+<td><p><a  href="functa48.htm#wp1110053">NumberFormat</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functia7.htm#wp1100451">ArrayInsertAt</a></p>
+</td>
+<td><p><a  href="funct104.htm#wp4209678">GetPageContext</a></p>
+</td>
+<td><p><a  href="functa49.htm#wp4105902">ParagraphFormat</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functia8.htm#wp1100494">ArrayIsEmpty</a></p>
+</td>
+<td><p><a  href="funct105.htm#wp4229331">GetProfileSections</a></p>
+</td>
+<td><p><a  href="functa50.htm#wp1110303">ParameterExists</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functia9.htm#wp1100537">ArrayLen</a></p>
+</td>
+<td><p><a  href="funct106.htm#wp4755212">GetProfileString</a></p>
+</td>
+<td><p><a  href="functa51.htm#wp1110355">ParseDateTime</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa10.htm#wp1100583">ArrayMax</a></p>
+</td>
+<td><p><a  href="funct107.htm#wp1105302">GetTempDirectory</a></p>
+</td>
+<td><p><a  href="functa52.htm#wp1110403">Pi</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa11.htm#wp1100639">ArrayMin</a></p>
+</td>
+<td><p><a  href="funct108.htm#wp1105336">GetTempFile</a></p>
+</td>
+<td><p><a  href="functa53.htm#wp1110445">PreserveSingleQuotes</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa12.htm#wp1100696">ArrayNew</a></p>
+</td>
+<td><p><a  href="funct109.htm#wp1105374">GetTemplatePath</a></p>
+</td>
+<td><p><a  href="functa54.htm#wp1110495">Quarter</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa13.htm#wp1100739">ArrayPrepend</a></p>
+</td>
+<td><p><a  href="funct110.htm#wp1105415">GetTickCount</a></p>
+</td>
+<td><p><a  href="functa55.htm#wp1110533">QueryAddColumn</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa14.htm#wp1100787">ArrayResize</a></p>
+</td>
+<td><p><a  href="funct111.htm#wp1105446">GetTimeZoneInfo</a></p>
+</td>
+<td><p><a  href="functa56.htm#wp1110633">QueryAddRow</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa15.htm#wp1100826">ArraySet</a></p>
+</td>
+<td><p><a  href="funct112.htm#wp3732032">GetToken</a></p>
+</td>
+<td><p><a  href="functa57.htm#wp1110689">QueryNew</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa16.htm#wp1100866">ArraySort</a></p>
+</td>
+<td><p><a  href="funct113.htm#wp1105551">Hash</a></p>
+</td>
+<td><p><a  href="functa58.htm#wp1110745">QuerySetCell</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa17.htm#wp1100909">ArraySum</a></p>
+</td>
+<td><p><a  href="funct114.htm#wp1105590">Hour</a></p>
+</td>
+<td><p><a  href="functa59.htm#wp1110810">QuotedValueList</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa18.htm#wp1100966">ArraySwap</a></p>
+</td>
+<td><p><a  href="funct115.htm#wp1105634">HTMLCodeFormat</a></p>
+</td>
+<td><p><a  href="functa60.htm#wp1110860">Rand</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa19.htm#wp1101000">ArrayToList</a></p>
+</td>
+<td><p><a  href="funct116.htm#wp4744272">HTMLEditFormat</a></p>
+</td>
+<td><p><a  href="functa61.htm#wp1110901">Randomize</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa20.htm#wp1101046">Asc</a></p>
+</td>
+<td><p><a  href="funct117.htm#wp1105815">IIf</a></p>
+</td>
+<td><p><a  href="functa62.htm#wp1110957">RandRange</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa21.htm#wp1101093">ASin</a></p>
+</td>
+<td><p><a  href="funct118.htm#wp1105908">IncrementValue</a></p>
+</td>
+<td><p><a  href="functa63.htm#wp1111015">REFind</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa22.htm#wp1101161">Atn</a></p>
+</td>
+<td><p><a  href="funct119.htm#wp1224918">InputBaseN</a></p>
+</td>
+<td><p><a  href="functa64.htm#wp1111121">REFindNoCase</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa25.htm#wp1101324">BitAnd</a></p>
+</td>
+<td><p><a  href="funct120.htm#wp1105995">Insert</a></p>
+</td>
+<td><p><a  href="functa65.htm#wp5135048">ReleaseComObject</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi26.htm#wp1101362">BitMaskClear</a></p>
+</td>
+<td><p><a  href="funct121.htm#wp1106046">Int</a></p>
+</td>
+<td><p><a  href="functa66.htm#wp5134296">RemoveChars</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi27.htm#wp1101407">BitMaskRead</a></p>
+</td>
+<td><p><a  href="funct122.htm#wp1106086">IsArray</a></p>
+</td>
+<td><p><a  href="functa67.htm#wp1111289">RepeatString</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi28.htm#wp1101449">BitMaskSet</a></p>
+</td>
+<td><p><a  href="funct125.htm#wp1106300">IsBinary</a></p>
+</td>
+<td><p><a  href="functa68.htm#wp1111342">Replace</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi29.htm#wp1101496">BitNot</a></p>
+</td>
+<td><p><a  href="funct126.htm#wp1106344">IsBoolean</a></p>
+</td>
+<td><p><a  href="functa69.htm#wp1111398">ReplaceList</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi30.htm#wp1101535">BitOr</a></p>
+</td>
+<td><p><a  href="funct127.htm#wp2646249">IsCustomFunction</a></p>
+</td>
+<td><p><a  href="functa70.htm#wp1111466">ReplaceNoCase</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi31.htm#wp1101574">BitSHLN</a></p>
+</td>
+<td><p><a  href="funct128.htm#wp4758075">IsDate</a></p>
+</td>
+<td><p><a  href="functa71.htm#wp1111522">REReplace</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi32.htm#wp1101612">BitSHRN</a></p>
+</td>
+<td><p><a  href="funct129.htm#wp1106453">IsDebugMode</a></p>
+</td>
+<td><p><a  href="functa72.htm#wp1111577">REReplaceNoCase</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi33.htm#wp1101649">BitXor</a></p>
+</td>
+<td><p><a  href="funct130.htm#wp1106482">IsDefined</a></p>
+</td>
+<td><p><a  href="functa73.htm#wp1111632">Reverse</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi34.htm#wp1101688">Ceiling</a></p>
+</td>
+<td><p><a  href="funct131.htm#wp4016583">IsK2ServerABroker</a></p>
+</td>
+<td><p><a  href="functa74.htm#wp1111684">Right</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi35.htm#wp4749523">Chr</a></p>
+</td>
+<td><p><a  href="funct132.htm#wp3738185">IsK2ServerDocCountExceeded</a></p>
+</td>
+<td><p><a  href="functa75.htm#wp1111739">RJustify</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi36.htm#wp4749554">CJustify</a></p>
+</td>
+<td><p><a  href="funct133.htm#wp4016500">IsK2ServerOnline</a></p>
+</td>
+<td><p><a  href="functa76.htm#wp1111790">Round</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi37.htm#wp1101820">Compare</a></p>
+</td>
+<td><p><a  href="funct134.htm#wp4556368">IsLeapYear</a></p>
+</td>
+<td><p><a  href="functa77.htm#wp1111837">RTrim</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi38.htm#wp1101887">CompareNoCase</a></p>
+</td>
+<td><p><a  href="funct135.htm#wp1106573">IsNumeric</a></p>
+</td>
+<td><p><a  href="functa78.htm#wp1111887">Second</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi39.htm#wp1101937">Cos</a></p>
+</td>
+<td><p><a  href="funct136.htm#wp1106623">IsNumericDate</a></p>
+</td>
+<td><p><a  href="functa79.htm#wp4567695">SetEncoding</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi40.htm#wp4731550">CreateDate</a></p>
+</td>
+<td><p><a  href="funct137.htm#wp4078366">IsObject</a></p>
+</td>
+<td><p><a  href="functa80.htm#wp5042691">SetLocale</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi41.htm#wp1224498">CreateDateTime</a></p>
+</td>
+<td><p><a  href="funct139.htm#wp1106805">IsQuery</a></p>
+</td>
+<td><p><a  href="functa81.htm#wp1112028">SetProfileString</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi42.htm#wp1102241">CreateObject</a></p>
+</td>
+<td><p><a  href="funct140.htm#wp1106859">IsSimpleValue</a></p>
+</td>
+<td><p><a  href="functa82.htm#wp1112118">SetVariable</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi49.htm#wp1102341">CreateODBCDate</a></p>
+</td>
+<td><p><a  href="funct141.htm#wp1106910">IsStruct</a></p>
+</td>
+<td><p><a  href="functa83.htm#wp1112172">Sgn</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi50.htm#wp1102463">CreateODBCDateTime</a></p>
+</td>
+<td><p><a  href="funct142.htm#wp4047189">IsUserInRole</a></p>
+</td>
+<td><p><a  href="functa84.htm#wp1112207">Sin</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi51.htm#wp1102559">CreateODBCTime</a></p>
+</td>
+<td><p><a  href="funct143.htm#wp3123485">IsWDDX</a></p>
+</td>
+<td><p><a  href="functa85.htm#wp1112267">SpanExcluding</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi52.htm#wp1102639">CreateTime</a></p>
+</td>
+<td><p><a  href="funct144.htm#wp4046340">IsXmlDoc</a></p>
+</td>
+<td><p><a  href="functa86.htm#wp1112320">SpanIncluding</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi53.htm#wp1102715">CreateTimeSpan</a></p>
+</td>
+<td><p><a  href="funct145.htm#wp4391964">IsXmlElem</a></p>
+</td>
+<td><p><a  href="functa87.htm#wp1112373">Sqr</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi54.htm#wp1102827">CreateUUID</a></p>
+</td>
+<td><p><a  href="funct146.htm#wp4392056">IsXmlRoot</a></p>
+</td>
+<td><p><a  href="functa88.htm#wp1112410">StripCR</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi55.htm#wp1102869">DateAdd</a></p>
+</td>
+<td><p><a  href="funct147.htm#wp1106957">JavaCast</a></p>
+</td>
+<td><p><a  href="functa89.htm#wp2978710">StructAppend</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi56.htm#wp4762855">DateCompare</a></p>
+</td>
+<td><p><a  href="funct148.htm#wp1106993">JSStringFormat</a></p>
+</td>
+<td><p><a  href="functa90.htm#wp2978386">StructClear</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi57.htm#wp1103075">DateConvert</a></p>
+</td>
+<td><p><a  href="functiob.htm#wp3715250">LCase</a></p>
+</td>
+<td><p><a  href="functa91.htm#wp3875612">StructCopy</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi58.htm#wp1103187">DateDiff</a></p>
+</td>
+<td><p><a  href="functib2.htm#wp4926453">Left</a></p>
+</td>
+<td><p><a  href="functa92.htm#wp1112768">StructCount</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi59.htm#wp1103264">DateFormat</a></p>
+</td>
+<td><p><a  href="functib3.htm#wp1107139">Len</a></p>
+</td>
+<td><p><a  href="functa93.htm#wp1112839">StructDelete</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi60.htm#wp1103355">DatePart</a></p>
+</td>
+<td><p><a  href="functib4.htm#wp1107194">ListAppend</a></p>
+</td>
+<td><p><a  href="functa94.htm#wp1112935">StructFind</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi61.htm#wp1103422">Day</a></p>
+</td>
+<td><p><a  href="functib5.htm#wp1107244">ListChangeDelims</a></p>
+</td>
+<td><p><a  href="functa95.htm#wp3003045">StructFindKey</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi62.htm#wp1103491">DayOfWeek</a></p>
+</td>
+<td><p><a  href="functib6.htm#wp1107296">ListContains</a></p>
+</td>
+<td><p><a  href="functa96.htm#wp3005152">StructFindValue</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi63.htm#wp1103560">DayOfWeekAsString</a></p>
+</td>
+<td><p><a  href="functib7.htm#wp1107360">ListContainsNoCase</a></p>
+</td>
+<td><p><a  href="functa97.htm#wp2999086">StructGet</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi64.htm#wp1103621">DayOfYear</a></p>
+</td>
+<td><p><a  href="functib8.htm#wp5387249">ListDeleteAt</a></p>
+</td>
+<td><p><a  href="functa98.htm#wp1113006">StructInsert</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi65.htm#wp1103690">DaysInMonth</a></p>
+</td>
+<td><p><a  href="functib9.htm#wp1107463">ListFind</a></p>
+</td>
+<td><p><a  href="functa99.htm#wp1113111">StructIsEmpty</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi66.htm#wp1103759">DaysInYear</a></p>
+</td>
+<td><p><a  href="functb10.htm#wp4695870">ListFindNoCase</a></p>
+</td>
+<td><p><a  href="funca100.htm#wp1113183">StructKeyArray</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi67.htm#wp1103833">DE</a></p>
+</td>
+<td><p><a  href="functb11.htm#wp1107573">ListFirst</a></p>
+</td>
+<td><p><a  href="funca101.htm#wp1113317">StructKeyExists</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi68.htm#wp1103887">DecimalFormat</a></p>
+</td>
+<td><p><a  href="functb12.htm#wp1107623">ListGetAt</a></p>
+</td>
+<td><p><a  href="funca102.htm#wp1113381">StructKeyList</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi69.htm#wp1103928">DecrementValue</a></p>
+</td>
+<td><p><a  href="functb13.htm#wp1107683">ListInsertAt</a></p>
+</td>
+<td><p><a  href="funca103.htm#wp1113520">StructNew</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi70.htm#wp1103962">Decrypt</a></p>
+</td>
+<td><p><a  href="functb14.htm#wp1107735">ListLast</a></p>
+</td>
+<td><p><a  href="funca104.htm#wp3001123">StructSort</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi71.htm#wp1104013">DeleteClientVariable</a></p>
+</td>
+<td><p><a  href="functb15.htm#wp1107782">ListLen</a></p>
+</td>
+<td><p><a  href="funca105.htm#wp1113595">StructUpdate</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi72.htm#wp1104060">DirectoryExists</a></p>
+</td>
+<td><p><a  href="functb16.htm#wp1107839">ListPrepend</a></p>
+</td>
+<td><p><a  href="funca106.htm#wp1113660">Tan</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi73.htm#wp1104101">DollarFormat</a></p>
+</td>
+<td><p><a  href="functb17.htm#wp1107886">ListQualify</a></p>
+</td>
+<td><p><a  href="funca107.htm#wp5030792">TimeFormat</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi74.htm#wp1104156">Duplicate</a></p>
+</td>
+<td><p><a  href="functb18.htm#wp1107972">ListRest</a></p>
+</td>
+<td><p><a  href="funca108.htm#wp1113775">ToBase64</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi75.htm#wp1104201">Encrypt</a></p>
+</td>
+<td><p><a  href="functb19.htm#wp1108022">ListSetAt</a></p>
+</td>
+<td><p><a  href="funca109.htm#wp1113854">ToBinary</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi76.htm#wp1104252">Evaluate</a></p>
+</td>
+<td><p><a  href="functb20.htm#wp1108087">ListSort</a></p>
+</td>
+<td><p><a  href="funca110.htm#wp1225944">ToString</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi77.htm#wp1104297">Exp</a></p>
+</td>
+<td><p><a  href="functb21.htm#wp1108162">ListToArray</a></p>
+</td>
+<td><p><a  href="funca111.htm#wp1113998">Trim</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi78.htm#wp1104357">ExpandPath</a></p>
+</td>
+<td><p><a  href="functb22.htm#wp1108205">ListValueCount</a></p>
+</td>
+<td><p><a  href="funca112.htm#wp1114048">UCase</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi79.htm#wp1104406">FileExists</a></p>
+</td>
+<td><p><a  href="functb23.htm#wp1108281">ListValueCountNoCase</a></p>
+</td>
+<td><p><a  href="funca113.htm#wp1114097">URLDecode</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi80.htm#wp1104451">Find</a></p>
+</td>
+<td><p><a  href="functb24.htm#wp1108358">LJustify</a></p>
+</td>
+<td><p><a  href="funca114.htm#wp1114140">URLEncodedFormat</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi81.htm#wp1104504">FindNoCase</a></p>
+</td>
+<td><p><a  href="functb25.htm#wp1108410">Log</a></p>
+</td>
+<td><p><a  href="funca115.htm#wp4471249">URLSessionFormat</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi82.htm#wp1104557">FindOneOf</a></p>
+</td>
+<td><p><a  href="functa26.htm#wp1108473">Log10</a></p>
+</td>
+<td><p><a  href="funca116.htm#wp4471244">Val</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi83.htm#wp1104605">FirstDayOfMonth</a></p>
+</td>
+<td><p><a  href="functa27.htm#wp1108537">LSCurrencyFormat</a></p>
+</td>
+<td><p><a  href="funca117.htm#wp1114236">ValueList</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi84.htm#wp4738711">Fix</a></p>
+</td>
+<td><p><a  href="functa28.htm#wp1108693">LSDateFormat</a></p>
+</td>
+<td><p><a  href="funca118.htm#wp1114282">Week</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi85.htm#wp1104705">FormatBaseN</a></p>
+</td>
+<td><p><a  href="functa29.htm#wp1108755">LSEuroCurrencyFormat</a></p>
+</td>
+<td><p><a  href="funca119.htm#wp5114794">Wrap</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi86.htm#wp4046631">GetAuthUser</a></p>
+</td>
+<td><p><a  href="functa31.htm#wp1108928">LSIsCurrency</a></p>
+</td>
+<td><p><a  href="funca120.htm#wp1114329">WriteOutput</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi87.htm#wp1104755">GetBaseTagData</a></p>
+</td>
+<td><p><a  href="functa32.htm#wp1108965">LSIsDate</a></p>
+</td>
+<td><p><a  href="funca121.htm#wp4279858">XmlChildPos</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi88.htm#wp1104790">GetBaseTagList</a></p>
+</td>
+<td><p><a  href="functa33.htm#wp1109005">LSIsNumeric</a></p>
+</td>
+<td><p><a  href="funca122.htm#wp4319442">XmlElemNew</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi89.htm#wp1104820">GetBaseTemplatePath</a></p>
+</td>
+<td><p><a  href="functa34.htm#wp1109042">LSNumberFormat</a></p>
+</td>
+<td><p><a  href="funca123.htm#wp4569342">XmlFormat</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi90.htm#wp1104857">GetClientVariablesList</a></p>
+</td>
+<td><p><a  href="functa35.htm#wp1109235">LSParseCurrency</a></p>
+</td>
+<td><p><a  href="funca124.htm#wp4279953">XmlNew</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi91.htm#wp1104906">GetCurrentTemplatePath</a></p>
+</td>
+<td><p><a  href="functa36.htm#wp1109393">LSParseDateTime</a></p>
+</td>
+<td><p><a  href="funca125.htm#wp4280051">XmlParse</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi92.htm#wp1104945">GetDirectoryFromPath</a></p>
+</td>
+<td><p><a  href="functa37.htm#wp1109483">LSParseEuroCurrency</a></p>
+</td>
+<td><p><a  href="funca126.htm#wp4279636">XmlSearch</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi93.htm#wp4739516">GetEncoding</a></p>
+</td>
+<td><p><a  href="functa38.htm#wp1109542">LSParseNumber</a></p>
+</td>
+<td><p><a  href="funca127.htm#wp4280345">XmlTransform</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi94.htm#wp3128141">GetException</a></p>
+</td>
+<td><p><a  href="functa39.htm#wp1109589">LSTimeFormat</a></p>
+</td>
+<td><p><a  href="funca128.htm#wp5213087">Year</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi95.htm#wp1104998">GetFileFromPath</a></p>
+</td>
+<td><p><a  href="functa40.htm#wp1109650">LTrim</a></p>
+</td>
+<td><p><a  href="funca129.htm#wp1114462">YesNoFormat</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi96.htm#wp1105051">GetFunctionList</a></p>
+</td>
+<td><p><a  href="functa41.htm#wp1109700">Max</a></p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi97.htm#wp1955092">GetHttpRequestData</a></p>
+</td>
+<td><p><a  href="functa42.htm#wp1109750">Mid</a></p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/function.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

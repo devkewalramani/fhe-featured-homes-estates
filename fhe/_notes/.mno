@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<info>
+	<infoitem key="MM_Application1" value="njj" />
+	<infoitem key="MM_Application_Count" value="1" />
+	<infoitem key="MM_ConnectionVar1" value="application.DSN;custom" />
+	<infoitem key="MM_ConnectionVar_Count" value="1" />
+</info>

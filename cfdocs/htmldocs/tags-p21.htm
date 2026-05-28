@@ -1,0 +1,110 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfdump</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfdump</h1>
+<h4></h4>
+<p>Outputs the elements, variables and values of most kinds of ColdFusion objects. Useful for debugging. You can display the contents of simple and complex variables, objects, components, user-defined functions, and other elements.</p>
+<h4></h4>
+<p><a  href="tags-pt6.htm#wp2459702">Debugging tags</a>, <a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cfdump <br />   var = &quot;#variable#&quot;<br />   expand = &quot;Yes or No&quot; <br />   label = &quot;text&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a18.htm#wp1097825"><code>cfcookie</code></a><code>, </code><a  href="tags-b13.htm#wp1101730"><code>cfparam</code></a><code>, </code><a  href="tags-a29.htm#wp1844410"><code>cfsavecontent</code></a><code>, </code><a  href="tags-a30.htm#wp1843993"><code>cfschedule</code></a><code>, </code><a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a><code>, </code><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Added the ability to dump COM objects; it displays the methods and Get and Put properties typeinfo information for the object.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>var</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Variable to display. Enclose a variable name in pound signs. </p>
+<p>These kinds of variables yield meaningful <code>cfdump</code> displays: </p>
+<ul><li>array</li>
+<li>CFC</li>
+<li>COM object</li>
+<li>Java object</li>
+<li>simple </li>
+<li>query</li>
+<li>structure</li>
+<li>UDF</li>
+<li>wddx</li>
+<li>xml</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>expand </p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: In Internet Explorer and Mozilla, expands views </li>
+<li>No: contracts expanded views</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>label</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A string; header for the dump output.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The expand/contract display capability is useful when working with large structures, such as XML document objects, structures, and arrays.</p>
+<p>To display a construct, use code such as the following, in which <i>myDoc</i> is a variable of type XmlDocument:</p>
+<pre>&lt;cfif IsXmlDoc(mydoc) is &quot;True&quot;&gt;
+   &lt;cfdump var=&quot;#mydoc#&quot;&gt;
+&lt;/cfif&gt;
+</pre><p>The tag output is color-coded according to data type.</p>
+<p>If a table cell is empty, this tag displays &quot;[empty string]&quot;.</p>
+<h4>&#160;</h4>
+<p>This example shows how to use this tag to display a URL variable. URL variables contain parameters that are passed in a URL string in a page request. </p>
+<pre>&lt;cfdump var=&quot;#URL#&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfimport</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfimport</h1>
+<h4></h4>
+<p>You can use the <code>cfimport</code> tag to import either of the following:</p>
+<ul><li>All ColdFusion pages in a directory, as a tag custom tag library.</li>
+<li>A Java Server Page (JSP) tag library. A JSP tag library is a packaged set of tag handlers that conform to the JSP 1.1 tag extension API. </li>
+</ul><h4></h4>
+<p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+<h4></h4>
+<pre>&lt;cfimport <br />   taglib = &quot;taglib-location&quot;<br />   prefix = &quot;custom&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa3.htm#wp1097308"><code>cfapplication</code></a><code> </code></p>
+<h4></h4>
+<p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>taglib</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Tag library URI. The path must be relative to the web root (and start with /), the current page location, or a directory specified in the Administrator ColdFusion mappings page.</p>
+<ul><li>A directory in which custom ColdFusion tags are stored. In this case, all the cfm pages in this directory are treated as custom tags in a tag library.</li>
+<li>A path to a JAR in a web-application; for example, &quot;/WEB-INF/lib/sometags.jar&quot;</li>
+<li>A path to a tag library descriptor; for example, <br />&quot;/sometags.tld&quot;</li>
+</ul><p><strong>Note:	</strong>You must put JSP custom tag libraries in the<br />/WEB-IN/lib directory. This limitation does not apply to ColdFusion pages.</p></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>prefix</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Prefix by which to access the imported custom CFML tags JSP tags. </p>
+<p>If you import a CFML custom tag directory and specify an empty value, <code>&quot;&quot;</code>, for this attribute, you can call the custom tags without using a prefix. You must specify and use a prefix for a JSP tag library.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example imports the tags from the directory myCustomTags:</p>
+<pre>&lt;cfimport 
+   prefix=&quot;mytags&quot; 
+   taglib=&quot;myCustomTags&quot;&gt;
+</pre><p>You can import multiple tag libraries using one prefix. If there are duplicate tags in a library, the first one takes precedence.</p>
+<p>JSP tags have fixed attributes; however, if the tag supports runtime attribute expressions, most tag libraries support the use of the syntax <code>#expressions#</code>. </p>
+<p>To reference a JSP tag in a CFML page, use the syntax <code>&lt;prefix:tagname&gt;</code>. Set the prefix value in the <code>prefix</code> attribute. </p>
+<p>To use JSP custom tags in a ColdFusion page, follow these steps:</p>
+<ol><li>Put a JSP tag library JAR file (for example, myjsptags.jar) into the ColdFusion server directory wwwroot/WEB-INF/lib. If the tag library has a separate TLD file, put it in the same directory as the JAR file.</li><li>At the top of a CFML page, insert code such as the following:</li><pre>&lt;cfimport
+   prefix=&quot;mytags&quot; 
+   taglib=&quot;/WEB-INF/lib/myjsptags.jar&quot;&gt;</pre> 
+</ol><p>To reference a JSP tag from a JAR file, use the following syntax:</p>
+<pre>&lt;cfoutput&gt;
+   &lt;mytags:helloTag message=&quot;#mymessage#&quot; /&gt;
+&lt;cfoutput&gt;
+</pre><p>The <code>cfimport</code> tag must be on the page that uses the imported tags. For example, if you use a <code>cfimport</code> tag on a page that you include with the <code>cfinclude</code> call, you cannot use the imported tags on the page that has the <code>cfinclude</code> tag. Similarly, if you have a <code>cfimport</code> tag on your Application.cfm page, the imported tags are available on the Application.cfm page only, not on the other pages in the application. ColdFusion does not throw an error in these situations, but the imported tags do not run. </p>
+<p>You cannot use the <code>cfimport</code> tag to suppress output from a tag library.</p>
+<p>For more information, see the Java Server Page 1.1 specification. </p>
+<h4></h4>
+<pre>&lt;h3&gt;cfimport example&lt;/h3&gt;
+&lt;p&gt;This example uses the random JSP tag library that is available from the
+Jakarta Taglibs project, at http://jakarta.apache.org/taglibs/
+
+&lt;cfimport taglib=&quot;/WEB-INF/lib/taglibs-random.jar&quot; prefix=&quot;randomnum&quot;&gt;
+
+&lt;randomnum:number id=&quot;randPass&quot; range=&quot;000000-999999&quot; algorithm=&quot;SHA1PRNG&quot; provider=&quot;SUN&quot; /&gt;
+&lt;cfset myPassword = randPass.random&gt;
+&lt;cfoutput&gt;
+  Your password is #myPassword#&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p62.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

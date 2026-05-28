@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Functions for controlling and using locales</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Functions for controlling and using locales</h1>
+<p>ColdFusion MX provides the following functions that let you specify and identify the locale and format text based on the locale: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Tag or function
+</th>
+<th>Use
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="funct101.htm#wp4552309"><code>GetLocale</code></a></p>
+</td>
+<td><p>Returns the current locale setting.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa27.htm#wp1108537"><code>LSCurrencyFormat</code></a></p>
+</td>
+<td><p>Converts numbers into a string in a locale-specific currency format. For countries that use the euro, the result depends on the JVM version.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa28.htm#wp1108693"><code>LSDateFormat</code></a></p>
+</td>
+<td><p>Converts the date part of a date/time value into a string in a locale-specific date format.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa29.htm#wp1108755"><code>LSEuroCurrencyFormat</code></a></p>
+</td>
+<td><p>Converts a number into a string in a locale-specific currency format. Formats using the euro for all countries that use euro as the currency.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa31.htm#wp1108928"><code>LSIsCurrency</code></a></p>
+</td>
+<td><p>Determines whether a string is a valid representation of a currency amount in the current locale.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa32.htm#wp1108965"><code>LSIsDate</code></a></p>
+</td>
+<td><p>Determines whether a string is a valid representation of a date/time value in the current locale.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa33.htm#wp1109005"><code>LSIsNumeric</code></a></p>
+</td>
+<td><p>Determines whether a string is a valid representation of a number in the current locale.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa34.htm#wp1109042"><code>LSNumberFormat</code></a></p>
+</td>
+<td><p>Converts a number into a string in a locale-specific numeric format.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa35.htm#wp1109235"><code>LSParseCurrency</code></a></p>
+</td>
+<td><p>Converts a string that is a currency amount in the current locale into a formatted number. For countries that use the euro, the result depends on the JVM version.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa36.htm#wp1109393"><code>LSParseDateTime</code></a></p>
+</td>
+<td><p>Converts a string that is a valid date/time representation in the current locale into a date/time object.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa37.htm#wp1109483"><code>LSParseEuroCurrency</code></a></p>
+</td>
+<td><p>Converts a string that is a currency amount in the current locale into a formatted number. Requires euro as the currency for all countries that use the euro.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa38.htm#wp1109542"><code>LSParseNumber</code></a></p>
+</td>
+<td><p>Converts a string that is a valid numeric representation in the current locale into a formatted number.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa39.htm#wp1109589"><code>LSTimeFormat</code></a></p>
+</td>
+<td><p>Converts the time part of a date/time value into a string in a locale-specific date format.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa80.htm#wp5042691"><code>SetLocale</code></a></p>
+</td>
+<td><p>Specifies the locale setting.</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Many functions that have names starting with <code><strong>LS</strong></code> have corresponding functions that do not have this prefix: <a  href="functi59.htm#wp1103264"><code>DateFormat</code></a>, <a  href="funct128.htm#wp4758075"><code>IsDate</code></a>, <a  href="funct135.htm#wp1106573"><code>IsNumeric</code></a>, <a  href="functa48.htm#wp1110053"><code>NumberFormat</code></a>, <a  href="functa51.htm#wp1110355"><code>ParseDateTime</code></a>, and <a  href="funca107.htm#wp5030792"><code>TimeFormat</code></a>. These function use English (US) locale rules.</p><p>If you do not precede calls to the LS functions with a call to the <a  href="functa80.htm#wp5042691"><code>SetLocale</code></a> function, they use the locale defined by the JVM, which typically is the locale of the operating system.</p>
+<p>The following example uses the <a  href="functa28.htm#wp1108693"><code>LSDateFormat</code></a> function to display the current date in the format for each locale supported by ColdFusion MX:</p>
+<pre>&lt;!--- This example shows LSDateFormat ---&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;LSDateFormat Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;LSDateFormat Example&lt;/h3&gt;
+&lt;p&gt;Format the date part of a date/time value using the locale convention. 
+&lt;!--- loop through a list of locales; show date values for Now()---&gt;
+&lt;cfloop list = &quot;#Server.Coldfusion.SupportedLocales#&quot;
+   index = &quot;locale&quot; delimiters = &quot;,&quot;&gt;
+   &lt;cfset oldlocale = SetLocale(locale)&gt;
+
+   &lt;cfoutput&gt;&lt;p&gt;&lt;B&gt;&lt;I&gt;#locale#&lt;/I&gt;&lt;/B&gt;&lt;br&gt;
+      #LSDateFormat(Now(), &quot;mmm-dd-yyyy&quot;)#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;mmmm d, yyyy&quot;)#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;mm/dd/yyyy&quot;)#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;d-mmm-yyyy&quot;)#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;ddd, mmmm dd, yyyy&quot;)#&lt;br&gt;
+      #LSDateFormat(Now(), &quot;d/m/yy&quot;)#&lt;br&gt;
+      #LSDateFormat(Now())#&lt;br&gt;      
+      &lt;hr noshade&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+&lt;/body&gt;
+&lt;/html&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

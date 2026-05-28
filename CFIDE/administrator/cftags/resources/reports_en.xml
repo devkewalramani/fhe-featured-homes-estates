@@ -1,0 +1,78 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="ISO-8859-1">
+<cfsilent>
+<!--
+L10N Resource File
+Section: reports
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="Settings_Summary">Settings Summary</cfcase>
+<cfcase value="report_generated">Report generated on</cfcase>
+<cfcase value="settings_description">
+This report shows the status of all ColdFusion configuration settings. 
+To display the area of the ColdFusion Administrator where you can edit the group settings, 
+click any of the groups in the report.
+</cfcase>
+<cfcase value="rendering">Rendering</cfcase>
+<cfcase value="must_have_session_vars">Sorry, but in order to use this application, you must enable session variables.
+You may do so by enabling session variables on the "Memory Variables" page.</cfcase>
+<cfcase value="report_process">Please wait while the report is processing.</cfcase>
+<cfcase value="yes">Yes</cfcase>
+<cfcase value="no">No</cfcase>
+<cfcase value="status_pagename">System Status</cfcase>
+<cfcase value="status_description">This page allows you to confirm the operational status of various ColdFusion MX features. See the documentation on installing ColdFusion MX for more information.</cfcase>
+<cfcase value="sqllink">ODBC Support</cfcase>
+<cfcase value="nativeregistry">Windows Registry Access</cfcase>
+<cfcase value="verity">Verity Full-Text Search</cfcase>
+<cfcase value="graph">Charting and Graphing</cfcase>
+<cfcase value="cfx">CFX Support</cfcase>
+<cfcase value="com">COM</cfcase>
+<cfcase value="feature">Feature</cfcase>
+<cfcase value="enabled">Enabled?</cfcase>
+<cfcase value="max_requests">Simultaneous request limit</cfcase>
+<cfcase value="timeoutrequests">Timeout requests</cfcase>
+<cfcase value="requesttimelimit">Request time limit</cfcase>
+<cfcase value="default_store">Default client variable store</cfcase>
+<cfcase value="clientstores">Client Stores</cfcase>
+<cfcase value="type">Type</cfcase>
+<cfcase value="purgedata">Purge data after time limit</cfcase>
+<cfcase value="timelimit">Time limit</cfcase>
+<cfcase value="appvars">Application Variables</cfcase>
+<cfcase value="sessvars">Session Variables</cfcase>
+<cfcase value="JDBCURL">JDBC URL</cfcase>
+<cfcase value="restricted_sql">Restricted SQL operations</cfcase>
+<cfcase value="k2_address">K2 server address</cfcase>
+<cfcase value="DocCountExceeded">Doc count exceeded</cfcase>
+<cfcase value="debug_format">Display format</cfcase>
+<cfcase value="execution_times">Execution times</cfcase>
+<cfcase value="times_format">Execution time format</cfcase>
+<cfcase value="times_highlight">Execution time highlight threshold</cfcase>
+<cfcase value="log_slow">Log slow pages</cfcase>
+<cfcase value="log_slow_limit">Slow page time limit</cfcase>
+<cfcase value="proxy_port">Proxy port</cfcase>
+<cfcase value="pub_path">Publish path</cfcase>
+<cfcase value="pub_filename">Publish filename</cfcase>
+<cfcase value="corba_selected">Selected connector</cfcase>
+<cfcase value="passwordsecurity">Password Security</cfcase>
+<cfcase value="securitysandboxes">Security Sandboxes</cfcase>
+<cfcase value="read">Read</cfcase>
+<cfcase value="write">Write</cfcase>
+<cfcase value="execute">Execute</cfcase>
+<cfcase value="delete">Delete</cfcase>
+<cfcase value="enabledDS">Enabled Data Sources</cfcase>
+<cfcase value="disabledTags">Disabled Tags</cfcase>
+<cfcase value="disabledFuncs">Disabled Functions</cfcase>
+<cfcase value="filedir">File/Directory Permissions</cfcase>
+<cfcase value="severport">Sever/Port Permissions</cfcase>
+<cfcase value="none">None</cfcase>
+<cfcase value="all">All</cfcase>
+<cfcase value="allfiledir">All files/directories</cfcase>
+<cfcase value="allserverport">All servers/ports</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

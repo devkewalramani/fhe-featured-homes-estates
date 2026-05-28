@@ -1,0 +1,361 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfgridcolumn</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfgridcolumn</h1>
+<h4></h4>
+<p>Used with the <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> tag in a <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a>. Use this tag to specify column data in a <code>cfgrid</code> control. The font and alignment attributes used in <code>cfgridcolumn</code> override global font or alignment settings defined in <code>cfgrid</code>.</p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cfgridcolumn <br />   name = &quot;column_name&quot;<br />   header = &quot;header&quot;<br />   width = &quot;column_width&quot;<br />   font = &quot;column_font&quot;<br />   fontSize = &quot;size&quot;<br />   italic = &quot;Yes&quot; or &quot;No&quot;<br />   bold = &quot;Yes&quot; or &quot;No&quot;<br />   textColor = &quot;web color&quot; or &quot;expression&quot;<br />   bgColor = &quot;web color&quot; or &quot;expression&quot;<br />   href = &quot;URL&quot;<br />   hrefKey = &quot;column_name&quot;<br />   target = &quot;URL_target&quot;<br />   select = &quot;Yes&quot; or &quot;No&quot;<br />   display = &quot;Yes&quot; or &quot;No&quot;<br />   type = &quot;type&quot;<br />   headerFont = &quot;font_name&quot;<br />   headerFontSize = &quot;size&quot;<br />   headerItalic = &quot;Yes&quot; or &quot;No&quot;<br />   headerBold = &quot;Yes&quot; or &quot;No&quot;<br />   headerTextColor = &quot;web color&quot;<br />   dataAlign = &quot;position&quot;<br />   headerAlign = &quot;position&quot;<br />   numberFormat = &quot;format&quot;<br />   values = &quot;Comma separated strings and/or numeric range&quot;<br />   valuesDisplay = &quot;Comma separated strings and/or numeric range&quot;<br />   valuesDelimiter = &quot;delimiter character&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a><code>, </code><a  href="tags-p54.htm#wp1099725"><code>cfgridrow</code></a><code>, </code><a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a><code>, </code><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior if <code>select = &quot;no&quot;</code>: a user cannot select and edit the cell data, regardless of the <code>cfgrid selectmode</code> attribute value. When clicked, the cell border (and, depending on the <code>selectColor</code> value, the cell background) changes color, but the cell data cannot be edited. </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of grid column element. If grid uses a query, column name must specify name of a query column.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>header</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>Column header text. Used only if <code>cfgrid colHeaders = &quot;Yes&quot;</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>width</p>
+</td>
+<td><p>Optional; see Description</p>
+</td>
+<td><p>Column head width</p>
+</td>
+<td><p>Column width, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>font</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>As specified by <code>cfgrid</code></p>
+</td>
+<td><p>Font of data in column. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>fontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>As specified by <code>cfgrid</code></p>
+</td>
+<td><p>Size of text in column. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>italic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>As specified by <code>cfgrid</code></p>
+</td>
+<td><ul><li>Yes: displays grid control text in italics</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>bold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>As specified by <code>cfgrid</code></p>
+</td>
+<td><ul><li>Yes: displays grid control text in bold</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>textColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Color of grid element text in column, or an expression to manipulate color; hex or text.</p>
+<p>To enter hex value, use the form <code>&quot;##xxxxxx&quot;,</code> where x = 0-9 or A-F; use two pound signs or none. </p>
+<p>You can enter an expression; for example: </p>
+<p><code>textColor= &quot;(C2 LT 0 ? red : pink)&quot;</code></p>
+<p>This means: If value in Column 2 is less than 0, display value in red; otherwise, display value in pink. </p>
+<p>See <a  href="tags-p52.htm#wp3136084">Using expressions in textColor and bgColor attributes</a>.</p>
+<ul><li>Any color, in hex format</li>
+<li>Black</li>
+<li>Red</li>
+<li>Blue</li>
+<li>Magenta</li>
+<li>Cyan</li>
+<li>Orange</li>
+<li>Darkgray</li>
+<li>Pink</li>
+<li>Gray</li>
+<li>White</li>
+<li>Lightgray</li>
+<li>Yellow</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>bgColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Color of background of grid column, or an expression to manipulate color. </p>
+<p>See <a  href="tags-p52.htm#wp3136084">Using expressions in textColor and bgColor attributes</a>.</p>
+<ul><li>Options: same as for <code>textColor</code> attribute</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>href</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>URL o r query column name that contains a URL to hyperlink each grid column with. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>hrefKey</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>The query column to use for the value appended to the <code>href</code> URL of each column, instead of the column's value.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>target</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Frame in which to open link specified in <code>href</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>select</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>Yes: user can select the column in grid control. </li>
+<li>No: user cannot edit column, regardless of <code>cfgrid</code> <code>insert</code> and <code>delete</code> values. If <code>cfgrid</code> <code>selectMode</code><code> = </code><code>&quot;Row&quot;</code> or <code>&quot;Browse&quot;</code>, this value is ignored.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>display</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes</li>
+<li>No: hides column</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;	</p>
+</td>
+<td><ul><li>image: grid displays image that corresponds to value in column (a built-in ColdFusion image name, or an image in cfide\classes directory or subdirectory referenced with relative URL). If image is larger than column cell, it is clipped to fit. Built-in image names are as follows:</li>
+</ul><p>	- cd</p>
+<p>	- computer</p>
+<p>	- document</p>
+<p>	- element</p>
+<p>	- folder</p>
+<p>	- floppy</p>
+<p>	- fixed</p>
+<p>	- remote</p>
+<ul><li>numeric: user can sort grid data numerically</li>
+<li>boolean: column displays as check box; if cell is editable, user can change checkmark</li>
+<li>string_noCase: user can sort grid data as case-insensitive text</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>headerFont</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>as specified by <code>cfgrid</code></p>
+</td>
+<td><p>Column header font</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>headerFontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>as specified by <code>cfgrid</code></p>
+</td>
+<td><p>Column header text size, in pixels</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>headerItalic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>as specified by <code>cfgrid</code></p>
+</td>
+<td><ul><li>Yes: displays column header in italics</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>headerBold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>as specified by <code>cfgrid</code></p>
+</td>
+<td><ul><li>Yes: displays header in bold</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>headerTextColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Color of grid control column header text.</p>
+<ul><li>Options: same as for <code>textColor</code> attribute</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>dataAlign</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>as specified by <code>cfgrid</code></p>
+</td>
+<td><p>Column data alignment: </p>
+<ul><li>Left </li>
+<li>Right </li>
+<li>Center </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>headerAlign</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>as specified by <code>cfgrid</code></p>
+</td>
+<td><p>Column header text alignment:</p>
+<ul><li>Left </li>
+<li>Right </li>
+<li>Center </li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>numberFormat</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Format for displaying numeric data in grid. See <a  href="tags-p53.htm#wp2048675">numberFormat mask characters</a>. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>values</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Formats cells in column as drop-down list boxes; specify items in drop-down list. Example:</p>
+<pre><code>values = &quot;arthur, scott, charles, 1-20, mabel&quot;</code>
+</pre></td>
+</tr>
+<tr valign="top">
+<td><p>valuesDisplay</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Maps elements in values attribute to string to display in drop-down list. Delimited strings and/or numeric range(s). </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>valuesDelimiter</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>, [comma]</p>
+</td>
+<td><p>Delimiter in <code>values</code> and <code>valuesDisplay</code> attributes.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p51.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

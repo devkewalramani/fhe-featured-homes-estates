@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Publishing queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Publishing queries</h1>
+<p>ColdFusion publishes query data types as the WSDL type QueryBean. The QueryBean data type contains two elements, as the following excerpt from a WSDL file shows: </p>
+<pre>&lt;<code><strong>complexType name=&quot;QueryBean&quot;</strong></code>&gt; 
+   &lt;all&gt; 
+      &lt;element name=&quot;data&quot; nillable=&quot;true&quot; type=&quot;intf:<code><strong>ArrayOf_SOAP-ENC_Array</strong></code>&quot; /&gt; 
+      &lt;element name=&quot;ColumnList&quot; nillable=&quot;true&quot;<br />type=&quot;intf:<code><strong>ArrayOf_SOAP-ENC_string</strong></code>&quot; /&gt; 
+   &lt;/all&gt; 
+<code><strong>&lt;/complexType&gt;</strong></code> 
+</pre><p>The following table describes the elements of QueryBean:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Element name
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>ColumnList</p>
+</td>
+<td><p>String array that contains column names</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>data</p>
+</td>
+<td><p>2-dimensional array that contains query data</p>
+</td>
+</tr>
+</table>
+<p>The WSDL file for a QueryBean defines these elements as follows: </p>
+<pre><strong>&lt;complexType name=&quot;ArrayOf_SOAP-ENC_Array&quot;&gt; </strong>
+   &lt;complexContent&gt; 
+      &lt;restriction base=&quot;SOAP-ENC:Array&quot;&gt; 
+         &lt;attribute ref=&quot;SOAP-ENC:arrayType&quot; wsdl:arrayType=&quot;SOAP-ENC:Array[]&quot; /&gt; 
+      &lt;/restriction&gt; 
+   &lt;/complexContent&gt; 
+<strong>&lt;/complexType&gt; </strong>
+<strong>&lt;complexType name=&quot;ArrayOf_SOAP-ENC_string&quot;&gt; </strong>
+   &lt;complexContent&gt; 
+   &lt;restriction base=&quot;SOAP-ENC:Array&quot;&gt; 
+      &lt;attribute ref=&quot;SOAP-ENC:arrayType&quot; wsdl:arrayType=&quot;xsd:string[]&quot; /&gt; 
+   &lt;/restriction&gt; 
+   &lt;/complexContent&gt; 
+<strong>&lt;/complexType&gt; </strong>
+</pre><p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser43.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

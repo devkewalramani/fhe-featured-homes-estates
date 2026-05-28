@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Dynamically populating list boxes</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Dynamically populating list boxes</h1>
+<p>In <a  href="formatd4.htm#wp1096178">Form controls</a>, you hard-coded a form&#39;s list box options. Instead of manually entering the information on a form, you can dynamically populate a list box with database fields. When you code this way, the form page automatically reflects the changes that you make to the database.</p>
+<p>You use two tags to dynamically populate a list box:</p>
+<ul><li>Use the <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag to retrieve the column data from a database table. </li>
+<li>Use the <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> tag with the <code>query</code> attribute within the <code>select</code> tag to dynamically populate the <code>options</code> of this form control.</li>
+</ul><h4>To dynamically populate a list box:</h4>
+<ol><li>Open the file formpage.cfm.</li><li>Modify the file so that it appears as follows:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Input form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+<code><strong>&lt;cfquery name=&quot;GetDepartments&quot; datasource=&quot;CompanyInfo&quot;&gt;</strong></code>
+<code><strong>SELECT DISTINCT Location</strong></code>
+<code><strong>FROM Departmt</strong></code>
+<code><strong>&lt;/cfquery&gt;</strong></code>
+
+&lt;!--- Define the action page in the form tag. 
+   The form variables will pass to this page 
+   when the form is submitted ---&gt;
+
+&lt;form action=&quot;actionpage.cfm&quot; method=&quot;post&quot;&gt;
+
+&lt;!-- text box --&gt;
+&lt;p&gt;
+First Name: &lt;input type=&quot;Text&quot; name=&quot;FirstName&quot; size=&quot;20&quot; maxlength=&quot;35&quot;&gt;&lt;br&gt;
+Last Name: &lt;input type=&quot;Text&quot; name=&quot;LastName&quot; size=&quot;20&quot; maxlength=&quot;35&quot;&gt;&lt;br&gt;
+Salary: &lt;input type=&quot;Text&quot; name=&quot;Salary&quot; size=&quot;10&quot; maxlength=&quot;10&quot;&gt;
+&lt;/p&gt;
+
+&lt;!-- list box --&gt;
+City
+
+<code><strong>&lt;select name=&quot;City&quot;&gt;</strong></code>
+<code><strong>&lt;cfoutput query=&quot;GetDepartments&quot;&gt;</strong></code>
+<code><strong>&lt;option value=&quot;#GetDepartments.Location#&quot;&gt;</strong></code>
+<code><strong>#GetDepartments.Location#</strong></code>
+<code><strong>&lt;/option&gt;</strong></code>
+<code><strong>&lt;/cfoutput&gt;</strong></code>
+<code><strong>&lt;/select&gt;</strong></code>
+
+&lt;!-- radio buttons --&gt;
+&lt;p&gt;
+Department:&lt;br&gt;
+&lt;input type=&quot;radio&quot; name=&quot;Department&quot; value=&quot;Training&quot;&gt;Training&lt;br&gt;
+&lt;input type=&quot;radio&quot; name=&quot;Department&quot; value=&quot;Sales&quot;&gt;Sales&lt;br&gt;
+&lt;input type=&quot;radio&quot; name=&quot;Department&quot; value=&quot;Marketing&quot;&gt;Marketing&lt;br&gt;
+&lt;input type=&quot;radio&quot; name=&quot;Department&quot; value=&quot;HR&quot;&gt;HR&lt;br&gt;
+&lt;/p&gt;
+
+&lt;!-- check box --&gt;
+&lt;p&gt;
+Contractor? &lt;input type=&quot;checkbox&quot; name=&quot;Contractor&quot; value=&quot;Yes&quot; checked&gt;Yes
+&lt;/p&gt;
+
+&lt;!-- reset button --&gt;
+&lt;input type=&quot;reset&quot; name=&quot;ResetForm&quot; value=&quot;Clear Form&quot;&gt;
+
+&lt;!-- submit button --&gt;
+&lt;input type=&quot;submit&quot; name=&quot;SubmitForm&quot; value=&quot;Submit&quot;&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as formpage.cfm.</li><li>View formpage.cfm in a browser. </li><p>The changes that you just made appear in the form.</p>
+<p>Remember that you need an action page to submit values. </p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;GetDepartments&quot;
+datasource=&quot;CompanyInfo&quot;&gt;
+SELECT DISTINCT Location
+FROM Departmt
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Get the locations of all departments in the Departmt table. The DISTINCT clause eliminates duplicate location names from the returned query results. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;select name=&quot;City&quot;&gt;
+&lt;cfoutput query=&quot;GetDepartments&quot;&gt;
+&lt;option value=&quot;#GetDepartments.Location#&quot;&gt;
+#GetDepartments.Location#
+&lt;/option&gt;
+&lt;/cfoutput&gt;
+&lt;/select&gt;
+</pre></td>
+<td><p>Populate the City selection list from the Location column of the GetDepartments query. The control has one option for each row returned by the query.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

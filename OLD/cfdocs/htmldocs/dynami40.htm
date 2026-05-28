@@ -1,0 +1,146 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Single-character regular expressions </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Single-character regular expressions </h1>
+<p>The following rules govern regular expressions that match a single character:</p>
+<ul><li>Special characters are:<code> + * ? . [ ^ $ ( ) { | \ </code></li>
+<li>Any character that is not a special character or escaped by being preceded by the backslash (\) matches itself.</li>
+<li>A backslash (\) followed by any special character matches the literal character itself, that is, the backslash escapes the special character.</li>
+<li>A period (.) matches any character except newline.</li>
+<li>A set of characters enclosed in brackets ([]) is a one-character regular expression that matches any of the characters in that set. For example, &quot;[akm]&quot; matches an &quot;a&quot;, &quot;k&quot;, or &quot;m&quot;. If you include ] (closing square bracket) in square brackets, it must be the first character. Otherwise, it does not work, even if you use \].</li>
+<li>A dash can indicate a range of characters. For example, &quot;[a-z]&quot; matches any lowercase letter.</li>
+<li>If the first character of a set of characters in bracket is the caret (^), the expression matches any character except those in the set. It does not match the empty string. For example: [^akm] matches any character except &quot;a&quot;, &quot;k&quot;, or &quot;m&quot;. The caret loses its special meaning if it is not the first character of the set.</li>
+<li>You can make regular expressions case insensitive by substituting individual characters with character sets, for example, [Nn][Ii][Cc][Kk].</li>
+<li>You can use the following escape sequences to match specific characters or character classes:</li>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Escape<br />seq
+</th>
+<th><br />Matches
+</th>
+<th>Escape<br />seq
+</th>
+<th><br />Meaning
+</th>
+</tr>
+<tr valign="top">
+<td><p>[\b]</p>
+</td>
+<td><p>Backspace</p>
+</td>
+<td><p>\s</p>
+</td>
+<td><p>Any of the following white space characters: space, tab, form feed, and line feed.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\b</p>
+</td>
+<td><p>A word boundary such as a <br />space</p>
+</td>
+<td><p>\S</p>
+</td>
+<td><p>Any character except the white space characters matched by \s</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\B</p>
+</td>
+<td><p>A non-word boundary</p>
+</td>
+<td><p>\t</p>
+</td>
+<td><p>Tab</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\cX</p>
+</td>
+<td><p>The control character Ctrl-x. For example, \cv matches Ctrl-v, the usual control character for <br />pasting text.</p>
+</td>
+<td><p>\v</p>
+</td>
+<td><p>Vertical tab</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\d</p>
+</td>
+<td><p>A digit character [0-9]</p>
+</td>
+<td><p>\w</p>
+</td>
+<td><p>An alphanumeric character or underscore. The equivalent of [A-Za-z0-9_]</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\D</p>
+</td>
+<td><p>Any character except a digit</p>
+</td>
+<td><p>\W</p>
+</td>
+<td><p>Any character not matched by \w. The equivalent of [^A-Za-z0-9_]</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\f</p>
+</td>
+<td><p>Form feed</p>
+</td>
+<td><p>\n</p>
+</td>
+<td><p>Backreference to the nth expression in parentheses. See <a  href="dynami42.htm#wp1132048">Backreferences</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\n</p>
+</td>
+<td><p>Line feed</p>
+</td>
+<td><p>\o<i>octal</i></p>
+</td>
+<td><p>The character represented in the ASII character table by the specified octal number</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>\r</p>
+</td>
+<td><p>Carriage return</p>
+</td>
+<td><p>\xhex</p>
+</td>
+<td><p>The character represented in the ASCII character table by the specified hexadecimal number </p>
+</td>
+</tr>
+</table> 
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami40.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

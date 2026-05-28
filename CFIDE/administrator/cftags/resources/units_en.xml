@@ -1,0 +1,64 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+<!--
+L10N Resource File
+Units (used by reports section)
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+
+<cfswitch expression="#attributes.id#">
+
+<cfcase value="yes">Yes</cfcase>
+
+<cfcase value="no">No</cfcase>
+
+<cfcase value="years">years</cfcase>
+
+<cfcase value="months">months</cfcase>
+
+<cfcase value="days">days</cfcase>
+
+<cfcase value="horus">hours</cfcase>
+
+<cfcase value="minutes">minutes</cfcase>
+
+<cfcase value="seconds">seconds</cfcase>
+
+<cfcase value="milliseconds">milliseconds</cfcase>
+
+<cfcase value="milliseconds_abbrev">ms</cfcase>
+
+<cfcase value="severity_debug">Debug</cfcase>
+
+<cfcase value="severity_information">Information</cfcase>
+
+<cfcase value="severity_warning">Warning</cfcase>
+
+<cfcase value="severity_error">Error</cfcase>
+
+<cfcase value="once">Once</cfcase>
+
+<cfcase value="daily">Daily</cfcase>
+
+<cfcase value="weekly">Weekly</cfcase>
+
+<cfcase value="monthly">Monthly</cfcase>
+
+<cfcase value="custom">Custom</cfcase>
+
+<cfcase value="kilobytes_abbrev">KB</cfcase>
+
+<cfcase value="megabytes_abbreb">MB</cfcase>
+
+<cfcase value="memory_cache">Memory Cache</cfcase>
+
+<cfcase value="disk_cache">Disk Cache</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>

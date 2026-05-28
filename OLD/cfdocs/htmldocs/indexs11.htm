@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Indexing and building a search interface with the Verity Wizard </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Indexing and building a search interface with the Verity Wizard </h1>
+<p>If you have HomeSite+, you can use the Verity Wizard to generate a basic search and index interface. Use the following procedure to quickly create a search application for a collection. This procedure assumes the following:</p>
+<ul><li>There is an empty Verity collection to hold the indexed data. For details on how to use the ColdFusion MX Administrator to create a collection, see <a  href="indexse8.htm#wp1142586">Creating a collection with the ColdFusion MX Administrator</a>.</li>
+<li>A directory contains files of several types, such as text, word processing, spreadsheet, and HTML. If this directory is within your <i>web_root</i>, then you can view the files from the web browser.</li>
+<li>Some of these files contain a search target word(s).</li>
+<li>There is an available directory to hold the four ColdFusion pages that the wizard generates.</li>
+</ul><h4>To build a search interface using the Verity Wizard:</h4>
+<ol><li>In HomeSite+, select File &gt; New.</li><li>In the New Document window, click the CFML tab.</li><li>Double-click the Verity Wizard.</li><p>The Verity Application window appears:</p>
+<br />
+<img src="images/search14.jpg" alt="The Verity Application window of the Verity Wizard." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Enter the following information:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Description
+</th>
+<th>Example
+</th>
+</tr>
+<tr valign="top">
+<td><p>Title</p>
+</td>
+<td><p>Appears at the top of each generated ColdFusion page.</p>
+</td>
+<td><p>Search CF Documentation</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Directory</p>
+</td>
+<td><p>Contains the generated ColdFusion pages. The directory should be under your <i>web_root</i> so that you can view ColdFusion pages in the web browser.</p>
+</td>
+<td><p><i>web_root</i>\vw_generated</p>
+</td>
+</tr>
+</table>
+<li>Click Next.</li><p>The Select Collection window appears:</p>
+<br />
+<img src="images/search_v.jpg" alt="The Select Collection window of the Verity Wizard." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Enter the following information:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Description
+</th>
+<th>Example
+</th>
+</tr>
+<tr valign="top">
+<td><p>Collection Name</p>
+</td>
+<td><p>The name of the collection you created in the ColdFusion MX Administrator (or by using the <a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a> tag).</p>
+</td>
+<td><p>DemoDocs</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Language</p>
+</td>
+<td><p>The language used to create the collection (English is the default).</p>
+</td>
+<td><p>english</p>
+</td>
+</tr>
+</table>
+<li>Click Next.</li><p>The Indexing Settings window appears:</p>
+<br />
+<img src="images/search11.jpg" alt="The Index Setting window of the Verity Wizard." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Enter the following information:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Description
+</th>
+<th>Example
+</th>
+</tr>
+<tr valign="top">
+<td><p>Directory Path</p>
+</td>
+<td><p>The directory that contains the documents to be indexed.</p>
+</td>
+<td><p>C:\CFusionMX\wwwroot\cfdocs</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Recursively Index Subdirectories</p>
+</td>
+<td><p>(Optional) Extends the indexing operation to all directories below the selected path.</p>
+</td>
+<td><p>enabled (default)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>File Extensions</p>
+</td>
+<td><p>The type(s) of files to index. Use a comma to separate multiple file types.</p>
+</td>
+<td><p>.htm, .html, .xml</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Return URL</p>
+</td>
+<td><p>(Optional) If your documents are beneath the <i>web_root</i>, enter a URL that corresponds to the Directory Path.</p>
+</td>
+<td><p>http://127.0.0.1:8500/cfdocs/</p>
+</td>
+</tr>
+</table>
+<li>Click Finish.</li><p>The wizard generates four ColdFusion pages to the directory you specified in <a  href="indexs11.htm#wp1136255">step 4</a>, and displays an output summary.</p>
+<p><strong>Note: </strong>The filenames are in the format <i>pagetitle</i>_V<i>pagename</i>.cfm, where <i>pagetitle</i> is the value you specified in <a  href="indexs11.htm#wp1136255">step 4</a> and <i>pagename</i> is SearchForm, SearchResult, OpenFile, or PathIndexing.</p><li>Click Close.</li><p>The wizard closes and the files open in HomeSite+ (you can adjust its size to display all file tabs).</p>
+<li>Browse the SearchForm page in HomeSite+. </li><p>Alternatively, you can use the web browser; if you do so, enter an HTTP URL that corresponds to your SearchForm, such as:<br />http://127.0.0.1:8500/vw_generated/SearchCFDocumentation_VSearchForm.cfm:</p>
+<br />
+<img src="images/search_5.jpg" alt="The search form defined in the Verity Wizard" border="0" hspace="0" vspace="0"/>
+<br />
+<li>Click the Index link at the bottom of the page.</li><p>A confirmation message appears when indexing successfully completes.</p>
+<li>Click the web browser's back button to return to the search form.</li><li>Enter your search term(s); for example, Verity AND data source.</li><p><strong>Tip: </strong>For more information on the Verity search syntax, see <a  href="indexseb.htm#wp1160419">Using Verity Search Expressions</a>.</p><li>Click Search.</li><p>The following compilation error might display:</p>
+<p><code>Invalid parser construct found on line 46 at position 49. ColdFusion was looking at the following text:&#39;</code></p>
+<p>To correct this error, do the following:</p>
+<ol><li>In HomeSite+, open the SearchResult page in Edit mode; for example, WizardDocDemo_VSearchResult.cfm.</li><li>In line 46, delete the pound signs that precede the hexadecimal color codes. The correct code is: </li><pre><code>&#160; &lt;TR bgcolor=&quot;#IIf(CurrentRow Mod 2, DE(&#39;FFFFFF&#39;), DE(&#39;FFFFCF&#39;))#&quot;&gt;</code></pre><li>Save the file.</li><li>Browse the SearchForm page and enter the search target.</li><p>Your search results appear:</p>
+<br />
+<img src="images/search_7.jpg" alt="The search results generated from the search form" border="0" hspace="0" vspace="0"/>
+<br />
+<p>If you entered a Return URL value and your documents are beneath your <i>web_root</i> (as in this procedure), you can click the link to open them.</p>
+</ol></ol><p>You now have Verity search capability for your ColdFusion application. You can edit the generated ColdFusion pages or copy the generated code into the current pages to better integrate with your application. </p>
+<p>You can create a search interface without using the Verity Wizard. The remainder of this chapter describes how to write CFML code that is functionally identical to the pages generated by the wizard. You can write the code using your text editor and preview it in the web browser.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexs11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Lesson 2: Writing Your First ColdFusion Application </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Lesson 2: Writing Your First ColdFusion Application </h1>
+<p>In this lesson, you begin the construction of a ColdFusion web application for the fictitious company, Compass Travel. The exercises in this lesson guide you through the steps of creating queries and forms to search for and display trip offering information from the Compass Travel relational database.</p>
+<p>This lesson explains how to do the following tasks:</p>
+<ul><li>Construct a query to retrieve information from a database.</li>
+<li>Develop a search form to accept user criteria.</li>
+<li>Use dynamic SQL to build a flexible search query.</li>
+<li>Develop a results form to display the result of the search.</li>
+</ul><h4>ColdFusion tags and functions introduced in this lesson</h4>
+<p>The following table identifies the ColdFusion tags and functions that you use in this lesson to build your first ColdFusion application:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Element
+</th>
+<th>Type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>PreserveSingleQuotes
+</pre></td>
+<td><p> Function</p>
+</td>
+<td><p>Enables you to use single quotation marks in variables used in SQL statements.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfoutput
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Instructs the server to show the results of variables, functions, or text that is specified between the <code>cfoutput</code> start and end tags.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfquery
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Submits SQL statements to a JDBC data source.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>cfif
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Creates conditional statements.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>cfset
+</pre></td>
+<td><p>Tag</p>
+</td>
+<td><p>Defines a ColdFusion variable. If the variable already exists, <code>cfset</code> resets it to the specified value.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/build_1s.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

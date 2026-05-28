@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Specifying connection string arguments</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Specifying connection string arguments</h1>
+<p>You can use the ColdFusion MX Administrator to specify connection string arguments for data sources that use the Microsoft Access, ODBC Socket, MYSQL, or DB2 drivers. In the Advanced Settings page for one of these drivers,in the Connection String field, enter name=value pairs separated by a semicolon. The Administrator configures the following ODBC connection string:</p>
+<pre>DSN=odbcdsnname;APP=RaiseGenerator;WSID=TWriter01
+</pre><p>In the preceding string, <code>odbcdsnname</code> is the name of the ODBC DSN. This is the string that the Microsoft Access or ODBC Socket driver uses to connect to the data source at runtime.</p>
+<p><strong>Note: </strong>The <code>connectstring</code> tag attribute (<code>cfquery</code> tag) is not supported in ColdFusion MX.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/datasou6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

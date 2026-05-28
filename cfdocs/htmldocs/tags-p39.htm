@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfftp</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfftp</h1>
+<h4></h4>
+<p>Lets users implement File Transfer Protocol (FTP) operations. </p>
+<h4></h4>
+<p><a  href="tags-pt9.htm#wp2459859">File management tags</a>, <a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+<h4></h4>
+<p>The tag syntax depends on the <code>action</code> attribute value. See the following sections:</p>
+<ul><li><a  href="tags-p40.htm#wp1800595">cfftp: Opening and closing FTP server connections</a></li>
+<li><a  href="tags-p41.htm#wp3491135">cfftp: Connection: File and directory operations</a></li>
+<li><a  href="tags-p42.htm#wp3490627">cfftp action = &quot;listDir&quot;</a></li>
+</ul><h4></h4>
+<p><a  href="tags-p58.htm#wp1632966"><code>cfhttp</code></a><code>, </code><a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a><code>, </code><a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a><code>, </code><a  href="tags-b14.htm#wp1101854"><code>cfpop</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Deprecated the <code>agentname</code> attribute. It might not work, and might cause an error, in later releases. </p>
+<h4></h4>
+<p>Use this tag to move files between a ColdFusion server and an FTP server.</p>
+<p>This tag does not move files between a ColdFusion server and a client browser. You do this as follows:</p>
+<ul><li>To transfer files from a client to a ColdFusion server: <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a><code> action = &quot;upload&quot;</code></li>
+<li>To transfer files from a ColdFusion server to a client: the <a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a> tag</li>
+</ul><h4>Security settings</h4>
+<p>ColdFusion MX security settings can prevent the <code>cfftp</code> tag from executing. If you run ColdFusion applications on a server that is used by multiple customers, consider the security of the files that the customer can move. For more information, see <i>Configuring and Administering ColdFusion MX</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p39.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

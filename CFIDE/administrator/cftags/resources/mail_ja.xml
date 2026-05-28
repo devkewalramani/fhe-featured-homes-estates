@@ -1,0 +1,128 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: Mail
+
+Locale: English (en)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="pagename">メール設定</cfcase>
+
+<cfcase value="conn_ok">接続の確認に成功しました。</cfcase>
+
+<cfcase value="conn_fail">接続の確認に失敗しました。</cfcase>
+
+<cfcase value="connection">メールサーバーの設定</cfcase>
+
+<cfcase value="server">メールサーバー</cfcase>
+
+<cfcase value="server_tip"> SMTP メールメッセージを送信するためのサーバーを指定してください。インターネットアドレス （mail.company.com など） やメールサーバーの IP アドレス （127.0.0.1 など） を指定できます。ご使用のメールサーバーに認証が必要な場合は、<tt>user:password@mail.company.com</tt> の形式で、ユーザー名とパスワードを指定できます。 
+    </cfcase>
+
+<cfcase value="verify">メールサーバーの接続の確認</cfcase>
+
+<cfcase value="verify_tip"> このフォームを送信するときに、このメールサーバーに接続できることを ColdFusion で確認する場合は、このチェックボックスを選択してください。 </cfcase>
+
+<cfcase value="port">サーバーポート</cfcase>
+
+<cfcase value="port_tip"> メールサーバーのデフォルトポート番号です。標準の SMTP メールサーバーポートは 25 です。 </cfcase>
+
+<cfcase value="BackupMailServers">バックアップメールサーバー</cfcase>
+
+<cfcase value="BackupMailServers_tip"> SMTP メールメッセージを送信するためのバックアップサーバーを指定してください。複数のサーバーの場合は、名前をカンマで区切ります。デフォルト以外のポート番号を指定する場合は、コロンを使用します (たとえば、mail.company.com:123)。ご使用のメールサーバーに認証が必要な場合は、<tt>user:password@mail.company.com</tt> の形式で、ユーザー名とパスワードを指定できます。 
+      </cfcase>
+
+<cfcase value="MaintainConnections">メールサーバーへの接続を維持します</cfcase>
+
+<cfcase value="MaintainConnections_tip"> メッセージの配達後、メールサーバーへの接続を閉じずに再利用する場合は、このチェックボックスを選択してください (推奨)。</cfcase>
+
+<cfcase value="timeout">接続タイムアウト (秒)</cfcase>
+
+<cfcase value="timeout_tip"> ColdFusion がメールサーバーからの応答を待つ時間を指定してください。</cfcase>
+
+<cfcase value="spoolsettings">メールスプールの設定</cfcase>
+
+<cfcase value="scheduler">スプール間隔 (秒)</cfcase>
+
+<cfcase value="scheduler_tip"> スプールされたメールをメールスプーラが処理するために待つ時間を指定してください。 </cfcase>
+
+<cfcase value="MaxDeliveryThreads">メール配達スレッド</cfcase>
+
+<cfcase value="MaxDeliveryThreads_tip"> 
+スプールされたメールを ColdFusion が配達するために使用する同時スレッドの最大数を指定してください。数字が大きいほど、配達するメールメッセージの量が増加することを意味します。 
+  </cfcase>
+
+<cfcase value="SpoolEnable">配達されるメールメッセージをスプールします</cfcase>
+
+<cfcase value="SpoolToMemory">スプール先</cfcase>
+
+<cfcase value="spoolto_disk">ディスク</cfcase>
+
+<cfcase value="spoolto_memory">メモリ</cfcase>
+
+<cfcase value="SpoolEnable_tip"> 配達するメッセージをメールスプーラにスプールさせる場合は、このチェックボックスを選択します (推奨)。選択しない場合は、メールスプーラはページの処理中にメッセージを配達しようとします。</cfcase>
+
+<cfcase value="SpoolToMemory_tip"> ディスクへのスプールはより安全です。メッセージがディスクに書き込まれ、ColdFusion MX が再起動されても配達されるからです。 メモリへのスプールはパフォーマンスを大きく向上させますが、追加メモリを必要とし、メッセージの保管は安全ではありません。 </cfcase>
+
+<cfcase value="MaxMessagesInMemory">メモリにスプールされるメッセージの最大数</cfcase>
+
+<cfcase value="MaxMessagesInMemory_tip"> 
+ColdFusion がディスクへのスプールへ切り替える前に、メモリ内に保つメッセージの最大数を指定してください。 </cfcase>
+
+<cfcase value="logging">メールロギングの設定</cfcase>
+
+<cfcase value="severity">エラーログの厳格度</cfcase>
+
+<cfcase value="severity_debug">デバッグ</cfcase>
+
+<cfcase value="severity_information">情報</cfcase>
+
+<cfcase value="severity_warning">警告</cfcase>
+
+<cfcase value="severity_tip">
+ロギングする SMTP 関連のエラーメッセージのタイプを選択してください。
+</cfcase>
+
+<cfcase value="logsent">ColdFusion から送信されるメールメッセージをすべてロギング</cfcase>
+
+<cfcase value="logsent_tip"> メッセージの送信者、受信者、件名をログファイルに保存する場合は、このチェックボックスを選択してください。 </cfcase>
+
+<cfcase value="charsetsetting">メール文字セット設定</cfcase>
+
+<cfcase value="charset">デフォルト CFMail 文字設定</cfcase>
+
+<cfcase value="error_update"><cfoutput>
+メール設定を更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="error_notest">
+メールサーバーの接続はテストされませんでした。<br/>
+</cfcase>
+
+<cfcase value="error_get"><cfoutput>
+メール設定を取り出せません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="severity_error">エラー</cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

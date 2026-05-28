@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfcache</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfcache</h1>
+<h4></h4>
+<p>Stores a copy of a page on the server and/or client computer, to improve page rendering performance. To do this, the tag creates temporary files that contain the static HTML returned from a ColdFusion page.</p>
+<p>Use this tag if it is not necessary to get dynamic content each time a user accesses a page. </p>
+<p>You can use this tag for simple URLs and for URLs that contain URL parameters.</p>
+<h4></h4>
+<p><a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+<h4></h4>
+<pre>&lt;cfcache <br />   action = &quot;action&quot;<br />   directory = &quot;directory_name&quot;<br />   timespan = &quot;value&quot;<br />   expireURL = &quot;wildcarded_URL_reference&quot;<br />   username = &quot;username&quot;<br />   password = &quot;password&quot;<br />   port = &quot;port_number&quot;<br />   protocol = &quot;protocol&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p37.htm#wp2130748"><code>cfflush</code></a><code>, </code><a  href="tags-p56.htm#wp1355655"><code>cfheader</code></a><code>, </code><a  href="tags-p57.htm#wp1099843"><code>cfhtmlhead</code></a><code>, </code><a  href="tags-pc6.htm#wp1103514"><code>cfsetting</code></a><code>, </code><a  href="tags-pc7.htm#wp1103549"><code>cfsilent</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<ul><li>Deprecated the <code>timeout</code> and <code>cachedirectory</code> attributes. They might not work, and might cause an error, in later releases. </li>
+<li>Added the <code>timespan</code> attribute. </li>
+<li>Changed how pages are cached: the default <code>action</code> attribute value, <code>cache</code>, caches a page on the server and the client. (In earlier releases, this option cached a page only on the server.) </li>
+<li>Changed the source of the <code>protocol</code> and <code>port</code> values: the default <code>protocol</code> and <code>port</code> values are now taken from the current page URL. (In earlier releases, they were <code>&quot;http&quot;</code>and <code>&quot;80&quot;</code>, respectively.) </li>
+<li>Changed how session state is handled when caching a page: this tag can cache pages that depend on session state, including pages that are secured with a ColdFusion login. (In earlier releases, the session state was cleared when caching the page, causing authentication to be lost.)</li>
+<li>Changed how files are cached: this tag uses a hash() of the URL for the filename to cache a file. (In earlier releases, ColdFusion used the cfcache.map file.)</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>cache</p>
+</td>
+<td><ul><li>cache: server-side and client-side caching.</li>
+<li>flush: refresh cached page(s). </li>
+<li>clientcache: browser-side caching only. To cache a personalized page, use this option.</li>
+<li>servercache: server-side caching only. Not recommended.</li>
+<li>optimal: same as &quot;cache&quot;. </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>directory</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>cf_root/cache </p>
+</td>
+<td><p>Absolute path of cache directory. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>timespan</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Page is flushed only when <code>cfcache action = &quot;flush&quot;</code> is executed</p>
+</td>
+<td><p>The interval until the page is flushed from the cache. </p>
+<ul><li>A decimal number of days. For example:</li>
+</ul><p>	- &quot;.25&quot;, for one-fourth day (6 hours)</p>
+<p>	- &quot;1&quot;, for one day</p>
+<p>	- &quot;1.5&quot;, for one and one half days</p>
+<ul><li>A return value from the <a  href="functi53.htm#wp1102715">CreateTimeSpan</a> function. For example:<br /><code>&quot;#CreateTimeSpan(0, 6, 0, 0)#&quot;</code></li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>expireURL</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Flush all cached pages</p>
+</td>
+<td><p>Used with <code>action = </code><code>&quot;flush&quot;</code>. A URL reference. ColdFusion matches it against the mappings in the specified cache directory. Can include wildcards. For example: <code>&quot;*/view.cfm?id=*&quot;</code><code>.</code> </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>username</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A username. Provide this if the page requires authentication at the web server level.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>password</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A password. Provide this if the page requires authentication at the web server level.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>port</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>The current page port</p>
+</td>
+<td><p>Port number of the web server from which the URL is requested. In the internal call from <code>cfcache</code> to <code>cfhttp</code>, ColdFusion resolves each URL variable in the page; this ensures that links in the page remain functional. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>protocol</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>The current page protocol</p>
+</td>
+<td><p>Protocol that is used to create URL from cache.</p>
+<ul><li>http:// </li>
+<li>https://</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>Use this tag in pages whose content is not updated frequently. Taking this action can greatly improve the performance of your application.</p>
+<p>The output of a cached page is stored in a file on the client browser and/or the ColdFusion server. Instead of regenerating and redownloading the output of the page, each time it is requested, ColdFusion uses the cached output. ColdFusion regenerates and downloads the page only when the cache is flushed, as specified by the <code>timespan</code> attribute, or by invoking <code>cfcache action=flush</code>.</p>
+<p>To enable a simple form of caching, put a <code>cfcache</code> tag, specifying the <code>timespan</code> attribute, at the top of a page. Each time the specified time span passes, ColdFusion flushes (deletes) the copy of the page from the cache and caches a new copy for users to access.</p>
+<p>You can specify client-side caching or a combination of client-side and server-side caching (the default), using the action attribute. The advantage of client-side caching is that it requires no ColdFusion resources; the browser stores pages in its own cache, improving performance. The advantage of combination caching is that it optimizes server performance; if the browser does not have a cache of the page, the server can get data from its own cache. (Macromedia recommends that you do not use server-side only caching. Macromedia recommends that you use combination caching.)</p>
+<p>If a page contains personalized content, use the <code>action = &quot;clientcache&quot;</code> option to avoid the possibility of caching a personalized copy of a page for other users.</p>
+<p>Debug settings have no effect on <code>cfcache</code> unless the application page enables debugging. When generating a cached file, <code>cfcache</code> uses <code>cfsetting showDebugOutput = &quot;No&quot;</code>.</p>
+<p>The cfcache tag evaluates each unique URL, including URL parameters, as a distinct page, for caching purposes. For example, the output of http://server/view.cfm?id=1 and the output of http://server/view.cfm?id=2 are cached separately.</p>
+<p>The <code>cfcache</code> tag uses the <code>cfhttp</code> tag to get the contents of a page to cache. If there is an HTTP error accessing the page, the contents are not cached. If a ColdFusion error occurs, the error is cached.</p>
+<h4></h4>
+<pre>&lt;!--- This example produces as many cached files as there are <br />URL parameter permutations. ---&gt;
+&lt;cfcache
+    timespan=&quot;#createTimeSpan(0,0,10,0)#&quot;&gt;
+&lt;body&gt;
+
+&lt;h3&gt;This is a test of some simple output&lt;/h3&gt;
+&lt;cfparam name = &quot;URL.x&quot; default = &quot;no URL parm passed&quot; &gt;
+&lt;cfoutput&gt;The value of URL.x = # URL.x #&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pa8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

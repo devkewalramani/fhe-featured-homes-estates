@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfinclude</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfinclude</h1>
+<h4></h4>
+<p>Embeds references to ColdFusion pages in CFML. You can embed <code>cfinclude</code> tags recursively. For another way to encapsulate CFML, see <a  href="tags-pb4.htm#wp1810047">cfmodule</a>. (A ColdFusion page was formerly sometimes called a ColdFusion template or a template.)</p>
+<h4></h4>
+<p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a>, <a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+<h4></h4>
+<pre>&lt;cfinclude <br />   template = &quot;template_name&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa8.htm#wp1097532"><code>cfcache</code></a><code>, </code><a  href="tags-p37.htm#wp2130748"><code>cfflush</code></a><code>, </code><a  href="tags-p56.htm#wp1355655"><code>cfheader</code></a><code>, </code><a  href="tags-p57.htm#wp1099843"><code>cfhtmlhead</code></a><code>, </code><a  href="tags-pc6.htm#wp1103514"><code>cfsetting</code></a><code>, </code><a  href="tags-pc7.htm#wp1103549"><code>cfsilent</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed error behavior: if you use this tag to include a CFML page whose length is zero bytes, you do not get an error. </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>template</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A logical path to a ColdFusion page.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>ColdFusion searches for included files in the following sequence:</p>
+<ol><li>In the directory of the current page</li><li>In directories mapped in the ColdFusion Administrator for the included file</li></ol><p>The included file must be a syntactically correct and complete CFML page. For example, to output data from within the included page, you must have a <code>cfoutput</code> tag, including the end tag, on the included page, not the referring page. Similarly, you cannot span a <code>cfif</code> tag across the referring page and the included page; it must be complete within the included page.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of cfinclude to paste CFML <br />or HTML code into another page dynamically ---&gt;
+
+&lt;h4&gt;This example includes the main.htm page from the CFDOCS directory. <br />The images do not display, because they are located in <br />a separate directory. However, the page appears fully rendered <br />within the contents of this page.&lt;/h4&gt;
+&lt;cfinclude template = &quot;/cfdocs/main.htm&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p63.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

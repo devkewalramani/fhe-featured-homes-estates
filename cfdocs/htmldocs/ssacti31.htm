@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Referencing HTTP Post parameters in the CF.http function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Referencing HTTP Post parameters in the CF.http function</h1>
+<p>To pass HTTP <code>Post</code> parameters in the <code>CF.http</code> function, you must construct an array of objects and assign this array to a variable named <code>params</code>. The following arguments can only be passed as an array of objects in the <code>params</code> argument of the <code>CF.http</code> function: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>The variable name for data that is passed</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>type</p>
+</td>
+<td><p>Transaction type:</p>
+<ul><li>URL</li>
+<li>FormField</li>
+<li>Cookie</li>
+<li>CGI</li>
+<li>File</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Value of URL, FormField, Cookie, File, or CGI variables that are passed</p>
+</td>
+</tr>
+</table>
+<p>In the following example, the <code>CF.http</code> function passes HTTP <code>Post</code> parameters in an array of objects: </p>
+<pre>function postWithParamsAndUser()
+{
+   // Set up the array of Post parameters. These are just like cfhttpparam tags.
+   params = new Array();
+   params[1] = {name:&quot;arg2&quot;, type:&quot;URL&quot;, value:&quot;value2&quot;};
+
+   url = &quot;http://localhost:8500/&quot;;
+
+   // Invoke with the method, url, params, username, and password
+   result = CF.http(&quot;post&quot;, url, params, &quot;karl&quot;, &quot;salsa&quot;);
+   return result.get(&quot;Filecontent&quot;);
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

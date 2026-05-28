@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example: validating an e-mail address</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example: validating an e-mail address</h1>
+<p>The following example validates an e-mail entry. If the string is invalid, it displays a message box. If the address is valid, it redisplays the page. To be valid, the e-mail address must not be an empty string, contain an at sign (@) that is at least the second character, and contain a period (.) that is at least the fourth character.</p>
+<h4>To use JavaScript to validate form data:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;JavaScript Validation&lt;/title&gt;
+
+<code><strong>&lt;script&gt;</strong></code>
+<code><strong>&lt;!--</strong></code>
+<code><strong>function testbox(form, ctrl, value) {</strong></code>
+<code><strong>   if (value == &quot;&quot; || value.indexOf (&#39;@&#39;, 1) == -1 || <br />value.indexOf (&#39;.&#39;, 3) == -1) </strong></code>
+<code><strong>   {</strong></code>
+<code><strong>      return (false);</strong></code>
+<code><strong>   } </strong></code>
+<code><strong>   else</strong></code>
+<code><strong>   {</strong></code>
+<code><strong>      return (true);</strong></code>
+<code><strong>   } </strong></code>
+<code><strong>}</strong></code>
+<code><strong>//--&gt;</strong></code>
+<code><strong>&lt;/script&gt;</strong></code>
+
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h2&gt;JavaScript validation test&lt;/h2&gt;
+
+&lt;p&gt;Please enter your email address:&lt;/p&gt;
+&lt;cfform name=&quot;UpdateForm&quot; preservedata=&quot;Yes&quot;
+   action=&quot;validjs.cfm&quot; &gt;
+
+   &lt;cfinput type=&quot;text&quot;
+      name=&quot;inputbox1&quot;
+      required=&quot;YES&quot;
+<code><strong>      onvalidate=&quot;testbox&quot;</strong></code>
+<code><strong>      message=&quot;Sorry, your entry is not a valid email address.&quot;</strong></code>
+      size=&quot;15&quot;
+      maxlength=&quot;30&quot;&gt;
+
+&lt;input type=&quot;Submit&quot; value=&quot; Update... &quot;&gt;
+&lt;/cfform&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as validjs.cfm.</li><li>View validjs.cfm in your browser.</li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;script&gt;
+&lt;!--
+function testbox(form) {
+Ctrl = Form.inputbox1;
+   if (Ctrl.value == &quot;&quot; || <br />      Ctrl.value.indexOf (&#39;@&#39;, 1) == -1 ||<br />      Ctrl.value.indexOf (&#39;.&#39;, 3) == -1) 
+   {
+      return (false);
+   } 
+   else
+   {
+      return (true);
+   } 
+}
+//--&gt;
+&lt;/script&gt;
+</pre></td>
+<td><p>JavaScript code that tests for valid entry in the text box. The if statement checks to making sure that the field is not empty and contains an at sign (@) that at least the second character and a period (.) that is at least the fourth character.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>onvalidate=&quot;testbox&quot;
+</pre></td>
+<td><p>Calls the JavaScript testbox function to validate entries in this control.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>message=&quot;Sorry, your entry is not a valid<br />   email address.&quot;
+</pre></td>
+<td><p>Displays a message if the validation function returns a false value.</p>
+</td>
+</tr>
+</table>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami47.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

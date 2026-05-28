@@ -1,0 +1,386 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cftree</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cftree</h1>
+<h4></h4>
+<p>Inserts a tree control in a form. Validates user selections. Used within a <code>cftree</code> tag block. You can use a ColdFusion query to supply data to the tree. </p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cftree name = &quot;name&quot;<br />   required = &quot;Yes&quot; or &quot;No&quot;<br />   delimiter = &quot;delimiter&quot;<br />   completePath = &quot;Yes&quot; or &quot;No&quot;<br />   appendKey = &quot;Yes&quot; or &quot;No&quot;<br />   highlightHref = &quot;Yes&quot; or &quot;No&quot;<br />   onValidate = &quot;script_name&quot;<br />   message = &quot;text&quot;<br />   onError = &quot;text&quot;<br />   lookAndFeel = &quot;motif&quot; or &quot;windows&quot; or &quot;metal&quot;<br />   font = &quot;font&quot;<br />   fontSize = &quot;size&quot;<br />   italic = &quot;Yes&quot; or &quot;No&quot;<br />   bold = &quot;Yes&quot; or &quot;No&quot;<br />   height = &quot;integer&quot;<br />   width = &quot;integer&quot;<br />   vSpace = &quot;integer&quot;<br />   hSpace = &quot;integer&quot;<br />   align = &quot;alignment&quot;<br />   border = &quot;Yes&quot; or &quot;No&quot;<br />   hScroll = &quot;Yes&quot; or &quot;No&quot;<br />   vScroll = &quot;Yes&quot; or &quot;No&quot;<br />   notSupported = &quot;text&quot;&gt;<br />&#160;<br />&lt;/cftree&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a><code>, </code><a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code>, </code><a  href="tags-p54.htm#wp1099725"><code>cfgridrow</code></a><code>, </code><a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a><code>, </code><a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: ColdFusion renders a tree control regardless of whether there are any <code>treeitems</code> within it. </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name for tree control.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>required</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: user must select an item in tree control</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>delimiter</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>\\</p>
+</td>
+<td><p>Character to separate elements in form variable path.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>completePath</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No; tree name is returned as root</p>
+</td>
+<td><ul><li>Yes: passes the root part of <code>treename.path</code> form variable when <code>cftree</code> is submitted</li>
+<li>No, or omitted: root level of form variable is not passed; path value starts with the first node</li>
+</ul><p>For the <code>preserveData</code> attribute of <code>cfform</code> to work with the tree, you must set this attribute to Yes. </p>
+<p>If you specify a root name for a tree item with <code>cftreeitem</code> <code>queryasroot</code>, that value is returned. If you do not specify a root name, ColdFusion returns the query name as the root. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>appendKey</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: when used with href, passes CFTREEITEMKEY variable with the value of the selected tree item in URL to the application page specified in the <code>cfform</code> <code>action</code> attribute</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>highlightHref</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: highlights links that are associated with a <code>cftreeitem</code> with a <code>URL</code> attribute value</li>
+<li>No: disables highlight</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>onValidate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>JavaScript function to validate user input. The form object, input object, and input object value are passed to the specified routine, which should return True if validation succeeds; False, otherwise. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>message</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message to display if validation fails.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>onError</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>JavaScript function to execute if validation fails. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>lookAndFeel</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>windows</p>
+</td>
+<td><ul><li>motif: renders slider in Motif style</li>
+<li>windows: renders slider in Windows style</li>
+<li>metal: renders slider in Java Swing style </li>
+</ul><p>If platform does not support style option, tag defaults to platform default style. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>font</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font name for data in tree control. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font size for text in tree control, in points.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>italic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays tree control text in italics</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>bold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays tree control text in bold</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>height</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>320</p>
+</td>
+<td><p>Tree control height, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>width</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>200</p>
+</td>
+<td><p>Tree control width, in pixels. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>vSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Vertical margin above and below tree control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Horizontal spacing to left and right of tree control, in pixels.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>align</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>top</li>
+<li>left</li>
+<li>bottom</li>
+<li>baseline</li>
+<li>texttop</li>
+<li>absbottom</li>
+<li>middle</li>
+<li>absmiddle</li>
+<li>right</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>border</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>hScroll</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: permits horizontal scrolling</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>vScroll</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: permits vertical scrolling</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>notSupported</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message to display if page that contains Java applet-based form control is opened by browser that does not support Java, or has Java support disabled. For example:</p>
+<p><code>notSupported = &quot;&lt;b&gt; Browser must support Java to view ColdFusion Java Applets&lt;/b&gt;&quot;</code></p>
+<p>If no message is specified, this message displays:</p>
+<p>&lt;b&gt;Browser must support Java to &lt;br&gt; view ColdFusion Java Applets!&lt;/b&gt;</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag requires the client to download a Java applet. Downloading an applet takes time; therefore, using this tag might be slightly slower than using an HTML form element or the <code>cfinput</code> tag to get the same information. </p>
+<p>For this tag to work properly. the browser must be JavaScript-enabled. </p>
+<p>If the following conditions are true, a user's selection from query data that populates this tag's options continues to display after the user submits the form: </p>
+<ul><li>The <code>cfform</code> <code>preserveData</code> attribute is set to &quot;<code>Yes</code>&quot;</li>
+<li>The <code>cfform</code> <code>action</code> attribute posts to the same page as the form itself (this is the default), or the action page has a form that contains controls with the same names as corresponding controls on the user entry form</li>
+</ul><p>For more information, see the <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag entry. </p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of cftree in a cfform. The query takes a list of<br />employees, and uses cftree and cfselect to display the results. cfgrid is<br />used to show an alternate means of displaying the same data ---&gt;
+&lt;!--- set a default for the employeeNames variable ---&gt;
+&lt;cfparam name = &quot;employeeNames&quot; default = &quot;&quot;&gt;
+&lt;!--- if an employee name has been passed from the form, set employeeNames<br />variable to this value ---&gt;
+&lt;cfif IsDefined(&quot;form.employeeNames&quot;)&gt;
+   &lt;cfset employeeNames = form.employeeNames&gt;
+&lt;/cfif&gt;
+&lt;!--- query the datasource to find the employee information---&gt;
+&lt;cfquery name = &quot;GetEmployees&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   SELECT Emp_ID, FirstName, LastName, EMail, Phone, Department
+   FROM   Employees where lastname 
+     &lt;cfif #employeeNames# is not &quot;&quot;&gt; = <code>'#employeeNames#'</code>&lt;/cfif&gt;
+&lt;/cfquery&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;h3&gt;cftree Example&lt;/h3&gt;
+&lt;!--- Use cfform when using other cfinput tools ---&gt;
+&lt;cfform action = &quot;cftree.cfm&quot;&gt;
+&lt;!--- Use cfselect to present the contents of the query by column ---&gt;
+&lt;h3&gt;cfselect Presentation of Data&lt;/h3&gt;
+&lt;h4&gt;Click an employee's last name and &quot;see information for this employee&quot;, <br />to see expanded information.&lt;/h4&gt;
+&lt;cfselect name = &quot;EmployeeNames&quot; message = &quot;Select an Employee Name&quot;
+   size = &quot;#getEmployees.recordcount#&quot; query = &quot;GetEmployees&quot;
+  value = &quot;LastName&quot; required = &quot;No&quot;&gt;
+   &lt;option value = &quot;&quot;&gt;Select All
+&lt;/cfselect&gt;
+&lt;input type = &quot;Submit&quot; name = &quot;&quot; 
+   value = &quot;see information for this employee&quot;&gt;
+&lt;!--- showing the use of cftree ---&gt;
+&lt;!--- Use cftree for an expanded presentation of the data ---&gt;
+&lt;!--- Loop through the query to create each branch of the cftree ---&gt;
+&lt;h3&gt;cftree Presentation of Data&lt;/h3&gt;
+&lt;h4&gt;Click on the folders to &quot;drill down&quot; and reveal information.&lt;/h4&gt;
+&lt;p&gt;cftreeitem is used to create the &quot;branches&quot; of the tree.
+&lt;p&gt;
+&lt;cftree name = &quot;SeeEmployees&quot; height = &quot;150&quot; width = &quot;240&quot; 
+   font = &quot;Arial Narrow&quot; bold = &quot;No&quot; 
+   italic = &quot;No&quot; border = &quot;Yes&quot; 
+   hScroll = &quot;Yes&quot; vScroll = &quot;Yes&quot; 
+   required = &quot;No&quot; completePath = &quot;No&quot; 
+   appendKey = &quot;Yes&quot; highlightHref = &quot;Yes&quot;&gt;
+&lt;cfloop query = &quot;GetEmployees&quot;&gt;
+   &lt;cftreeitem value = &quot;#Emp_ID#&quot; parent = &quot;SeeEmployees&quot; expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#LastName#&quot; display = &quot;Name&quot; 
+      parent = &quot;#Emp_ID#&quot; queryAsRoot = &quot;No&quot; 
+      expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#LastName#, #FirstName#&quot; 
+      parent = &quot;#LastName#&quot; expand = &quot;No&quot; 
+      queryAsRoot = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Department#&quot; display = &quot;Department&quot;
+      parent = &quot;#Emp_ID#&quot; queryAsRoot = &quot;No&quot; 
+      expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Department#&quot; parent = &quot;#Department#&quot; 
+      expand = &quot;No&quot; queryAsRoot = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Phone#&quot; display = &quot;Phone&quot; 
+      parent = &quot;#Emp_ID#&quot; queryAsRoot = &quot;No&quot; 
+      expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Phone#&quot; parent = &quot;#Phone#&quot; 
+      expand = &quot;No&quot; queryAsRoot = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Email#&quot; display = &quot;Email&quot; parent = &quot;#Emp_ID#&quot;
+       queryAsRoot = &quot;No&quot; expand = &quot;No&quot;&gt;
+   &lt;cftreeitem value = &quot;#Email#&quot; parent = &quot;#Email#&quot; expand = &quot;No&quot;
+      queryAsRoot = &quot;No&quot;&gt;
+&lt;/cfloop&gt;
+&lt;/cftree&gt;
+...
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

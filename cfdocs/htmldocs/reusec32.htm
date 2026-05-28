@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example: ancestor data access</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example: ancestor data access</h1>
+<p>This example creates two custom tags and a simple page that calls each of the custom tags. The first custom tag calls the second. The second tag reports on its status and provides information about its ancestors.</p>
+<h4>To create the calling page:</h4>
+<ol><li>Create a ColdFusion page (the calling page) with the following content:</li><pre>Call cf_nesttag1 which calls cf_nesttag2&lt;br&gt;
+&lt;cf_nesttag1&gt;
+&lt;hr&gt;
+
+Call cf_nesttag2 directly&lt;br&gt;
+&lt;cf_nesttag2&gt;
+&lt;hr&gt;</pre> 
+<li>Save the page as nesttest.cfm.</li></ol><h4>To create the first custom tag page:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;cf_nesttag2&gt;</pre><li>Save the page as nesttag1.cfm.</li></ol><h4>To create the second custom tag page:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;cfif thisTag.executionmode is &#39;start&#39;&gt;
+   &lt;!--- Get the tag context stack. The list will look something like 
+   &quot;MYTAGNAME, CALLINGTAGNAME, ...&quot; ---&gt;
+   &lt;cfset ancestorlist = getbasetaglist()&gt;
+
+   &lt;!--- Output your own name. You are the first entry in the context stack. ---&gt;
+   &lt;cfoutput&gt;
+   &lt;p&gt;I&#39;m custom tag #ListGetAt(ancestorlist,1)#&lt;/p&gt;
+   
+   &lt;!--- output all the contents of the stack a line at a time ---&gt;
+   &lt;cfloop index=&quot;loopcount&quot; from=&quot;1&quot; to=&quot;#listlen(ancestorlist)#&quot;&gt;
+   Ancestorlist entry #loopcount# n is #ListGetAt(ancestorlist,loopcount)#&lt;br&gt;
+   &lt;/cfloop&gt;&lt;br&gt;
+   &lt;/cfoutput&gt;
+
+   &lt;!--- Determine whether you are nested inside a custom tag. Skip the first<br />element of the ancestor list, i.e., the name of the custom tag I&#39;m in ---&gt;
+   &lt;cfset incustomtag = &#39;&#39;&gt;
+   &lt;cfloop index=&quot;elem&quot; 
+      list=&quot;#listrest(ancestorlist)#&quot;
+      &lt;cfif (left(elem, 3) eq &#39;cf_&#39;)&gt;
+         &lt;cfset incustomtag = elem&gt;
+         &lt;cfbreak&gt;
+      &lt;/cfif&gt;
+   &lt;/cfloop&gt;
+
+   &lt;cfif incustomtag neq &#39;&#39;&gt;
+      &lt;!--- Say you are there ---&gt;
+      &lt;cfoutput&gt;
+         I&#39;m running in the context of a custom
+         tag named #inCustomTag#.&lt;p&gt;
+      &lt;/cfoutput&gt;
+      
+      &lt;!--- Get the tag instance data ---&gt;
+      &lt;cfset tagdata = getbasetagdata(incustomtag)&gt;
+      
+      &lt;!--- Find out the tag&#39;s execution mode ---&gt;
+      I&#39;m located inside the
+      &lt;cfif tagdata.thisTag.executionmode neq &#39;inactive&#39;&gt;
+         custom tag code either because it is in
+         its start or end execution mode.
+      &lt;cfelse&gt;
+         body of the tag
+      &lt;/cfif&gt;
+      &lt;p&gt;
+   &lt;cfelse&gt;
+      &lt;!--- Say you are lonely ---&gt;
+      I&#39;m not nested inside any custom tags. :^( &lt;p&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;</pre> 
+<li>Save the page as nesttag2.cfm.</li><li>Open the file nesttest.cfm in your browser.</li></ol><p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusec32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

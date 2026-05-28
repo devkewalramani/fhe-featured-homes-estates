@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Sharing data between ColdFusion pages and JSP pages or servlets</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Sharing data between ColdFusion pages and JSP pages or servlets</h1>
+<p>If an application includes ColdFusion pages and JSP pages or servlets, they can share data in the Request, Session and Application scopes. The following table lists the ways that you can access JSP pages with which you want to share the scope data:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Scope
+</th>
+<th>Can share data using
+</th>
+</tr>
+<tr valign="top">
+<td><p>Request</p>
+</td>
+<td><p>forward, include</p>
+<p><strong>Note:</strong> Shared Request scope variable names in the JSP page or servlet must be all-lowercase.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Session</p>
+</td>
+<td><p>href, cfhttp, forward, include</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Application</p>
+</td>
+<td><p>href, cfhttp, forward, include</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>When you share data between ColdFusion pages and JSP pages, you must be careful about data type conversion issues. For more information, see <a  href="java34.htm#wp1160838">Java and ColdFusion data type conversions</a>.</p><p>To share session variables, you must specify J2EE session management in the ColdFusion MX Administrator. For more information on configuring and using J2EE Session scope management, see <a  href="shared29.htm#wp1162204">ColdFusion and J2EE session management</a>.</p>
+<p>For example, you could put the customer order structure used in the previous example in the Session scope. Then, you would not have to pass the order values as a set of parameters. Instead, the JSP pages could access the Session scope variables directly, and the ColdFusion page would only require a line like the following to call the JSP page:</p>
+<pre>getPageContext().forward(URLEncodedFormat(&quot;/responsegen/responsegen.jsp&quot;));
+</pre><p>For examples of using the Request, Session, and Application scopes to share data between ColdFusion pages and JSP pages, including samples of the appropriate JSP code, see the following section, <a  href="java19.htm#wp1140554">Examples: using JSP with CFML</a>. </p>
+<h4>Accessing ColdFusion application and session variables in JSP pages</h4>
+<p>ColdFusion MX runs as a J2EE application on the J2EE application server. The J2EE application ServletContext is a data structure that stores objects as attributes. A ColdFusion Application scope is represented as an attribute named by the Application scope name. The attribute contains the scope values as a hash table. Therefore, you access ColdFusion Application scope variable in a JSP page or servlet using the following format:</p>
+<pre>((Map)application.getAttribute(&quot;<i>CFApplicationName</i>&quot;))).get(&quot;<i>appVarName</i>&quot;)
+</pre><p>Similarly, the ColdFusion Session scope is a structure within the J2EE session. Because ColdFusion MX identifies sessions by the application name. the session structure is contained in an attribute of the J2EE session that is identified by the application name. Therefore, you access ColdFusion session variables as follows:</p>
+<pre>((Map)(session.getAttribute(&quot;<i>CFApplicationName</i>&quot;))).get(&quot;<i>sessionVarName</i>&quot;)
+</pre><h4>Unnamed ColdFusion Application and Session scopes</h4>
+<p>If you do not specify an application name in the ColdFusion <a  href="tags-pa3.htm#wp1097308"><code>cfapplication</code></a> tag, the application is unnamed. ColdFusion MX supports only a single unnamed application, so if multiple <code>cfapplication</code> tags do not specify an application name, all pages affected by the tags share the single unnamed application Scope. This scope maps directly to the J2EE application scope. Similarly, all sessions of unnamed applications correspond directly to the J2EE application server's session scope.</p>
+<p>You access an Application scope variable from a ColdFusion unnamed application in a JSP page using the following format:</p>
+<pre>application.getAttribute(&quot;applicationV<i>ariableName</i>&quot;)
+</pre><p>You access Session scope variables in a ColdFusion unnamed application as follows:</p>
+<pre>session.getAttribute(&quot;<i>sessionVariableName</i>&quot;)
+</pre><p><strong>Note: </strong>When you use application and session variables for the unnamed ColdFusion application in JSP pages and servlets, the variable names must be case-correct. That is, the characters in the variable name must have the same case as you used when you created the variable in ColdFusion. You do not have to use case-correct application and session variable names for named ColdFusion applications.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

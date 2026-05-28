@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Enabling debugging options</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Enabling debugging options</h1>
+<p>The ColdFusion MX Administrator provides a variety of debugging settings that let you enable debugging information on a server-wide basis. If you are working on a development system, you can have these options turned on all the time. However, if you are working on a production system, you most likely will not want to have these options turned on, because the debugging information can appear on the bottom of an application page or in a dockable tree in your browser. </p>
+<p>The following figure shows an example of how debugging information can appear when appended to the bottom of a page in a browser: </p>
+<br />
+<img src="images/debugex3.jpg" alt="This image shows a picture of debugging information appended to the bottom of a form page." border="0" hspace="0" vspace="0"/>
+<br />
+<p>The location of the debugging information or the type of debugging data shown varies, depending on the options that you enable on the Debugging page in the ColdFusion MX Administrator. In the following example, the debugging output includes general information about the ColdFusion server, the execution time of the application, and variable information.</p>
+<br />
+<img src="images/debugex4.jpg" alt="This image shows a picture of debugging information " border="0" hspace="0" vspace="0"/>
+<br />
+<p>If you are using a development server to build the sample application in Part II of this book, you can enable some of these settings to help debug any unexpected problems. </p>
+<p>Use the following steps to enable debugging options in the ColdFusion MX Administrator.</p>
+<h4>To enable debugging options: </h4>
+<ol><li>In the ColdFusion MX Administrator, select <strong>Debugging and Logging &gt; Debugging Settings</strong>. A list of debugging options appears on the Debugging Settings page.</li><li>Select the Enable Debugging check box. The debugging service is enabled for all options already selected on the page.</li><li>On the Debugging Settings page, view the description of each option that is enabled. If you do not want to append debugging information for a specific option, clear the check box. </li><p>For the purpose of the tutorial in Part II of this book, enable the following debugging options:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Database Activity</p>
+</td>
+<td><p>Identifies database activity related to SQL query events.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Exception Information</p>
+</td>
+<td><p>Identifies ColdFusion exceptions raised in the debugging output.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Tracing Information</p>
+</td>
+<td><p>Lets you trace event information reported in the debugging output.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Form, URL and Session Variables</p>
+</td>
+<td><p>Displays variable information in the debugging output.</p>
+</td>
+</tr>
+</table>
+<li>Click Submit Changes when you are done.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/config_5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

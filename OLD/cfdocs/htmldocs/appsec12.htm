@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using ColdFusion security tags and functions </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using ColdFusion security tags and functions </h1>
+<p>ColdFusion provides the following tags and functions for user security:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Tag or function
+</th>
+<th>Purpose
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a></p>
+</td>
+<td><p>A container for user authentication and login code. The body of the tag runs only if there is no logged-in user. When using application-based security, you put code in the body of the <code>cflogin</code> tag to check the user-provided ID and password against a data source, LDAP directory, or other repository of login identification. The body of the tag includes a <code>cfloginuser</code> tag (or a ColdFusion page that contains a <code>cfloginuser</code> tag) to establish the authenticated user's identity in ColdFusion.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a></p>
+</td>
+<td><p>Identifies (logs in) a user to ColdFusion. Specifies the user's ID, password, and roles. This tag is typically used inside a <code>cflogin</code> tag. </p>
+<p>The <code>cfloginuser</code> tag requires three attributes, <code>name</code>, <code>password</code>, and <code>roles</code>, and does not have a body. The <code>roles</code> attribute is a comma-delimited list of role identifiers to which the logged-in user belongs. All spaces in the list are treated as part of the role names, so you should not follow commas with spaces.</p>
+<p>While the user is logged-in to ColdFusion, security functions can access the user ID and role information.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p75.htm#wp2871521"><code>cflogout</code></a></p>
+</td>
+<td><p>Logs out the current user. Removes knowledge of the user ID and roles from the server. If you do not use this tag, the user is automatically logged out as described in <a  href="appsec18.htm#wp1141315">Logging users out</a>.</p>
+<p>The <code>cflogout</code> tag does not take any attributes, and does not have a body.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a></p>
+</td>
+<td><p>If you include a <code>roles</code> attribute, the function executes only when there is a logged-in user who belongs to one of the specified roles. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funct142.htm#wp4047189"><code>IsUserInRole</code></a></p>
+</td>
+<td><p>Returns True if the current user is a member of the specified role.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi86.htm#wp4046631"><code>GetAuthUser</code></a></p>
+</td>
+<td><p>Returns the ID of the currently logged-in user.</p>
+<p>This tag first checks for a login made with <code>cfloginuser</code> tag. If none exists, it checks for a web server login (cgi.remote_user.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

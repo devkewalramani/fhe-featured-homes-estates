@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling URL strings</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling URL strings</h1>
+<p>URL requests to a server often contain name/value pairs as part of the request. For example, the following URL contains name/value pairs as part of the URL: </p>
+<p>http://company.com/prod_page.cfm?name=Stephen;ID=7645</p>
+<p>As discussed previously, URL characters entered using any character encoding other than US-ASCII are URL-encoded in a hexadecimal format. However, by default, a web server assumes that the characters of a URL string are single-byte characters. </p>
+<p>One common method used to support non-ASCII characters within a URL is to include a name/value pair within the URL that defines the character encoding of the URL. For example, the following URL uses a parameter called <i>encoding</i> to define the character encoding of the URL parameters:</p>
+<p>http://company.com/prod_page.cfm?name=Stephen;ID=7645;encoding=Latin-1</p>
+<p>Within the prod_page.cfm page, you can check the value of the encoding parameter before processing any of the other name/value pairs. This guarantees that you will handle the parameters correctly. </p>
+<p>You can also use the <a  href="functa79.htm#wp4567695"><code>SetEncoding</code></a> function to specify the character encoding of URL parameters. The <code>SetEncoding</code> function takes two parameters: the first specifies a variable scope and the second specifies the character encoding used by the scope. Since ColdFusion writes URL parameters to the URL scope, you specify &quot;URL&quot; as the scope parameter to the function. </p>
+<p>For example, if the URL parameters were passed using Shift-JIS, you could access them as follows:</p>
+<pre>&lt;cfscript&gt; 
+      setEncoding(&quot;URL&quot;, &quot;Shift_JIS&quot;); 
+      writeoutput(URL.name); 
+      writeoutput(URL.ID); 
+&lt;/cfscript&gt; 
+</pre><p><strong>Note: </strong>To specify the Shift-JIS character encoding, use the Shift_JIS attribute, with an underscore (_), not a hyphen (-).</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

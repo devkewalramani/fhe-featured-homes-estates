@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Invoking methods of a CFC instance</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Invoking methods of a CFC instance</h1>
+<p>To invoke a component method of a CFC instance, use the <a  href="tags-p67.htm#wp2650065">cfinvoke</a> tag and specify the following:</p>
+<ul><li>The CFC instance name, <i>enclosed in pound signs</i> (#), in the <code>component</code> attribute</li>
+<li>The method name, in the <code>method</code> attribute</li>
+<li>Any parameters. For information on passing parameters, see <a  href="buildi19.htm#wp1186721">Passing parameters to methods using cfinvoke</a>.</li>
+<li>If the component method returns a result, the name of the variable that will contain the result in the <code>returnVariable</code> attribute.</li>
+</ul><h4>To invoke a method of a component instance using the cfinvoke tag:</h4>
+<ol><li>Create a file named tellTime2.cfc with the following code:</li><pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getLocalTime&quot; access=&quot;remote&quot;&gt;
+      &lt;cfreturn TimeFormat(now())&gt;
+   &lt;/cffunction&gt;
+   &lt;cffunction name=&quot;getUTCTime&quot; access=&quot;remote&quot;&gt;
+      &lt;cfscript&gt;
+         serverTime=now();
+         utcTime=GetTimeZoneInfo();
+         utcStruct=structNew();
+         utcStruct.Hour=DatePart(&quot;h&quot;, serverTime);
+         utcStruct.Minute=DatePart(&quot;n&quot;, serverTime);
+         utcStruct.Hour=utcStruct.Hour + utcTime.utcHourOffSet;
+         utcStruct.Minute=utcStruct.Minute + utcTime.utcMinuteOffSet;
+         if (utcStruct.Minute LT 10)
+            utcStruct.Minute = &quot;0&quot; &amp; utcStruct.Minute;
+      &lt;/cfscript&gt;
+      &lt;cfreturn utcStruct.Hour &amp; &quot;:&quot; &amp; utcStruct.Minute&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<p>The example defines two component methods: <code>getLocalTime</code> and <code>getUTCTime</code>. </p>
+<li>Create a new ColdFusion page, with the following code and save it in the same directory as the tellTime component:</li><pre>&lt;!--- Create the component Instance ---&gt;
+&lt;cfobject component=&quot;tellTime2&quot; name=&quot;tellTimeComp&quot;&gt;
+&lt;!--- Invoke the methods ---&gt;
+&lt;cfinvoke component=&quot;#tellTimeComp#&quot; method=&quot;getLocalTime&quot;
+   returnvariable=&quot;localTime&quot; &gt;
+&lt;cfinvoke component=&quot;#tellTimeComp#&quot; method=&quot;getUTCTime&quot;
+   returnvariable=&quot;UTCTime&quot; &gt;
+&lt;!--- Display the results ---&gt;
+&lt;h3&gt;Time Display Page&lt;/h3&gt;
+&lt;cfoutput&gt;
+   Server&#39;s Local Time: #localTime#&lt;br&gt;
+   Calculated UTC Time: #UTCTime#
+&lt;/cfoutput&gt;</pre> 
+</ol><p>This example modifies and expands the example from the <a  href="buildi16.htm#wp1156599">Invoking component methods transiently using the cfinvoke tag</a> section. It uses the <a  href="tags-pb5.htm#wp1810139">cfobject</a> tag to create an instance of the tellTime component and the <code>cfinvoke</code> tag to invoke the instance's <code>getLocalTime</code> and <code>getUTCTime</code> methods. Unlike the CFC example in <a  href="buildi16.htm#wp1156599">Invoking component methods transiently using the cfinvoke tag</a>, these methods return a value to the caller, and do not display the results directly; instead, the calling page displays the returned results.</p>
+<p>This example is more modular than the previous example because the CFC contains the functional logic and returns a result to the calling page, and the calling page displays the results. This structure separates the logic from the display functions, which usually results in more reusable code.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

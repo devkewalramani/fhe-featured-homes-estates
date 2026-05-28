@@ -1,0 +1,21 @@
+Chestysoft CFX_JPEGRESIZE 1.0 Custom Cold Fusion Tag
+
+PLEASE READ THESE TERMS AND CONDITIONS BEFORE INSTALLING THE SOFTWARE.
+
+These terms and conditions apply to the Chestysoft CFX_JPEGRESIZE 
+programme and any accompanying documentation (referred to as
+ "the software"). By installing the software, you are considered to 
+have agreed to the terms and conditions.
+
+The software is supplied "as is" and without warranties as to 
+performance or purpose. Chestysoft do not accept any liabilities 
+which may arise directly or indirectly from its use.
+
+The software is the intellectual property of Chestysoft, and may not 
+be disassembled or sold. You may redistribute the software only 
+if all accompanying documentation is included unmodified.
+
+
+Chestysoft, June 2002.
+Web site: www.chestysoft.com
+Email: info@chestysoft.com

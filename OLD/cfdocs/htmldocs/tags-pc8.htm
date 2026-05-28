@@ -1,0 +1,401 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfslider</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfslider</h1>
+<h4></h4>
+<p>Puts a slider control, for selecting a numeric value from a range, in a ColdFusion form. The slider moves over the slider groove. As the user moves the slider, the current value displays. Used within a <code>cfform</code> tag. </p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre>&lt;cfslider <br />name = &quot;name&quot;<br />   label = &quot;text&quot;<br />   refreshLabel = &quot;Yes&quot; or &quot;No&quot;<br />   range = &quot;min_value, max_value&quot;<br />   scale = &quot;uinteger&quot;<br />   value = &quot;integer&quot;<br />   onValidate = &quot;script_name&quot;<br />   message = &quot;text&quot;<br />   onError = &quot;text&quot;<br />   height = &quot;integer&quot;<br />   width = &quot;integer&quot;<br />   vSpace = &quot;integer&quot;<br />   hSpace = &quot;integer&quot;<br />   align = &quot;alignment&quot;<br />   tickMarkMajor = &quot;Yes&quot; or &quot;No&quot;<br />   tickMarkMinor = &quot;Yes&quot; or &quot;No&quot;<br />   tickMarkImages = &quot;URL1, URL2, URLn&quot;<br />   tickMarkLabels = &quot;Yes&quot; or &quot;No&quot; or &quot;list&quot;<br />   lookAndFeel = &quot;motif&quot; or &quot;windows&quot; or &quot;metal&quot;<br />   vertical = &quot;Yes&quot; or &quot;No&quot;<br />   bgColor = &quot;color&quot;<br />   textColor = &quot;color&quot;<br />   font = &quot;font_name&quot;<br />   fontSize = &quot;integer&quot;<br />   italic = &quot;Yes&quot; or &quot;No&quot;<br />   bold = &quot;Yes&quot; or &quot;No&quot;<br />   notSupported = &quot;text&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a><code>, </code><a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Deprecated the <code>img</code>, <code>imgStyle</code>, and <code>grooveColor</code> attributes. They might not work, and might cause an error, in later releases.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of <code>cfslider</code> control.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>label</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Label to display with control; for example, <code>&quot;Volume&quot;</code> This displays:<code> </code><code>&quot;Volume %value%&quot;</code></p>
+<p>To reference the value, use <code>&quot;%value%&quot;</code>. If <code>%%</code> is omitted, slider value displays directly after label.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>refreshLabel</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: when user moves slider, label is refreshed</li>
+<li>No </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>range</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&quot;0,100&quot;</p>
+</td>
+<td><p>Numeric slider range values. </p>
+<p>Separate values with a comma.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>scale</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Unsigned integer. Defines slider scale, within <code>range</code>. For example, if <code>range = &quot;0,1000&quot;</code> and <code>scale = &quot;100&quot;</code>, the display values are:<br />0, 100, 200, 300, ...</p>
+<p>Signed and unsigned integers in ColdFusion are in the range -2,147,483,648 to 2,147,483,647. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Minimum in range</p>
+</td>
+<td><p>Starting slider setting. Must be within the <code>range</code> values.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>onValidate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom JavaScript function to validate user input; in this case, a change to the default slider value. </p>
+<p>Specify only the function name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>message</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message text to appear if validation fails.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>onError</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom JavaScript function to execute if validation fails. </p>
+<p>Specify only the function name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>height</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>40</p>
+</td>
+<td><p>Slider control height, in pixels.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>width</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Slider control width, in pixels. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>vSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Vertical spacing above and below slider, in pixels.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>hSpace</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Horizontal spacing to left and right of slider, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>align</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Alignment of slider</p>
+<ul><li>top</li>
+<li>left</li>
+<li>bottom</li>
+<li>baseline</li>
+<li>texttop</li>
+<li>absbottom</li>
+<li>middle</li>
+<li>absmiddle</li>
+<li>right</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>tickMarkMajor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: render major tickmarks in slider scale.</li>
+<li>No: no major tickmarks. </li>
+</ul><p>Major tick marks display at intervals specified by <code>scale</code>. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>tickMarkMinor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: render minor tickmarks in slider scale. </li>
+<li>No: no minor tickmarks</li>
+</ul><p>Minor tickmarks display between major tickmarks. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>tickMarkImages</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Comma-delimited list of URLs specifying images in slider tickmark scale. </p>
+<p>If you do not specify enough values, the last value is repeated for remaining tickmarks. If you specify too many values, extra values are ignored. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>tickMarkLabels</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>yes: numeric tickmarks based on the value of the <code>range</code> and <code>scale</code> attributes.</li>
+<li>no: prevents label text from displaying</li>
+<li>Comma-delimited list of strings for tickmark labels; for example, <code>&quot;ten, twenty, thirty, forty&quot;</code></li>
+</ul><p>If you do not specify enough values, the last value is repeated for remaining tickmarks. If you specify too many values, extra values are ignored. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>lookAndFeel</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Windows</p>
+</td>
+<td><ul><li>motif: renders slider using Motif style</li>
+<li>windows: renders slider using Windows style</li>
+<li>metal: renders slider using Java Swing style</li>
+</ul><p>If platform does not support choice, the tag defaults to the platform's default style. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>vertical</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: renders slider in browser vertically. You must set <code>width</code> and <code>height</code> attributes; ColdFusion does not automatically swap width and height values.</li>
+<li>No: renders slider horizontally. </li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>bgColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Background color of slider label. </p>
+<p>For a hex value, use the form: <code>bgColor = &quot;##xxxxxx&quot;</code>, where x = 0-9 or A-F; use two pound signs or none.</p>
+<ul><li>Any color, in hex format</li>
+<li>black</li>
+<li>red</li>
+<li>blue</li>
+<li>magenta</li>
+<li>cyan</li>
+<li>orange</li>
+<li>darkgray</li>
+<li>pink</li>
+<li>gray</li>
+<li>white</li>
+<li>lightgray</li>
+<li>yellow</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>textColor</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Options: same as for <code>bgcolor</code> attribute</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>font</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font name for label text.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>fontSize</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Font size for label text, in points.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>italic</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: italics label text</li>
+<li>No: normal text</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>bold</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: bold label text</li>
+<li>No: medium text</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>notSupported</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Text to display if a page that contains a Java applet-based <code>cfform</code> control is opened by a browser that does not support Java or has Java support disabled. For example:</p>
+<p><code>&quot;&lt;b&gt; Browser must support Java to view ColdFusion Java Applets&lt;/b&gt;&quot;</code></p>
+<p>Default message:</p>
+<p>&lt;b&gt;Browser must support Java to &lt;br&gt;view ColdFusion Java Applets!&lt;/b&gt;</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag requires the client to download a Java applet. Using this tag may be slightly slower than using an HTML form element to display the same information. </p>
+<p>For this tag to work properly. the browser must be JavaScript-enabled.</p>
+<p>If the following conditions are true, a user's selection from query data that populates this tag's options continues to display after the user submits the form: </p>
+<ul><li>The <code>cfform</code> <code>preserveData</code> attribute is set to &quot;<code>Yes</code>&quot;</li>
+<li>The <code>cfform</code> <code>action</code> attribute posts to the same page as the form itself (this is the default), or the action page has a form that contains controls with the same names as corresponding controls on the user entry form</li>
+</ul><p>For more information, see the <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag entry. </p>
+<h4></h4>
+<pre>&lt;!--- This example shows how to use cfslider within cfform ---&gt;
+&lt;h3&gt;cfslider Example&lt;/h3&gt;
+&lt;p&gt;cfslider, used within a cfform, can provide functionality 
+   to Java-enabled browsers.
+&lt;p&gt;Try moving the slider back and forth to see the real-time value change. 
+   Then, submit the form to show how cfslider passes its value on to a new page.
+&lt;cfif isdefined(&quot;form.mySlider&quot;) is true&gt;
+   &lt;h3&gt;You slid to a value of    &lt;cfoutput&gt;#mySlider#&lt;/cfoutput&gt;&lt;/h3&gt;
+   Try again!
+&lt;/cfif&gt;
+<strong>&lt;cfform action = &quot;cfslider.cfm&quot;&gt;</strong>
+<strong>   &lt;cfslider name = &quot;mySlider&quot; value = &quot;12&quot; </strong>
+<strong>      label = &quot;Actual Slider Value &quot;</strong>
+<strong>      range = &quot;1,100&quot; align = &quot;BASELINE&quot; </strong>
+<strong>      message = &quot;Slide the bar to get a value between 1 and 100&quot; </strong>
+<strong>      height = &quot;50&quot;       width = &quot;150&quot; font = &quot;Verdana&quot; </strong>
+<strong>      bgColor = &quot;Silver&quot; bold = &quot;No&quot; </strong>
+<strong>      italic = &quot;Yes&quot; refreshLabel = &quot;Yes&quot;&gt; 100</strong>
+&lt;p&gt;&lt;input type = &quot;Submit&quot; name = &quot;&quot; value = &quot;Show the Result&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pc8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

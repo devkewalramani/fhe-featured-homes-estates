@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building ColdFusion components</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building ColdFusion components</h1>
+<p>You use the <a  href="tags-a16.htm#wp3350776">cfcomponent</a> and <a  href="tags-p43.htm#wp2852457">cffunction</a> tags to create ColdFusion components. By itself, the <code>cfcomponent</code> tag does not provide functionality. Rather, the <code>cfcomponent</code> tag provides an envelope that describes the functionality that you build in CFML and enclose in <code>cffunction</code> tags. </p>
+<p>The following example creates a component with two methods:</p>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getEmp&quot;&gt;
+       &lt;cfquery name=&quot;empQuery&quot; datasource=&quot;ExampleApps&quot; dbtype=&quot;ODBC&quot; &gt;
+          SELECT FIRSTNAME, LASTNAME, EMAIL
+          FROM tblEmployees
+       &lt;/cfquery&gt;
+       &lt;cfreturn empQuery&gt;
+   &lt;/cffunction&gt;
+   &lt;cffunction name=&quot;getDept&quot;&gt;
+      &lt;cfquery name=&quot;deptQuery&quot; datasource=&quot;ExampleApps&quot; dbtype=&quot;ODBC&quot; &gt;
+          SELECT *
+          FROM tblDepartments
+       &lt;/cfquery&gt;
+       &lt;cfreturn deptQuery&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre><p>In the example, two <code>cffunction</code> tags define two component methods, <code>getEmp</code> and <code>getDept</code>. When invoked, the component methods query the ExampleApps database. The <a  href="tags-a28.htm#wp2498057">cfreturn</a> tag returns the query results to the client.</p>
+<p>The following sections discuss how you define components and their methods.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi35.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

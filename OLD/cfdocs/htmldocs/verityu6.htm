@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Viewing the zone attribute list with the didump utility</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Viewing the zone attribute list with the didump utility</h1>
+<p>The zone attribute list contains a list of the HTML attributes for the zones identified by the HTML zone filter. You can search the zone attributes listed using the Verity IN operator together with the WHEN operator in a query. To view the contents of the zone attributes list, use the didump utility with the <code>-attributes</code> flag plus the pathname to a partition, like the following:</p>
+<pre>didump -attributes /z/collbldg/html/parts/00000003.did
+</pre><p>This partition is for a collection containing the <i>Verity Collection Building Guide</i> in HTML format.</p>
+<pre>didump - Verity, Inc. Version 2.5.0 (_solaris, Jul 9 1999)
+
+Text                        Size   Doc   Word
+href 01_cbg.htm             10     2     4
+href 01_cbg.htm#282870      3      1     1
+href 01_cbg.htm#282872      6      2     2
+href 01_cbg1.htm            8      2     3
+href 01_cbg1.htm#286513     7      2     2
+href 01_cbg1.htm#286520     3      1     1
+...
+</pre><p>The columns in the display indicate the following:</p>
+<ul><li><strong>Size</strong>&#160;The number of bytes used by the Verity engine to store information about the zone attribute</li>
+<li><strong>Doc</strong>&#160;The number of unique documents in which the zone attribute appears</li>
+<li><strong>Word</strong>&#160;The total number of occurrences of a zone attribute for the partition</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/verityu6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Verity Collections page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Verity Collections page</h1>
+<p>The Verity Development Kit (VDK) provides indexing and searching technology to create, populate, and manage <i>collections</i> of indexed data that are optimized for fast and efficient site searches. It is available on the Verity Collections page.</p>
+<p>A <i>collection</i> is a <i>logical</i> <i>group</i> of documents and <i>metadata</i> about the documents. The <i>metadata</i> includes word indexes, an internal documents table of document field information, and logical pointers to the document files.</p>
+<p>For more information about building search interfaces, see the chapters about the <code>cfindex</code>, <code>cfsearch</code>, and <code>cfcollection</code> tags in <i>Developing ColdFusion MX Applications</i>.</p>
+<p>ColdFusion lets you manage your collections from the Administrator. You can index, repair, optimize, purge, or delete Verity collections that are connected to ColdFusion. You use the buttons along the bottom of the Connected Verity Collections table to perform the following actions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Action
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Index</p>
+</td>
+<td><p>Analyzes the files in a collection and assembles metadata and pointers to the files.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Repair</p>
+</td>
+<td><p>Re-indexes a collection to fix broken links and update indexes.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Optimize</p>
+</td>
+<td><p>Reclaims space left by deleted and changed files by consolidating collection indexes for faster searching. You should optimize collections regularly.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Purge</p>
+</td>
+<td><p>Deletes all documents in a collection, but not the collection itself. Leaves the collection directory structure intact.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Delete</p>
+</td>
+<td><p>Deletes a collection.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basico20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

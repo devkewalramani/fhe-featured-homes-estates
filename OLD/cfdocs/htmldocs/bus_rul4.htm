@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: view the source and test the Trip Edit page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: view the source and test the Trip Edit page</h1>
+<h4>To view the source and test the Trip Edit data collection form:</h4>
+<ol><li>Open an editor, then locate and open the file tripedit1.cfm in the solutions directory \cfdocs\getting_started\solutions under your web root directory.</li><li>Review the HTML source code used to create the Trip Edit page. If you are not fluent in HTML, the following table explains the use of some of the HTML tags in the Trip Edit page. For more information on HTML, consult any HTML primer.</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Tag 
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Form </p>
+</td>
+<td><p>You create a data entry form by using the <code>form</code> tag. The <code>form</code> tag takes two tag attributes; for example:</p>
+<pre>&lt;form action=&quot;tripeditaction.cfm&quot; Method= &quot;Post&quot;&gt;
+</pre><p>Here, the <code>action</code> attribute specifies the name of the ColdFusion file that the web server will navigate to in response to the form's submission. The <code>method</code> attribute specifies how data is returned to the web server. Submit all ColdFusion forms using the <code>Post method</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Table </p>
+</td>
+<td><p>You can format a data entry form and display its controls neatly, by using the table tag, <code>table</code>, table row tag, <code>tr</code>, and the table data tag, <code>td</code>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Form Controls</p>
+</td>
+<td><p>The form requires controls to collect and submit user input. There are a variety of types of form controls you can use. For this lesson, you will use the following controls:</p>
+<ul><li><code>&lt;input&gt;</code>&#160;Accepts text answers such as Trip Name and Trip Price.</li>
+<li><code>&lt;input type=checkbox&gt;</code>&#160;Asks yes or no questions, such as Deposit Required?</li>
+<li><code>&lt;select&gt;,&lt;option&gt;</code>&#160;Provides user with a list of possible answers such as the event type (Mountain Biking, Surfing, and so on).</li>
+<li><code>&lt;textarea&gt;</code>&#160;Gathers user input on multiple lines such as for the Trip Description. </li>
+<li><code>&lt;input type=submit&gt;</code>&#160;Posts the information collected to the server.</li>
+</ul></td>
+</tr>
+</table>
+<li>Save the file as tripedit.cfm to the my_app directory.</li><li>View the tripedit.cfm in a browser and test the form by entering a trip name in the Trip Name field then clicking Save. An error occurs. </li><li>View the form source (tripedit.cfm) in an editor to try to determine the cause of the error. Notice that the <code>&lt;form&gt;</code> tag on line 6 of the source code has an <code>action</code> attribute. This attribute indicates the page to receive the form values posted by the tripedit.cfm page. Since the page, tripeditaction.cfm, does not exist yet, ColdFusion MX sends an error. </li></ol><p>At this point, this form does not store any information in the database and does not enforce any business rules of Compass Travel. In the next exercise, you will develop the action page to enforce the business rules. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_rul4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

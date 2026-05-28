@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ListDeleteAt</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ListDeleteAt</h1>
+<h4></h4>
+<p>Deletes an element from a list. </p>
+<h4></h4>
+<p>A copy of the list, without the specified element. </p>
+<h4></h4>
+<p><a  href="functi13.htm#wp1099435">List functions</a></p>
+<h4></h4>
+<pre><code><strong>ListDeleteAt</strong></code>(<i>list</i>, <i>position</i> [, <i>delimiters</i> ])
+</pre><h4></h4>
+<p><a  href="functb12.htm#wp1107623"><code>ListGetAt</code></a><code>, </code><a  href="functb19.htm#wp1108022"><code>ListSetAt</code></a><code>, </code><a  href="functb15.htm#wp1107782"><code>ListLen</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>list</p>
+</td>
+<td><p>A list or a variable that contains one.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>position</p>
+</td>
+<td><p>A positive integer or a variable that contains one. Position at which to delete element. The first list position is 1.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>delimiters</p>
+</td>
+<td><p>A string or a variable that contains one. Character(s) that separate list elements. Default: comma. </p>
+<p>If this parameter contains more than one character, ColdFusion processes each occurrence of each character as a delimiter. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>To use this and other functions with the default delimiter (comma), you can code as follows:</p>
+<pre>&lt;cfset temp2 = ListDeleteAt(temp, &quot;3&quot;)&gt;
+</pre><p>To specify another delimiter, you code as follows:</p>
+<pre><code>&lt;cfset temp2 = ListDeleteAt(temp, &quot;3&quot;, &quot;;&quot;)&gt;</code>
+</pre><p>ColdFusion ignores empty list elements; thus, the list &quot;a,b,c,,,d&quot; has four elements.</p>
+<h4></h4>
+<pre>&lt;!--- First, query to get some values for our list elements---&gt;
+&lt;CFQUERY NAME=&quot;GetParkInfo&quot; DATASOURCE=&quot;cfsnippets&quot;&gt;
+   SELECT    PARKNAME,CITY,STATE
+   FROM Parks
+   WHERE    PARKNAME LIKE &#39;CHI%&#39;
+&lt;/CFQUERY&gt;
+&lt;CFSET temp = ValueList(GetParkInfo.ParkName)&gt;
+&lt;CFSET deleted_element = ListGetAt(temp, &quot;3&quot;, &quot;,&quot;)&gt;
+&lt;cfoutput&gt;
+&lt;p&gt;The original list: #temp#
+&lt;/cfoutput&gt;
+&lt;!--- Delete the third element from the list ---&gt;
+&lt;CFSET temp2 = <code><strong>ListDeleteAt(Temp, &quot;3&quot;)</strong></code>&gt;
+&lt;cfoutput&gt;
+&lt;p&gt;The changed list: #temp2#
+&lt;p&gt;&lt;I&gt;This list element:&lt;br&gt;#deleted_element#&lt;br&gt; is no longer present <br />at position three of the list.&lt;/I&gt; &lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functib8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

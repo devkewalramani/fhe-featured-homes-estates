@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Lock scopes and names</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Lock scopes and names</h1>
+<p>The <a  href="tags-p71.htm#wp1100787"><code>cflock</code></a> tag prevents simultaneous access to sections of code, not to variables. If you have two sections of code that access the same variable, they must be synchronized to prevent them from running simultaneously. You do this by identifying the locks with the same <code>scope</code> or <code>name</code> attributes.</p>
+<p><strong>Note: </strong>ColdFusion does not require you to identify exclusive locks. If you omit the identifier, the lock is anonymous and you cannot synchronize the code in the <code>cflock</code> tag block with any other code. Anonymous locks do not cause errors when they protect a resource that is used in a single code block, but they are bad programming practice. You must always identify read-only locks.</p><h4>Controlling access to data with the scope attribute</h4>
+<p>When the code that you are locking accesses session, application, or server variables, synchronize access by using the <code>cflock</code> <code>scope</code> attribute. </p>
+<p>You can set the attribute to any of the following values:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Scope
+</th>
+<th>Meaning
+</th>
+</tr>
+<tr valign="top">
+<td><p>Server</p>
+</td>
+<td><p>All code sections with this attribute on the server share a single lock.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Application</p>
+</td>
+<td><p>All code sections with this attribute in the same application share a single lock.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Session</p>
+</td>
+<td><p>All code sections with this attribute that run in the same session of an application share a single lock.</p>
+</td>
+</tr>
+</table>
+<p>If multiple code sections share a lock, the following rules apply:</p>
+<ul><li>When code is running in a <code>cflock</code> tag block with the <code>type</code> attribute set to <code>Exclusive</code>, code in <code>cflock</code> tag blocks with the same <code>scope</code> attribute is not allowed to run. They wait until the code with the exclusive lock completes.</li>
+<li>When code in a <code>cflock</code> tag block with the type <code>readOnly</code> is running, code in other <code>cflock</code> tag blocks with the same <code>scope</code> attribute and the <code>readOnly</code> <code>type</code> attribute can run, but any blocks with the same <code>scope</code> attribute and an <code>Exclusive</code> type cannot run and must wait until all code with the read-only lock completes. However, if a read-only lock is active and code with an exclusive lock with the same scope or name is waiting to execute, read-only requests using the same scope or name that are made after the exclusive request is queued must wait until code with the exclusive lock executes and completes.</li>
+</ul><h4>Controlling locking access to files and CFX tags with the name attribute</h4>
+<p>The <code>cflock</code> <code>name</code> attribute provides a second way to identify locks. Use this attribute when you use locks to protect code that manges file access or calls non-thread-safe CFX code.</p>
+<p>When you use the <code>name</code> attribute, specify the same name for each section of code that accesses a specific file or a specific CFX tag.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared49.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

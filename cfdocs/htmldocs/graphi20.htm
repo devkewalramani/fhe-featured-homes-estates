@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Dynamically linking from a pie chart</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Dynamically linking from a pie chart</h1>
+<p>In the following example, when you click a pie wedge, ColdFusion displays a table that contains the detailed salary information for the departments represented by the wedge. The example is divided into two parts: creating the detail page and making the pie chart dynamic.</p>
+<h4>Part 1: creating the detail page</h4>
+<p>This page displays salary information for the department you selected when you click on a wedge of the pie chart. The department name is passed to this page using the <code>$ITEMLABEL$</code> variable. </p>
+<h4>To create the detail page:</h4>
+<ol><li>Create a new application page with the following content:</li><pre>&lt;cfquery name=&quot;GetSalaryDetails&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT Departmt.Dept_Name, 
+      Employee.FirstName, 
+      Employee.LastName, 
+      Employee.StartDate,
+      Employee.Salary,
+      Employee.Contract
+   FROM Departmt, Employee
+<strong>   WHERE Departmt.Dept_Name = &#39;#URL.Item#&#39;</strong>
+   AND Departmt.Dept_ID = Employee.Dept_ID
+   ORDER BY Employee.LastName, Employee.Firstname
+&lt;/cfquery&gt;
+
+&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Employee Salary Details&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;h1&gt;&lt;cfoutput&gt;#GetSalaryDetails.Dept_Name[1]# Department<br />Salary Details&lt;/cfoutput&gt;&lt;/h1&gt;
+&lt;table border cellspacing=0 cellpadding=5&gt;
+&lt;tr&gt;
+   &lt;th&gt;Employee Name&lt;/th&gt;
+   &lt;th&gt;StartDate&lt;/th&gt;
+   &lt;th&gt;Salary&lt;/th&gt;
+   &lt;th&gt;Contract?&lt;/th&gt;
+&lt;/tr&gt;
+&lt;cfoutput query=&quot;GetSalaryDetails&quot; &gt;
+&lt;tr&gt;
+   &lt;td&gt;#FirstName# #LastName#&lt;/td&gt;
+   &lt;td&gt;#dateFormat(StartDate, &quot;mm/dd/yyyy&quot;)#&lt;/td&gt;
+   &lt;td&gt;#numberFormat(Salary, &quot;$999,999&quot;)#&lt;/td&gt;
+   &lt;td&gt;#Contract#&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as Salary_details.cfm in myapps under the web root directory. </li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;GetSalaryDetails&quot;<br />      datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT<br />      Departmt.Dept_Name, 
+      Employee.FirstName, 
+      Employee.LastName, 
+      Employee.StartDate,
+      Employee.Salary,
+      Employee.Contract
+   FROM Departmt, Employee
+   WHERE<br />      <strong>Departmt.Dept_Name =<br />         &#39;#URL.Item#&#39;</strong>
+   AND Departmt.Dept_ID =<br />      Employee.Dept_ID
+   ORDER BY Employee.LastName,<br />      Employee.Firstname
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Get the salary data for the department whose name was passed in the URL parameter string. Sort the data by the employee's last and first names. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;table border cellspacing=0 cellpadding=5&gt;
+&lt;tr&gt;
+   &lt;th&gt;Employee Name&lt;/td&gt;
+   &lt;th&gt;StartDate&lt;/td&gt;
+   &lt;th&gt;Salary&lt;/td&gt;
+   &lt;th&gt;Contract?&lt;/td&gt;
+&lt;/tr&gt;
+&lt;cfoutput query=&quot;GetSalaryDetails&quot; &gt;
+&lt;tr&gt;
+   &lt;td&gt;#FirstName# #LastName#&lt;/td&gt;
+   &lt;td&gt;#dateFormat(StartDate, <br />      &quot;mm/dd/yyyy&quot;)#&lt;/td&gt;
+   &lt;td&gt;#numberFormat(Salary, &quot;$999,999&quot;)#&lt;/td&gt;<br />   &lt;td&gt;#Contract#&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+&lt;/table&gt;
+</pre></td>
+<td><p>Display the data retrieved by the query as a table. Format the start date into standard month/date/year format, and format the salary with a leading dollar sign comma separator, and no decimal places.</p>
+</td>
+</tr>
+</table>
+<h4>Part 2: making the chart dynamic</h4>
+<ol><li>Open chartdata.cfm in your editor.</li><li>Edit the <a  href="tags-a11.htm#wp2619630"><code>cfchart</code></a> tag for the pie chart so it appears as follows:</li><pre>&lt;cfchart 
+      font=&quot;Times&quot;
+      fontBold=&quot;yes&quot;
+      backgroundColor=&quot;##CCFFFF&quot;
+      show3D=&quot;yes&quot;
+<strong>      url=&quot;Salary_Details.cfm?Item=$ITEMLABEL$&quot;</strong>
+      &gt;
+      
+   &lt;cfchartseries 
+      type=&quot;pie&quot; 
+      query=&quot;DeptSalaries&quot; 
+      valueColumn=&quot;SumByDept&quot; 
+      itemColumn=&quot;Dept_Name&quot; 
+      colorlist=&quot;##6666FF,##66FF66,##FF6666,##66CCCC&quot;
+   /&gt;
+&lt;/cfchart&gt;</pre> 
+<li>Save the file.</li><li>Return to your browser and enter the following URL to view chartdata.cfm:</li><p>http://127.0.0.1/myapps/chartdata.cfm</p>
+<li>Click the slices of the pie chart to request Salary_details.cfm and pass in the department name of the wedge you clicked. The salary information for that department appears. </li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>url=<br />   &quot;Salary_Details.cfm?Item=$ITEMLABEL$&quot;
+
+</pre></td>
+<td><p>When the user clicks a wedge of the pie chart, call the Salary_Details.cfm page in the current directory, and pass it the parameter named Item containing the department name of the selected wedge.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphi20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>TimeFormat</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>TimeFormat</h1>
+<h4></h4>
+<p>Formats a time value using US English time formatting conventions. </p>
+<h4></h4>
+<p>A custom-formatted time value. If no mask is specified, returns a time value using the <code>hh:mm tt </code>format. For international time formatting, see <a  href="functa39.htm#wp1109589"><code>LSTimeFormat</code></a>.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a>, <a  href="functio8.htm#wp1099219">Display and formatting functions</a></p>
+<h4></h4>
+<pre><code><strong>TimeFormat</strong></code>(<i>time</i> [, <i>mask</i> ])
+</pre><h4></h4>
+<p><a  href="functi52.htm#wp1102639"><code>CreateTime</code></a><code>, </code><a  href="functa47.htm#wp1110012"><code>Now</code></a><code>, </code><a  href="functa51.htm#wp1110355"><code>ParseDateTime</code></a><code>, </code><a  href="functa39.htm#wp1109589"><code>LSTimeFormat</code></a><code>, </code><a  href="functi59.htm#wp1103264"><code>DateFormat</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Added the mask character L or l to represent milliseconds.</p>
+<p>ColdFusion MX: </p>
+<ul><li>Changed the way extra characters are processed: this function processes extra characters within the <code>mask</code> value differently than in earlier releases, as follows: </li>
+<ul><li>ColdFusion 5 and earlier: the function returns the time format and an apostrophe-delimited list of the extra characters. For example, <code>TimeFormat(Now(),&#160;&quot;hh:mm:ss&#160;dog&quot;)</code> returns <code>8:17:23&#160;d&#39;o&#39;g</code>.</li>
+<li>ColdFusion MX: the function returns the time format and the extra characters. For example, for the call above, it returns <code>8:17:23&#160;dog</code>. </li>
+<p>If the extra characters are single-quoted (for example, <code>hh:mm:ss &#39;dog&#39;)</code>, ColdFusion 5 and ColdFusion MX return the time format and the extra characters: <code>8:17:23&#160;dog</code>.</p>
+</ul><li>Added support for the following <code>mask</code> attribute options: <code>short</code>, <code>medium</code>, <code>long</code>, and <code>full</code>. </li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>time</p>
+</td>
+<td><p>A date/time value or string to convert</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>mask</p>
+</td>
+<td><p>Masking characters that determine the format:</p>
+<ul><li><code>h</code>: Hours; no leading zero for single-digit hours (12-hour clock)</li>
+<li><code>hh</code>: Hours; leading zero for single-digit hours (12-hour clock)</li>
+<li><code>H</code>: Hours; no leading zero for single-digit hours (24-hour clock)</li>
+<li><code>HH</code>: Hours; leading zero for single-digit hours (24-hour clock)</li>
+<li><code>m</code>: Minutes; no leading zero for single-digit minutes</li>
+<li><code>mm</code>: Minutes; a leading zero for single-digit minutes</li>
+<li><code>s</code>: Seconds; no leading zero for single-digit seconds </li>
+<li><code>ss</code>: Seconds; leading zero for single-digit seconds</li>
+<li><code>l</code>: Milliseconds</li>
+<li><code>t</code>: One-character time marker string, such as A or P </li>
+<li><code>tt</code>: Multiple-character time marker string, such as AM or PM </li>
+<li>short: equivalent to h:mm tt</li>
+<li>medium: equivalent to h:mm:ss tt</li>
+<li>long: medium followed by three-letter time zone; as in, 2:34:55 PM EST</li>
+<li>full: same as long</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>When passing a date/time value as a string, you must enclose it in quotation marks. Otherwise, it is interpreted as a number representation of a date/time object.</p>
+<p>Database query results for date and time values can vary in sequence and formatting unless you use functions to format the results. To ensure that dates and times display with appropriate formatting, and that users of your ColdFusion application are not confused by dates and times displayed, Macromedia recommends that you use the <code>DateFormat</code> and <code>TimeFormat</code> functions to format date and time values from queries. For more information and examples, see TechNote 22183, &quot;<i>ColdFusion Server (5 and 4.5.x) with Oracle: Formatting Date and Time Query Results</i>,&quot; at www.coldfusion.com/Support/KnowledgeBase/SearchForm.cfm. </p>
+<h4></h4>
+<pre>&lt;cfset todayDate = #Now()#&gt;
+&lt;body&gt;
+&lt;h3&gt;TimeFormat Example&lt;/h3&gt;
+&lt;p&gt;Today's date is &lt;cfoutput&gt;#todayDate#&lt;/cfoutput&gt;.
+&lt;p&gt;Using Timeformat, we can display the value in different ways:
+&lt;cfoutput&gt;
+&lt;ul&gt;
+   &lt;li&gt;#<strong>TimeFormat(todayDate)</strong>#
+   &lt;li&gt;#<strong>TimeFormat(todayDate, &quot;hh:mm:ss&quot;)</strong>#
+   &lt;li&gt;#<strong>TimeFormat(todayDate, &quot;hh:mm:sst&quot;)</strong>#
+   &lt;li&gt;#<strong>TimeFormat(todayDate, &quot;hh:mm:sstt&quot;)</strong>#
+   &lt;li&gt;#<strong>TimeFormat(todayDate, &quot;HH:mm:ss&quot;)</strong>#
+&lt;/ul&gt;
+&lt;/cfoutput&gt;   
+&lt;/body&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca107.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

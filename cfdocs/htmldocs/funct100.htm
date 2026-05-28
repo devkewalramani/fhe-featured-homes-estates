@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>GetK2ServerDocCountLimit</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>GetK2ServerDocCountLimit</h1>
+<h4></h4>
+<p>This function is deprecated.</p>
+<p>Gets the maximum number of documents that the ColdFusion registered K2 Server is permitted to return from a search. This function is used primarily by the ColdFusion Verity and K2Server Administrator pages. This function uses Verity K2Server Release K2.2.0.</p>
+<h4></h4>
+<p>Number of collection metadata items that the K2 server permits, as an integer</p>
+<h4></h4>
+<p><a  href="functi11.htm#wp3497974">Full-text search functions</a>, <a  href="functi16.htm#wp1099653">Query functions</a> </p>
+<h4></h4>
+<pre><code><strong>GetK2ServerDocCountLimit</strong></code>()
+</pre><h4></h4>
+<p><a  href="functi99.htm#wp4950812"><code>GetK2ServerDocCount</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Deprecated this function. It might not work, and it might cause an error, in later releases.</p>
+<p>ColdFusion MX: Added this function. </p>
+<h4></h4>
+<p>If a search generates a larger number of documents than the limit, ColdFusion puts a warning message in the Administrator and in the log file.</p>
+<p>The restricted version of K2 Server version that is installed with ColdFusion has the following document search limits: </p>
+<ul><li>For ColdFusion MX Evaluation: 250,000 </li>
+<li>For ColdFusion MX Developer: 10,000 </li>
+<li>For ColdFusion MX Professional: 125,000 </li>
+<li>For ColdFusion MX Enterprise: 250,000 </li>
+<li>For ColdFusion MX with Macromedia Spectra: 750,000 </li>
+</ul><p>K2Broker with ColdFusion MX has no limit. </p>
+<h4></h4>
+<pre>&lt;cfoutput&gt;GetK2ServerDocCountLimit =<br />$*#GetK2ServerDocCountLimit()#*$&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct100.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

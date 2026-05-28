@@ -1,0 +1,278 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: Security
+
+Locale: English (en)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="adminpasswordpagename">ColdFusion Administrator パスワード</cfcase>
+
+<cfcase value="cfadmin_password">ColdFusion Administrator パスワードを使用</cfcase>
+
+<cfcase value="cfadmin_password_explanation">
+ColdFusion Administrator は、信頼できるユーザーのみに限定する必要があります。デフォルトでは、これらのページにアクセスするために管理パスワードが必要です。これらのページへのアクセスを制限するように Web サーバーを設定する場合は、この管理パスワードを無効にして、代わりに Web サーバーのセキュリティに頼ることもできます。(ページのセキュリティ設定に関する詳細は、Web サーバーのマニュアルを参照)。ColdFusion の管理者のパスワードを変更する場合は、以下に新規のパスワードを入力し、確認してください。
+</cfcase>
+
+<cfcase value="cfadmin_Newpassword">新規のパスワード</cfcase>
+
+<cfcase value="cfadmin_NewpasswordConfirm">パスワードの確認</cfcase>
+
+<cfcase value="cfadmin_passwordlength">(50 文字まで)</cfcase>
+
+<cfcase value="RDSpagename">RDS パスワード</cfcase>
+
+<cfcase value="disableRDSLabel">RDS サービスの有効化</cfcase>
+
+<cfcase value="enableRDS_desc">
+ColdFusion RDS サービスにより、以下で定義する RDS Password を使用するこのサーバーへ接続できます。これは、開発用のみを意図しています。本番マシンの場合は、RDS を無効にするチェックボックスを選択してください。
+</cfcase>
+
+<cfcase value="cfrds_password">Dreamweaver MX または ColdFusion Studio 用の RDS パスワードを使用</cfcase>
+
+<cfcase value="rds_password_explanation">
+Dreamweaver MX、HomeSite+、または ColdFusion Studio を介する ColdFusion サーバーへのアクセスは、信頼できるユーザのみに限定してください。デフォルトでは、ColdFusion サーバーにアクセスするために RDS パスワードが必要です。RDS パスワードを変更する場合は、以下で新規のパスワードを入力し、確認してください。
+</cfcase>
+
+<cfcase value="rdsN_Newpassword">新規のパスワード</cfcase>
+
+<cfcase value="rdsN_NewpasswordConfirm">パスワードの確認</cfcase>
+
+<cfcase value="pagename1">サンドボックスセキュリティ許可</cfcase>
+
+<cfcase value="delete_sandbox_confirmation">
+このセキュリティサンドボックスを削除してもよろしいですか。
+</cfcase>
+
+<cfcase value="pagename2">セキュリティ設定</cfcase>
+
+<cfcase value="enable_switch">ColdFusion セキュリティの有効化</cfcase>
+
+<cfcase value="welcome">
+ColdFusion のサンドボックスセキュリティでは、ColdFusion リソースへのアクセスを制御するために、ColdFusion ページの位置が使用されます。サンドボックスは、セキュリティ制限を適用するサイトの指定領域 (ファイルやディレクトリ) です。デフォルトで、サブディレクトリ (または子のディレクトリ) は、1 レベル上のディレクトリ (親ディレクトリ) のサンドボックス設定を継承します。 サブディレクトリ用のサンドボックス設定を定義すると、親ディレクトリから継承されたサンドボックス設定は上書きされます。<br/> <br/> <b>メモ: </b>この設定を、サーバーで有効化する前に行ってください。また、この設定を有効にするために、ColdFusion アプリケーションサーバーを再起動する必要があります。
+</cfcase>
+
+<cfcase value="jrun_turn_off_security">
+サンドボックスセキュリティを無効化する場合は、『リリースノート』の JRun セクションを参照してください。
+</cfcase>
+
+<cfcase value="jrun_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の JRun セクションを参照してください。
+</cfcase>
+
+<cfcase value="sunone_turn_off_security">
+サンドセキュリティを無効化する場合は、<a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">『リリースノート』</a>の Sun ONE セクションを参照してください。
+</cfcase>
+
+<cfcase value="sunone_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の Sun ONE セクションを参照してください。
+</cfcase>
+
+<cfcase value="oracle_turn_off_security">
+サンドセキュリティを無効化する場合は、『リリースノート』の Oracle セクションを参照してください。
+</cfcase>
+
+<cfcase value="oracle_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の Oracle セクションを参照してください。
+</cfcase>
+
+<cfcase value="weblogic_turn_off_security">
+サンドボックスセキュリティを無効化する場合は、『リリースノート』の BEA WebLogic セクションを参照してください。
+</cfcase>
+
+<cfcase value="weblogic_turn_on_security">
+サンドボックスセキュリティを有効化する場合は、『リリースノート』の BEA WebLogic セクションを参照してください。
+</cfcase>
+
+<cfcase value="l10n_addsandbox">セキュリティサンドボックスの追加</cfcase>
+
+<cfcase value="browse_button">サーバーのブラウズ</cfcase>
+
+<cfcase value="new_sandbox">新規のサンドボックス、または以下からコピーして 1 つを選択</cfcase>
+
+<cfcase value="add_button">追加</cfcase>
+
+<cfcase value="defined_dirs">定義されたディレクトリ権限</cfcase>
+
+<cfcase value="actions">アクション</cfcase>
+
+<cfcase value="dirpat">ディレクトリ</cfcase>
+
+<cfcase value="default">ルートセキュリティコンテキスト</cfcase>
+
+<cfcase value="edit">編集</cfcase>
+
+<cfcase value="cfide_dir">(ColdFusion CFIDE システムディレクトリ)</cfcase>
+
+<cfcase value="webinf_dir">(ColdFusion WEB-INF システムディレクトリ)</cfcase>
+
+<cfcase value="no_dir_perm">ディレクトリ権限が存在しません。</cfcase>
+
+<cfcase value="pagename3">リソースセキュリティ</cfcase>
+
+<cfcase value="pagename">セキュリティ権限</cfcase>
+
+<cfcase value="directory">ディレクトリ</cfcase>
+
+<cfcase value="webapp">Web アプリケーション</cfcase>
+
+<cfcase value="pagename5">セキュリティ設定</cfcase>
+
+<cfcase value="l10n_secdsource">データソース</cfcase>
+
+<cfcase value="l10n_cftags">CF タグ</cfcase>
+
+<cfcase value="l10n_cffunctions">CF 関数</cfcase>
+
+<cfcase value="l10n_cfilesdir">ファイル/ディレクトリ</cfcase>
+
+<cfcase value="ipports">サーバー/ポート</cfcase>
+
+<cfcase value="l10n_enfunc">有効化された関数</cfcase>
+
+<cfcase value="l10n_disfunc">無効化された関数</cfcase>
+
+<cfcase value="finish">終了</cfcase>
+
+<cfcase value="step_functions">
+無効化する ColdFusion 関数を選択してください。このサンドボックス内の ColdFusion ページでは、[無効化された関数] ボックス内にリストされている関数を使用できません。 
+</cfcase>
+
+<cfcase value="l10nentags">有効化されたタグ</cfcase>
+
+<cfcase value="l10n_distags">無効化されたタグ</cfcase>
+
+<cfcase value="step_tags">
+無効化する ColdFusion タグを選択してください。サンドボックス内の ColdFusion ページでは、[無効化されたタグ] ボックス内にリストされているタグを使用できません。 
+</cfcase>
+
+<cfcase value="allDatasources">
+&lt;&lt;すべてのデータソース&gt;&gt;
+</cfcase>
+
+<cfcase value="l10n_endata">有効化されたデータソース</cfcase>
+
+<cfcase value="l10n_disdata">無効化されたデータソース</cfcase>
+
+<cfcase value="step_ds">
+このディレクトリ内の ColdFusion ページで使用できるデータソースを選択してください。複数のデータソースを選択する場合は、Ctrl キーを押しながら、データソースの名前をクリックします。ディレクトリ内の ColdFusion ページでは、[無効化されたデータソース] ボックス内にリストされているデータソースを使用できません。<br/> <br/> <b>メモ: </b>ALL DATASOURCES オプションには、有効化または無効化を指定されたデータソースだけではなく、ColdFusion MX Administrator の「データソース」セクションで将来作成されるすべてのデータソースも含まれます。</cfcase>
+
+<cfcase value="logical_path">ファイルのパス</cfcase>
+
+<cfcase value="button_browse">サーバーのブラウズ</cfcase>
+
+<cfcase value="read">読み込み</cfcase>
+
+<cfcase value="write">書き込み</cfcase>
+
+<cfcase value="execute">実行</cfcase>
+
+<cfcase value="delete">削除</cfcase>
+
+<cfcase value="map_dir_path">権限</cfcase>
+
+<cfcase value="addFile">ファイル/パスの追加</cfcase>
+
+<cfcase value="editFile">ファイル/パスの編集</cfcase>
+
+<cfcase value="file_active">保護されたファイルとディレクトリ</cfcase>
+
+<cfcase value="File">ファイルのパス</cfcase>
+
+<cfcase value="permissions">権限</cfcase>
+
+<cfcase value="map_nomappings">マッピングはアクティブではありません。</cfcase>
+
+<cfcase value="step_files">
+このディレクトリでのテンプレート操作用にアクセスを<b>許可</b>するファイルを入力してください。
+</cfcase>
+
+<cfcase value="step_files_tip">
+ファイル権限は、パス名とそのパス名に有効な一連のアクションから構成されます。パス名は、指定のアクションに許可されたファイルまたはディレクトリのパス名です。"/*" で終了するパス名は、そのディレクトリに存在するすべてのファイルとディレクトリを指します。"/-" で終了するパス名は、そのディレクトリに存在するすべてのサブディレクトリとファイル (再帰的) を指します。特殊トークン &quot;&lt;&lt;ALL FILES&gt;&gt;&quot; があるパス名はすべてのファイルを指します。
+</cfcase>
+
+<cfcase value="ip">サーバー/IP アドレス</cfcase>
+
+<cfcase value="l10n_secip_sport">1 つのポート</cfcase>
+
+<cfcase value="l10n_secip_portheigh">このポートとそれ以上</cfcase>
+
+<cfcase value="l10n_secip_portlow">このポートとそれ以下</cfcase>
+
+<cfcase value="l10n_secip_portrange">ポート範囲 (xxxx-xxxx)</cfcase>
+
+<cfcase value="enabled_ipport">有効化された IP/ポート</cfcase>
+
+<cfcase value="ipport">IP: ポート</cfcase>
+
+<cfcase value="no_ipports">すべての IP: ポートが開いています。現在、制限はありません。</cfcase>
+
+<cfcase value="ip_port_explanation1">
+これらの設定は、たとえば、cfmail、cfpop、cfldap、cfhttp など、サードパーティのリソースを呼び出すタグで ColdFusion がアクセスできる IP アドレスとポートを制限します。 
+</cfcase>
+
+<cfcase value="cfadmin_login">ColdFusion Administrator ログイン</cfcase>
+
+<cfcase value="coldfusionmx">ColdFusion MX</cfcase>
+
+<cfcase value="version6">バージョン: </cfcase>
+
+<cfcase value="copyright">Copyright (c) 1995-2003 Macromedia, Inc. All rights reserved.<br/>Macromedia、Macromedia ロゴ、Macromedia ColdFusion および ColdFusion は<br/>Macromedia, Inc. の商標または登録商標です。</cfcase>
+
+<cfcase value="enterpasswordlogin">ColdFusion Administrator のパスワードを以下に入力してください</cfcase>
+
+<cfcase value="required_password">パスワードが必要です</cfcase>
+
+<cfcase value="password_button">ログイン</cfcase>
+
+<cfcase value="invalid_password">無効なパスワードです。もう一度入力してください。</cfcase>
+
+<cfcase value="cfcbrowser_login">コンポーネントブラウザログイン</cfcase>
+
+<cfcase value="componentbrowser">コンポーネントブラウザ</cfcase>
+
+<cfcase value="enterrdsoradminpasswordlogin">RDS または Admin のパスワードを以下に入力してください</cfcase>
+
+<cfcase value="password_confirm_error">新規のパスワードと確認パスワードが一致しなかったため、パスワードを変更できません。</cfcase>
+
+<cfcase value="error_toggle"><cfoutput>
+admin パスワードを設定できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+
+<cfcase value="error_invalidDirectory">
+無効なディレクトリです。ディレクトリを調べて、再試行してください。<br/>
+</cfcase>
+
+<cfcase value="map_error_update"><cfoutput>
+セキュリティ更新を適用できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+
+<cfcase value="error_InvalidFilePermissions">
+無効なパスエラー、または許可のないパスエラーです。<br/>ファイルまたはディレクトリが存在し、許可のレベルが有効化されているすることを確認してください。この更新を完了できませんでした。
+</cfcase>
+
+<cfcase value="map_error_badip">
+不適切な IP/ポート 形式です。他の形式を試してください。
+</cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

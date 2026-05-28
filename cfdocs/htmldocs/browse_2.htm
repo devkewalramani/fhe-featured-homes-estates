@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Enhancing the Trip Maintenance application</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Enhancing the Trip Maintenance application</h1>
+<p>In this lesson, you will make enhancements to the sample Trip Maintenance application that you created in previous lessons. In <a  href="bus_rule.htm#wp1141005">Lesson 4: Validating Data to Enforce Business Rules</a>, you added buttons to the Trip Detail page to browse, add, edit, delete or search for records in the database. In this lesson you will build the action pages that implement the actions for these buttons.</p>
+<h4>Page flow </h4>
+<p>You will combine the Trip Detail page and the search pages you built in the previous lessons with a maintenance action page and a navigation action page you will build in this lesson. In the final two lessons you will build a Trip Edit page to complete the trip maintenance facility. The following figure shows the flow of the finished Trip Maintenance application pages:</p>
+<br />
+<img src="images/browse_a.jpg" alt="Image shows picture of  how the pages in the Trip Maintenance application are processed." border="0" hspace="0" vspace="0"/>
+<br />
+<p>Notice that the Trip Detail page is at the center of the Trip Maintenance application. Depending on the user action, the Trip Detail page navigates the records in the database or connects to the appropriate page to add, edit, delete, or search for records in the database. </p>
+<p>In order for the application to process the user actions from the Trip Detail page, you must build the two action pages for the navigation and maintenance functions.</p>
+<h4>Navigation action page</h4>
+<p>This navigation action page determines which triprecord displays on the Trip Detail page after the user presses one of the navigation buttons. There is no HTML output displayed from this action page. Instead, this page uses dynamic SQL to identify the <code>tripID</code> that must display on the Trip Detail page. In this dynamic SQL statement the proper <code>tripID</code> is passed as a parameter to the URL then redirects it to the Trip Detail page.</p>
+<h4>Maintenance action page</h4>
+<p>The maintenance action page processes a user's maintenance request from the Trip Detail page. The request can be any of the following actions:</p>
+<ul><li>Delete the currently displayed trip.</li>
+<li>Launch the search facility.</li>
+<li>Add a new trip (implemented in the previous two lessons).</li>
+<li>Update the currently displayed trip (implemented in the previous two lessons).</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/browse_2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

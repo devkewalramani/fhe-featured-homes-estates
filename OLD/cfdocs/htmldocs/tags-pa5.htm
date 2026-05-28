@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfassociate</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfassociate</h1>
+<h4></h4>
+<p>Allows subtag data to be saved with a base tag. Applies only to custom tags. </p>
+<h4></h4>
+<p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+<h4></h4>
+<pre>&lt;cfassociate <br />   baseTag = &quot;base_tag_name&quot;<br />   dataCollection = &quot;collection_name&quot;&gt;
+</pre><h4>		</h4>
+<p><a  href="tags-pa3.htm#wp1097308"><code>cfapplication</code></a><code>, </code><a  href="tags-p24.htm#wp2022557"><code>cferror</code></a><code>, </code><a  href="tags-p71.htm#wp1100787"><code>cflock</code></a><code>, </code><a  href="tags-pb4.htm#wp1810047"><code>cfmodule</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>baseTag</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Base tag name</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>dataCollection</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>AssocAttribs</p>
+</td>
+<td><p>Structure in which base tag stores subtag data</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Call this tag within a subtag, to save subtag data in the base tag.</p>
+<p>When ColdFusion passes subtag attributes back to the base tag, it saves them in a structure whose default name is <code>AssocAttribs</code>. To segregate subtag attributes (in a base tag that can have multiple subtags), specify a structure name, in the <code>dataCollection</code> attribute. The structure is appended to an array whose name is <i>thistag</i>.collectionName.</p>
+<p>Within the custom tag code, the attributes passed to the tag by using the <code>attributeCollection</code> attribute are saved as independent values, with no indication that they are grouped into a structure by the custom tag's caller. Therefore, in the called tag, if you assign a value to a specific attribute, it replaces the value passed in the <code>attributeCollection</code> attribute that you used when calling the subtag.</p>
+<h4></h4>
+<pre>&lt;!--- Find the context ---&gt;
+&lt;cfif thisTag.executionMode is &quot;start&quot;&gt;
+ &lt;!--- Associate attributes ---&gt;
+ &lt;cfassociate baseTag = &quot;CF_TAGBASE&quot;&gt;
+
+ &lt;!--- Define defaults for attributes ---&gt;
+ &lt;cfparam name = &quot;attributes.happy&quot; default = &quot;Yes&quot;&gt;
+ &lt;cfparam name = &quot;attributes.sad&quot; default = &quot;No&quot;&gt;
+...
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pa5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Setting pie chart characteristics</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Setting pie chart characteristics</h1>
+<p>You can specify the following additional characteristics for pie charts:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Chart characteristic
+</th>
+<th>Attributes used
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Slice style</p>
+<p>(<code>cfchart</code> tag)</p>
+</td>
+<td><p>pieSliceStyle</p>
+</td>
+<td><p>Display pie chart as solid or sliced. Default is sliced.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Data point colors</p>
+<p>(<code>cfchartseries</code> tag)</p>
+</td>
+<td><p>colorList</p>
+</td>
+<td><p>A comma-separated list of colors to use for each pie slice. </p>
+<p>You can specify 16 color names or use any valid HTML color format. If you use the numeric format, you must use double pound signs, for example, blue or ##FF33CC. For the complete list of colors, see <i>Configuring and Administering ColdFusion MX</i>.</p>
+<p>If you specify fewer colors than data points, the colors repeat. If you specify more colors than data points, the extra colors are not used.</p>
+</td>
+</tr>
+</table>
+<p>The example in the following procedure adds a pie chart to the page.</p>
+<h4>To create a pie chart:</h4>
+<ol><li>Open chartdata.cfm in your editor.</li><li>Edit the DeptSalaries query and the <code>cfloop</code> code so that it appears as follows:</li><pre>&lt;!--- A query to get statistical data for each department. ---&gt;
+&lt;cfquery dbtype = &quot;query&quot; name = &quot;DeptSalaries&quot;&gt;
+   SELECT 
+      Dept_Name,
+<code><strong>      SUM(Salary) AS SumByDept,</strong></code>
+      AVG(Salary) AS AvgByDept
+   FROM GetSalaries
+   GROUP BY Dept_Name
+&lt;/cfquery&gt;
+
+&lt;!--- Reformat the generated numbers to show only thousands ---&gt;
+&lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;#DeptSalaries.RecordCount#&quot;&gt;
+<code><strong>   &lt;cfset DeptSalaries.SumByDept[i]=Round(DeptSalaries.SumByDept[i]/<br />1000)*1000&gt;</strong></code>
+   &lt;cfset DeptSalaries.AvgByDept[i]=Round(DeptSalaries.AvgByDept[i]/<br />1000)*1000&gt;
+&lt;/cfloop&gt;</pre> 
+<li>Add the following <code>cfchart</code> tag:</li><pre>&lt;!--- Pie chart, from DeptSalaries Query of Queries ---&gt;
+<strong>&lt;cfchart </strong>
+<strong>      tipStyle=&quot;mousedown&quot; </strong>
+<strong>      font=&quot;Times&quot;</strong>
+<strong>      fontsize=14</strong>
+<strong>      fontBold=&quot;yes&quot;</strong>
+<strong>      backgroundColor = &quot;##CCFFFF&quot;</strong>
+<strong>      show3D=&quot;yes&quot;</strong>
+<strong>      &gt;</strong>
+<strong>      </strong>
+<strong>   &lt;cfchartseries </strong>
+<strong>      type=&quot;pie&quot; </strong>
+<strong>      query=&quot;DeptSalaries&quot; </strong>
+<strong>      valueColumn=&quot;SumByDept&quot; </strong>
+<strong>      itemColumn=&quot;Dept_Name&quot; </strong>
+<strong>      colorlist=&quot;##6666FF,##66FF66,##FF6666,##66CCCC&quot;</strong>
+<strong>      /&gt;</strong>
+<strong>&lt;/cfchart&gt;</strong>
+&lt;br&gt;</pre> 
+<li>Save the file. </li><li>Return to your browser and enter the following URL to view chartdata.cfm:</li><p>http://127.0.0.1/myapps/chartdata.cfm</p>
+<p>The following figure appears:</p>
+<br />
+<img src="images/chart_p5.jpg" alt="A pie chart" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>SUM(Salary) AS SumByDept,
+</pre></td>
+<td><p>In the DeptSalaries query, add a SUM aggregation function to get the sum of all salaries per department.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfset DeptSalaries.SumByDept[i]=<br />   Round(DeptSalaries.SumByDept[i]/<br />   1000)*1000&gt;
+</pre></td>
+<td><p>In the <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a> tag, round the salary sums to the nearest thousand.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfchart 
+   tipStyle=&quot;mousedown&quot; 
+   font=&quot;Times&quot;
+   fontBold=&quot;yes&quot;
+   backgroundColor = &quot;##CCFFFF&quot;
+   show3D=&quot;yes&quot;
+   &gt;
+</pre></td>
+<td><p>Show a tip only when a user clicks on the chart, display text in Times Bold font, set the background color to light blue, and display the chart in 3-D.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfchartseries 
+   type=&quot;pie&quot; 
+   query=&quot;DeptSalaries&quot; 
+   valueColumn=&quot;SumByDept&quot; 
+   itemColumn=&quot;Dept_Name&quot; 
+   colorlist=<br />      &quot;##6666FF,##66FF66,##FF6666,##66CCCC&quot;
+/&gt;
+</pre></td>
+<td><p>Create a pie chart using the SumByDept salary sum values from the DeptSalares query.</p>
+<p>Use the contents of the Dept_Name column for the item labels displayed in the chart legend.</p>
+<p>Get the pie slice colors from a custom list, which uses hexadecimal color numbers. The double pound signs prevent ColdFusion from trying to interpret the color data as variable names.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphi16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

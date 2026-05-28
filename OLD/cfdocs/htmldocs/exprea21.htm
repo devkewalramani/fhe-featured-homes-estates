@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About dynamic expressions and dynamic evaluation</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About dynamic expressions and dynamic evaluation</h1>
+<p>In a <i>dynamic expression</i>, the actual expression, not just its variable values, is determined at execution time. In other words, in a dynamic expression the structure of the expression, such as the names of the variables, not just the values of the variables, gets built at runtime. </p>
+<p>You create dynamic expressions using <i>string expressions</i>, which are expressions contained in strings, (that is, surrounded with quotation marks). <i>Dynamic evaluation</i> is the process of evaluating a string expression. The <a  href="functi76.htm#wp1104252"><code>Evaluate</code></a> and <a  href="funct117.htm#wp1105815"><code>IIf</code></a> functions, and only these functions, perform dynamic evaluation.</p>
+<p>When ColdFusion performs dynamic evaluation it does the following:</p>
+<ol><li>Takes a string expression and treats it as a standard expression, as if the expression was not a string.</li><li>Parses the expression to determine the elements of the expression and validate the expression syntax.</li><li>Evaluates the expression, looking up any variables and replacing them with their values, calling any functions, and performing any required operations.</li></ol><p>This process enables ColdFusion to interpret dynamic expressions with variable parts. However, it incurs a substantial processing overhead.</p>
+<p>Dynamic expressions were important in early versions of ColdFusion, before it supported arrays and structures, and they still can be useful in limited circumstances. However, the ability to use structures and the ability to use associative array notation to access structure elements provide more efficient and easier methods for dynamically managing data. For information on using arrays and structures, see <a  href="arraystr.htm#wp1101236">Using Arrays and Structures</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

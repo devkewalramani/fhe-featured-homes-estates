@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using component packages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using component packages</h1>
+<p>Components stored in the same directory are members of a component <i>package</i>. Component packages help prevent naming conflicts and facilitate easy component deployment. For example:</p>
+<ul><li>ColdFusion searches the current directory first for a CFC. If you put two components in a single directory as a package, and one component refers to the other with only the component name, not a qualified path, ColdFusion always searches the package directory first for the component. As a result, if you structure each application's components into a package, your applications can use the same component names without sharing the component code.</li>
+<li>If you use the <code>access=&quot;package&quot;</code> attribute in a method's <a  href="tags-p43.htm#wp2852457">cffunction</a> tag, access to the method is limited to components in the same package. Components in other packages cannot use this method, even if they specify it with a fully qualified component name. For more information on access security, see <a  href="buildi56.htm#wp1194213">Using access security</a>.</li>
+</ul><h4>To invoke a packaged component method using the cfinvoke tag:</h4>
+<ol><li>In your web root directory, create a directory named <i>appResources</i>.</li><li>In the appResources directory, create a directory named <i>components</i>.</li><li>Move the tellTime.cfc and getUTCTime.cfm files that you created in the <a  href="buildi37.htm#wp1195256">Defining component methods</a> section to the components directory.</li><li>Create a ColdFusion page with the following content and save it in your web root as timeDisplay.cfm:</li><pre>&lt;h3&gt;Time Display Page&lt;/h3&gt;
+&lt;b&gt;Server&#39;s Local Time:&lt;/b&gt;
+&lt;cfinvoke component=&quot;appResources.components.tellTime&quot;<br />method=&quot;getLocalTime&quot;&gt;&lt;br&gt;
+&lt;b&gt;Calculated UTC Time:&lt;/b&gt;
+&lt;cfinvoke component=&quot;appResources.components.tellTime&quot;<br />method=&quot;getUTCTime&quot;&gt;</pre> 
+<p>You use dot syntax to navigate directory structures. Place the directory name before the component name.</p>
+</ol><p>The following example shows a CFScript invocation:</p>
+<pre>&lt;cfscript&gt;
+helloCFC = createObject(&quot;component&quot;, &quot;appResources.components.catQuery&quot;);
+helloCFC.getSaleItems();
+&lt;/cfscript&gt;
+</pre><p>The following example shows a URL invocation:</p>
+<pre>http://localhost/appResources/components/catQuery.cfc?method=getSalesItems
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi53.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

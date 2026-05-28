@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>URLEncodedFormat</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>URLEncodedFormat</h1>
+<h4></h4>
+<p>Generates a URL-encoded string. For example, it replaces spaces with <code>%20</code>, and non-alphanumeric characters with equivalent hexadecimal escape sequences. Passes arbitrary strings within a URL (ColdFusion automatically decodes URL parameters that are passed to a page). </p>
+<h4></h4>
+<p>A copy of a string, URL-encoded. </p>
+<h4></h4>
+<p><a  href="functio5.htm#wp1098761">Conversion functions</a>, <a  href="functi15.htm#wp3493621">Other functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>URLEncodedFormat</strong></code>(<i>string [</i>,<i> charset ]</i>)
+</pre><h4></h4>
+<p><a  href="funca113.htm#wp1114097"><code>URLDecode</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed the default encoding to be the response character encoding.</p>
+<p>ColdFusion MX: Added the <code>charset</code> parameter.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>charset</p>
+</td>
+<td><p>The character encoding in which the string is encoded. Optional.</p>
+<p>The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>For more information on character encoding, see:<br />www.w3.org/International/O-charset.html. </p>
+<p>Default: the character encoding of the response. See <a  href="tags-a17.htm#wp2850760">cfcontent</a>.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>URL encoding formats some characters with a percent sign and the two-character hexadecimal representation of the character. For example, a character whose code is 129 is encoded as <code>%81</code>. A space is encoded with a plus sign. </p>
+<p>Query strings in HTTP are always URL-encoded. </p>
+<h4></h4>
+<pre>&lt;h3&gt;URLEncodedFormat Example&lt;/h3&gt;
+&lt;cfif IsDefined(&quot;url.myExample&quot;)&gt;
+   &lt;p&gt;The url variable url.myExample was passed from the previous link ... 
+   its value is:
+   &lt;br&gt;&lt;b&gt;&quot;&lt;cfoutput&gt;#url.myExample#&lt;/cfoutput&gt;&quot;&lt;/b&gt;
+&lt;/cfif&gt;
+&lt;p&gt;This function returns a URL encoded string.
+&lt;cfset s = &quot;My url-encoded string has special characters &amp; other stuff&quot;&gt;
+&lt;p&gt; &lt;A HREF = &quot;urlencodedformat.cfm?myExample=&lt;cfoutput&gt;#URLEncodedFormat(s)#
+&lt;/cfoutput&gt;&quot;&gt;Click me&lt;/A&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca114.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

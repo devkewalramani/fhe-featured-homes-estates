@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Client Variables page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Client Variables page</h1>
+<p>Client variables let you store user information and preferences between sessions. Using information from client variables, you can customize page content for individual users.</p>
+<p>You enable client variable default settings in ColdFusion MX on the Client Variables page of the Administrator. ColdFusion MX lets you store client variables in the following ways:</p>
+<ul><li>In database tables</li>
+<p>If your data source uses one of the JDBC drivers bundled with ColdFusion, ColdFusion can automatically create the necessary tables. If your data source uses the ODBC Socket or a third-party JDBC driver, you must manually create the necessary CDATA and CGLOBAL database tables. For more information, see <i>Developing ColdFusion MX Applications</i>.</p>
+<li>As cookies in users' web browsers</li>
+<li>In the operating system registry</li>
+<p><strong>Caution: </strong>Macromedia recommends that you do not store client variables in the registry because it can critically degrade performance of the server. If you do use the registry to store client variables, you must allocate sufficient memory and disk space.</p></ul><p>You can override settings specified in the Client Variables page using the attributes of the <code>cfapplication</code> tag. For more information, see <i>Developing ColdFusion MX Applications</i>.</p>
+<p>The following table compares these storage options:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Storage type
+</th>
+<th>Advantages
+</th>
+<th>Disadvantages
+</th>
+</tr>
+<tr valign="top">
+<td><p>Data source</p>
+</td>
+<td><ul><li>Can use existing data source</li>
+<li>Portable: not tied to the host system or operating system</li>
+</ul></td>
+<td><ul><li>Requires database transaction to read/write variables</li>
+<li>More complex to implement</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Browser cookies</p>
+</td>
+<td><ul><li>Simple implementation</li>
+<li>Good performance</li>
+<li>Can be set to expire automatically</li>
+<li>Client-side control</li>
+</ul></td>
+<td><ul><li>Users can configure browsers to disallow cookies</li>
+<li>Cookie data to is limited to 4 KB</li>
+<li>Netscape Navigator allows only 20 cookies from one host; ColdFusion MX uses three cookies to store read-only data, leaving only 17 cookies available</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>System registry</p>
+</td>
+<td><ul><li>Simple implementation</li>
+<li>Good performance</li>
+<li>Registry can be exported easily to other systems</li>
+<li>Server-side control</li>
+</ul></td>
+<td><ul><li>Possible restriction of the registry's maximum size limit in Windows in the Control Panel</li>
+<li>Integrated with the host system: not practical for clustered servers </li>
+<li>Solaris, Linux, and HP-UX registries are text files. Their registries deliver slow performance and low scalability.</li>
+</ul></td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basicon6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

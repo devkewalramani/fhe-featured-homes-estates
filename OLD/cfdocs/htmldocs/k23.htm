@@ -1,0 +1,66 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Editing the k2server.ini file</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Editing the k2server.ini file</h1>
+<p>To enable a collection for searching using K2 Server, you must first configure the k2server.ini file. This file is located in the <i>cf_root</i>\lib\ directory in Windows, and in the <i>cf_root</i>/lib/ directory on UNIX.</p>
+<p>In these pathnames, <i>cf_root</i> refers to the ColdFusion MX root directory. In Windows, this is typically C:\CFusionMX; on UNIX, this is typically /opt/coldfusionmx.</p>
+<p>The k2server.ini file consists of several parameters that typically remain unchanged. You must verify or make minor edits to settings in the portNo, vdkHome, and Coll-n sections.</p>
+<h4>To edit the k2server.ini file:</h4>
+<ol><li>Open the k2server.ini file in your text editor.</li><p><strong>Tip: </strong>Use your text editor's search function to locate the appropriate code. For example, to locate the settings for the port number, as described in the next step of this procedure, search for portNo=.</p><p><strong>Note: </strong>If you did not install ColdFusion MX into the default directory, edit the paths in this procedure to reflect the appropriate directories.</p><li>In the code for portNo=, verify that the value matches the value for the K2 Server port. The default value is 9901:</li><pre>##portNo: TCP port number for client connections.
+<code><strong>portNo=9901</strong></code> </pre> 
+<li>(Required only if you run K2 Server as a Windows service) In the code for vdkHome=, verify that the value matches the location of the Verity common directory. This is the <i>cf_root</i>\lib\common directory in Windows, and is the <i>cf_root</i>/lib/common directory on UNIX.</li><pre>## vdkHome: directory containing Verity resources (common directory) 
+   - need it running as an NT service
+<code><strong>## vdkHome=c:/cfusionmx/lib/common</strong></code> </pre> 
+<p><strong>Note: </strong>If you run K2 Server as a Windows NT service, you must remove the pound signs (##) in the highlighted line above to uncomment the code. If the line remains as a comment, K2 Server will not execute correctly.</p><li>In the code for [Coll-0], specify in the <code>collPath</code> parameter the directory of a collection that K2 Server will search:</li><pre>[Coll-0]
+<code><strong>collPath=c:\cfusionmx\verity\collections\test_01\file</strong></code>
+collAlias=test_01_file</pre> 
+<p>The <code>collPath</code> value must point to an existing Verity collection; the k2server executable cannot be used to create a collection.</p>
+<p><strong>Note: </strong>The final subdirectory for your <code>collPath</code> might differ, based on whether it is an external collection (that is, a native Verity tool created it) or ColdFusion MX created it. If ColdFusion MX created the collection, there are file and custom subdirectories; these subdirectories are not present in external collections. For more information, see <a  href="introc4.htm#wp1025584">Collection structure and ColdFusion MX</a>.</p><li>In the next line, specify a collection alias in the <code>collAlias</code> parameter:</li><pre>[Coll-0]
+collPath=c:\cfusionmx\verity\collections\test_01\file
+<code><strong>collAlias=test_01_file</strong></code></pre> 
+<p>You use this value to reference the collection in CFML.</p>
+<p><strong>Note: </strong>Collection alias values must be unique. They must be different from any collection names managed by ColdFusion MX.</p><p>The following CFML code performs a K2 mode search on the test_01_file collection:</p>
+<code>&lt;cfsearch </code>
+   <code><strong>collection=&quot;test_01_file&quot;</strong></code> 
+<code>   name=&quot;getData&quot;</code>
+<code>   criteria=&quot;#form.criteria#&quot;&gt;</code></pre> 
+<p><strong>Note: </strong>To search multiple collections, use a comma-delimited list. For example, use <code>collection=&quot;test_01_file,test_02_file&quot;</code> in your <code>cfsearch</code> tag. Within a single <code>cfsearch</code> tag, the collections must be either all K2 Server-registered or all ColdFusion-registered; you cannot use one <code>cfsearch</code> tag to search a K2 Server-registered collection and a ColdFusion-registered collection.</p><p>In the following example, the <code>collPath</code> value points to a collection for the ColdFusion MX online documentation:</p>
+[Coll-1]
+<code><strong>collPath=c:\cfusionmx\verity\collections\cfdocumentation\custom</strong></code> 
+collAlias=cfdoc_custom
+topicSet=
+knowledgeBase=
+onLine=2</pre> 
+<li>(Optional) Create a <code>Coll-n</code> section for other collections that you want to search with K2 Server. For each entry, increment the value <i>n</i> by one. The first collection is number 0, not number 1, as in the following example:</li><pre>[Coll-2]
+collPath=C:\cfusionmx\Verity\Collections\bbb\file
+collAlias=bbb_file</pre> 
+<li>Stop and restart K2 Server for changes in the k2server.ini file to take effect. For more information, see <a  href="k26.htm#wp1006004">Stopping K2 Server</a>.</li></ol><p>For more information about k2server.ini parameters, see <a  href="k210.htm#wp1007529">The k2server.ini parameter reference</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/k23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

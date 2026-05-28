@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Global and request scope objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Global and request scope objects</h1>
+<p>Global and request scope objects are implicitly available in all server-side ActionScript. The following table describes these scope objects:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Scope name
+</th>
+<th>Type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>config</p>
+</td>
+<td><p>Global</p>
+</td>
+<td><p>Initialization information for the server-side ActionScript adapter. </p>
+<p>Class: <code>javax.servlet.ServletConfig</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>application</p>
+</td>
+<td><p>Global</p>
+</td>
+<td><p>The context for the current web application. The context defines methods that provide, for example, the MIME type of a file that can be used to write to a log file. There is one context per web application. </p>
+<p>Class: <code>javax.servlet.ServletContext</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>request</p>
+</td>
+<td><p>Request</p>
+</td>
+<td><p>An object containing client request information. The object provides data, including parameter name and values, attributes, and an input stream. </p>
+<p>Class: <code>HttpServletRequest</code> (subtype of <code>javax.servlet.ServletRequest</code>) </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>response</p>
+</td>
+<td><p>Request</p>
+</td>
+<td><p>An object to assist in sending a response to the client. It provides HTTP-specific functionality in sending a response. Do not use the OutputStream or PrintWriter to send data back to the client. </p>
+<p>Class: <code>HttpServletResponse</code> (subtype of <code>javax.servlet.ServletResponse</code>)</p>
+</td>
+</tr>
+</table>
+<p>For more information about these scope objects, see the documentation on the javax.servlet class at <a href="http://java.sun.com" target="_blank">http://java.sun.com</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

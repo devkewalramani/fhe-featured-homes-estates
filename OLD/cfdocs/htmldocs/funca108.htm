@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ToBase64</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ToBase64</h1>
+<h4></h4>
+<p>Calculates the Base64 representation of a string or binary object. The Base64 format uses printable characters, allowing binary data to be sent in forms and e-mail, and stored in a database or file.</p>
+<p>The Base64 representation of a string or binary object. </p>
+<h4></h4>
+<p><a  href="functio5.htm#wp1098761">Conversion functions</a>, <a  href="functi15.htm#wp3493621">Other functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>ToBase64</strong></code>(<i>string or binary_object[, encoding]</i>)
+</pre><h4></h4>
+<ul><li><a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> for information about loading and reading binary data</li>
+<li><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a> for information about serializing and deserializing binary data</li>
+<li><a  href="funct125.htm#wp1106300"><code>IsBinary</code></a> and <a  href="funca109.htm#wp1113854"><code>ToBinary</code></a> for checking for binary data and converting a Base64 object to binary format</li>
+</ul><h4></h4>
+<p>ColdFusion MX: Added the <code>encoding</code> attribute.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string or binary_object</p>
+</td>
+<td><p>A string, the name of a string, or a binary object.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>encoding </p>
+</td>
+<td><p>For a string, defines how characters are represented in a byte array. The following list includes commonly used values:</p>
+<ul><li>utf-8</li>
+<li>iso-8859-1 </li>
+<li>windows-1252</li>
+<li>us-ascii</li>
+<li>shift_jis</li>
+<li>iso-2022-jp </li>
+<li>euc-jp</li>
+<li>euc-kr</li>
+<li>big5</li>
+<li>euc-cn</li>
+<li>utf-16</li>
+</ul><p>For more information on character encoding, see:<br />www.w3.org/International/O-charset.html. </p>
+<p>Default: the encoding of the page on which the function is called. See <a  href="tags-a17.htm#wp2850760">cfcontent</a>.</p>
+<p>For a binary object, this parameter is ignored.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Base64 provides 6-bit encoding of data. The encoding process represents 24-bit groups of input bits as output strings of 4 encoded ASCII characters. Binary objects and, in some cases, 8-bit characters, cannot be transported over many internet protocols, such as HTTP and SMTP. Using Base64 safely converts the data into a format that is safe over any internet protocol.</p>
+<p>Base64 lets you store binary objects in a database.</p>
+<p><strong>Note: </strong>To reverse Base64 encoding of a string, you can convert it to a binary object, then convert the binary object to a string, using the <code>toString</code> function. </p><h4></h4>
+<pre>&lt;h3&gt;ToBase64 Example&lt;/h3&gt;
+&lt;!--- Initialize data. ----&gt;
+&lt;cfset charData = &quot;&quot;&gt;
+&lt;!--- Create string of ASCII characters (32-255); concatenate them ---&gt;
+&lt;cfloop index = &quot;data&quot; from = &quot;32&quot; to = &quot;255&quot;&gt;
+   &lt;cfset ch = chr(data)&gt;
+   &lt;cfset charData = charData &amp; ch&gt;
+&lt;/cfloop&gt;
+&lt;p&gt;
+The following string is the concatenation of all characters (32 to 255) <br />from the ASCII table.&lt;br&gt;
+&lt;cfoutput&gt;#charData#&lt;/cfoutput&gt;
+&lt;/p&gt;
+&lt;!--- Create a Base64 representation of this string. ----&gt;
+&lt;cfset data64 = <strong>toBase64(charData)</strong>&gt;
+
+&lt;!----- Convert string to binary. -------&gt;
+&lt;cfset binaryData = toBinary(data64)&gt;
+&lt;!--- Convert binary back to Base64. ----&gt;
+&lt;cfset another64 = <strong>toBase64(binaryData)</strong>&gt;
+&lt;!---- Compare another64 with data64 to ensure that they are equal. ----&gt;
+&lt;cfif another64 eq data64&gt;
+   &lt;h3&gt;Base64 representations are identical.&lt;/h3&gt;
+&lt;cfelse&gt;
+   &lt;h3&gt;Conversion error.&lt;/h3&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca108.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

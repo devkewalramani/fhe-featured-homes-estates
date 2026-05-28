@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfoutput</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfoutput</h1>
+<h4></h4>
+<p>Displays output that can contain the results of processing ColdFusion variables and functions. Can loop over the results of a database query. </p>
+<h4></h4>
+<p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+<h4></h4>
+<pre>&lt;cfoutput <br />   query = &quot;query_name&quot;<br />   group = &quot;query_column&quot;<br />   groupCaseSensitive = &quot;Yes&quot; or &quot;No&quot;<br />   startRow = &quot;start_row&quot;<br />   maxRows = &quot;max_rows_output&quot;&gt;<br />&lt;/cfoutput&gt;
+</pre><h4></h4>
+<p><a  href="tags-a14.htm#wp1097607"><code>cfcol</code></a><code>, </code><a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a><code>, </code><a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a><code>, </code><a  href="tags-c11.htm#wp1103885"><code>cftable</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of <code>cfquery</code> from which to draw data for output section.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>group</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Query column to use to group sets of records. Eliminates adjacent duplicate rows when data is sorted. Use if you retrieved a record set ordered on one or more a query columns. For example, if a record set is ordered on &quot;<code>Customer_ID</code>&quot; in the <code>cfquery</code> tag, you can group the output on &quot;<code>Customer_ID</code>.&quot; </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>groupCaseSensitive</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>Boolean. Whether to consider the case in grouping rows.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>startRow</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>Row from which to start output.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>maxRows</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>displays all rows</p>
+</td>
+<td><p>Maximum number of rows to display.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>In the <code>cfoutput</code> tag body, ColdFusion treats text that is surrounded by pound signs (#) as a ColdFusion variable or function call. For example, the following code displays the text &quot;Hello World!&quot;:</p>
+<pre>&lt;cfset myVar=&quot;Hello World!&quot;&gt;
+cfoutput&gt;#myVar#&lt;/cfoutput&gt;
+</pre><p>When you specify a <code>query</code> attribute, this tag loops over the query rows and produces output for each row within the range specified by the <code>startRow</code> and <code>maxRows</code> values, and groups or eliminates duplicate entries as specified by the grouping attribute values, if any. It also sets the <i>query</i>.currentRow variable to the current row being processed.</p>
+<p>If you nest <code>cfoutput</code> blocks that process a query, you specify the <code>query</code> and <code>group</code> attributes at the top-most level; you can specify a <code>group</code> attribute for each inner block except the innermost <code>cfoutput</code> block.</p>
+<p>This tag requires an end tag.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows how cfoutput operates ---&gt;
+&lt;!--- run a sample query ---&gt;
+&lt;cfquery name = &quot;GetCourses&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   SELECT Dept_ID, CorName, CorLevel
+   FROM courseList
+   ORDER by Dept_ID, CorLevel, CorName
+&lt;/cfquery&gt;
+&lt;h3&gt;cfoutput Example&lt;/h3&gt;
+&lt;p&gt;cfoutput tells ColdFusion Server to begin processing, and then <br />to hand back control of page rendering to the web server.
+&lt;p&gt;For example, to show today's date, you could write #DateFormat(&quot;#Now()#&quot;). <br />If you enclosed that expression in cfoutput, the result would be<br />&lt;cfoutput&gt;#DateFormat(Now())#&lt;/cfoutput&gt;.
+
+&lt;p&gt;In addition, cfoutput may be used to show the results of a query <br />operation, or only a partial result, as shown:
+
+&lt;p&gt;There are &lt;cfoutput&gt;#getCourses.recordCount#&lt;/cfoutput&gt; total records <br />in our query. Using the maxRows parameter, we are limiting our <br />display to 4 rows.
+&lt;p&gt;&lt;cfoutput query = &quot;GetCourses&quot; maxRows = 4&gt;
+   #Dept_ID#   #CorName#   #CorLevel#&lt;br&gt;
+   &lt;/cfoutput&gt;
+
+&lt;p&gt;The next example uses the group attribute to eliminate duplicate lines <br />from a list of course levels taugh in each department.&lt;/p&gt;
+&lt;p&gt;&lt;cfquery name = &quot;GetCourses&quot; dataSource = &quot;cfsnippets&quot;&gt;<br />SELECT Dept_ID, CorLevel<br />FROM courseList<br />ORDER by Dept_ID, CorLevel
+&lt;/cfquery&gt;
+&lt;p&gt;&lt;cfoutput query = &quot;GetCourses&quot; group=&quot;CorLevel&quot; GroupCaseSensitive=&quot;True&quot;&gt;<br />#Dept_ID# #CorLevel#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;p&gt;cfoutput can also show the results of a more complex expression,
+such as getting the day of the week from today's date. We first
+extract the integer representing the Day of the Week from
+the server function Now() and then apply the result to
+the DayofWeekAsString function:
+
+&lt;br&gt;Today is #DayofWeekAsString(DayofWeek(Now()))#
+&lt;br&gt;Today is &lt;cfoutput&gt;#DayofWeekAsString(DayofWeek(Now()))#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-b12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

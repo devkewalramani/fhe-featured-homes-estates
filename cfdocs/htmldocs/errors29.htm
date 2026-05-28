@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Try/catch code structure</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Try/catch code structure</h1>
+<p>In order for your code to directly handle an exception, the tags in question must appear within a <code>cftry</code> block. It is a good idea to enclose an entire application page in a <code>cftry</code> block. You then follow the <code>cftry</code> block with <code>cfcatch</code> blocks, which respond to potential errors. When an exception occurs within the <code>cftry</code> block, processing is thrown to the <code>cfcatch</code> block for that type of exception. </p>
+<p>Here is an outline for using <code>cftry</code> and <code>cfcatch</code> to handle errors:</p>
+<pre>&lt;<code>cftry</code>&gt;
+   Put your application code here ...
+   &lt;<code>cfcatch</code> <code>type</code>=&quot;<code><i>exception type</i></code>1&quot;&gt;
+      Add exception processing code here ...
+   &lt;/<code>cfcatch</code>&gt;
+   &lt;<code>cfcatch</code> <code>type</code>=&quot;<code><i>exception type</i></code>2&quot;&gt;
+      Add exception processing code here ...
+   &lt;/<code>cfcatch</code>&gt;
+   ...
+   &lt;<code>cfcatch</code> <code>type</code>=&quot;Any&quot;&gt;
+      Add exception processing code appropriate for all other exceptions<br />here ...
+   &lt;/<code>cfcatch</code>&gt;
+&lt;/<code>cftry</code>&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

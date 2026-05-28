@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cflogin</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cflogin</h1>
+<h4></h4>
+<p>A container for user login and authentication code. ColdFusion runs the code in this tag if a user is not already logged in. You put code in the tag that authenticates the user and identifies the user with a set of roles. Used with <a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a> tag.</p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cflogin<br />   idletimeout = &quot;value&quot;<br />   applicationToken = &quot;token&quot;<br />   cookieDomain = &quot;domain&quot;<br />   ...<br />   &lt;cfloginuser<br />      name = &quot;name&quot;<br />      password = &quot;password-string&quot;<br />      roles = &quot;roles&quot;&gt;<br />   ...&gt;<br />&lt;/cflogin&gt;
+</pre><h4></h4>
+<p><a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a><code>, </code><a  href="tags-p75.htm#wp2871521"><code>cflogout</code></a><code>, </code><a  href="functi86.htm#wp4046631">GetAuthUser</a><code>, </code><a  href="funct142.htm#wp4047189">IsUserInRole</a><code>, </code><a  href="appsecur.htm#wp1100022">Securing Applications</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed behavior: the <code>cflogin</code> variable exists when ColdFusion receives a request with NTLM or Digest (CFHTTP Negotiated header) authentication information.</p>
+<p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>idletimout</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>1800</p>
+</td>
+<td><p>Time interval with no keyboard activity after which ColdFusion logs the user off. Seconds.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>applicationtoken</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>The current application name</p>
+</td>
+<td><p>Unique application identifier. Limits the login validity to one application, as specified by the <code>cfapplication</code> tag.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>cookiedomain</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Domain of the cookie that is used to mark a user as logged in. Use this attribute to enable a user login cookie to work with multiple clustered servers in the same domain.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The body of this tag executes only if there is no logged-in user. When using application-based security, you put code in the body of the <code>cflogin</code> tag to check the user-provided ID and password against a data source, LDAP directory, or other repository of login identification. The body must include a <code>cfloginuser</code> tag to establish the authenticated user&#39;s identity in ColdFusion.</p>
+<p>The <code>cflogin</code> tag has a built-in <code>cflogin</code> structure that contains two variables, <code>cflogin.name</code> and <code>cflogin.password,</code> if the page is executing in response to any of the following:</p>
+<ul><li>Submission of a form that contains input fields with the names <code>j_username</code> and <code>j_password</code>.</li>
+<li>A request that uses CFHTTP Basic authentication, and therefore includes an Authorization header with the username and password.</li>
+<li>A request that uses NTLM or Digest authentication. In this case, the username and password are hashed using a one-way algorithm in the Authorization header; ColdFusion gets the username from the web server and sets the <code>cflogin.password</code> value to the empty string.</li>
+</ul><p>You can use these values in the <code>cflogin</code> tag body to authenticate the user, and, in the <code>cfloginuser</code> tag, to log the user in. The structure is only available in the <code>cflogin</code> tag body.</p>
+<h4></h4>
+<p>The following example shows a simple authentication. This code is typically in the application.cfm page.</p>
+<pre>&lt;cflogin&gt;
+   &lt;cfif NOT IsDefined(&quot;cflogin&quot;)&gt;
+      &lt;cfinclude template=&quot;loginform.cfm&quot;&gt;
+      &lt;cfabort&gt;
+   &lt;cfelse&gt;
+      &lt;cfif cflogin.name eq &quot;admin&quot;&gt;
+         &lt;cfset roles = &quot;user,admin&quot;&gt;
+      &lt;cfelse&gt;
+            &lt;cfset roles = &quot;user&quot;&gt;
+      &lt;/cfif&gt;
+      &lt;cfloginuser name = &quot;#cflogin.name#&quot; password = &quot;#cflogin.password#&quot;
+         roles = &quot;#roles#&quot; /&gt;
+   &lt;/cfif&gt;
+&lt;/cflogin&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p73.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

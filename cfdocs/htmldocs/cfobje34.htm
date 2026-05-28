@@ -1,0 +1,100 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using CORBA interface methods in ColdFusion</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using CORBA interface methods in ColdFusion</h1>
+<p>When you use the <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag or the <a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> function to create a CORBA object, ColdFusion creates a handle to a CORBA interface, which is identified by the <code>cfobject</code> <code>name</code> attribute or the <code>CreateObject</code> function return variable. For example, the following CFML creates a handle named myHandle:</p>
+<pre>&lt;cfobject action = &quot;create&quot; type = &quot;CORBA&quot; context = &quot;IOR&quot; <br />class = &quot;d:\temp\tester.ior&quot; name = &quot;myHandle&quot; locale=&quot;visibroker&quot;&gt;
+&lt;cfset myHandle = CreateObject(&quot;CORBA&quot;, &quot;d:\temp\tester.ior&quot;, &quot;IOR&quot;, &quot;visibroker&quot;)
+</pre><p>You use the handle name to invoke all of the interface methods, as in the following CFML:</p>
+<pre>&lt;cfset ret=myHandle.method(foo)&gt;
+</pre><p>The following sections describe how to call CORBA methods correctly in ColdFusion.</p>
+<h4>Method name case considerations</h4>
+<p>Method names in IDL are case-sensitive. However, ColdFusion is case-insensitive. Therefore, do no use methods that differ only in case in IDL.</p>
+<p>For example, the following IDL method declarations correspond to two different methods:</p>
+<pre>testCall(in string a); // method #1
+TestCall(in string a); // method #2
+</pre><p>However, ColdFusion cannot differentiate between the two methods. If you call either method, you cannot be sure which of the two will be invoked.</p>
+<h4>Passing parameters by value (in parameters)</h4>
+<p>CORBA in parameters are always passed by value. When calling a CORBA method with a variable in ColdFusion, specify the variable name without quotes, as shown in the following example:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>IDL
+</th>
+<th><p>void method(in string a);</p>
+</th>
+</tr>
+<tr valign="top">
+<td>CFML
+</td>
+<td><p>&lt;cfset foo=&quot;my string&quot;&gt;</p>
+<p>&lt;cfset ret=handle.method(foo)&gt;</p>
+</td>
+</tr>
+</table>
+<h4>Passing variables by reference (out and inout parameters)</h4>
+<p>CORBA out and inout parameters are always passed by reference. As a result, if the CORBA object modifies the value of the variable that you pass when you invoke the method, your ColdFusion page gets the modified value.</p>
+<p>To pass a parameter by reference in ColdFusion, specify the variable name in double quotes in the CORBA method. The following example shows an IDL line that defines a method with a string variable, b, that is passed in and out of the method by reference. It also shows CFML that calls this method.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>IDL
+</th>
+<th><p>void method(in string a, inout string b);</p>
+</th>
+</tr>
+<tr valign="top">
+<td>CFML
+</td>
+<td><p>&lt;cfset foo = &quot;My Initial String&quot;&gt;</p>
+<p>&lt;cfset ret=handle.method(bar, &quot;foo&quot;)&gt;</p>
+<p>&lt;cfoutput&gt;#foo#&lt;/cfoutput&gt;</p>
+</td>
+</tr>
+</table>
+<p>In this case, the ColdFusion variable foo corresponds to the inout parameter b. When the CFML executes, the following happens:</p>
+<ol><li>ColdFusion calls the method, passing it the variable by reference. </li><li>The CORBA method replaces the value passed in, &quot;My Initial String&quot;, with some other value. Because the variable was passed by reference, this modifies the value of the ColdFusion variable. </li><li>The <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> tag prints the new value of the foo variable.</li></ol><h4>Using methods with return values</h4>
+<p>Use CORBA methods that return values as you would any ColdFusion function; for example:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>IDL
+</th>
+<th><p>double method(out double a);</p>
+</th>
+</tr>
+<tr valign="top">
+<td>CFML
+</td>
+<td><p>&lt;cfset foo=3.1415&gt;</p>
+<p>&lt;cfset ret=handle.method(&quot;foo&quot;)&gt;</p>
+<p>&lt;cfoutput&gt;#ret#&lt;/cfoutput&gt;</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfobje34.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

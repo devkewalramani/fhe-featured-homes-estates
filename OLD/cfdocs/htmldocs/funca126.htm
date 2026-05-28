@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>XmlSearch</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>XmlSearch</h1>
+<h4></h4>
+<p>Uses an XPath language expression to search an XML document that is represented as a string variable.</p>
+<h4></h4>
+<p>An array of XML object nodes that match the search criteria.</p>
+<h4></h4>
+<p><a  href="functi10.htm#wp3490127">Extensibility functions</a>, <a  href="functi20.htm#wp3468770">XML functions</a></p>
+<h4></h4>
+<pre><code><strong>XmlSearch</strong></code>(<i>xmlDoc, xPathString</i>)
+</pre><h4></h4>
+<p><a  href="tags-b21.htm#wp2497244"><code>cfxml</code></a><code>, </code><a  href="funct144.htm#wp4046340"><code>IsXmlDoc</code></a><code>, </code><a  href="funca121.htm#wp4279858"><code>XmlChildPos</code></a><code>, </code><a  href="funca121.htm#wp4279858"><code>XmlChildPos</code></a><code>, </code><a  href="funca123.htm#wp4569342"><code>XmlFormat</code></a><code>, </code><a  href="funca124.htm#wp4279953"><code>XmlNew</code></a><code>, </code><a  href="funca125.htm#wp4280051"><code>XmlParse</code></a><code>, </code><a  href="funca127.htm#wp4280345"><code>XmlTransform</code></a> </p>
+<h4></h4>
+<p>ColdFusion MX: Added this function.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>xmlDoc</p>
+</td>
+<td><p>XML document object</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>xPathString</p>
+</td>
+<td><p>XPath expression</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>XPath is specified by the World-Wide Web Consortium. For detailed information on XPath, see the W3C website at www.w3.org/TR/xpath. </p>
+<h4></h4>
+<p>The following example extracts the elements named last, which contain employee last names, from the employeesimple.xml file, and displays the names.</p>
+<pre>&lt;cffile action=&quot;read&quot;
+   file=&quot;C:\inetpub\wwwroot\examples\employeesimple.xml&quot;
+   variable=&quot;myxml&quot;&gt;
+&lt;cfscript&gt;
+   myxmldoc = XmlParse(myxml);
+   selectedElements = XmlSearch(myxmldoc, &quot;/employee/name/last&quot;);
+   for (i = 1; i LTE ArrayLen(selectedElements); i = i + 1)
+      writeoutput(selectedElements[i].XmlText &amp; &quot;&lt;br&gt;&quot;);
+&lt;/cfscript&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca126.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

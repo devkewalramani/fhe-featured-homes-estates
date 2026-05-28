@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Referencing the contents of an XML object</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Referencing the contents of an XML object</h1>
+<p>Use the following rules when you reference the contents of an XML document object <i>on the right side</i> of an assignment or as a function argument:</p>
+<ul><li>By default, ColdFusion ignores element name case. As a result, it considers the element name MyElement and the element name myELement to be equivalent. To make element name matching case-sensitive, specify <code>CaseSensitive=&quot;True&quot;</code> in the <a  href="tags-b21.htm#wp2497244"><code>cfxml</code></a> tag, or specify <code>True</code> as a second argument in the <a  href="funca124.htm#wp4279953"><code>XmlNew</code></a> or <a  href="funca125.htm#wp4280051"><code>XmlParse</code></a> function that creates the document object.</li>
+<li>Use an array index to specify one of multiple elements with the same name; for example, <code>#mydoc.employee.name[1] and #mydoc.employee.name[2]</code>.</li>
+<p>If you omit the array index on the last component of an element identifier, ColdFusion treats the reference as the array of all elements with the specified name. For example, <code>mydoc.employee.name</code> refers to an array of two name elements.</p>
+<li>Use an array index into the <code>XmlChildren</code> array to specify an element without using its name; for example, <code>mydoc.XmlRoot.XmlChildren[1]</code>.</li>
+<li>Use associative array (bracket) notation to specify an element name that contains a period or colon; for example, <code>myotherdoc.XmlRoot[&quot;Type1.Case1&quot;]</code>.</li>
+<li>You can use DOM methods in place of structure entry names.</li>
+</ul><p>For example, the following variables all refer to the <code>XmlText</code> value &quot;Almanzo&quot; in the XML document created in <a  href="xml4.htm#wp1127213">A simple XML document</a>:</p>
+<pre>mydoc.XmlRoot.XmlChildren[1].XmlChildren[1].XmlText
+mydoc.employee.name[1].first.XmlText
+mydoc.employee.name[1][&quot;first&quot;].XmlText
+mydoc[&quot;employee&quot;].name[1][&quot;first&quot;].XmlText
+mydoc.XmlRoot.name[1].XmlChildren[1][&quot;XmlText&quot;]
+</pre><p>The following variables all refer to the EmpType attribute of the first name element in the XML document created in <a  href="xml4.htm#wp1127213">A simple XML document</a>:</p>
+<pre>mydoc.employee.name[1].XmlAttributes.EmpType
+mydoc.employee.name[1].XmlAttributes[&quot;EmpType&quot;]
+mydoc.employee.XmlChildren[1].XmlAttributes.EmpType
+mydoc.XmlRoot.name[1].XmlAttributes[&quot;EmpType&quot;]
+mydoc.XmlRoot.XmlChildren[1].XmlAttributes.EmpType 
+</pre><p>Neither of these lists contains a complete set of the possible combinations that can make up a reference to the value or attribute.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ExpandPath</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ExpandPath</h1>
+<h4></h4>
+<p>Creates an absolute, platform-appropriate path that is equivalent to the value of <code>relative_path</code>, appended to the base path. This function (despite its name) can accept an absolute or relative path in the <code>relative_path</code> attribute</p>
+<p>The base path is the currently executing page's directory path. It is stored in pageContext.getServletContext().</p>
+<h4></h4>
+<p>A string. If the relative path contains a trailing forward slash or backward slash, the return value contains the same trailing character.</p>
+<h4></h4>
+<p><a  href="functi19.htm#wp1100017">System functions</a></p>
+<h4></h4>
+<pre><code><strong>ExpandPath</strong></code>(<i>relative_path</i>)
+</pre><h4></h4>
+<p><a  href="functi79.htm#wp1104406"><code>FileExists</code></a><code>, </code><a  href="functi91.htm#wp1104906"><code>GetCurrentTemplatePath</code></a><code>, </code><a  href="functi95.htm#wp1104998"><code>GetFileFromPath</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior for the <code>relative_path</code> attribute: this function can now accept an absolute or relative path in the <code>relative_path</code> attribute. To resolve a path, this function uses virtual mappings that are defined in the ColdFusion Administrator. This function does not reliably use virtual mappings that are defined in IIS, Apache, or other Web servers. </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>relative_path</p>
+</td>
+<td><p>Relative or absolute directory reference or file name, within the current directory, (.\&#160;and&#160;..\) to convert to an absolute path. Can include forward backward slashes.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>If the parameter or the returned path is invalid, the function throws an error.</p>
+<p>These examples show the valid constructions of relative_path:</p>
+<ul><li><code>ExpandPath( &quot;*.*&quot;)</code></li>
+<li><code>ExpandPath( &quot;/&quot;)</code></li>
+<li><code>ExpandPath( &quot;\&quot;)</code></li>
+<li><code>ExpandPath( &quot;/mycfpage.cfm&quot;)</code></li>
+<li><code>ExpandPath( &quot;mycfpage.cfm&quot;)</code></li>
+<li><code>ExpandPath( &quot;myDir/mycfpage.cfm&quot;)</code></li>
+<li><code>ExpandPath( &quot;/myDir/mycfpage.cfm&quot;)</code></li>
+<li><code>ExpandPath( &quot;../../mycfpage.cfm&quot;)</code></li>
+</ul><h4></h4>
+<pre>&lt;h3&gt;ExpandPath Example - View Only&lt;/h3&gt;
+&lt;!---
+&lt;cfset thisPath<code><strong>=ExpandPath(&quot;*.*&quot;)</strong></code>&gt;
+&lt;cfset thisDirectory=GetDirectoryFromPath(thisPath)&gt;
+&lt;cfoutput&gt;
+The current directory is: #GetDirectoryFromPath(thisPath)#
+
+&lt;cfif IsDefined(&quot;form.yourFile&quot;)&gt;
+&lt;cfif form.yourFile is not &quot;&quot;&gt;
+&lt;cfset yourFile = form.yourFile&gt;
+   &lt;cfif FileExists(<code><strong>ExpandPath(yourfile)</strong></code>)&gt;
+   &lt;p&gt;Your file exists in this directory. You entered
+   the correct file name, #GetFileFromPath(&quot;#thisPath#/#yourfile#&quot;)#
+   &lt;CFELSE&gt;
+   &lt;p&gt;Your file was not found in this directory:
+   &lt;br&gt;Here is a list of the other files in this directory:
+   &lt;!--- use CFDIRECTORY to give the contents of the
+   snippets directory, order by name and size ---&gt;
+   &lt;CFDIRECTORY DIRECTORY=&quot;#thisDirectory#&quot;
+   NAME=&quot;myDirectory&quot;
+   SORT=&quot;name ASC, size DESC&quot;&gt;
+   &lt;!--- Output the contents of the CFDIRECTORY as a CFTABLE ---&gt;   
+   &lt;CFTABLE QUERY=&quot;myDirectory&quot;&gt;
+   &lt;CFCOL HEADER=&quot;NAME:&quot;
+         TEXT=&quot;#Name#&quot;&gt;
+   &lt;CFCOL HEADER=&quot;SIZE:&quot;
+         TEXT=&quot;#Size#&quot;&gt;
+   &lt;/CFTABLE&gt;
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+&lt;cfelse&gt;
+&lt;h3&gt;Please enter a file name&lt;/h3&gt;
+&lt;/CFIF&gt;
+&lt;/cfoutput&gt;
+
+&lt;FORM action=&quot;expandpath.cfm&quot; METHOD=&quot;post&quot;&gt;
+&lt;h3&gt;Enter the name of a file in this directory &lt;I&gt;<br />&lt;FONT SIZE=&quot;-1&quot;&gt;(try expandpath.cfm)&lt;/FONT&gt;&lt;/I&gt;&lt;/h3&gt;
+&lt;INPUT TYPE=&quot;Text&quot; NAME=&quot;yourFile&quot;&gt;
+&lt;INPUT TYPE=&quot;Submit&quot; NAME=&quot;&quot;&gt;
+&lt;/form&gt;
+ ---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi78.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

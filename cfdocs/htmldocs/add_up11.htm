@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: linking the Add and Edit buttons</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: linking the Add and Edit buttons</h1>
+<p>In this exercise you will link the Add and Edit buttons on the Trip Detail page with the Trip Edit page. </p>
+<h4>To link the add and update buttons on the Trip Detail page:</h4>
+<ol><li>Open maintenanceaction.cfm in the my_app directory in your editor.</li><li>Locate the <code>&lt;/cfif&gt;</code> tag at the end of the file.</li><li>Insert the following code just before the last line:</li><pre>&lt;!---         EDIT BUTTON          ---&gt;   
+   &lt;cfelseif IsDefined(&quot;Form.btnEdit&quot;)&gt;
+      &lt;cflocation url=&quot;tripedit.cfm?ID=#Form.RecordID#&quot;&gt;
+&lt;!---         ADD BUTTON          ---&gt;   
+   &lt;cfelseif IsDefined(&quot;Form.btnAdd&quot;)&gt;
+      &lt;cflocation url=&quot;tripedit.cfm&quot;&gt;</pre> 
+<li>Save maintenanceaction.cfm.</li><li>Open tripedit4.cfm in the solutions directory in your editor.</li><li>Open the file initvariables.txt from the solutions directory. </li><li>Copy the contents of the initvariables.txt and paste it before the <code>&lt;HTML&gt;</code> tag in the tripedit4.cfm page.</li><li>Save the file as tripedit.cfm in the my_app directory.</li><li>Test update logic by opening the tripdetail.cfm page in your browser and doing the following tasks:</li><ol><li>Click the Edit button. </li><li>Double the price of the current trip.</li><li>Click Save.</li></ol></ol><p>The ColdFusion <code>cfupdate</code> works well for updating a single record. To update several records in a single query, you must use the SQL UPDATE statement in conjunction with <code>cfquery</code>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_up11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

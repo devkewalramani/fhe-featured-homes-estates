@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Viewing the word list with the didump utility</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Viewing the word list with the didump utility</h1>
+<p>You can view the contents of the word list for a partition by using the didump utility with the <br /><code>-words</code> flag. The command-line syntax must include the <code>-words</code> flag and a pathname to a partition file, like the following:</p>
+<pre>didump -words /z/collbldg/html/parts/00000003.did
+</pre><p>An alphabetical listing of the words in the word index displays, as follows:</p>
+<pre>didump - Verity, Inc. Version 2.5.0 (_nti31, Jul 7 1999)
+
+Text             Size    Doc    Word
+A                10      3      4
+a                34      5      24
+abbreviations    4       1      1
+about            4       1      1
+acronym          5       1      2
+acronyms         4       1      1
+actual           4       1      1
+administrator    3       1      1
+advance          3       1      1
+all              8       2      3
+also             9       2      4
+Always           4       1      1
+always           9       2      3
+ampersand        4       1      1
+</pre><p>The columns in the display indicate the following:</p>
+<ul><li><strong>Size</strong>&#160;The number of bytes used by the Verity engine to store information about the word</li>
+<li><strong>Doc</strong>&#160;The number of unique documents in which the word appears</li>
+<li><strong>Word</strong>&#160;The total number of occurrences of a word for the partition</li>
+</ul><p>To view the occurrences of a specific word or pattern, enter a command using the <code>-pattern</code> option, as in the following example:</p>
+<pre>didump -pattern acronym 00000003.did
+</pre><p>In this example, the didump utility displays information about the number of occurrences of the word <i>acronym</i>. You can display the individual occurrences of a word using the <code>-verbose</code> option.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/verityu4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the debugging classes </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the debugging classes </h1>
+<p>To develop and debug Java CFX tags in isolation from the ColdFusion, you use three special debugging classes that are included in the <code>com.allaire.cfx</code> package. These classes lets you simulate a call to the <code>processRequest</code> method of your CFX tag within the context of the interactive debugger of a Java development environment. The three debugging classes are:</p>
+<ul><li><a  href="cfxrea31.htm#wp1097864"><code>DebugRequest</code></a>&#160;An implementation of the <code>Request</code> interface that lets you initialize the request with custom attributes, settings, and a query.</li>
+<li><a  href="cfxrea32.htm#wp1097874"><code>DebugResponse</code></a>&#160;An implementation of the <code>Response</code> interface that lets you print the results of a request once it has completed.</li>
+<li><a  href="cfxrea33.htm#wp1097880"><code>DebugQuery</code></a>&#160;An implementation of the <code>Query</code> interface that lets you initialize a query with a name, columns, and a data set.</li>
+</ul><h4>To use the debugging classes:</h4>
+<ol><li>Create a <code>main</code> method for your Java CFX class. </li><li>Within the <code>main</code> method, initialize a <code>DebugRequest</code> and <code>DebugResponse</code>, and a <code>DebugQuery</code>. Use the appropriate attributes and data for your test.</li><li>Create an instance of your Java CFX tag and call its <code>processRequest</code> method, passing in the <code>DebugRequest</code> and <code>DebugResponse</code> objects.</li><li>Call the <code>DebugResponse.printResults</code> method to output the results of the request, including content generated, variables set, queries created, and so on.</li></ol><p>After you implement a <code>main</code> method as described previously, you can debug your Java CFX tag using an interactive, single-step debugger. Specify your Java CFX class as the <code>main</code> class, set breakpoints as appropriate, and begin debugging.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxtag21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

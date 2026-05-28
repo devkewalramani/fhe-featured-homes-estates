@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating variables</h1>
+<p>You create most ColdFusion variables by assigning them values. (You must use the <a  href="functa12.htm#wp1100696"><code>ArrayNew</code></a> function to create arrays.) Most commonly, you create variables by using the <a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a> tag. You can also use the <a  href="tags-b13.htm#wp1101730"><code>cfparam</code></a> tag, and assignment statements in CFScript. Tags that create data objects also create variables. For example, the <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag creates a query object variable.</p>
+<p>ColdFusion automatically creates some variables that provide information about the results of certain tags or operations. ColdFusion also automatically generates variables in certain scopes, such as Client and Server. For information on these special variables, see <a  href="expressi.htm#wp2733334">Reserved Words and Variables</a> in <i>CFML Reference</i> and the documentation of the CFML tags that create these variables.</p>
+<p>ColdFusion generates an error when it tries to use a variable before it is created. This can happen, for example, when processing data from an incompletely filled form. To prevent such errors, test for the variable's existence before you use it. For more information on testing for variable existence, see <a  href="variab42.htm#wp1145509">Ensuring variable existence</a>.</p>
+<p>For more information on how to create variables, see <a  href="variab36.htm#wp1126062">Creating and using variables in scopes</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variabl2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

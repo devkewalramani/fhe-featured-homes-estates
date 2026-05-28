@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating data grids with cfgrid</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating data grids with cfgrid</h1>
+<p>The <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> tag creates a <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> grid control that resembles a spreadsheet table and can contain data populated from a <code>cfquery</code> or from other sources of data. As with other <code>cfform</code> tags, <code>cfgrid</code> offers a wide range of data formatting options as well as the option of validating user selections with a JavaScript validation script.</p>
+<p>You can also do the following tasks with <code>cfgrid</code>:</p>
+<ul><li>Sort data in the grid alphanumerically</li>
+<li>Update, insert, and delete data</li>
+<li>Display images in the grid</li>
+</ul><p>Users can sort the grid entries in ascending order by double-clicking any column header. Double-clicking again sorts the grid in descending order. You can also add sort buttons to the grid control.</p>
+<p>When users select grid data and submit the form, ColdFusion passes the selection information as form variables to the application page specified in the <code>cfform</code> <code>action</code> attribute.</p>
+<p>Just as the <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a> tag uses <a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a>, <code>cfgrid</code> uses the <a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a> and <a  href="tags-p54.htm#wp1099725"><code>cfgridrow</code></a> tags. You can define a wide range of row and column formatting options, as well as a column name, data type, selection options, and so on. You use the <code>cfgridcolumn</code> tag to define individual columns in the grid or associate a query column with a grid column. </p>
+<p>Use the <code>cfgridrow</code> tag to define a grid that does not use a query as the source for row data. If a query attribute is specified in <code>cfgrid</code>, the <code>cfgridrow</code> tags are ignored.</p>
+<p>The <code>cfgrid</code> tag provides many attributes that control grid behavior and appearance. This chapter describes only the most important of these attributes. For detailed information on these attributes, see <i>CFML Reference</i><code>.</code></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

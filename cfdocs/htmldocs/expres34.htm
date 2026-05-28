@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CGI server variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CGI server variables</h1>
+<p>The following table describes common CGI environment variables that the server creates (some of these are not available with some servers):</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>CGI server variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>SERVER_SOFTWARE</p>
+</td>
+<td><p>Name and version of the information server software answering the request (and running the gateway). Format: name/version.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>SERVER_NAME</p>
+</td>
+<td><p>Server&#39;s hostname, DNS alias, or IP address as it appears in self-referencing URLs.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>GATEWAY_INTERFACE</p>
+</td>
+<td><p>CGI specification revision with which this server complies. Format: CGI/revision.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>SERVER_PROTOCOL</p>
+</td>
+<td><p>Name and revision of the information protocol this request came in with. Format: protocol/revision.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>SERVER_PORT</p>
+</td>
+<td><p>Port number to which the request was sent.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>REQUEST_METHOD</p>
+</td>
+<td><p>Method with which the request was made. For HTTP, this is Get, Head, Post, and so on.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>PATH_INFO</p>
+</td>
+<td><p>Extra path information, as given by the client. Scripts can be accessed by their virtual pathname, followed by extra information at the end of this path. The extra information is sent as PATH_INFO.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>PATH_TRANSLATED</p>
+</td>
+<td><p>Translated version of PATH_INFO after any virtual-to-physical mapping.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>SCRIPT_NAME</p>
+</td>
+<td><p>Virtual path to the script that is executing; used for self-referencing URLs.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>QUERY_STRING</p>
+</td>
+<td><p>Query information that follows the ? in the URL that referenced this script.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>REMOTE_HOST</p>
+</td>
+<td><p>Hostname making the request. If the server does not have this information, it sets REMOTE_ADDR and does not set REMOTE_HOST.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>REMOTE_ADDR</p>
+</td>
+<td><p>IP address of the remote host making the request.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>AUTH_TYPE</p>
+</td>
+<td><p>If the server supports user authentication, and the script is protected, the protocol-specific authentication method used to validate the user.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>REMOTE_USER</p>
+<p>AUTH_USER</p>
+</td>
+<td><p>If the server supports user authentication, and the script is protected, the username the user has authenticated as. (Also available as AUTH_USER.)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>REMOTE_IDENT</p>
+</td>
+<td><p>If the HTTP server supports RFC 931 identification, this variable is set to the remote username retrieved from the server. Use this variable for logging only.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>CONTENT_TYPE</p>
+</td>
+<td><p>For queries that have attached information, such as HTTP POST and PUT, this is the content type of the data.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>CONTENT_LENGTH</p>
+</td>
+<td><p>Length of the content as given by the client.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/expres34.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

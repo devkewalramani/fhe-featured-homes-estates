@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating an update form</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating an update form</h1>
+<p>The following are the key differences between an update form and an insert form:</p>
+<ul><li>An update form contains a reference to the primary key of the record that is being updated. </li>
+<p>A <i>primary key</i> is a field(s) in a database table that uniquely identifies each record. For example, in a table of employee names and addresses, only the Emp_ID is unique to each record. </p>
+<li>An update form is usually populated with existing record data.</li>
+</ul><p>The easiest way to designate the primary key in an update form is to include a hidden input field with the value of the primary key for the record you want to update. The hidden field indicates to ColdFusion which record to update.</p>
+<h4>To create an update form:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Update Form&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;cfquery name=&quot;GetRecordtoUpdate&quot;
+   datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT * FROM Employee
+   WHERE Emp_ID = #URL.Emp_ID#
+&lt;/cfquery&gt;
+
+
+&lt;cfoutput query=&quot;GetRecordtoUpdate&quot;&gt;
+&lt;table&gt;
+&lt;form action=&quot;update_action.cfm&quot; method=&quot;Post&quot;&gt;
+   &lt;input type=&quot;Hidden&quot; name=&quot;Emp_ID&quot;
+      value=&quot;#Emp_ID#&quot;&gt;&lt;br&gt;
+&lt;tr&gt;
+   &lt;td&gt;First Name:&lt;/td&gt; 
+   &lt;td&gt;&lt;input type=&quot;text&quot; name=&quot;FirstName&quot; value=&quot;#FirstName#&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Last Name:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;text&quot; name=&quot;LastName&quot; value=&quot;#LastName#&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Department Number:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;text&quot; name=&quot;Dept_ID&quot; value=&quot;#Dept_ID#&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Start Date:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;text&quot; name=&quot;StartDate&quot; value=&quot;#StartDate#&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Salary:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;text&quot; name=&quot;Salary&quot; value=&quot;#Salary#&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Contractor:&lt;/td&gt;
+   &lt;td&gt;&lt;cfif #Contract# IS &quot;Yes&quot;&gt;
+      &lt;input type=&quot;checkbox&quot; name=&quot;Contract&quot; checked&gt;Yes
+   &lt;cfelse&gt;
+      &lt;input type=&quot;checkbox&quot; name=&quot;Contract&quot;&gt;Yes
+   &lt;/cfif&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;&amp;nbsp;&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;Submit&quot; value=&quot;Update Information&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/form&gt;
+&lt;/table&gt;
+&lt;/cfoutput&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as update_form.cfm.</li><li>View update_form.cfm in your web browser by specifying the page URL and an Employee ID; for example, enter the following:</li><p>http://localhost/myapps/update_form.cfm?Emp_ID=3</p>
+<p><strong>Note: </strong>Although you can view an employee's information, you must code an action page before you can update the database. For more information, see <a  href="update12.htm#wp1127880">Creating an action page to update data</a>.</p></ol><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;GetRecordtoUpdate&quot;
+   datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT * FROM Employee
+   WHERE Emp_ID = #URL.Emp_ID#
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Queries the CompanyInfo data source and returns records in which the employee ID matches what was entered in the URL that called this page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfoutput query=&quot;GetRecordtoUpdate&quot;&gt;
+...
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Makes available as variables the results of the GetRecordtoUpdate query in the form created in subsequent lines.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;form action=&quot;update_action.cfm&quot; method=&quot;Post&quot;&gt;
+...
+&lt;/form&gt;
+</pre></td>
+<td><p>Creates a form whose variables will be processed on the update_action.cfm action page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;input type=&quot;Hidden&quot; name=&quot;Emp_ID&quot;
+   value=&quot;#Emp_ID#&quot;&gt;&lt;br&gt;
+</pre></td>
+<td><p>Uses a hidden input field to pass the Emp_ID (primary key) value to the action page.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>First Name: 
+&lt;input type=&quot;text&quot; name=&quot;FirstName&quot;<br />value=&quot;#FirstName#&quot;&gt;&lt;br&gt;
+Last Name: 
+&lt;input type=&quot;text&quot; name=&quot;LastName&quot;<br />value=&quot;#LastName#&quot;&gt;&lt;br&gt;
+Department Number: 
+&lt;input type=&quot;text&quot; name=&quot;Dept_ID&quot;<br />      value=&quot;#Dept_ID#&quot;&gt;&lt;br&gt;
+Start Date: 
+&lt;input type=&quot;text&quot; name=&quot;StartDate&quot;<br />value=&quot;#StartDate#&quot;&gt;&lt;br&gt;
+Salary: 
+&lt;input type=&quot;text&quot; name=&quot;Salary&quot;<br />value=&quot;#Salary#&quot;&gt;&lt;br&gt;
+</pre></td>
+<td><p>Populates the fields of the update form. This example does not use ColdFusion formatting functions. As a result, start dates look like 1985-03-12 00:00:00 and salaries do not have dollar signs or commas. The user can replace the information in any field using any valid input format for the data.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>Contractor: 
+&lt;cfif #Contract# IS &quot;Yes&quot;&gt;
+   &lt;input type=&quot;checkbox&quot; name=&quot;Contract&quot;<br />      checked&gt;Yes&lt;br&gt;
+&lt;cfelse&gt;
+   &lt;input type=&quot;checkbox&quot; name=&quot;Contract&quot;&gt;<br />      Yes &lt;br&gt;
+&lt;/cfif&gt;
+&lt;br&gt;
+&lt;input type=&quot;Submit&quot; value=&quot;Update Information&quot;&gt;
+&lt;/form&gt;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>The Contract field requires special treatment because a check box displays and sets its value. The <a  href="tags-p60.htm#wp1100123"><code>cfif</code></a> structure puts a check mark in the check box if the Contract field value is Yes, and leaves the box empty otherwise.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/update11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

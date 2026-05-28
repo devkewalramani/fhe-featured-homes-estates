@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building tree controls with cftree</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building tree controls with cftree</h1>
+<p>The <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a> tag lets you display hierarchical information within a form in a space-saving collapsible tree populated from data source queries. To build a tree control with <code>cftree</code>, you use individual <code>cftreeitem</code> tags to populate the control. You can specify one of six built-in icons to represent individual items in the tree control, or supply a file path or URL to your GIF image.</p>
+<p><strong>Note: </strong>The <code>cftree</code> tag requires the client to download a Java applet. Downloading an applet takes time; therefore, using <code>cftree</code> can be slightly slower than using an HTML form element to retrieve the same information. In addition, browsers must be Java-enabled for <code>cftree</code> to work properly.</p><h4>To create and populate a tree control from a query:</h4>
+<ol><li>Create a <code>ColdFusion</code> page with the following content:</li><pre>&lt;cfquery name=&quot;engquery&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT FirstName + &#39; &#39; + LastName AS FullName
+   FROM Employee
+&lt;/cfquery&gt;
+&lt;cfform name=&quot;form1&quot; action=&quot;submit.cfm&quot;&gt;
+<code><strong>&lt;cftree name=&quot;tree1&quot; </strong></code>
+<code><strong>   required=&quot;Yes&quot; </strong></code>
+<code><strong>   hscroll=&quot;No&quot;&gt;</strong></code>
+<code><strong>   &lt;cftreeitem value=&quot;FullName&quot;</strong></code>
+<code><strong>      query=&quot;engquery&quot;</strong></code>
+<code><strong>      queryasroot=&quot;Yes&quot;</strong></code>
+<code><strong>      img=&quot;folder,document&quot;&gt;</strong></code>
+&lt;/cftree&gt;
+&lt;/cfform&gt;</pre> 
+<li>Save the page as <code>tree1.cfm</code> and view it in your browser. </li><p>The following figure shows the output of this code:</p>
+<br />
+<img src="images/cftree.jpg" alt="Tree control populated from a query" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cftree name=&quot;tree1&quot;
+</pre></td>
+<td><p>Creates a tree and name it tree1.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>required=&quot;Yes&quot; 
+</pre></td>
+<td><p>Specifies that a user must select an item in the tree.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>hscroll=&quot;No&quot; 
+</pre></td>
+<td><p>Does not allow horizontal scrolling.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cftreeitem value=&quot;FullName&quot;
+query=&quot;engquery&quot;
+</pre></td>
+<td><p>Creates an item in the tree and put the results of the query named engquery in it. Because this tag uses a query, it puts one item on the tree per query entry.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>queryasroot=&quot;Yes&quot;
+</pre></td>
+<td><p>Specifies the query name as the root level of the tree control.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>img=&quot;folder,document&quot;
+</pre></td>
+<td><p>Uses the images &quot;folder&quot; and &quot;document&quot; that ship with ColdFusion in the tree structure. </p>
+<p>When populating a <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a> with data from a <code>cfquery</code>, you can specify images or filenames for each level of the tree as a comma-separated list.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynamic8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

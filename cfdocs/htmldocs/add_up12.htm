@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>SQL Update </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>SQL Update </h1>
+<p>The SQL UPDATE statement updates or changes rows in a relational table. The syntax of the UPDATE statement is as follows:</p>
+<pre>UPDATE table_name SET column_name = new_value
+WHERE column_name = some_value
+</pre><p>Consider a database table named Clients that contains information about people in the following rows:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>PersonID
+</th>
+<th>LastName
+</th>
+<th>FirstName
+</th>
+<th>Age
+</th>
+</tr>
+<tr valign="top">
+<td><p>1</p>
+</td>
+<td><p>Green</p>
+</td>
+<td><p>Tom</p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>2</p>
+</td>
+<td><p>Wall</p>
+</td>
+<td><p>Peter</p>
+</td>
+<td><p>42</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>3</p>
+</td>
+<td><p>Madigan</p>
+</td>
+<td><p>Jess</p>
+</td>
+<td><p>20</p>
+</td>
+</tr>
+</table>
+<p>After the following SQL statement executes:</p>
+<pre>UPDATE Clients SET LastName ='Pitt'
+WHERE ID = 3
+</pre><p>the table contains the following rows:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>PersonID
+</th>
+<th>LastName
+</th>
+<th>FirstName
+</th>
+<th>Age
+</th>
+</tr>
+<tr valign="top">
+<td><p>1</p>
+</td>
+<td><p>Green</p>
+</td>
+<td><p>Tom</p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>2</p>
+</td>
+<td><p>Wall</p>
+</td>
+<td><p>Peter</p>
+</td>
+<td><p>42</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>3</p>
+</td>
+<td><p>Pitt</p>
+</td>
+<td><p>Jess</p>
+</td>
+<td><p>20</p>
+</td>
+</tr>
+</table>
+<h4>Update several rows</h4>
+<p>The UPDATE statement updates all rows that meet the criteria found in the WHERE clause. If there is no WHERE clause, every row of the table is updated. After the following SQL statement executes:</p>
+<pre>UPDATE Clients SET Age = Age + 1
+WHERE ID = 3
+</pre><p>The table contains the following rows:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>PersonID
+</th>
+<th>LastName
+</th>
+<th>FirstName
+</th>
+<th>Age
+</th>
+</tr>
+<tr valign="top">
+<td><p>1</p>
+</td>
+<td><p>Tom</p>
+</td>
+<td><p>Green</p>
+</td>
+<td><p>12</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>2</p>
+</td>
+<td><p>Peter</p>
+</td>
+<td><p>Green</p>
+</td>
+<td><p>42</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>3</p>
+</td>
+<td><p>Pitt</p>
+</td>
+<td><p>Jess</p>
+</td>
+<td><p>21</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_up12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

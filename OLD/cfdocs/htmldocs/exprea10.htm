@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Function syntax</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Function syntax</h1>
+<p>The following table shows function syntax and usage guidelines:<code><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Usage
+</th>
+<th>Example
+</th>
+</tr>
+<tr valign="top">
+<td><p>No arguments</p>
+</td>
+<td><pre>Function()
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Basic format</p>
+</td>
+<td><pre>Function(Data)
+</pre></td>
+</tr>
+<tr valign="top">
+<td><p>Nested functions</p>
+</td>
+<td><pre>Function1(Function2(Data))
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Multiple arguments</p>
+</td>
+<td><pre>Function(Data1, Data2, Data3)
+</pre></td>
+</tr>
+<tr valign="top">
+<td><p>String arguments</p>
+</td>
+<td><pre>Function(&#39;This is a demo&#39;) <br />Function(&quot;This is a demo&quot;)
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Arguments that are expressions</p>
+</td>
+<td><pre>Function1(X*Y, Function2(&quot;Text&quot;))
+</pre></td>
+</tr>
+</table></code></p>
+
+<p>All functions return values. In the following example, the <a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a> tag sets a variable to the value returned by the <a  href="functa47.htm#wp1110012"><code>Now</code></a> function:</p>
+<pre>&lt;cfset myDate = DateFormat(Now(), &quot;mmmm d, yyyy&quot;)&gt;
+</pre><p>You can use the values returned by functions directly to create more complex expressions, as in the following example:</p>
+<pre>Abs(Myvar)/Round(3.14159)
+</pre><p>For more information on how to insert functions in expressions, see <a  href="exprea13.htm#wp2708421">Using pound signs</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

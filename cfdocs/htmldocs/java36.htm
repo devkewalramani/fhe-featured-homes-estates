@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Resolving ambiguous data types with the JavaCast function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Resolving ambiguous data types with the JavaCast function</h1>
+<p>You can overload Java methods so a class can have several identically named methods. At runtime, the JVM resolves the specific method to use based on the parameters passed in the call and their types.</p>
+<p>In the section <a  href="java30.htm#wp1134416">The Employee class</a>, the Employee class has two implementations for the SetJobGrade method. One method takes a string variable, the other an integer. If you write code such as the following, which implementation to use is ambiguous:</p>
+<pre>&lt;cfset emp.SetJobGrade(&quot;1&quot;)&gt;
+</pre><p>The &quot;1&quot; could be interpreted as a string or as a number, so there is no way to know which method implementation to use. When ColdFusion encounters such an ambiguity, it throws a user exception.</p>
+<p>The ColdFusion <a  href="funct147.htm#wp1106957"><code>JavaCast</code></a> function helps you resolve such issues by specifying the Java type of a variable, as in the following line: </p>
+<pre>&lt;cfset emp.SetJobGrade(JavaCast(&quot;int&quot;, &quot;1&quot;))&gt;
+</pre><p>The <code>JavaCast</code> function takes two parameters: a string representing the Java data type, and the variable whose type you are setting. You can specify the following Java data types: boolean, int, long, float, double, and String.</p>
+<p>For more information about the <a  href="funct147.htm#wp1106957"><code>JavaCast</code></a> function, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java36.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

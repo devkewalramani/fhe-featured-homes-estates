@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Chr</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Chr</h1>
+<p>Converts a numeric value to a UCS-2 character.</p>
+<h4></h4>
+<p>A character with the specified UCS-2 character code.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Chr</strong></code>(<i>number</i>) 
+</pre><h4></h4>
+<p><a  href="functa20.htm#wp1101046"><code>Asc</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed Unicode support: ColdFusion supports the Java UCS-2 representation of Unicode characters, up to a value of 65535. (Earlier releases supported 1-255.) </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>number</p>
+</td>
+<td><p>A value (a number in the range 0 to 65535, inclusive)</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The values 0 - 31 are standard, nonprintable codes. For example:</p>
+<ul><li><code>Chr(10)</code> returns a linefeed character</li>
+<li><code>Chr(13)</code> returns a carriage return character</li>
+<li>The two-character string <code>Chr(13) &amp; Chr(10)</code> returns a Windows newline </li>
+</ul><p><strong>Note: </strong>For a complete list of the Unicode characters and their codes, see www.unicode.org/charts/.</p><h4></h4>
+<pre>&lt;!--- If the character string is not empty, then
+      output its Chr value ---&gt;
+&lt;cfif IsDefined(&quot;form.charVals&quot;)&gt;
+      &lt;cfoutput&gt;#form.charVals# = #Chr(form.charVals)#&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+
+&lt;cfform action=&quot;#CGI.script_name#&quot; method=&quot;POST&quot;&gt;
+   &lt;p&gt;Type an integer character code from 1 to 65535&lt;br&gt;
+      to see its corresponding character.&lt;br&gt;
+   &lt;cfinput type=&quot;Text&quot; 
+      name=&quot;CharVals&quot; 
+      range=&quot;1,65535&quot; 
+      message=&quot;Please enter an integer from 1 to 65535&quot; 
+      validate=&quot;integer&quot; 
+      required=&quot;Yes&quot; 
+      size=&quot;5&quot; 
+      maxlength=&quot;5&quot;
+      &gt;
+&lt;p&gt;&lt;input type=&quot;Submit&quot; name=&quot;&quot;&gt; &lt;input type=&quot;RESET&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi35.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

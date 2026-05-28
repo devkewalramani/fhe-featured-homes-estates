@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using cfselect tag to present valid event types</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using cfselect tag to present valid event types</h1>
+<p>Currently the event types in tripedit.cfm are hard-coded:</p>
+<pre>&lt;!--- Field: eventType ---&gt;
+&lt;tr&gt;
+   &lt;td valign=&quot;top&quot;&gt;   Type of Event
+   &lt;/td&gt;
+   &lt;td&gt;
+<code>&lt;cfselect size=&quot;1&quot; name=&quot;eventType&quot; required=&quot;Yes&quot; message=&quot;Type of<br />event must be selected.&quot;&gt;</code>
+      &lt;option value=&quot;1&quot; selected&gt;Surfing&lt;/option&gt;
+      &lt;option value=&quot;2&quot;&gt;Mountain Climbing&lt;/option&gt;
+      &lt;option value=&quot;3&quot;&gt;Mountain Biking&lt;/option&gt;
+      &lt;/cfselect&gt;
+   &lt;/td&gt;
+&lt;/tr&gt;
+</pre><p>As described in <a  href="design_a.htm#wp1155250">Lesson 1: Preparing to Build the Sample Application</a>, the tutorial application design includes a database table that holds event types. The event type in the Trips table is an identifier used as a foreign key to the eventtypes table (which holds the actual event names). In the previous code, each <code>option</code> tag contains a <code>value</code> attribute and option text, such as <code>Surfing</code>. These values come from the eventtypes table so that they are not hard-coded. The eventtypes table column <code>eventTypeID</code> is used for the value attribute and the <code>eventType</code> for the literal value that is displayed in the select box. To retrieve the data from this table, you must include the following <code>cfquery</code>:</p>
+<pre>&lt;cfquery name=&quot;GetEvents&quot; datasource=&quot;CompassTravel&quot;&gt;
+   SELECT eventType, eventTypeID 
+   FROM eventtypes            
+&lt;/cfquery&gt;
+</pre><p>To exploit the query in the option tags, you can replace the HTML <code>select</code> tag with <code>cfselect</code>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

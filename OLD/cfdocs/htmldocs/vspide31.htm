@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-nocache</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-nocache</h1>
+<p><strong>Type</strong>: Web crawling only</p>
+<p>Used with the <code>-noindex</code> or <code>-nosubmit</code> options, this option disables the caching of files during website indexing. This has the effect of decreasing the demands on your disk space.</p>
+<p>Normally, Verity Spider downloads URLs, then writes them to a bulk insert file and downloads the documents themselves. When indexing occurs, once the <code>-submitsize</code> option has been reached, the cached files are indexed and then deleted. If you use the <code>-noindex</code> option, the bulk insert file is submitted but not processed by Verity Spider, and so the documents are not deleted until indexing occurs. This will usually be <code>mkvdk</code> or <code>collsvc</code>, or you can use Verity Spider again with the <code>-processbif</code> option.</p>
+<p>By using the <code>-nocache</code> option in conjunction with the <code>-noindex</code> or <code>-nosubmit</code> option, you avoid storing files locally. Files are downloaded only when indexing actually occurs.</p>
+<p>See also <a  href="vspide33.htm#wp999840">-noindex</a>. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

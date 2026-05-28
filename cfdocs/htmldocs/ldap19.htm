@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Updating a directory entry</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Updating a directory entry</h1>
+<p>The <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> tag lets you change the values of entry attributes. To do so, you specify the entry DN in the <code>dn</code> attribute, and list the attributes to change and their new values in the <code>attributes</code> attribute. </p>
+<p>The following example builds on the code that adds and deletes an entry. It can update one or more of an entry's attributes. Because the UID is part of the DN, you cannot change it.</p>
+<h4>To update an entry:</h4>
+<ol><li>Open update_ldap.cfm, which you created in <a  href="ldap17.htm#wp1096357">Adding a directory entry</a>.</li><li>Between the <a  href="tags-p23.htm#wp2647667"><code>cfelseif</code></a><code> Form.action is &quot;Retrieve&quot;</code> block and the <code>&lt;/</code><a  href="tags-p60.htm#wp1100123"><code>cfif</code></a><code>&gt;</code> tag, add the following code:</li><pre>&lt;cfelseif Form.action is &quot;Update&quot;&gt;
+&lt;cfset attributelist=&quot;cn=#Trim(form.FullName)#; sn=#Trim(Form.surname)#; mail=#Trim(Form.email)#; 
+   telephonenumber=#Trim(Form.phone)#&quot;&gt;
+&lt;cfldap action=&quot;modify&quot;
+   modifytype=&quot;replace&quot;
+   attributes=&quot;#attributeList#&quot;
+   dn=&quot;uid=#Trim(Form.UID)#, ou=People, o=Airius.com&quot;
+   server=#myServer#
+   username=#myUserName#
+   password=#myPassword#&gt;   
+&lt;cfoutput&gt;&lt;h3&gt;Entry for User ID #Form.UID# has been updated&lt;/h3&gt;
+&lt;/cfoutput&gt;</pre> 
+<li>At the end of the code for the Delete button (the <code>input</code> tag with <code>Value=Delete) </code>at the bottom of the form<code>)</code>, delete the <code>&lt;/td&gt;</code> mark.</li><li>After the end of the Delete button <code>input</code> tag, add the following code:</li><pre>&amp;nbsp
+&lt;input type=&quot;Submit&quot;
+   name=&quot;action&quot;
+   value=&quot;Update&quot;
+   tabindex=&quot;9&quot;&gt;&lt;/td&gt;</pre> 
+<li>Save the file and run it in your browser.</li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the code:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfelseif Form.action is &quot;Update&quot;&gt;
+   &lt;cfset attributelist=&quot;cn=#Trim<br />      (form.FullName)#; <br />      sn=#Trim(Form.surname)#;<br />      mail=#Trim(Form.email)#; <br />      telephonenumber=#Trim(Form.phone)#&quot;&gt;
+   &lt;cfldap action=&quot;modify&quot;
+         modifytype=&quot;replace&quot;
+         attributes=&quot;#attributeList#&quot;
+            dn=&quot;uid=#Trim(Form.UID)#,<br />            ou=People, o=Airius.com&quot;
+         server=#myServer#
+         username=#myUserName#
+         password=#myPassword#&gt;   
+      &lt;cfoutput&gt;&lt;h3&gt;Entry for User ID<br />         #Form.UID# has been updated&lt;/h3&gt;<br />      &lt;/cfoutput&gt;
+</pre></td>
+<td><p>If the user clicks Update, sets the attribute list to the form field values and replaces the attributes for the entry with the specified UID.</p>
+<p>Displays a message to indicate that the entry was updated.</p>
+<p>This code replaces <i>all</i> of the attributes in a form, without checking whether they are blank. A more complete example would check for blank fields and either require entered data or not include the corresponding attribute in the <code>attributes</code> string.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&amp;nbsp
+&lt;input type=&quot;Submit&quot;
+   name=&quot;action&quot;
+   value=&quot;Update&quot;
+   tabindex=&quot;9&quot;&gt;&lt;/td&gt;
+</pre></td>
+<td><p>Defines the Submit button for the update action.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ldap19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

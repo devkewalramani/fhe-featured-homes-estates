@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CFERROR variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CFERROR variables</h1>
+<p>When <code>cferror</code> generates an error page, the following error variables are available if <code>type=&quot;request&quot;</code>, <code>&quot;exception&quot;</code>, or <code>&quot;monitor&quot;</code>. </p>
+<pre>Error.Diagnostics
+Error.MailTo
+Error.DateTime
+Error.Browser
+Error.GeneratedContent
+Error.RemoteAddress
+Error.HTTPReferer
+Error.Template
+Error.QueryString
+</pre><p>The following error variables are available if <code>type=&quot;validation</code>&quot;. </p>
+<pre>Error.ValidationHeader 
+Error.InvalidFields 
+Error.ValidationFooter 
+</pre><p>Any <code>cfcatch</code> variable that applies to exception type can be accessed within the Error scope, as follows:</p>
+<pre>Error.Type
+Error.Message
+Error.Detail
+Error.ErrNumber
+Error.NativeErrorCode
+Error.SQLState
+Error.LockName
+Error.LockOperation
+Error.MissingFileName
+Error.TagContext
+Error.ErrorCode
+Error.ExtendedInfo
+</pre><p><strong>Note: </strong>You can substitute the prefix CFERROR for Error, if <code>type = &quot;Exception&quot;</code> or <code>&quot;Monitor&quot;</code>; for example, CFERROR.Diagnostics, CFERROR.Mailto or CFERROR.DateTime. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/expres17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Working with structures and queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Working with structures and queries</h1>
+<p>Because structure variables and query variables are references to objects, the rules in the following sections apply to both types of data.</p>
+<h4>Multiple references to an object</h4>
+<p>When multiple variables refer to a structure or query object, the object continues to exist as long as at least one reference to the object exists. The following example shows how this works: </p>
+<pre>&lt;cfscript&gt; depts = structnew();&lt;/cfscript&gt;
+&lt;cfset newStructure=depts&gt;
+&lt;cfset depts.John=&quot;Sales&quot;&gt;
+&lt;cfset depts=0&gt;
+&lt;cfoutput&gt;
+   #newStructure.John#&lt;br&gt;
+   #depts#
+&lt;/cfoutput&gt;
+</pre><p>This example displays the following output:</p>
+<p>Sales<br />0 </p>
+<p>After the <code>&lt;cfset depts=0&gt;</code> tag executes, the depts variable does not refer to a structure; it is a simple variable with the value 0. However, the variable newStructure still refers to the original structure object.</p>
+<h4>Assigning objects to scopes</h4>
+<p>You can give a query or structure a different scope by assigning it to a new variable in the other scope. For example, the following line creates a server variable, Server.SScopeQuery, using the local myquery variable:</p>
+<pre>&lt;cfset Server.SScopeQuery = myquery&gt;
+</pre><p>To clear the server scope query variable, reassign the query object, as follows:</p>
+<pre>&lt;cfset Server.SScopeQuery = 0&gt;
+</pre><p>This deletes the reference to the object from the server scope, but does not remove any other references that might exist.</p>
+<h4>Copying and duplicating objects</h4>
+<p>You can use the <a  href="functi74.htm#wp1104156"><code>Duplicate</code></a> function to make a true copy of a structure or query object. Changes to the copy do not affect the original.</p>
+<h4>Using a query column</h4>
+<p>When you are not inside a <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a>, <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a>, or <a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a> tag that has a <code>query</code> attribute, you can treat a query column as an array. However, query column references do not always behave as you might expect. This section explains the behavior of references to query columns using the results of the following <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag in its examples:</p>
+<pre>&lt;cfquery dataSource=&quot;CompanyInfo&quot; name=&quot;myQuery&quot;&gt;
+   SELECT FirstName, LastName
+   FROM Employee
+&lt;/cfquery&gt;
+</pre><p>To reference elements in a query column, use the row number as an array index. For example, both of the following lines display the word &quot;ben&quot;:</p>
+<pre>&lt;cfoutput&gt; #myQuery.Firstname[1]# &lt;/cfoutput&gt;&lt;br&gt;
+&lt;cfoutput&gt; #myQuery[&quot;Firstname&quot;][1]# &lt;/cfoutput&gt;&lt;br&gt;
+</pre><p>ColdFusion behavior is less straightforward, however, when you use the query column references myQuery.Firstname and myQuery[&quot;Firstname&quot;] without using an array index. The two reference formats produce different results. </p>
+<p>If you refer to myQuery.Firstname, ColdFusion automatically converts it to the first row in the column. For example, the following lines print the word &quot;ben&quot;:</p>
+<pre>&lt;cfset myCol = myQuery.Firstname &gt;
+&lt;cfoutput&gt;#mycol#&lt;/cfoutput&gt;
+</pre><p>But the following lines display an error message:</p>
+<pre>&lt;cfset myCol = myQuery.Firstname &gt;
+&lt;cfoutput&gt;#mycol[1]#&lt;/cfoutput&gt;&lt;br&gt;
+</pre><p>If you refer to <code>Query[&quot;Firstname&quot;]</code>, ColdFusion does not automatically convert it to the first row of the column. For example, the following line results in an error message indicating that ColdFusion cannot convert a complex type to a simple value:</p>
+<pre>&lt;cfoutput&gt; #myQuery[&#39;Firstname&#39;]# &lt;/cfoutput&gt;&lt;br&gt;
+</pre><p>Similarly, the following lines print the name &quot;marjorie&quot;, the value of the second row in the column:</p>
+<pre>&lt;cfset myCol = myQuery[&quot;Firstname&quot;]&gt;
+&lt;cfoutput&gt;#mycol[2]#&lt;/cfoutput&gt;&lt;br&gt;
+</pre><p>However, when you make an assignment that requires a simple value, ColdFusion automatically converts the query column to the value of the first row. For example, the following lines display the name &quot;ben&quot; twice:</p>
+<pre>&lt;cfoutput&gt; #myQuery.Firstname# &lt;/cfoutput&gt;&lt;br&gt;
+&lt;cfset myVar= myQuery[&#39;Firstname&#39;]&gt;
+&lt;cfoutput&gt; #myVar# &lt;/cfoutput&gt;&lt;br&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

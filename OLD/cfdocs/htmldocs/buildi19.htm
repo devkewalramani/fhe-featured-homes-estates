@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Passing parameters to methods using cfinvoke</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Passing parameters to methods using cfinvoke</h1>
+<p>When you use the <code>cfinvoke</code> tag, ColdFusion MX provides several methods for passing parameters to CFC methods:</p>
+<ul><li>As <code>cfinvoke</code> tag attributes, in name=&quot;value&quot; format</li>
+<li>In the <code>cfinvoke</code> tag <code>argumentcollection</code> attribute</li>
+<li>In the <code>cfinvoke</code> tag body, using <a  href="tags-p68.htm#wp3014048">cfinvokeargument</a> tag</li>
+</ul><p>You can use any combination of these methods in a single invocation. If you use the same name in two or three of these methods, ColdFusion uses the value based on the following order of precedence:</p>
+<ol><li><code>cfinvokeargument</code> tags</li><li><code>cfinvoke</code> attribute name-value pairs</li><li><code>argumentcollection</code> arguments</li></ol><h4>Passing parameters using attribute format</h4>
+<p>You can pass parameters in the <code>cfinvoke</code> tag as tag attribute name-value pairs, as the following example shows:</p>
+<pre>&lt;cfinvoke component=&quot;authQuery&quot; method=&quot;getAuthSecure&quot;<br />lastName=&quot;#session.username#&quot; password=&quot;#url.password#&quot;&gt;
+</pre><p>In the example, the parameters are passed as the <code>lastName</code> and <code>password</code> attributes. </p>
+<p><strong>Note: </strong>The <code>cfinvoke</code> tag attribute names are reserved and cannot be used for parameter names. The reserved attribute names are: <code>component</code>, <code>method</code>, <code>argumentCollection</code>, and <code>returnVariable</code>. For more information, see <i>CFML Reference</i>.</p><h4>Passing parameters in the argumentCollection attribute</h4>
+<p>If you save attributes to a structure, you can pass the structure directly using the <code>cfinvoke</code> tag's <code>argumentCollection</code> attribute. This technique is useful if an existing structure or scope (such as the Forms scope) contains values that you want to pass to a CFC as parameters, and for using conditional or looping code to create parameters.</p>
+<p>When you pass an argumentCollection structure, each structure key is the name of a parameter inside the structure. </p>
+<p>The following example passes the Form scope to the <code>addUser</code> method of the UserDataCFC. In the method, each form field name is a parameter name. Then the method can use the contents of the form fields to add a user to a database. </p>
+<pre>&lt;cfinvoke component=&quot;UserDataCFC&quot; method=&quot;addUser&quot; argumentCollection=&quot;#Form#&quot;&gt;
+</pre><h4>Passing parameters using the cfinvokeargument tag</h4>
+<p>To pass parameters in the <code>cfinvoke</code> tag body, use the <code>cfinvokeargument</code> tag. Using the <code>cfinvokeargument</code> tag, for example, you can build conditional processing that passes a different parameter based on user input.</p>
+<p>The following example invokes the corpQuery component: </p>
+<pre>&lt;cfinvoke component=&quot;corpQuery&quot; method=&quot;getEmp&quot;&gt;
+   &lt;cfinvokeargument name=&quot;lastName&quot; value=&quot;Wilder&quot;&gt;
+&lt;/cfinvoke&gt;
+</pre><p>The <code>cfinvokeargument</code> tag passes the <code>lastName</code> parameter to the component method.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

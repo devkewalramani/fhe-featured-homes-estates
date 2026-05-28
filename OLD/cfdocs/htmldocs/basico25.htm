@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfstat utility</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfstat utility</h1>
+<p>The cfstat command-line utility provides real-time performance metrics for ColdFusion MX. Using a socket connection to obtain metric data, the cfstat utility displays the information that ColdFusion MX writes to the System Monitor without actually using the System Monitor application. The following table lists the metrics that cfstat returns:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Metric abbreviation
+</th>
+<th><br />Metric name
+</th>
+<th><br />Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Pg/Sec</p>
+</td>
+<td><p>Page hits per second</p>
+</td>
+<td><p>The number of ColdFusion pages processed per second. You can reduce this by moving static content to HTML pages.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>DB/Sec</p>
+</td>
+<td><p>Database accesses per second</p>
+</td>
+<td><p>The number of database accesses per second made by ColdFusion MX. Any difference in complexity and resource load between calls is ignored.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>CP/Sec</p>
+</td>
+<td><p>Cache pops per second</p>
+</td>
+<td><p>The number of ColdFusion template cache pops per second. A <i>cache pop</i> occurs when ColdFusion MX ejects a cached template from the template cache to make room for a new template.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Req Q&#39;ed</p>
+</td>
+<td><p>Number of queued requests</p>
+</td>
+<td><p>The number of requests that are currently waiting for ColdFusion MX to process them. Lower values, which you can achieve with efficient CFML, are better.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Req Run&#39;g</p>
+</td>
+<td><p>Number of running requests</p>
+</td>
+<td><p>The number of requests that ColdFusion MX is currently actively processing.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Req TO&#39;ed</p>
+</td>
+<td><p>Number of timed out requests</p>
+</td>
+<td><p>The total number of ColdFusion requests that have timed out. Lower values, which you can achieve by aggressive caching, removing unnecessary dynamic operations and third-party events, are better.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>AvgQ Time</p>
+</td>
+<td><p>Average queue time</p>
+</td>
+<td><p>A running average of the time, in milliseconds, that requests spend waiting for ColdFusion MX to process them. Lower values, which you can achieve with efficient CFML and enhanced caching, are better.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>AvgReq Time</p>
+</td>
+<td><p>Average request time</p>
+</td>
+<td><p>A running average of the time, in milliseconds, that ColdFusion MX spends to process a request (including queued time). Lower values, which you can achieve with efficient CFML, are better.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>AvgDB Time</p>
+</td>
+<td><p>Average database transaction time</p>
+</td>
+<td><p>A running average of the time that ColdFusion MX spends on database-related processing of ColdFusion requests.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Bytes In/Sec</p>
+</td>
+<td><p>Bytes incoming per second</p>
+</td>
+<td><p>The number of bytes that ColdFusion MX read in the last second (not an average).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Bytes Out/Sec</p>
+</td>
+<td><p>Bytes outgoing per second</p>
+</td>
+<td><p>The number of bytes that ColdFusion MX wrote in the last second (not an average).</p>
+</td>
+</tr>
+</table>
+<p>Before you use the cfstat utility, ensure that you selected the Enable Performance Monitoring check box in the ColdFusion MX Administrator (on the <strong>Debugging &amp; Logging &gt; Debugging Settings</strong> page). If you select this check box, you must restart ColdFusion MX for this change to take effect.</p>
+<p>Your cfusionmx\bin directory contains the cfstat utility. From that directory, type <strong>cfstat</strong> and use the following available switches:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Switch
+</th>
+<th>Description/Comment
+</th>
+</tr>
+<tr valign="top">
+<td><p>-n</p>
+</td>
+<td><p>Suppress column headers (useful for saving output to a file).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>-s</p>
+</td>
+<td><p>Display output in a single line (delay display of the first line so cfstat can display meaningful values in the per-second counters).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>#</p>
+</td>
+<td><p>Where # is an integer, delay display output by # seconds. If you do not specify an integer, cfstat returns one line.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>-h</p>
+</td>
+<td><p>Web server hostname (localhost is the default).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>-p</p>
+</td>
+<td><p>Web server listening port number (80 is the default).</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basico25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

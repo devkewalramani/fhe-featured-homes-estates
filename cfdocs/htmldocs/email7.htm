@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Sending query-based e-mail </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Sending query-based e-mail </h1>
+<p>In the following example, a query (ProductRequests) retrieves a list of the customers who inquired about a product during the previous seven days. The list is then sent, with an appropriate header and footer, to the marketing department:</p>
+<pre>&lt;cfmail
+   query=&quot;ProductRequests&quot;
+   from=&quot;webmaster@MyCompany.com&quot;
+   to=&quot;marketing@MyCompany.com&quot;
+   subject=&quot;Widget status report&quot;&gt;
+
+Here is a list of people who have inquired about
+MyCompany Widgets during the previous seven days:
+
+&lt;cfoutput&gt;
+#ProductRequests.FirstName# #ProductRequests.LastName# (#ProductRequests.Company#) - #ProductRequests.EMailAddress#&amp;##013;
+&lt;/cfoutput&gt;
+
+Regards,
+The WebMaster
+webmaster@MyCompany.com
+
+&lt;/cfmail&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput&gt;
+#ProductRequests.FirstName#<br />#ProductRequests.LastName#<br />(#ProductRequests.Company#) -<br />#ProductRequests.EMailAddress#&amp;##013;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Presents a dynamic list embedded within a normal <a  href="tags-pta.htm#wp2355015"><code>cfmail</code></a> message, repeating for each row in the ProductRequests query. The <code>&amp;##013;</code> forces a carriage return between output records.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/email7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

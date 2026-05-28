@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Changing the MIME content type with cfcontent</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Changing the MIME content type with cfcontent</h1>
+<p>You use the <a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a> tag to change the MIME content type that returns to the browser along with the content generated from your ColdFusion page.</p>
+<p>The <code>cfcontent</code> tag has one required attribute, <code>type</code>, which defines the MIME content type returned by the current page.</p>
+<h4>To change the MIME content type with cfcontent:</h4>
+<ol><li>Create an HTML page with the following content:</li><pre>&lt;h1&gt;cfcontent_message.htm&lt;/h1&gt;
+
+&lt;p&gt;This is a &lt;em&gt;test message&lt;/em&gt; written in HTML.&lt;/p&gt;
+&lt;p&gt;This is the &lt;em&gt;second paragraph&lt;/em&gt; of the test message.  
+As you might expect, it is also written in HTML.&lt;/p&gt;</pre> 
+<li>Save the file as cfcontent_message.htm in the myapps directory under your <i>web_root</i>.</li><p>This HTML file will be called by the ColdFusion file that you write in steps 3 through 7.</p>
+<li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;cfcontent Example&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h3&gt;cfcontent Example&lt;/h3&gt;
+
+&lt;cfcontent 
+   type = &quot;text/html&quot; 
+   file = &quot;C:\CFusionMX\wwwroot\myapps\cfcontent_message.htm&quot; 
+   deleteFile = &quot;No&quot;&gt;
+&lt;/body&gt;
+&lt;/html&gt;    </pre> 
+<li>If necessary, edit the <code>file =</code> line to point to your myapps directory.</li><li>Save the file as cfcontent.cfm in the myapps directory under your <i>web_root</i> and view it in the browser.</li><p>The text of the called file (cfcontent_message.htm) displays as normal HTML, as shown in the following figure:</p>
+<br />
+<img src="images/cfconte2.jpg" alt="Text of the called file in a browser." border="0" hspace="0" vspace="0"/>
+<br />
+<li>In cfcontent.cfm, change <code>type = &quot;text/html&quot;</code> to <code>type = &quot;text/plain&quot;</code>.</li><li>Save the file and view it in the browser (refresh it if necessary).</li><p>The text displays as unformatted text, in which HTML tags are treated as text:</p>
+<br />
+<img src="images/cfconte3.jpg" alt="Unformatted HTML text." border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p>The following example shows how the cfcontent tag can create an Excel spreadsheet that contains your data.</p>
+<h4>To create an Excel spreadsheet with cfcontent:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;!--- use cfsetting to block output of HTML 
+outside of cfoutput tags ---&gt;
+&lt;cfsetting enablecfoutputonly=&quot;Yes&quot;&gt;
+
+&lt;!--- get employee info ---&gt;
+&lt;cfquery name=&quot;GetEmps&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT * FROM Employees
+&lt;/cfquery&gt;
+
+&lt;!--- set vars for special chars ---&gt;
+&lt;cfset TabChar = Chr(9)&gt;
+&lt;cfset NewLine = Chr(13) &amp; Chr(10)&gt;
+&lt;!--- set content type to invoke Excel ---&gt;
+&lt;cfcontent type=&quot;application/msexcel&quot;&gt;
+
+&lt;!--- suggest default name for XLS file ---&gt;
+&lt;!--- use &quot;Content-Disposition&quot; in cfheader for 
+Internet Explorer  ---&gt;
+&lt;cfheader name=&quot;Content-Disposition&quot; value=&quot;filename=Employees.xls&quot;&gt;
+ &lt;!--- output data using cfloop &amp; cfoutput ---&gt;
+&lt;cfloop query=&quot;GetEmps&quot;&gt;
+   &lt;cfoutput&gt;#Employee_ID##TabChar##LastName#
+   #TabChar##FirstName##TabChar##Salary##NewLine#&lt;/cfoutput&gt;
+&lt;/cfloop&gt;</pre> 
+<li>Save the file as employees_to_excel.cfm in the myapps directory under your <i>web_root</i> and view it in the browser.</li><p>The data appears in an Excel spreadsheet:</p>
+<br />
+<img src="images/cfconte4.jpg" alt="Data in an Excel spreadsheet." border="0" hspace="0" vspace="0"/>
+<br />
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/manage18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

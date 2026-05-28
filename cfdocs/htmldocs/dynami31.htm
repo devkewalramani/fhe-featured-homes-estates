@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Registering a Java applet </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Registering a Java applet </h1>
+<p>Before you can use a Java applet in your ColdFusion pages, you must register the applet in the Administrator.</p>
+<h4>To register a Java applet:</h4>
+<ol><li>Open the ColdFusion MX Administrator by clicking on the Administrator icon in the ColdFusion Program group and entering the Administrator password.</li><li>Under Extensions, click Java Applets. </li><p>The Java Applets page appears.</p>
+<li>Click the Register New Applet button. </li><p>The Add/Registered Java Applet page appears.</p>
+<li>Enter options for the following settings:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Setting
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Applet Name</p>
+</td>
+<td><p>Applet name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Code</p>
+</td>
+<td><p>Name of the file that contains the applet subclass. Must be relative to the code base URL. The class extension is optional.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Code Base</p>
+</td>
+<td><p>Base URL of the applet: directory that contains the applet components. The applet class files must be located within the web server root directory, such as http://servername/classes .</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Archive</p>
+</td>
+<td><p>File name for the applet archive.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Method</p>
+</td>
+<td><p>Method name in the applet that returns a string value. You use the name in the NAME attribute of the <code>cfapplet</code> tag to populate a form variable with the method value. If the applet has no method, leave this field blank.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Height</p>
+</td>
+<td><p>Applet height, in pixels.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Width</p>
+</td>
+<td><p>Applet width, in pixels.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>VSpace</p>
+</td>
+<td><p>Measurement, in pixels, for the space above and below the applet.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>HSpace</p>
+</td>
+<td><p>Measurement, in pixels, for the space on each side of the applet.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Align</p>
+</td>
+<td><p>Applet alignment.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Not Supported Message</p>
+</td>
+<td><p>Message to display if the user's web browser does not support Java applets. To override this message, specify a different one in the <code>cfapplet</code> tag notsupported attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Parameter Name</p>
+</td>
+<td><p>Name for a required applet parameter, typically provided by the applet. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Value</p>
+</td>
+<td><p>Default value for the parameter.</p>
+</td>
+</tr>
+</table>
+<li>Click Submit.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

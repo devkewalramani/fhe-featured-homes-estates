@@ -1,0 +1,100 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>DatePart</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>DatePart</h1>
+<h4></h4>
+<p>Extracts a part from a date value.</p>
+<h4></h4>
+<p>Part of a date, as an integer.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>DatePart</strong></code>(&quot;<i>datepart&quot;</i>, &quot;<i>date&quot;</i>)
+</pre><h4></h4>
+<p><a  href="functi55.htm#wp1102869"><code>DateAdd</code></a><code>, </code><a  href="functi57.htm#wp1103075"><code>DateConvert</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Added the <i>datepart</i> character L or l to represent milliseconds.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>datepart</p>
+</td>
+<td><p>String:</p>
+<ul><li>yyyy: Year</li>
+<li>q: Quarter</li>
+<li>m: Month</li>
+<li>y: Day of year</li>
+<li>d: Day</li>
+<li>w: Weekday</li>
+<li>ww: Week</li>
+<li>h: Hour</li>
+<li>n: Minute</li>
+<li>s: Second</li>
+<li>l: Millisecond</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>date</p>
+</td>
+<td><p>Date/time object, in the range 100 AD-9999 AD.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>When passing a date/time object as a string, you must enclose it in quotation marks. Otherwise, it is interpreted as a numeric representation of a date/time object.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows information available from DatePart ---&gt;
+&lt;cfset todayDate = Now()&gt;
+&lt;h3&gt;DatePart Example&lt;/h3&gt;
+&lt;p&gt;Today's date is &lt;cfoutput&gt;#todayDate#&lt;/cfoutput&gt;.
+&lt;p&gt;Using datepart, we extract an integer representing the dateparts from that value
+&lt;cfoutput&gt;
+&lt;ul&gt;
+   &lt;li&gt;year: #DatePart(&quot;yyyy&quot;, todayDate)#
+   &lt;li&gt;quarter: #DatePart(&quot;q&quot;, todayDate)#
+   &lt;li&gt;month: #DatePart(&quot;m&quot;, todayDate)#
+   &lt;li&gt;day of year: #DatePart(&quot;y&quot;, todayDate)#
+   &lt;li&gt;day: #DatePart(&quot;d&quot;, todayDate)#
+   &lt;li&gt;weekday: #DatePart(&quot;w&quot;, todayDate)#
+   &lt;li&gt;week: #DatePart(&quot;ww&quot;, todayDate)#
+   &lt;li&gt;hour: #DatePart(&quot;h&quot;, todayDate)#
+   &lt;li&gt;minute: #DatePart(&quot;n&quot;, todayDate)#
+   &lt;li&gt;second: #DatePart(&quot;s&quot;, todayDate)#
+&lt;/ul&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi60.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

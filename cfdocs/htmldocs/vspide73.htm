@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-exclude</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-exclude</h1>
+<p><strong>Syntax</strong>: <code>-exclude exp_1 [exp_n] ...</code></p>
+<p>Specifies that files, paths, and URLs matching the specified expression(s) will not be followed. If you use backslashes, you must double them so that they are properly escaped; for example:</p>
+<pre>C:\\test\\docs\\path
+</pre><p>You can use wildcard expressions, where the asterisk (*) is for text strings and the question mark (?) is for single characters; for example:</p>
+<pre>&#39;/my_doc*/year199?&#39;
+</pre><p>In Windows, include double-quotation marks around the argument to protect special characters, such as the asterisk (*). On UNIX, use single-quotation marks. This is only required when you run the indexing job from a command line. Quotation marks are not necessary within a command file (the <code>-cmdfile</code> option).</p>
+<p>To use regular expressions, also specify the <code>-regexp</code> option.</p>
+<p>To specify a file, path, or URL that you want followed but not indexed, use the <code>-indexclude</code> option. For document types, use the <code>-mimeexclude</code> option instead; for example, specify <br /><code>-mimeexclude application/pdf</code> rather than <code>-exclude</code> <code>*.pdf</code>. </p>
+<p><strong>Note: </strong>When specifying a URL, you must use full, absolute paths using the same format that appears in the HTML hyperlink. If the link is relative, you must change it to absolute to use it with the <code>-exclude</code> option.</p><p>See also <a  href="vspide39.htm#wp999864">-regexp</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide73.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

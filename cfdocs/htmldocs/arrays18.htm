@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Populating an array from a query</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Populating an array from a query</h1>
+<p>When populating an array from a query, keep the following things in mind:</p>
+<ul><li>You cannot add query data to an array all at once. A looping structure is generally required to populate an array from a query.</li>
+<li>You can reference query column data using array-like syntax. For example, myquery.col_name[1] references data in the first row in the col_name column of the myquery query. </li>
+<li>Inside a <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a> <code>query=</code> loop, you do not have to specify the query name to reference the query's variables.</li>
+</ul><p>You can use a <code>cfset</code> tag with the following syntax to define values for array indexes:</p>
+<pre>&lt;cfset <strong>arrayName</strong>[index]=queryColumn[row]&gt;
+</pre><p>In the following example, a <code>cfloop</code> tag places four columns of data from a sample data source into an array, myarray.</p>
+<pre>&lt;!--- Do the query ---&gt;
+&lt;cfquery name=&quot;test&quot; datasource=&quot;cfsnippets&quot;&gt;
+   SELECT Emp_ID, LastName, FirstName, Email
+   FROM Employees
+&lt;/cfquery&gt;
+
+&lt;!--- Declare the array ---&gt;
+&lt;cfset myarray=arraynew(2)&gt;
+
+&lt;!--- Populate the array row by row ---&gt;
+&lt;cfloop query=&quot;test&quot;&gt;
+   &lt;cfset myarray[CurrentRow][1]=Emp_ID&gt;
+   &lt;cfset myarray[CurrentRow][2]=LastName&gt;
+   &lt;cfset myarray[CurrentRow][3]=FirstName&gt;
+   &lt;cfset myarray[CurrentRow][4]=Email&gt;
+&lt;/cfloop&gt;
+
+&lt;!--- Now, create a loop to output the array contents ---&gt;
+&lt;cfset total_records=test.recordcount&gt;
+&lt;cfloop index=&quot;Counter&quot; from=1 to=&quot;#Total_Records#&quot;&gt;
+   &lt;cfoutput&gt;
+      ID: #MyArray[Counter][1]#,
+      LASTNAME: #MyArray[Counter][2]#,
+      FIRSTNAME: #MyArray[Counter][3]#,
+      EMAIL: #MyArray[Counter][4]# &lt;br&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+</pre><p>This example uses the query object built-in variable CurrentRow to index the first dimension of the array.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

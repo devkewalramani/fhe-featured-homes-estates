@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfobject: CORBA object</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfobject: CORBA object</h1>
+<h4></h4>
+<p>Calls methods on a registered CORBA object. </p>
+<h4></h4>
+<pre>&lt;cfobject <br />   type = &quot;corba&quot;<br />   context = &quot;context&quot;<br />   class = &quot;file or naming service&quot;<br />   name = &quot;text&quot;<br />   locale = &quot;type-value arguments&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a><code>, </code><a  href="tags-a26.htm#wp1102863"><code>cfreport</code></a><code>, </code><a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a><code>, </code><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a></p>
+<h4></h4>
+<p>See the History section of the main <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag page.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Object type:</p>
+<ul><li>com</li>
+<li>corba</li>
+<li>java</li>
+</ul><p>(The other object types do not take the <code>type</code> attribute.)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>context</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>ior: ColdFusion uses Interoperable Object Reference (IOR) to access CORBA server.</li>
+<li>nameservice: ColdFusion uses naming service to access server. This option is valid only with the InitialContext of a VisiBroker Orb.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>class</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>If <code>context = &quot;ior&quot;</code>: absolute path of file that contains string version of the Interoperable Object Reference (IOR). ColdFusion must be able to read file; it should be local to ColdFusion server or accessible on network. </li>
+<li>If <code>context = &quot;nameservice&quot;</code>: forward slash-delimited naming context for naming service. For example: <code>Allaire//Doc/empobject </code></li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>String; name for the instantiated component. An application uses it to reference the CORBA object's methods and attributes.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>locale</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Sets arguments for a call to <code>init_orb</code>. Use of this attribute is specific to VisiBroker ORBs. It is available on C++, Version 3.2. The value must be in the form: </p>
+<pre>locale = &quot; -ORBagentAddr 199.99.129.33  -ORBagentPort 19000&quot;
+</pre><p>Each type-value pair must start with a hyphen.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>ColdFusion Enterprise version 4.0 and later supports CORBA through the Dynamic Invocation Interface (DII). To use <code>cfobject</code> with CORBA objects, you must provide the name of the file that contains a string-formatted version of the IOR, or the object's naming context in the naming service; and the object's attributes, method names, and method signatures.</p>
+<p>User-defined types (for example, structures) are not supported.</p>
+<h4></h4>
+<pre>&lt;cfobject type = &quot;corba&quot;
+  context = &quot;ior&quot;
+  class = &quot;c:\\myobject.ior&quot;
+  name = &quot;GetName&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pb8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using an EJB</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using an EJB</h1>
+<p>ColdFusion MX can use EJBs that are served by JRun 4.0 servers. The JRun server jrun.jar file must have the same version as the jrun.jar file in ColdFusion.</p>
+<p>To call an EJB, you use <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code> type=&quot;Java&quot;</code> to create and call the appropriate objects. Before you can use an EJB you must do the following:</p>
+<ol><li>Have a properly deployed EJB running on a J2EE server. The bean must be registered with the JNDI server.</li><li>Have the following information:</li><ul><li>Name of the EJB server</li>
+<li>Port number of the JNDI naming service on the EJB server</li>
+<li>Name of the EJB, as registered with the naming service</li>
+</ul><li>Install the EJB home and component interface compiled classes on your ColdFusion web server, either as class files in the <i>web_root</i>/WEB-INF/classes directory or packaged in a JAR file the <i>web_root</i>/WEB-INF/lib directory.</li></ol><p><strong>Note: </strong>To use an EJB served by a JRUN server, your ColdFusion installation and the JRun server that hosts the EJB must have the same version of the jrun.jar file (located in <i>cf_root\runtime\lib</i> directory in ColdFusion).</p><p>While the specific steps for using an EJB depend on the EJB server and on the EJB itself, they generally correspond to the following order: </p>
+<h4>To use an EJB:</h4>
+<ol><li>Use the <code>cfobject</code> tag to create an object of the JNDI naming context class (javax.naming.Context). You will use fields from this class to define the information that you use to locate the EJB. Because you only use fields, you do not initialize the object.</li><li>Use the <code>cfobject</code> tag to create a java.util.Properties class object that will contain the context object properties.</li><li>Call the <code>init</code> method to initialize the Properties object.</li><li>Set the Properties object to contain the properties that are required to create an initial JNDI naming context. These include the INITIAL_CONTEXT_FACTORY and PROVIDER_URL properties. You might also need to provide SECURITY_PRINCIPAL and SECURITY_CREDENTIALS values required for secure access to the naming context. For more information on these properties, see the JNDI documentation.</li><li>Use the <code>cfobject</code> tag to create the JNDI InitialContext (javax.naming. InitialContext) object.</li><li>Call the <code>init</code> method for the InitialContext object with the Properties object values to initialize the object.</li><li>Call the InitialContextext object's <code>lookup</code> method to get a reference to the home interface for the bean that you want. Specify the JNDI name of the bean as the <code>lookup</code> argument.</li><li>Call the <code>create</code> method of the bean's home object to create a new instance of the bean. If you are using Entity beans, you typically use a finder method instead. A finder method locates one or more existing entity beans.</li><li>Now you can use the bean's methods as required by your application.</li><li>When finished, call the context object's <code>close</code> method to close the object.</li></ol><p>The following code shows this process using a simple Java Entity bean on a JRun 4.0 server. It calls the bean's <code>getMessage</code> method to obtain a message.</p>
+<pre>&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;cfobject Test&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;H1&gt;cfobject Test&lt;/H1&gt;
+&lt;!--- Create the Context object to get at the static fields. ---&gt;
+&lt;CFOBJECT 
+  action=create 
+  name=ctx 
+  type=&quot;JAVA&quot; 
+  class=&quot;javax.naming.Context&quot;&gt;
+
+&lt;!--- Create the Properties object and call an explicit constructor---&gt;
+&lt;CFOBJECT 
+  action=create 
+  name=prop 
+&#160;&#160;type=&quot;JAVA&quot; 
+  class=&quot;java.util.Properties&quot;&gt;
+
+&lt;!--- Call the init method (provided by cfobject)
+      to invoke the Properties object constructor. ---&gt;
+&lt;cfset prop.init()&gt;
+
+&lt;!--- Specify the properties These are required for a remote server only ---&gt;
+&lt;cfset prop.put(ctx.INITIAL_CONTEXT_FACTORY, &quot;jrun.naming.JRunContextFactory&quot;)&gt;
+&lt;cfset prop.put(ctx.PROVIDER_URL, &quot;localhost:2908&quot;)&gt;
+&lt;!--- &lt;cfset prop.put(ctx.SECURITY_PRINCIPAL, &quot;admin&quot;)&gt;
+      &lt;cfset prop.put(ctx.SECURITY_CREDENTIALS, &quot;admin&quot;)&gt;
+ ---&gt;
+&lt;!--- Create the InitialContext  ---&gt;
+&lt;CFOBJECT 
+  action=create 
+  name=initContext 
+  type=&quot;JAVA&quot; 
+  class=&quot;javax.naming.InitialContext&quot;&gt;
+
+&lt;!--- Call the init method (provided through cfobject)
+      to pass the properties to the InitialContext constructor. ---&gt;
+&lt;cfset initContext.init(prop)&gt;
+
+&lt;!--- Get reference to home object. ---&gt;
+&lt;cfset home = initContext.lookup(&quot;SimpleBean&quot;)&gt;
+
+&lt;!--- Create new instance of entity bean.
+      (hard-wired account number). Alternatively,
+      you would use a find method to locate an
+      existing entity bean. ---&gt;
+&lt;cfset mySimple = home.create()&gt;
+
+&lt;!--- Call a method in the entity bean. ---&gt;
+&lt;cfset myMessage = mySimple.getMessage()&gt;
+
+&lt;cfoutput&gt;
+   #myMessage#&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;!--- Close the context. ---&gt;
+&lt;cfset initContext.close()&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java42.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

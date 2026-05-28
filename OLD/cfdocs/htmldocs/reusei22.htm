@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Selecting among ColdFusion code reuse methods</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Selecting among ColdFusion code reuse methods</h1>
+<p>The following table lists common reasons to employ code reuse methods and indicates the techniques to consider for each purpose. The letter <strong>P</strong> indicates that the method is preferred. (There can be more than one preferred method.) The letter <strong>A</strong> means that the method provides an alternative that might be useful in some circumstances.</p>
+<p>This table does not include CFX tags. You use CFX tags only when you should code your functionality in C++ or Java. For more information about using CFX tags, see <a  href="reusei14.htm#wp1171700">Using CFX tags</a>.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>
+Purpose
+</th>
+<th>cfinclude
+tag
+</th>
+<th>Custom tag
+</th>
+<th>
+UDF
+</th>
+<th>
+Component
+</th>
+</tr>
+<tr valign="top">
+<td><p>Provide code, including CFML, HTML, and static text, that must be used in multiple pages.</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Deploy headers and footers.</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Include one page in another page.</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Divide pages into smaller units.</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Use variables from a calling page.</p>
+</td>
+<td><p>A</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Implement code that uses recursion.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>P</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Distribute your code to others.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>P</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Operate on a body of HTML or CFML text.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Use subtags.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Provide a computation, data manipulation, or other procedure.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>A</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Provide a single functional element that takes any number of input values and returns a (possibly complex) result.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>A</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Use variables, whose variable names might change from use to use.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>A</p>
+</td>
+<td><p>P</p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Provide accessibility from Flash clients.</p>
+</td>
+<td><p></p>
+</td>
+<td><p>A</p>
+</td>
+<td><p>A</p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Use built-in user security features.</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p>A</p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Encapsulate multiple related functions and properties.</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Create web services.</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Implement object-oriented coding methodologies.</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p>P</p>
+</td>
+</tr>
+</table>
+<p></p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusei22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

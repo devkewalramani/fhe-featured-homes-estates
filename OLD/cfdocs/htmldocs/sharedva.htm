@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using Persistent Data and Locking</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using Persistent Data and Locking</h1>
+<p>ColdFusion MX provides several variable scopes in which data persists past the life of a single request. These are the Client, Application, Session, and Server scopes. These scopes let you save data over time and share data between pages and even applications. (This chapter refers to these scopes as <i>persistent</i> scopes.) In particular, you can use the Client and Session scopes to maintain information about a user across multiple requests.</p>
+<p>ColdFusion MX lets you lock access to sections of code to ensure that ColdFusion does not attempt to run the code, or access the data that it uses, simultaneously or in an unpredictable order. This locking feature is important for ensuring the consistency of all shared data, including data in external sources in addition to data in persistent scopes.</p>
+<p>This chapter describes how to use persistent scopes to develop an application and how to use locking to ensure data consistency.</p>
+<a name="wp1196684"> </a><h3>Contents</h3>
+<dl><dt><a  href="sharedv2.htm#wp1159548">About persistent scope variables</a></dt>
+<dt><a  href="sharedv7.htm#wp1185012">Managing the client state</a></dt>
+<dt><a  href="shared14.htm#wp1154524">Configuring and using client variables</a></dt>
+<dt><a  href="shared27.htm#wp1154679">Configuring and using session variables</a></dt>
+<dt><a  href="shared39.htm#wp1185482">Configuring and using application variables</a></dt>
+<dt><a  href="shared43.htm#wp1186192">Using server variables</a></dt>
+<dt><a  href="shared44.htm#wp1154837">Locking code with cflock</a></dt>
+<dt><a  href="shared55.htm#wp1155009">Examples of cflock</a></dt>
+</dl>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/sharedva.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

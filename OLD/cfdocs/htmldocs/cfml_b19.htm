@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Specifying operators in expressions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Specifying operators in expressions</h1>
+<p>In ColdFusion, you use operators to test conditions; for example, you use the <code>IS</code> operator to test for equality. When using operators in expressions, you must only use supported logical operators that ColdFusion can interpret properly. For example, if you use the greater than operator (&gt;)or the less than operator (&lt;), ColdFusion interprets these operators as the start or end of a tag. </p>
+<p>The following table lists the nonsupported logical operators and their equivalent ColdFusion operators:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Nonsupported logical operator
+</th>
+<th>Equivalent ColdFusion <br />decision operator
+</th>
+<th><br />Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>=</p>
+</td>
+<td><p>IS, EQUAL, EQ</p>
+</td>
+<td><p>Tests for equality.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&lt;</p>
+</td>
+<td><p>LT, LESS THAN</p>
+</td>
+<td><p>Tests for less than.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&lt;=</p>
+</td>
+<td><p>LTE, LE, </p>
+<p>LESS THAN OR EQUAL TO</p>
+</td>
+<td><p>Tests for less than or equal to.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&gt;</p>
+</td>
+<td><p>GT</p>
+<p>GREATER THAN</p>
+</td>
+<td><p>Tests for greater than.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&gt;=</p>
+</td>
+<td><p>GTE, </p>
+<p>GREATER THAN OR EQUAL TO</p>
+</td>
+<td><p>Tests for greater than or equal to</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&lt; &gt;</p>
+</td>
+<td><p>IS NOT, NEQ,</p>
+<p>NOT EQUAL</p>
+</td>
+<td><p>Tests for nonequality.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p></p>
+</td>
+<td><p>CONTAINS</p>
+</td>
+<td><p>Tests whether a value is contained within a second value.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p></p>
+</td>
+<td><p>DOES NOT CONTAIN</p>
+</td>
+<td><p>Tests whether a value is not contained within a second value.</p>
+</td>
+</tr>
+</table>
+<h4>Arithmetic operators</h4>
+<p>The following table lists the arithmetic operators that ColdFusion supports:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Operators 
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>+, -, *, / </p>
+</td>
+<td><p>The basic arithmetic operators: addition, subtraction, multiplication, and division. In the case of division, the right operand cannot be zero.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>+, - </p>
+</td>
+<td><p>Unary arithmetic operators for setting the sign of a number either positive or negative (+ or -).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Mod</p>
+</td>
+<td><p>Returns the remainder (modulus) after a number is divided by a divisor. The result has the same sign as the divisor. The right operand cannot be zero; for example: 11 MOD 4 is 3.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>\ </p>
+</td>
+<td><p>Divides two integer values. Use the \ (trailing slash) to separate the integers. The right operand cannot be zero; for example: 9 \ 4 is 2.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>^ </p>
+</td>
+<td><p>Returns the result of a number raised to a power (exponent). Use the ^ (caret) to separate the number from the power. The left operand cannot be zero; for example: 2 ^ 3 is 8.</p>
+</td>
+</tr>
+</table>
+<h4>String operator</h4>
+<p>The following table describes the one ColdFusion string operator that is a concatenation operator:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Operator
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>&amp;</p>
+</td>
+<td><p>Concatenates strings. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfml_b19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

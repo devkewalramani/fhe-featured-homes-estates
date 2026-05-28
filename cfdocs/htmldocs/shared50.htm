@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Controlling and minimizing lock time-outs</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Controlling and minimizing lock time-outs</h1>
+<p>You must include a <code>timeout</code> attribute in your <a  href="tags-p71.htm#wp1100787"><code>cflock</code></a> tag. The <code>timeout</code> attribute specifies the maximum time, in seconds, to wait to obtain the lock if it is not available. By default, if the lock does not become available within the time-out period, ColdFusion generates a Lock type exception error, which you can handle using <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a> and <a  href="tags-a10.htm#wp3395038"><code>cfcatch</code></a> tags.</p>
+<p>If you set the <code>cflock</code> <code>throwOnTimeout</code> attribute to No, processing continues after the time-out at the line after the <code>&lt;/cflock&gt;</code> end tag. Code in the <code>cflock</code> tag body does not run if the time-out occurs before ColdFusion can acquire the lock. Therefore, never use the <code>throwOnTimeout</code> attribute for CFML that must run.</p>
+<p>Normally, it does not take more than a few seconds to obtain a lock. Very large time-outs can block request threads for long periods of time and radically decrease throughput. Always use the smallest time-out value that does not result in a significant number of time-outs.</p>
+<p>To prevent unnecessary time-outs, lock the minimum amount of code possible. Whenever possible, lock only code that sets or reads variables, not business logic or database queries. One useful technique is to do the following:</p>
+<ol><li>Perform a time-consuming activity outside of a <code>cflock</code> tag</li><li>Assign the result to a Variables scope variable</li><li>Assign the Variables scope variable's value to a shared scope variable inside a <code>cflock</code> block.</li></ol><p>For example, if you want to assign the results of a query to a session variable, first get the query results using a Variables scope variable in unlocked code. Then, assign the query results to a session variable inside a locked code section. The following code shows this technique: </p>
+<pre>&lt;cfquery name=&quot;Variables.qUser&quot; datasource=&quot;#request.dsn#&quot;&gt;
+   SELECT FirstName, LastName
+   FROM Users
+   WHERE UserID = #request.UserID#
+&lt;/cfquery&gt;
+&lt;cflock scope=&quot;Session&quot; timeout=&quot;5&quot; type=&quot;exclusive&quot;&gt;
+   &lt;cfset Session.qUser = Variables.qUser&gt;
+&lt;/cflock&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared50.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-indmimeinclude</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-indmimeinclude</h1>
+<p><strong>Syntax</strong>: <code>-indmimeinclude mime_1 [mime_n] ...</code></p>
+<p>Specifies that only those MIME types that match the expressions be followed and indexed. </p>
+<p>The <code>-mimeinclude</code> option does not let you index desired documents if the starting URL is not followed. For the mime variable, you can include the asterisk (*) wildcard for text strings; for example:</p>
+<pre>&#39;text/*&#39;
+</pre><p>In Windows, include double-quotation marks around the argument to protect the special character (*). On UNIX, use single-quotation marks. This is only required when you run the indexing job from a command line. Quotation marks are not necessary within a command file (the <code>-cmdfile</code> option).</p>
+<p>You cannot use the question mark (?) wildcard, and the <code>-regexp</code> option does not allow you to use regular expressions.</p>
+<h4>Example </h4>
+<p>If you want to index all Word documents at http://web.verity.com, you cannot use:</p>
+<pre>vspider -collection collname -style style_dir -start 
+   http://web.verity.com -mimeinclude &#39;application/msword&#39;
+</pre><p>This is because the starting point does not match the <code>-mimeinclude</code> criteria. You can use the <br /><code>-indmimeinclude</code> option to follow all documents (unless you have specified any of the exclude options) and index only those documents that match your criteria. Replace the <code>-mimeinclude</code> option with the <code>-indmimeinclude</code> option in the preceding example.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide78.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

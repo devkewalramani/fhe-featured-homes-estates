@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Validating form field data types </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Validating form field data types </h1>
+<p>One limitation of standard HTML forms is that you cannot validate that users input the type or range of data you expect. ColdFusion enables you to do several types of data validation by adding hidden fields to forms. </p>
+<p>The following table describes the hidden field suffixes that you can use to do validation:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field suffix
+</th>
+<th>Value attribute
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>_integer</p>
+</td>
+<td><p>Custom error message</p>
+</td>
+<td><p>Verifies that the user entered a number. If the user enters a floating point value, it is rounded to an integer. Treats the following characters as valid input, but removes them from the number: $ ¤ ¥ £ , + ~ </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>_float </p>
+</td>
+<td><p>Custom error message</p>
+</td>
+<td><p>Verifies that the user entered a number. Does not do any rounding of floating point values. Treats the following characters as valid input, but removes them from the entered : $ ¤ ¥ £ , + ~ </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>_range</p>
+</td>
+<td><p>MIN=MinValue</p>
+<p>MAX=MaxValue</p>
+</td>
+<td><p>Verifies that the numeric value entered is within the specified boundaries. You can specify one or both of the boundaries separated by a space.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>_date</p>
+</td>
+<td><p>Custom error message</p>
+</td>
+<td><p>Verifies that the user entered a date and converts the date into the proper ODBC date format. Will accept most common date forms; for example, <br />9/1/98; Sept. 9, 1998.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>_time </p>
+</td>
+<td><p>Custom error message</p>
+</td>
+<td><p>Verifies that the user correctly entered a time and converts the time to the proper ODBC time format. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>_eurodate</p>
+</td>
+<td><p>Custom error message</p>
+</td>
+<td><p>Verifies that the user entered a date in a standard European date format and converts into the proper ODBC date format. </p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Adding a validation rule to a field does not make it a required field. You need to add a separate <code>_required</code> hidden field if you want to ensure user entry.</p><p>The following procedure creates a simple form for entering a start date and a salary. It uses hidden fields to ensure that you enter data and that the data is in the right format. </p>
+<p>This example illustrates another concept that might seem surprising. You can use the same ColdFusion page as both a form page and its action page. Because the only action is to display the values of the two variables that you enter, the action is on the same page as the form. </p>
+<p>Using a single page for both the form and action provides the opportunity to show the use of the <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function to check that data exists. This way, the form does not show any results until you submit the input.</p>
+<h4>To validate the data that users enter in the insert form:</h4>
+<ol><li>Create a new page with the following text:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Simple Data Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Simple Data Form&lt;/h2&gt;
+
+&lt;!--- Form part ---&gt;
+&lt;form action=&quot;datatest.cfm&quot; method=&quot;Post&quot;&gt;
+   &lt;input type=&quot;hidden&quot; 
+      name=&quot;StartDate_required&quot; 
+      value=&quot;You must enter a start date.&quot;&gt;
+   &lt;input type=&quot;hidden&quot; 
+      name=&quot;StartDate_date&quot; 
+      value=&quot;Enter a valid date as the start date.&quot;&gt;
+   &lt;input type=&quot;hidden&quot; 
+      name=&quot;Salary_required&quot; 
+      value=&quot;You must enter a salary.&quot;&gt;
+   &lt;input type=&quot;hidden&quot; 
+      name=&quot;Salary_float&quot; 
+      value=&quot;The salary must be a number.&quot;&gt;
+   Start Date: 
+   &lt;input type=&quot;text&quot; 
+      name=&quot;StartDate&quot; size=&quot;16&quot; 
+      maxlength=&quot;16&quot;&gt;&lt;br&gt;
+   Salary: 
+   &lt;input type=&quot;text&quot; 
+      name=&quot;Salary&quot; 
+      size=&quot;10&quot; 
+      maxlength=&quot;10&quot;&gt;&lt;br&gt;
+   &lt;input type=&quot;reset&quot; 
+      name=&quot;ResetForm&quot; 
+      value=&quot;Clear Form&quot;&gt;
+   &lt;input type=&quot;submit&quot; 
+      name=&quot;SubmitForm&quot; 
+      value=&quot;Insert Data&quot;&gt;
+&lt;/form&gt;
+&lt;br&gt;
+
+&lt;!--- Action part ---&gt;
+&lt;cfif isdefined(&quot;Form.StartDate&quot;)&gt;
+   &lt;cfoutput&gt;
+      Start Date is: #DateFormat(Form.StartDate)#&lt;br&gt;
+      Salary is: #DollarFormat(Form.Salary)#
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as datatest.cfm.</li><li>View the file in your browser, omit a field or enter invalid data, and click the Submit button.</li></ol><p>When the user submits the form, ColdFusion scans the form fields to find any validation rules you specified. The rules are then used to analyze the user&#39;s input. If any of the input rules are violated, ColdFusion sends an error message to the user that explains the problem. The user then must go back to the form, correct the problem, and resubmit the form. ColdFusion does not accept form submission until the user enters the entire form correctly.</p>
+<p>Because numeric values often contain commas and dollar signs, these characters are automatically deleted from fields with <code>_integer</code>, <code>_float</code>, or <code>_range</code> rules before the form field is validated and the data is passed to the form&#39;s action page. </p>
+<h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;form action=&quot;datatest.cfm&quot;
+   method=&quot;post&quot;&gt;
+</pre></td>
+<td><p>Gather the information from this form using the Post method, and do something with it on the page dataform.cfm, which is this page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;input type=&quot;hidden&quot; 
+   name=&quot;StartDate_required&quot; 
+   value=&quot;You must enter a start date.&quot;&gt;
+&lt;input type=&quot;hidden&quot; 
+   name=&quot;StartDate_date&quot; 
+   value=&quot;Enter a valid date as the<br />   start date.&quot;&gt;
+</pre></td>
+<td><p>Require input into the StartDate input field. If there is no input, display the error information &quot;You must enter a start date.&quot; Require the input to be in a valid date format. If the input is not valid, display the error information &quot;Enter a valid date as the start date.&quot;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;input type=&quot;hidden&quot; 
+   name=&quot;Salary_required&quot; 
+   value=&quot;You must enter a salary.&quot;&gt;
+&lt;input type=&quot;hidden&quot; 
+   name=&quot;Salary_float&quot; 
+   value=&quot;The salary must be a number.&quot;&gt;
+</pre></td>
+<td><p>Require input into the Salary input field. If there is no input, display the error information &quot;You must enter a salary.&quot; Require the input to be in a valid number. If it is not valid, display the error information &quot;The salary must be a number.&quot;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>Start Date: 
+&lt;input type=&quot;text&quot; 
+   name=&quot;StartDate&quot; size=&quot;16&quot; 
+   maxlength=&quot;16&quot;&gt;&lt;br&gt;
+</pre></td>
+<td><p>Create a text box called StartDate in which users can enter their starting date. Make it exactly 16 characters wide.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>Salary: 
+&lt;input type=&quot;text&quot; 
+   name=&quot;Salary&quot; 
+   size=&quot;10&quot; 
+   maxlength=&quot;10&quot;&gt;&lt;br&gt;
+</pre></td>
+<td><p>Create a text box called Salary in which users can enter their salary. Make it exactly ten characters wide.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfif isdefined(&quot;Form.StartDate&quot;)&gt;
+   &lt;cfoutput&gt;
+      Start Date is:<br />         #DateFormat(Form.StartDate)#&lt;br&gt;
+      Salary is: <br />         #DollarFormat(Form.Salary)#
+   &lt;/cfoutput&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p>Output the values of the StartDate and Salary form fields only if they are defined. They are not defined until you submit the form, so they do not appear on the initial form. Use the <a  href="functi59.htm#wp1103264"><code>DateFormat</code></a> function to display the start date in the default date format. Use the <a  href="functi73.htm#wp1104101"><code>DollarFormat</code></a> function to display the salary with a dollar sign and commas.</p>
+</td>
+</tr>
+</table>
+<pre>
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

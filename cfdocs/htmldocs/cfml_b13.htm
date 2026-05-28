@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Displaying variable output</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Displaying variable output</h1>
+<p>Output is what remains after the ColdFusion server processes the CFML tags on a page. Usually the output has two parts:</p>
+<ul><li>Information that the user sees (for example, a confirmation message)</li>
+<li>Information that is stored by the server as a result of processing (for example, user input collected from a form)</li>
+</ul><p>One of the tags that ColdFusion provides to display output is the <code>cfoutput</code> tag. The <code>cfoutput</code> tag instructs ColdFusion to process all the code between the <code>cfoutput</code> start and end tags. The syntax for the <code>cfoutput</code> tag looks like this:</p>
+<pre>&lt;cfoutput&gt;
+{normal html, text, and coldfusion processing instructions}
+&lt;/cfoutput&gt;
+</pre><p>To return the value of a variable, you must always surround the variable name with pound signs (#) and place the variable name between the <code>cfoutput</code> start and end tags. For example, the following code creates a variable and instructs the ColdFusion server to return the value of the variable: </p>
+<pre>&lt;cfset my_first_name = &quot;Kaleigh&quot;&gt;
+&lt;cfset my_last_name = &quot;Smith&quot;&gt;
+&lt;cfset my_full_name = variables.my_first_name &amp; &quot; &quot; &amp; variables.my_last_name&gt;
+&lt;cfoutput&gt;
+#variables.my_full_name# 
+&lt;/cfoutput&gt;
+</pre><p>The following is the output: </p>
+<p>Kaleigh Smith </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfml_b13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

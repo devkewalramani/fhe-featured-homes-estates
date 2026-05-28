@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Getting a list of keys in a structure</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Getting a list of keys in a structure</h1>
+<p>To get a list of the keys in a CFML structure, you use the <a  href="funca102.htm#wp1113381"><code>StructKeyList</code></a> function, as follows:</p>
+<pre>&lt;cfset temp=StructKeyList(structure_name, [delimiter] )&gt;
+</pre><p>You can specify any character as the delimiter; the default is a comma.</p>
+<p>Use the <a  href="funca100.htm#wp1113183"><code>StructKeyArray</code></a> function to returns an array of keys in a structure, as follows:</p>
+<pre>&lt;cfset temp=StructKeyArray(structure_name)&gt;
+</pre><p><strong>Note: </strong>The <code>StructKeyList</code> and <code>StructKeyArray</code> functions do not return keys in any particular order. Use the <a  href="functb20.htm#wp1108087"><code>ListSort</code></a> or <a  href="functa16.htm#wp1100866"><code>ArraySort</code></a> functions to sort the results.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

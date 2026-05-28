@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using stored procedures</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using stored procedures</h1>
+<p>The <a  href="tags-pc9.htm#wp2607555"><code>cfstoredproc</code></a> tag lets ColdFusion MX use stored procedures in your database management system. A stored procedure is a sequence of SQL statements that is assigned a name, compiled, and stored in the database system. Stored procedures can encapsulate programming logic in SQL statements, and database systems are optimized to execute stored procedures efficiently. As a result, stored procedures are faster than <code>cfquery</code> tags.</p>
+<p>You use the <a  href="tags-b16.htm#wp1102102"><code>cfprocparam</code></a> tag to send parameters to the stored procedure, and the <code>cfproresult</code> tag to get the record sets that the stored procedure returns.</p>
+<p>The following example executes a Sybase stored procedure that returns three result sets, two of which the example uses. The stored procedure returns the status code and one output parameter, which the example displays.</p>
+<pre>&lt;!--- cfstoredproc tag ---&gt;
+&lt;cfstoredproc procedure = &quot;foo_proc&quot; dataSource = &quot;MY_SYBASE_TEST&quot; 
+   username = &quot;sa&quot; password = &quot;&quot; returnCode = &quot;Yes&quot;&gt;
+
+   &lt;!--- cfprocresult tags ---&gt;
+   &lt;cfprocresult name = RS1&gt;
+   &lt;cfprocresult name = RS3 resultSet = 3&gt;
+
+   &lt;!--- cfprocparam tags ---&gt;
+   &lt;cfprocparam type = &quot;IN&quot;
+      CFSQLType = CF_SQL_INTEGER
+         value = &quot;1&quot;    dbVarName = @param1&gt;
+   &lt;cfprocparam type = &quot;OUT&quot;   CFSQLType = CF_SQL_DATE
+      variable = FOO dbVarName = @param2&gt;
+&lt;!--- Close the cfstoredproc tag ---&gt;
+&lt;/cfstoredproc&gt;
+
+&lt;cfoutput&gt;
+   The output param value: &#39;#foo#&#39;&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;h3&gt;The Results Information&lt;/h3&gt;
+&lt;cfoutput query = RS1&gt;
+   #name#,#DATE_COL#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;br&gt;
+&lt;cfoutput&gt;
+   &lt;hr&gt;
+   Record Count: #RS1.recordCount#&lt;br&gt;
+   Columns: #RS1.columnList#&lt;br&gt;
+   &lt;hr&gt;
+&lt;/cfoutput&gt; 
+
+&lt;cfoutput query = RS3&gt;
+   #col1#,#col2#,#col3#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;br&gt;
+&lt;cfoutput&gt;
+   &lt;hr&gt;&lt;br&gt;
+   Record Count: #RS3.recordCount#&lt;br&gt;
+   Columns: #RS3.columnList#&lt;br&gt;
+   &lt;hr&gt;
+
+   The return code for the stored procedure is: &#39;#cfstoredproc.statusCode#&#39;&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfstoredproc procedure = &quot;foo_proc&quot; 
+   dataSource = &quot;MY_SYBASE_TEST&quot; username = &quot;sa&quot;
+   password = &quot;&quot; returnCode = &quot;Yes&quot;&gt;
+</pre></td>
+<td><p>Runs the stored procedure foo_proc on the MY_SYBASE_TEST data source. Populates the <code>cfstoredproc</code> <code>statusCode</code> variable with the status code returned by stored procedure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfprocresult name = RS1&gt;
+&lt;cfprocresult name = RS3 resultSet = 3&gt;
+</pre></td>
+<td><p>Gets two record sets from the stored procedure: the first and third result sets it returns.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfprocparam type = &quot;IN&quot;
+   CFSQLType = CF_SQL_INTEGER
+      value = &quot;1&quot; dbVarName = @param1&gt;
+&lt;cfprocparam type = &quot;OUT&quot; CFSQLType = CF_SQL_DATE
+   variable = FOO dbVarName = @param2&gt;
+&lt;/cfstoredproc&gt;
+</pre></td>
+<td><p>Specifies two parameters for the stored procedure, an input parameter and an output parameter. Sets the input parameter to 1 and the ColdFusion variable that gets the output to FOO.</p>
+<p>Ends the <code>cfstoredproc</code> tag body.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfoutput&gt;
+   The output param value: '#foo#'&lt;br&gt;
+&lt;/cfoutput&gt;
+
+&lt;h3&gt;The Results Information&lt;/h3&gt;
+&lt;cfoutput query = RS1&gt;
+   #name#,#DATE_COL#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;br&gt;
+
+&lt;cfoutput&gt;
+   &lt;hr&gt;
+   Record Count: #RS1.recordCount#&lt;br&gt;
+   Columns: #RS1.columnList#&lt;br&gt;
+   &lt;hr&gt;
+&lt;/cfoutput&gt; 
+
+&lt;cfoutput query = RS3&gt;
+   #col1#,#col2#,#col3#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;br&gt;
+
+&lt;cfoutput&gt;
+   &lt;hr&gt;&lt;br&gt;
+   Record Count: #RS3.recordCount#&lt;br&gt;
+   Columns: #RS3.columnList#&lt;br&gt;
+   &lt;hr&gt;
+   The return code for the stored procedure is:
+   '#cfstoredproc.statusCode#'&lt;br&gt;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Displays the results of running the stored procedure:</p>
+<ul><li>The output parameter value, </li>
+<li>The contents of the two columns in the first record set identified by the name and DATE_COL variables. You set the values of these variables elsewhere on the page.</li>
+<li>The number of rows and the names of the columns in the first record set</li>
+<li>The contents of the columns in the other record set identified by the col1, col2, and col3 variables.</li>
+<li>The number of rows and the names of the columns in the record set</li>
+<li>The status value returned by the stored procedure.</li>
+</ul></td>
+</tr>
+</table>
+<p>For more information on creating stored procedures, see your database management software documentation. For more information on using the <a  href="tags-pc9.htm#wp2607555"><code>cfstoredproc</code></a> tag, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appfra28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

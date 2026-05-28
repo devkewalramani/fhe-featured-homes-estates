@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Testing for a variable&#39;s existence </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Testing for a variable&#39;s existence </h1>
+<p>Before relying on a variable's existence in an application page, you can test to see if it exists using the ColdFusion <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function. A <i>function</i> is a named procedure that takes input and operates on it. For example, the <code>IsDefined</code> function determines whether a variable exists. CFML provides a large number of functions, which are documented in <i>CFML Reference</i>.</p>
+<p>The following code prevents the error in the previous example by checking to see if the Contractor Form variable exists before using it:</p>
+<pre>&lt;cfif IsDefined(&quot;Form.Contractor&quot;)&gt;<br />&lt;cfoutput&gt;Contractor: #Form.Contractor#&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+</pre><p>The argument passed to the <code>IsDefined</code> function must always be enclosed in double quotation marks. For more information on the <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> function, see <i>CFML Reference</i>.</p>
+<p>If you attempt to evaluate a variable that you did not define, ColdFusion cannot process the page and displays an error message. To help diagnose such problems, turn on debugging in the ColdFusion MX Administrator. The Administrator debugging information shows which variables are being passed to your application pages.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

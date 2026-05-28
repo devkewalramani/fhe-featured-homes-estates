@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the Flash Remoting service with server-side ActionScript</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the Flash Remoting service with server-side ActionScript</h1>
+<p>The ability to create server-side ActionScript provides a familiar way for Flash developers to access ColdFusion query and HTTP features without learning CFML. You can place ActionScript files (*.asr) on the server that you want to call from the Flash application anywhere below the web server's root directory. To specify subdirectories of the webroot or a virtual directory, use package dot notation. For example, in the following assignment code, the stockquotes.asr file lives in the mydir/stock/ directory:</p>
+<pre>stockService = gatewayConnnection.getService(&quot;mydir.stock.stockquotes&quot;, this);
+</pre><p>You can also point to virtual mappings, such as <code>cfsuite.asr.stock.stockquotes</code><code>,</code> where <code>cfsuite</code> is a virtual mapping and <code>asr.stock</code> is a subdirectory of that mapping. The <code>CF.query</code> and <code>CF.http</code> functions give you a well-defined interface for building SQL queries and HTTP operations of ColdFusion. </p>
+<p>For example, the following server-side ActionScript function definition returns a RecordSet object:</p>
+<pre>function basicQuery()
+{
+   mydata = CF.query({datasource:&quot;customers&quot;, 
+      sql:&quot;SELECT * FROM myTable&quot;});
+   return mydata;
+}
+</pre><p><strong>Note: </strong>For more information, see <a  href="ssaction.htm#wp998941">Using Server-Side ActionScript</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usings10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

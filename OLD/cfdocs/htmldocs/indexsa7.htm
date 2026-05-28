@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using AND, OR, and NOT</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using AND, OR, and NOT</h1>
+<p>Verity has many powerful operators and modifiers available for searching (for more information, see <a  href="indexa17.htm#wp1096988">Operators and modifiers</a>). However, users might only use the most basic operators-AND and OR, and the modifier NOT. The following are a few important points:</p>
+<ul><li>You can type operators in uppercase or lowercase letters.</li>
+<li>Verity reads operators from left to right. The AND operator takes precedence over the OR operator. </li>
+<li>Use parentheses to clarify the search. Terms enclosed in parentheses are evaluated first; innermost parentheses are evaluated first when there are nested parentheses.</li>
+<li>To search for a literal AND, OR, or NOT, enclose the literal term in double quotation marks; for example: </li>
+<pre>love &quot;and&quot; marriage.</pre></ul><p><strong>Note: </strong>Although NOT is a modifier, you use it only with the AND and OR operators. Therefore, it is sometimes casually referred to as an operator.</p><p>The following table gives examples of searches and their results:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Search term
+</th>
+<th>Returns files that contain
+</th>
+</tr>
+<tr valign="top">
+<td><p>doctorate AND nausea</p>
+</td>
+<td><p>both doctorate and nausea</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>doctorate &quot;and&quot; nausea</p>
+</td>
+<td><p>the phrase doctorate and nausea</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&quot;doctorate and nausea&quot;</p>
+</td>
+<td><p>the phrase doctorate and nausea</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>masters OR doctorate AND nausea </p>
+</td>
+<td><p>masters, or the combination of doctorate and nausea</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>masters OR (doctorate AND nausea) </p>
+</td>
+<td><p>masters, or the combination of doctorate and nausea</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>(masters OR doctorate) AND nausea</p>
+</td>
+<td><p>either masters or doctorate, and nausea</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>masters OR doctorate NOT nausea</p>
+</td>
+<td><p>either masters or doctorate, but not nausea</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexsa7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

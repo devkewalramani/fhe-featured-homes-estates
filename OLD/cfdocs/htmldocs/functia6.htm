@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ArrayDeleteAt</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ArrayDeleteAt</h1>
+<h4></h4>
+<p>Deletes an element from an array. </p>
+<p>When an element is deleted, ColdFusion recalculates index positions. For example, in an array that contains the months of the year, deleting the element at position 5 removes the entry for May. After this, to delete the entry for June, you would delete the element at position 5 (not 6).</p>
+<h4></h4>
+<p>True, on successful completion. </p>
+<h4></h4>
+<p><a  href="functio3.htm#wp3473387">Array functions</a></p>
+<h4></h4>
+<pre><code><strong>ArrayDeleteAt</strong></code>(<i>array</i>, <i>position</i>)
+</pre><h4></h4>
+<p><a  href="functia7.htm#wp1100451"><code>ArrayInsertAt</code></a></p>
+<h4></h4>
+<p>ColdFusion MX:</p>
+<ul><li>Changed behavior: this function can be used on XML objects.</li>
+<li>Changed thrown exceptions: this function can throw the InvalidArrayIndexException error.</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>array</p>
+</td>
+<td><p>Name of an array</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>position</p>
+</td>
+<td><p>Array position</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>If this function attempts to delete an element at position 0, or specifies a value for <code>position</code> that is greater than the size of <code>array</code>, this function throws an InvalidArrayIndexException error. </p>
+<h4></h4>
+<pre>&lt;h3&gt;ArrayDeleteAt Example&lt;/h3&gt;&lt;p&gt;
+&lt;!--- create an array ---&gt;
+&lt;cfset DaysArray = ArrayNew(1)&gt;
+&lt;!--- populate an element or two ---&gt;
+&lt;cfset DaysArray[1] = &quot;Monday&quot;&gt;
+&lt;cfset DaysArray[2] = &quot;Tuesday&quot;&gt;
+&lt;cfset DaysArray[3] = &quot;Wednesday&quot;&gt;
+&lt;!--- delete the second element ---&gt;
+&lt;p&gt;Is the second element gone?: 
+ &lt;cfoutput&gt;#ArrayDeleteAt(DaysArray,2)#&lt;/cfoutput&gt;
+&lt;!--- the formerly third element, &quot;Wednesday&quot; is second element ---&gt;
+&lt;p&gt;The second element is now: &lt;cfoutput&gt;#DaysArray[2]#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functia6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

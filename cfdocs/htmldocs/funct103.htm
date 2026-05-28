@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>GetMetricData</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>GetMetricData</h1>
+<h4></h4>
+<p>Gets server performance metrics.</p>
+<h4></h4>
+<p>ColdFusion structure that contains metric data, depending on the <code>mode</code> value.</p>
+<h4></h4>
+<p><a  href="functi19.htm#wp1100017">System functions</a></p>
+<h4></h4>
+<pre><code><strong>GetMetricData</strong></code>(mode)
+</pre><h4></h4>
+<p>ColdFusion MX: Deprecated the <code>cachepops</code> parameter. It might not work, and it might cause an error, in later releases.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>mode</p>
+</td>
+<td><p>perf_monitor</p>
+</td>
+<td><p>Returns internal data, in a structure.</p>
+<p>To receive data, you must enable PerfMonitor in ColdFusion Administrator before executing the function. </p>
+<p>On Windows, this data is otherwise displayed in the Windows PerfMonitor. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&#160;</p>
+</td>
+<td><p>simple_load</p>
+</td>
+<td><p>Returns an integer value that is computed from the state of the server&#39;s internal queues. Indicates the overall server load.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>&#160;</p>
+</td>
+<td><p>prev_req_time</p>
+</td>
+<td><p>Returns the time, in milliseconds, that it took the server to process the previous request.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&#160;</p>
+</td>
+<td><p>avg_req_time</p>
+</td>
+<td><p>Returns the average time, in milliseconds, that it takes the server to process a request.</p>
+<p>Changing the setting to 0 prevents the server from calculating the average and removes overhead associated with gathering data.</p>
+<p>Default: 120 seconds. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>If <code>mode = &quot;perf_monitor&quot;</code>, the function returns a structure with these data fields:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>InstanceName</p>
+</td>
+<td><p>The name of the ColdFusion server. Default: cfserver</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>PageHits</p>
+</td>
+<td><p>Number of HTTP requests received since ColdFusion MX was started.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ReqQueued</p>
+</td>
+<td><p>Number of HTTP requests in the staging queue, waiting for processing.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>DBHits</p>
+</td>
+<td><p>Number of database requests since the server was started.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ReqRunning</p>
+</td>
+<td><p>Number of HTTP requests currently running. </p>
+<p>In the ColdFusion Administrator, you can set the maximum number of requests that run concurrently.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ReqTimedOut</p>
+</td>
+<td><p>Number of HTTP requests that timed out while in the staging queue or during processing.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>BytesIn</p>
+</td>
+<td><p>Number of bytes in HTTP requests to ColdFusion MX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>BytesOut</p>
+</td>
+<td><p>Number of bytes in HTTP responses from ColdFusion MX</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>AvgQueueTime</p>
+</td>
+<td><p>For the last two HTTP requests (current and previous), the average length of time the request waited in the staging queue.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>AvgReqTime</p>
+</td>
+<td><p>For the last two HTTP requests (current and previous), the average length of time the server required to process the request</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>AvgDBTime</p>
+</td>
+<td><p>For the last two HTTP requests (current and previous), the average length of time the server took to process CFQueries in the request.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>cachepops</p>
+</td>
+<td><p>This parameter is deprecated.ColdFusion automatically sets its value to -1.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;!--- This example gets and displays metric data from Windows NT PerfMonitor ---&gt;
+&lt;cfset pmData = GetMetricData( &quot;PERF_MONITOR&quot; ) &gt;
+&lt;cfoutput&gt;
+   Current PerfMonitor data is: &lt;p&gt;
+   InstanceName:   #pmData.InstanceName# &lt;p&gt;
+   PageHits:      #pmData.PageHits# &lt;p&gt;
+   ReqQueued:       #pmData.ReqQueued# &lt;p&gt;
+   DBHits:    #pmData.DBHits# &lt;p&gt;
+   ReqRunning:       #pmData.ReqRunning# &lt;p&gt;
+   ReqTimedOut: #pmData.ReqTimedOut# &lt;p&gt;
+   BytesIn:       #pmData.BytesIn# &lt;p&gt;
+   BytesOut:       #pmData.BytesOut# &lt;p&gt;
+   AvgQueueTime: #pmData.AvgQueueTime# &lt;p&gt;
+   AvgReqTime:       #pmData.AvgReqTime# &lt;p&gt;
+   AvgDBTime:       #pmData.AvgDBTime# &lt;p&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct103.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

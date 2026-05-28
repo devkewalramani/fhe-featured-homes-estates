@@ -1,0 +1,287 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfselect</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfselect</h1>
+<h4></h4>
+<p>Constructs a drop-down list box form control. Used within a <code>cfform</code> tag. </p>
+<p>You can populate the list from a query, or by using the HTML <code>option</code> tag. </p>
+<h4></h4>
+<p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+<h4></h4>
+<pre><code>&lt;cfselect <br />   name = &quot;name&quot;<br />   required = &quot;Yes&quot; or &quot;No&quot;<br />   message = &quot;text&quot;<br />   onError = &quot;text&quot;<br />   size = &quot;integer&quot;<br />   multiple = &quot;Yes&quot; or &quot;No&quot;<br />   query = &quot;queryname&quot;<br />   selected = &quot;column_value&quot;<br />   value = &quot;text&quot;<br />   display = &quot;text&quot;<br />   passThrough = &quot;HTML_attributes&quot;&gt;<br />&lt;/cfselect&gt;</code>
+</pre><h4></h4>
+<p><a  href="tags-pa2.htm#wp1097239"><code>cfapplet</code></a><code>, </code><a  href="tags-p38.htm#wp2433198"><code>cfform</code></a><code>, </code><a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a><code>, </code><a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a><code>, </code><a  href="tags-p51.htm#wp1099558"><code>cfgridcolumn</code></a><code>, </code><a  href="tags-p54.htm#wp1099725"><code>cfgridrow</code></a><code>, </code><a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a><code>, </code><a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a><code>, </code><a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a><code>, </code><a  href="tags-c16.htm#wp1104271"><code>cftree</code></a><code>, </code><a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of the select form element</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>size</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>Number of entries to display at one time. The default, 1, displays a drop-down list. Any other value displays a list box with <code>size</code> number of entries visible at one time.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>required</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: a list element must be selected when form is submitted.</li>
+</ul><p><strong>Note: </strong>This attribute has no effect if you omit the <code>size</code> attribute or set it to 1 because the browser always submits the displayed item.</p>
+<ul><li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>message</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message to display if <code>required = &quot;Yes&quot;</code> and no selection is made.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>onError</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Custom JavaScript function to execute if validation fails</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>multiple</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: allow selecting multiple elements in drop-down list </li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of query to populate drop-down list.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>selected</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A list of option values to preselect in the selection list. This attribute applies only if list items are generated from a query. The <code>cfform</code> <code>preservedata</code> attribute value can override this value.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Query column to use for the value of each list element. Used with <code>query</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>display</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Value of <code>value</code> attribute</p>
+</td>
+<td><p>Query column to use for the display label of each list element. Used with <code>query</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>passThrough</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Passes one or more arbitrary attribute-value pairs to the HTML code that is generated for the tag. You can use either of the following formats to include the quotation marks around the attribute value:</p>
+<p><code>passthrough=&quot;ID=&quot;&quot;myID&quot;&quot;&quot;</code></p>
+<p><code>passthrough='ID=&quot;myID&quot;'</code></p>
+<p>The second format, which surrounds all the attribute-value pairs to be passed through in single quotation marks is clearer, particularly when you pass multiple HTML attributes.</p>
+</td>
+</tr>
+</table>
+<p>In addition to the listed attributes, you can use the following HTML attributes in the <code>cfform</code> tag without using the <code>passThrough</code> attribute. The tag does not use these attributes, but includes them in the HTML of the <code>form</code> tag that it generates and returns to the browser: </p>
+<ul><li><code>class</code></li>
+<li><code>id</code></li>
+<li><code>onBlur</code></li>
+<li><code>onChange</code></li>
+<li><code>onClick</code></li>
+<li><code>onDblclick</code></li>
+<li><code>onFocus</code></li>
+<li><code>style</code></li>
+<li><code>tabIndex</code></li>
+</ul><h4></h4>
+<p>To ensure that a selected list box item persists across postbacks, use the <code>cfform</code> <code>preserveData</code> attribute with a list generated from a query. (This strategy works only with data that is populated from a query.)</p>
+<p>If the <code>cfform preserveData</code> attribute is true and the form posts back to the same page, and if the control is populated by a query, the posted selection(s) for the <code>cfselect</code> control are used instead of the <code>Selected</code> attribute. For controls that are populated with regular HTML <code>option</code> tags, the developer must dynamically add the <code>Selected</code> attribute to the appropriate option tag(s).</p>
+<p>For this tag to work properly. the browser must be JavaScript-enabled. </p>
+<p>To add other HTML &lt;input&gt; tag attributes and values to this tag, use the <code>passThrough</code> attribute. They are passed through to the <code>select</code> tag that ColdFusion generates for the <code>cfselect</code> control when creating a form. The supported HTML attributes are: CLASS, ID, MAXLENGTH, MESSAGE, ONBLUR, ONCHANGE, ONCLICK, ONDBLCLICK, ONFOCUS, SIZE, STYLE, and TABINDEX.</p>
+<p>If you put a value in quotation marks, you must escape them; for example: </p>
+<pre>passThrough = &quot;readonly = &quot; &quot;yes &quot; &quot; &quot;
+</pre><p>For more information, see the <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag entry. </p>
+<p>This tag requires an end tag. </p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of cftree, cfselect and cfgrid in a cfform. <br />The query takes a list of employees, and uses cftree and cfselect to<br />display results of query. cfgrid is used to show an alternate means <br />of displaying the data ---&gt;
+&lt;!--- set a default for the employeeNames variable ---&gt;
+&lt;cfparam name = &quot;employeeNames&quot; default = &quot;&quot;&gt;
+&lt;!--- if an employee name has been passed from the form, set employeeNames <br />variable to this value ---&gt;
+&lt;cfif IsDefined(&quot;form.employeeNames&quot;) is not &quot;False&quot;&gt;
+   &lt;cfset employeeNames = form.employeeNames&gt;
+&lt;/cfif&gt;
+
+&lt;!--- query the datasource to find the employee information---&gt;
+&lt;cfquery name = &quot;GetEmployees&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   SELECT Emp_ID, FirstName, LastName, EMail, Phone, Department
+   FROM   Employees 
+   WHERE 0=0 
+      &lt;cfif employeeNames is not &quot;&quot;&gt; 
+         AND LastName = &#39;#employeeNames#&#39; 
+      &lt;/cfif&gt; 
+&lt;/cfquery&gt;
+
+&lt;h3&gt;cfselect Example&lt;/h3&gt;
+&lt;!--- Use cfform when using other cfinput tools ---&gt;
+&lt;cfform action = &quot;cfselect.cfm&quot;&gt;
+
+&lt;!--- Use cfselect to present the contents of the query by column ---&gt;
+&lt;h3&gt;cfselect Presentation of Data&lt;/h3&gt;
+&lt;h4&gt;Click on an employee's last name and hit &quot;see information for this employee&quot; 
+   to see expanded information.&lt;/h4&gt;
+<strong>&lt;cfselect name = &quot;EmployeeNames&quot; <br />   message = &quot;Select an Employee Name&quot;<br />size = &quot;#getEmployees.recordcount#&quot; <br />query = &quot;GetEmployees&quot; value = &quot;LastName&quot; <br />required = &quot;No&quot;&gt;</strong>
+<strong>&lt;option value = &quot;&quot;&gt;Select All</strong>
+<strong>&lt;/cfselect&gt;</strong>
+
+&lt;input type=&quot;Submit&quot; 
+   name=&quot;&quot; value=&quot;see information for this employee&quot;&gt;
+&lt;!--- showing the use of cftree ------------------------------------------&gt;
+&lt;!--- use cftree for an expanded presentation of the data Loop through the 
+      query to create each branch of the CFTREE -----------------------------&gt;
+&lt;h3&gt;cftree Presentation of Data&lt;/h3&gt; 
+&lt;h4&gt;Click on the folders to &quot;drill down&quot; and reveal information.&lt;/h4&gt; &lt;p&gt;
+   &lt;cftree name=&quot;SeeEmployees&quot; 
+      height=&quot;150&quot; width=&quot;240&quot; font=&quot;Arial Narrow&quot; bold=&quot;No&quot; 
+      italic=&quot;No&quot; border=&quot;Yes&quot; hscroll=&quot;Yes&quot; vscroll=&quot;Yes&quot; 
+      required=&quot;No&quot; completepath=&quot;No&quot; appendkey=&quot;Yes&quot; highlighthref=&quot;Yes&quot;&gt; 
+   &lt;cfloop query=&quot;GetEmployees&quot;&gt; 
+      &lt;cftreeitem value=&quot;#Emp_ID#&quot; parent=&quot;SeeEmployees&quot; expand=&quot;No&quot;&gt; 
+      &lt;cftreeitem value=&quot;#LastName#&quot; display=&quot;Name&quot; parent=&quot;#Emp_ID#&quot; 
+         queryasroot=&quot;No&quot; expand=&quot;No&quot;&gt;
+      &lt;cftreeitem value=&quot;#LastName#, #FirstName#&quot; parent=&quot;#LastName#&quot; 
+         expand=&quot;No&quot; queryasroot=&quot;No&quot;&gt; 
+      &lt;cftreeitem value=&quot;#Department#&quot; display=&quot;Department&quot; parent=&quot;#Emp_ID#&quot;
+         queryasroot=&quot;No&quot; expand=&quot;No&quot;&gt; 
+      &lt;cftreeitem value=&quot;#Department#&quot; parent=&quot;#Department#&quot; 
+         expand=&quot;No&quot; queryasroot=&quot;No&quot;&gt; 
+      &lt;cftreeitem value=&quot;#Phone#&quot; display=&quot;Phone&quot; parent=&quot;#Emp_ID#&quot; 
+         queryasroot=&quot;No&quot; expand=&quot;No&quot;&gt; 
+      &lt;cftreeitem value=&quot;#Phone#&quot; parent=&quot;#Phone#&quot; 
+         expand=&quot;No&quot; queryasroot=&quot;No&quot;&gt; 
+      &lt;cftreeitem value=&quot;#Email#&quot; display=&quot;Email&quot; parent=&quot;#Emp_ID#&quot; 
+         queryasroot=&quot;No&quot; expand=&quot;No&quot;&gt; 
+      &lt;cftreeitem value=&quot;#Email#&quot; parent=&quot;#Email#&quot; 
+         expand=&quot;No&quot; queryasroot=&quot;No&quot;&gt; 
+   &lt;/cfloop&gt; 
+&lt;/cftree&gt; 
+&lt;!----- You can also use CFGRID for a more comprehensive, quicker view at 
+   the data ----------------------------------------------------------------&gt;
+&lt;h3&gt;CFGRID Presentation of Data&lt;/h3&gt; 
+&lt;cfgrid name=&quot;SampleGrid&quot; 
+   width=&quot;600&quot; query=&quot;GetEmployees&quot; insert=&quot;No&quot; delete=&quot;No&quot; 
+   sort=&quot;No&quot; font=&quot;Verdana&quot; bold=&quot;No&quot; italic=&quot;No&quot; appendkey=&quot;No&quot; 
+   highlighthref=&quot;No&quot; griddataalign=&quot;LEFT&quot; gridlines=&quot;Yes&quot; 
+   rowheaders=&quot;No&quot; rowheaderalign=&quot;LEFT&quot; rowheaderitalic=&quot;No&quot; 
+   rowheaderbold=&quot;No&quot; colheaders=&quot;Yes&quot; colheaderalign=&quot;CENTER&quot;
+   colheaderitalic=&quot;No&quot; colheaderbold=&quot;No&quot; bgcolor=&quot;Teal&quot; 
+   selectmode=&quot;BROWSE&quot; picturebar=&quot;No&quot;&gt; 
+   &lt;cfgridcolumn name=&quot;LastName&quot; 
+      header=&quot;Last Name&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot; 
+      bold=&quot;No&quot; italic=&quot;No&quot; select=&quot;Yes&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot;
+      headeritalic=&quot;No&quot;&gt; 
+   &lt;cfgridcolumn name=&quot;FirstName&quot; 
+      header=&quot;First Name&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot; 
+      fontsize=&quot;2&quot; bold=&quot;No&quot; italic=&quot;No&quot; select=&quot;No&quot; display=&quot;Yes&quot; 
+      headerbold=&quot;No&quot; headeritalic=&quot;No&quot;&gt; 
+   &lt;cfgridcolumn name=&quot;Email&quot; 
+      header=&quot;Email&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot; bold=&quot;No&quot; 
+      italic=&quot;No&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot; 
+      headeritalic=&quot;No&quot;&gt; 
+   &lt;cfgridcolumn name=&quot;Phone&quot; 
+      header=&quot;Phone&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot; bold=&quot;No&quot; 
+      italic=&quot;Yes&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot; headeritalic=&quot;No&quot;&gt;
+   &lt;cfgridcolumn name=&quot;Department&quot; 
+      header=&quot;Department&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot; bold=&quot;Yes&quot;
+      italic=&quot;No&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot; headeritalic=&quot;No&quot;&gt;
+   &lt;cfgridcolumn name=&quot;Emp_ID&quot; header=&quot;ID&quot; headeralign=&quot;LEFT&quot; dataalign=&quot;LEFT&quot;
+      width=&quot;40&quot; bold=&quot;No&quot; italic=&quot;No&quot; select=&quot;No&quot; display=&quot;Yes&quot; headerbold=&quot;No&quot;
+      headeritalic=&quot;No&quot;&gt; 
+&lt;/cfgrid&gt; 
+&lt;/cfform&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pc2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Settings page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Settings page</h1>
+<p>The Settings page of the ColdFusion MX Administrator contains configuration options that you can set or enable to manage ColdFusion MX. These options can significantly affect server performance. The following table describes the settings:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Setting
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Limit simultaneous requests</p>
+<p>(Server configuration only)</p>
+</td>
+<td><p>Enter a number to limit simultaneous requests to ColdFusion MX. When the server reaches the limit, requests are queued and handled in the order received. Limiting the number of simultaneous requests can improve performance.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Timeout requests after [n] seconds</p>
+</td>
+<td><p>Enable this option to prevent unusually lengthy requests from using up server resources. Enter a limit to the time that ColdFusion MX waits before terminating a request. Requests that take longer than the timeout period are terminated. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Use UUID for cftoken</p>
+</td>
+<td><p>Specify whether to use a universally unique identifier (UUID), rather than a random number, for a cftoken.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Enable HTTP status codes</p>
+</td>
+<td><p>Select this option to configure ColdFusion MX to set a status code of 500 Internal Server Error for an unhandled error. Disable this option to configure ColdFusion MX to set a status code of 200 OK for everything, including unhandled errors.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Enable Whitespace Management</p>
+<p>(Server configuration only)</p>
+</td>
+<td><p>Enable this option to compress runs of spaces, tabs and carriage return/line feeds. Compressing whitespace can significantly compact the output of a ColdFusion page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Missing Template Handler</p>
+</td>
+<td><p>Specify a page to execute when ColdFusion MX cannot find a requested page. This specification is relative to the web root.</p>
+<p>If the user is running Internet Explorer with &quot;Show Friendly HTTP error messages&quot; enabled in advanced settings (the default), Internet Explorer will only display this page if it contains more than 512 bytes.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Site-wide Error Handler</p>
+</td>
+<td><p>Specify a page to execute when ColdFusion MX encounters an error while processing a request. This specification is relative to the web root. If the user is running Internet Explorer with &quot;Show Friendly HTTP error messages&quot; enabled in advanced settings (the default), Internet Explorer will only display this page if it contains more than 512 bytes.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basicon4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

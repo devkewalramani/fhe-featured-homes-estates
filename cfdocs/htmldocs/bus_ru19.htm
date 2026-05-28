@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: add JavaScript-based validation code</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: add JavaScript-based validation code</h1>
+<p>In this exercise you will modify the Trip Insert page to validate the departure and return dates using the JavaScript functions provided.</p>
+<h4>To validate the departure and return dates using JavaScript functions:</h4>
+<ol><li>Open tripedit.cfm in your editor and do one of the following:</li><p><strong>Copy example code provided</strong>&#160;Copy the tripedit3.cfm file from the solutions directory and rename it to tripedit.cfm in the my_app subdirectory</p>
+<p><strong>Add JavaScript-based validation code to tripedit.cfm</strong>&#160;Follow these steps to modify the tripedit.cfm page: </p>
+<ol><li>Copy and insert the text from the scriptvalidation.txt in the solutions directory right before the HTML <code>body</code> tag in tripedit.cfm. </li><li>Modify the <code>departureDate</code> and <code>returnDate</code> input tags to include the <code>onValidate</code> attributes as follows:</li><pre>   &lt;cfinput name=&quot;departureDate&quot; size=&quot;10&quot; validate=&quot;date&quot;<br />onvalidate=&quot;isitFutureDate&quot; message=&quot;Departure date must be a valid<br />future date (mm/dd/yyyy).&quot;&gt;
+   &lt;cfinput size=&quot;10&quot; name=&quot;returnDate&quot; validate=&quot;date&quot;<br />onvalidate=&quot;validateTripDateRange&quot; message=&quot;Return date must be a valid<br />date greater than departure date (mm/dd/yyyy).&quot;&gt;</pre> 
+<li>Save the tripedit.cfm in the my_app directory.</li></ol><li>Test this page by opening the tripedit.cfm page in your browser.</li><li>Test the date validation by checking that each of the following tasks fail:</li><ol><li>Enter a date in the past for the departure date field; for example, <strong>01/01/2000</strong> (be sure to remember the leading zeroes).</li><li>Enter a departure date greater than the return date; for example, enter <strong>02/01/2004</strong> for the departure date, and <i>01/01/2004</i> for the return date. Remember that the JavaScript function requires leading zeroes.</li></ol><li>Test the date validation and ensure that the proper data succeeds; for example, enter <br /><strong>01/01/2004</strong> for the departure date, and<strong> 01/14/2004</strong> for the return date.</li><li>Test for an invalid date by entering <strong>12/32/2002</strong> for the return date. </li><p>You would expect the application to reject this date. It does not. This is because the <code>validate</code> attribute of a <code>cfinput</code> tag (returnDate in this example) is ignored when there is a JavaScript routine specified in the <code>onValidate </code>attribute. To correct this, you must write a test to validate the date using JavaScript (not addressed in this tutorial).</p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

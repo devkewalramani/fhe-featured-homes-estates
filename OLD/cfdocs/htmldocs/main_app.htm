@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Lesson 3: Creating a Main Application Page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Lesson 3: Creating a Main Application Page</h1>
+<p>In this lesson you will enhance the Compass Travel Trip Maintenance application. The exercises in this lesson guide you through the following steps:</p>
+<ul><li>Transforming the search facility that you built in the previous lesson into a drill-down facility for trip queries</li>
+<li>Creating a Trip Detail page to display complete details of a trip</li>
+<li>Implementing a link from Trip Detail page to the search facility</li>
+<li>Converting the Trip Detail page into the main application page by including buttons for navigating to other pages and browsing trip records in the database </li>
+</ul><p>This lesson explains how to do the following tasks:</p>
+<ul><li>Use <code>URLEncodedFormat</code> to safely link the Search Results page to the Trip Detail page.</li>
+<li>Use the <code>DateFormat</code> and <code>DollarFormat</code> functions to properly format date and dollar variables.</li>
+<li>Use the <code>MOD</code> function and a query variable to properly alternate the back color of rows in the Trip Search Results table.</li>
+</ul><h4>ColdFusion tags and functions introduced in this lesson</h4>
+<p>The following table identifies the ColdFusion tags and functions that you use in this lesson to enhance the sample ColdFusion application:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Element
+</th>
+<th>Type
+</th>
+<th>Brief description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>IsDefined
+</pre></td>
+<td><p> Function</p>
+</td>
+<td><p>Evaluates a string value to determine whether it represents an existing variable. Returns True if the variable is found, False if not found.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>DollarFormat
+</pre></td>
+<td><p> Function</p>
+</td>
+<td><p>Returns a number as a string formatted with two decimal places, thousands separator, and dollar sign. If the specified number is negative, parentheses are used. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>DateFormat
+</pre></td>
+<td><p>Function</p>
+</td>
+<td><p>Returns a formatted date/time value. If no mask is specified, <code>DateFormat</code> returns the date value in the<i> dd-mmm-yy</i> format. <code>DateFormat</code> supports dates that have the U.S. date format. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>URLEncodedFormat
+</pre></td>
+<td><p>Function</p>
+</td>
+<td><p>Converts a text string into a string that can safely be used in a URL. </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/main_app.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

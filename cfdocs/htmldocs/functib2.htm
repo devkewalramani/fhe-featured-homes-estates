@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Left</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Left</h1>
+<h4></h4>
+<p>Returns the leftmost count characters in a string.</p>
+<h4></h4>
+<p>String; the first count characters in the <i>string</i> parameter.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Left</strong></code>(<i>string</i>, <i>count</i>)
+</pre><h4></h4>
+<p><a  href="functa74.htm#wp1111684"><code>Right</code></a><code>, </code><a  href="functa42.htm#wp1109750"><code>Mid</code></a><code>, </code><a  href="functib3.htm#wp1107139"><code>Len</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>count</p>
+</td>
+<td><p>A positive integer or a variable that contains one. Number of characters to return.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;Left Example&lt;/h3&gt;
+
+&lt;cfif IsDefined(&quot;Form.MyText&quot;)&gt;
+&lt;!--- if len is 0, then err ---&gt;
+   &lt;cfif Len(form.myText) is not 0&gt;
+      &lt;cfif Len(form.myText) LTE form.RemoveChars&gt;
+         &lt;p&gt;Your string &lt;cfoutput&gt;#form.myText#&lt;/cfoutput&gt;
+         only has &lt;cfoutput&gt;#Len(form.myText)#&lt;/cfoutput&gt;
+         characters. You cannot output the &lt;cfoutput&gt;#form.removeChars#&lt;/cfoutput&gt;
+         leftmost characters of this string because it is not long enough
+      &lt;cfelse&gt;
+         &lt;p&gt;Your original string: &lt;cfoutput&gt;#form.myText#&lt;/cfoutput&gt;
+         &lt;p&gt;Your changed string, showing only the &lt;cfoutput&gt;#form.removeChars#<br />&lt;/cfoutput&gt; leftmost characters:
+         &lt;cfoutput&gt;#Left(Form.myText, form.removeChars)#&lt;/cfoutput&gt;
+      &lt;/cfif&gt;
+   &lt;cfelse&gt;
+      &lt;p&gt;Please enter a string
+   &lt;/cfif&gt;
+&lt;/cfif&gt;
+
+&lt;form action=&quot;#CGI.ScriptName#&quot; method=&quot;POST&quot;&gt;
+&lt;p&gt;Type in some text
+&lt;br&gt;
+&lt;input type=&quot;Text&quot; name=&quot;MyText&quot;&gt;
+&lt;p&gt;How many characters from the left do you want to show?
+&lt;select name=&quot;RemoveChars&quot;&gt;
+   &lt;option value=&quot;1&quot;&gt;1
+   &lt;option value=&quot;3&quot; selected&gt;3
+   &lt;option value=&quot;5&quot;&gt;5
+   &lt;option value=&quot;7&quot;&gt;7
+   &lt;option value=&quot;9&quot;&gt;9&lt;/select&gt;
+&lt;input type=&quot;Submit&quot; name=&quot;Remove characters&quot;&gt;
+&lt;/form&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functib2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Calling a JSP page from a ColdFusion page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Calling a JSP page from a ColdFusion page</h1>
+<p>The following page sets Request, Session, and application variables and calls a JSP page, passing it a name parameter:</p>
+<pre>&lt;cfapplication name=&quot;myApp&quot; sessionmanagement=&quot;yes&quot;&gt;
+&lt;cfscript&gt;
+Request.myVariable = &quot;This&quot;;
+Session.myVariable = &quot;is a&quot;;
+Application.myVariable = &quot;test.&quot;;
+GetPageContext().include(&quot;hello.jsp?name=Bobby&quot;);
+&lt;/cfscript&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the CFML code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfapplication name=&quot;myApp&quot;<br />   sessionmanagement=&quot;yes&quot;&gt;
+</pre></td>
+<td><p>Specifies the application name as myApp and enables session management. In most applications, this tag is in the Application.cfm page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfscript&gt;
+   Request.myVariable = &quot;This&quot;;
+   Session.myVariable = &quot;is a&quot;;
+   Application.myVariable = &quot;test.&quot;;
+</pre></td>
+<td><p>Sets ColdFusion Request, Session, and Application, scope variables. Uses the same name, myVariable, for each variable.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>   GetPageContext().include<br />      (&quot;hello.jsp?name=Bobby&quot;);
+&lt;/cfscript&gt;
+</pre></td>
+<td><p>Uses the <a  href="funct104.htm#wp4209678"><code>GetPageContext</code></a> function to get the current servlet page context for the ColdFusion page. Uses the <code>include</code> method of the page context object to call the hello.jsp page. Passes the name parameter in the URL. </p>
+</td>
+</tr>
+</table>
+<p>The hello.jsp page is called by the ColdFusion page. It displays the <code>name</code> parameter in a header and the three variables in the remainder of the body.</p>
+<pre>&lt;%@page import=&quot;java.util.*&quot; %&gt;
+&lt;h2&gt;Hello &lt;%= request.getParameter(&quot;name&quot;)%&gt;!&lt;/h2&gt;
+
+&lt;br&gt;Request.myVariable: &lt;%= request.getAttribute(&quot;myVariable&quot;)%&gt;
+&lt;br&gt;session.myVariable: &lt;%= ((Map)(session.getAttribute(&quot;myApp&quot;))).get(&quot;myVariable&quot;)%&gt;
+&lt;br&gt;Application.myVariable: &lt;%= ((Map)(application.getAttribute(&quot;myApp&quot;))).get(&quot;myVariable&quot;)%&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the JSP code and its function (line breaks added for clarity):</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;%@page import=&quot;java.util.*&quot; %&gt;
+</pre></td>
+<td><p>Imports the java.util package. This contains methods required in the JSP page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;h2&gt;Hello &lt;%= request.getParameter<br />   (&quot;name&quot;)%&gt;!&lt;/h2&gt;
+</pre></td>
+<td><p>Displays the name passed as a URL parameter from the ColdFusion page. The parameter name is case-sensitive,</p>
+<p><strong>Note</strong>: The getParameter request method cannot get all ColdFusion page request parameter values on some application servers. For Example, on IBM WebSphere, you cannot use <code>getParameter</code> to get form fields.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;br&gt;request.myVariable: &lt;%= request.<br />   getAttribute(&quot;myvariable&quot;)%&gt;
+</pre></td>
+<td><p>Uses the <code>getAttribute</code> method of the JSP request object to displays the value of the Request scope variable myVariable.</p>
+<p>The JSP page must use all lowercase characters to refer to all request scope variables that it shares with CFML pages. You can use any case on the CFML page, but if you use mixed case to all uppercase on the JSP page, the variable will not get its value ColdFusion page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;br&gt;session.myVariable: <br />&lt;%= ((Map)(session.getAttribute(&quot;myApp&quot;))).<br />get(&quot;myVariable&quot;)%&gt;
+</pre></td>
+<td><p>Uses the <code>getAttribute</code> method of the JSP session object to get the myApp object (the Application scope). Casts this to a Java Map object and uses the get method to obtain the myVariable value for display.</p>
+<p>CFML pages and JSP pages share Session variables independent of the variable name case. The variable on the JSP page can have any case mixture and still receive the value from the ColdFusion page. For example, instead of myVariable, you could use MYVARIABLE or myvariable on this line.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;br&gt;Application.myVariable: &lt;%=<br />((Map)(application.getAttribute(&quot;myApp&quot;)))<br />.get(&quot;myVariable&quot;)%&gt;
+</pre></td>
+<td><p>Uses the <code>getAttribute</code> method of the JSP myApp application object to obtain the value of myVariable in the Application scope.</p>
+<p>CFML pages and JSP pages share Application variables independent of the variable name case. The variable on the JSP page can have any case mixture and still receive the value from the ColdFusion page. For example, instead of myVariable, you could use MYVARIABLE or myvariable on this line.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

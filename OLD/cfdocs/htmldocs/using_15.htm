@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using unions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using unions</h1>
+<p>The UNION operator lets you combine the results of two or more SELECT expressions into a single record set. The original tables must have the same number of columns, and corresponding columns must be UNION-compatible data types. Columns are UNION-compatible data types if they meet one of the following conditions:</p>
+<ul><li>The same data type; for example, both Tinyint</li>
+<li>Both Numeric; for example, Tinyint, Smallint, Integer, Bigint, Double, Float, Real, Decimal, or Numeric</li>
+<li>Both Characters; for example, Char, Varchar, or LongVarchar</li>
+<li>Both Dates; for example, Time, TimeStamp, or Date</li>
+</ul><p><strong>Note: </strong>Query Of Queries does not support ODBC-formatted dates and times.</p><h4>Syntax</h4>
+<pre>select_expression = select_expression UNION [ALL] select_expression
+</pre><h4>Example</h4>
+<p>This example uses the following tables:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th colspan="2" rowspan="1">Table1
+</th>
+</tr>
+<tr valign="top">
+<td><p>Type(int)</p>
+</td>
+<td><p>Name(varchar)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>1</p>
+</td>
+<td><p>Tennis</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>2 </p>
+</td>
+<td><p>Baseball</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>3</p>
+</td>
+<td><p>Football</p>
+</td>
+</tr>
+</table>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th colspan="2" rowspan="1">Table2
+</th>
+</tr>
+<tr valign="top">
+<td><p>ID(int)</p>
+</td>
+<td><p>Sport(varchar)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>3</p>
+</td>
+<td><p>Football</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>4</p>
+</td>
+<td><p>Volleyball</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>5</p>
+</td>
+<td><p>PingPong</p>
+</td>
+</tr>
+</table>
+<p>To combine Table1 and Table2, use a UNION statement, as follows:</p>
+<pre>SELECT * FROM Table1 
+UNION 
+SELECT * FROM Table2 
+</pre><p>The UNION statement produces the following result (UNION) table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th colspan="2" rowspan="1">Result table
+</th>
+</tr>
+<tr valign="top">
+<td><p>Type(int)</p>
+</td>
+<td><p>Name(varchar)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>1</p>
+</td>
+<td><p>Tennis</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>2 </p>
+</td>
+<td><p>Baseball</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>3</p>
+</td>
+<td><p>Football</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>4</p>
+</td>
+<td><p>Volleyball</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>5</p>
+</td>
+<td><p>PingPong</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

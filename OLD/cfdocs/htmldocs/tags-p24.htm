@@ -1,0 +1,299 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cferror</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cferror</h1>
+<h4></h4>
+<p>Displays a custom HTML page when an error occurs. This lets you maintain a consistent look and feel among an application's functional and error pages.</p>
+<h4></h4>
+<p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a>, <a  href="tags-pt8.htm#wp2459750">Extensibility tags</a>, <a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+<h4></h4>
+<pre>&lt;cferror <br />   type = &quot;a type&quot;<br />   template = &quot;template_path&quot;<br />   mailTo = &quot;email_address&quot;<br />   exception = &quot;exception_type&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a27.htm#wp1102913"><code>cfrethrow</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Deprecated the <code>monitor</code> option of the <code>exception</code> attribute. It might not work, and might cause an error, in later releases.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Type of error that the custom error page handles. The type also determines how ColdFusion handles the error page. For more information, see <a  href="errors21.htm#wp1106836">Specifying a custom error page</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<ul><li>exception: a exception of the type specified by the <code>exception</code> attribute.</li>
+<li>validation: errors recognized by sever-side type validation.</li>
+<li>request: any encountered error.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>template</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Relative path to the custom error page. (A ColdFusion page was formerly called a template.)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>mailTo</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>An E-mail address. This attribute is available on the error page as the variable <code>error.mailto</code>. ColdFusion does not automatically send anything to this address.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>exception</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Any</p>
+</td>
+<td><p>Type of exception that the tag handles: </p>
+<ul><li>application: application exceptions</li>
+<li>database: database exceptions</li>
+<li>template: ColdFusion page exceptions</li>
+<li>security: security exceptions</li>
+<li>object: object exceptions</li>
+<li>missingInclude: missing include file exceptions</li>
+<li>expression: expression exceptions</li>
+<li>lock: lock exceptions</li>
+<li><i>custom_type</i>: developer-defined exceptions, defined in the <code>cfthrow</code> tag</li>
+<li>any: all exception types </li>
+</ul><p>For more information on exception types, see <a  href="tags-c18.htm#wp1104557">cftry</a></p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Use this tag to provide custom error messages for pages in an application. You generally embed this tag in the Application.cfm file. For more information, see <a  href="errors.htm#wp1096654">Handling Errors</a> in <i>Developing ColdFusion MX Applications</i>. </p>
+<p>To ensure that error pages display successfully, avoid using the <code>cfencode</code> tag to encode pages that include the <code>cferror</code> tag.</p>
+<h4>Page Types</h4>
+<p>The following table describes the types of errors you can specify and code you can use on the pages that handle these error type. </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Page type
+</th>
+<th>Description
+</th>
+<th>Use
+</th>
+</tr>
+<tr valign="top">
+<td><p>Exception</p>
+</td>
+<td><p>Dynamically invoked by the CFML language processor when it detects an unhandled exception condition.</p>
+<p>Uses the full range of CFML tags. Error variables must be in <code>cfoutput</code> tags.</p>
+</td>
+<td><p>Can handle specific exception types or display general information for exceptions.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Request</p>
+</td>
+<td><p>Includes the error variables described in the Error Variables section. </p>
+<p>Cannot include CFML tags, but you can display values of the error variables by enclosing them in number signs (#), as in #error.MailTo#.</p>
+</td>
+<td><p>Use as a backup error handler to other error handling methods, including exception type.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Validation</p>
+</td>
+<td><p>Handles data input validation errors that occur when submitting a form that uses hidden form-field validation. </p>
+<p>Cannot include CFML tags, but you can display values of the error variables by enclosing them in number signs (#), as in #Error.InvalidFields#.</p>
+<p>You must specify the validation error handler in the Application.cfm file. </p>
+</td>
+<td><p>Handles hidden form-field style validation errors only.</p>
+</td>
+</tr>
+</table>
+<h4>Error variables</h4>
+<p>The exception-handling page specified in the <code>cferror</code> tag <code>template</code> attribute contains one or more error variables. ColdFusion substitutes the value of the error variable when an error displays.</p>
+<p>The following table lists error variables:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Page type
+</th>
+<th>Error variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td colspan="1" rowspan="3"><p>Validation only</p>
+</td>
+<td><p>error.validationHeader</p>
+</td>
+<td><p>Validation message header text.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.invalidFields</p>
+</td>
+<td><p>Unordered list of validation errors.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.validationFooter</p>
+</td>
+<td><p>Validation message footer text.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="1" rowspan="9"><p>Request and Exception</p>
+</td>
+<td><p>error.diagnostics</p>
+</td>
+<td><p>Detailed error diagnostics from ColdFusion MX.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.mailTo</p>
+</td>
+<td><p>E-mail address (same as value in <code>cferror.MailTo</code>).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.dateTime</p>
+</td>
+<td><p>Date and time when error occurred.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.browser</p>
+</td>
+<td><p>Browser that was running when error occurred.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.remoteAddress</p>
+</td>
+<td><p>IP address of remote client.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.HTTPReferer</p>
+</td>
+<td><p>Page from which client accessed link to page where error occurred.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.template</p>
+</td>
+<td><p>Page executing when error occurred.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.generatedContent</p>
+</td>
+<td><p>The content generated by the page up to the point where the error occurred.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.queryString</p>
+</td>
+<td><p>URL query string of client&#39;s request.</p>
+</td>
+</tr>
+<tr valign="top">
+<td colspan="1" rowspan="4"><p>Exception only</p>
+</td>
+<td><p>error.messge</p>
+</td>
+<td><p>Error message associated with the exception.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.rootCause</p>
+</td>
+<td><p>Java servlet exception reported by the JVM as the cause of the &quot;root cause&quot; of the exception. This variable is a Java object.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.tagContext</p>
+</td>
+<td><p>Array of structures containing information for each tag in the tag stack. The tag stack consists of each tag that is currently open. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.type</p>
+</td>
+<td><p>Exception type. </p>
+</td>
+</tr>
+</table>
+<p>In exception error handling pages, you can access the error variables that are also available to the <code>cfcatch</code> tag. See <a  href="tags-a10.htm#wp3395038"><code>cfcatch</code></a> for a description of these variables. To use these variables, prefix them with &quot;cferror.&quot; </p>
+<p><strong>Note: </strong>If <code>type = &quot;exception&quot;</code> you can substitute the prefix <code>cferror</code> for <code>Error</code>; for example, <code>cferror.diagnostics</code>, <code>cferror.mailTo</code>, or <code>cferror.dateTime</code>. </p><h4></h4>
+<pre>&lt;h3&gt;cferror Example&lt;/h3&gt;
+&lt;p&gt;cferror lets you display custom HTML pages when errors occur. This lets you<br />maintain a consistent look and feel within the application even when<br />errors occur. No CFML can be displayed in the pages, except specialized<br />error variables.
+&lt;p&gt;cftry/cfcatch is a more interactive way to handle CF errors within a CF page<br />than cferror, but cferror is a good safeguard against general errors.
+&lt;p&gt;You can also use cferror within Application.cfm to specify error <br />handling responsibilities for an entire application.
+&lt;!--- Example of cferror call within a page ---&gt;
+&lt;cferror type = &quot;REQUEST&quot;
+    template = &quot;request_err.cfm&quot;
+    mailTo = &quot;admin@mywebsite.com&quot;&gt;
+
+&lt;!--- Example of the page to handle this error ---&gt;
+&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;We're sorry -- An Error Occurred&lt;/title&gt;
+&lt;/head&gt;   
+&lt;body&gt;
+   &lt;h2&gt;We're sorry -- An Error Occurred&lt;/h2&gt;
+   &lt;p&gt;
+      If you continue to have this problem, please contact #error.mailTo#
+      with the following information:&lt;/p&gt;
+   &lt;p&gt;
+&lt;ul&gt;
+   &lt;li&gt;&lt;b&gt;Your Location:&lt;/b&gt; #error.remoteAddress#
+   &lt;li&gt;&lt;b&gt;Your Browser:&lt;/b&gt; #error.browser#
+   &lt;li&gt;&lt;b&gt;Date and Time the Error Occurred:&lt;/b&gt; #error.dateTime#
+   &lt;li&gt;&lt;b&gt;Page You Came From:&lt;/b&gt; #error.HTTPReferer#
+   &lt;li&gt;&lt;b&gt;Message Content&lt;/b&gt;:
+    &lt;p&gt;#error.diagnostics#&lt;/p&gt;
+&lt;/ul&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

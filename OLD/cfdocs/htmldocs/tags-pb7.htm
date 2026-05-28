@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfobject: component object</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfobject: component object</h1>
+<h4></h4>
+<p>Creates an instance of a ColdFusion component (CFC) object.</p>
+<h4></h4>
+<pre>&lt;cfobject <br />   name = &quot;variable name&quot;<br />   component = &quot;component name&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a><code>, </code><a  href="tags-a16.htm#wp3350776"><code>cfcomponent</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a><code>, </code><a  href="tags-a26.htm#wp1102863"><code>cfreport</code></a><code>, </code><a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a><code>, </code><a  href="tags-c20.htm#wp2682044"><code>cfwddx</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>String; name for the instantiated component. The name must not have a period as the first or last character.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>component</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of component to instantiate</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>When the <code>cfobject</code> tag creates an instance of the CFC, ColdFusion executes any constructor code in the CFC; that is, it runs code that is not in the method definitions.</p>
+<p>On UNIX systems, ColdFusion searches first for a file with a name that matches the specified component name, but is all lower case. If it does not find the file, it looks for a file name that matches the component name exactly, with the identical character casing.</p>
+<h4></h4>
+<pre>&lt;!--- separate instantiation and method invocation; permits multiple <br />invocations ---&gt;
+&lt;cfobject <br />name=&quot;quoteService&quot; <br />component=&quot;nasdaq.quote&quot;&gt;
+&lt;cfinvoke <br />component=&quot;#quoteService#&quot; <br />method=&quot;getLastTradePrice&quot; <br />symbol=&quot;macr&quot; <br />returnVariable=&quot;res&quot;&gt;
+&lt;cfoutput&gt;#res#&lt;/cfoutput&gt;&lt;br&gt;
+
+&lt;cfinvoke <br />component=&quot;#quoteService#&quot; <br />method=&quot;getLastTradePrice&quot; <br />symbol=&quot;mot&quot; <br />returnVariable=&quot;res&quot;&gt;
+&lt;cfoutput&gt;#res#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pb7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

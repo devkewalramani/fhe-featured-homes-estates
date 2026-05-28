@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Passing input parameters to web services as complex types</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Passing input parameters to web services as complex types</h1>
+<p>A web service can take a complex data type as input. In this situation, you can construct a ColdFusion structure that models the complex data type, then pass the structure to the web service. </p>
+<p>For example, the following excerpt from a WSDL file shows the definition of a complex type named Employee: </p>
+<pre><code><strong>&lt;s:complexType name=&quot;Employee&quot;&gt; </strong></code>
+   &lt;s:sequence&gt; 
+      &lt;s:element minOccurs=&quot;1&quot; maxOccurs=&quot;1&quot; name=&quot;fname&quot; type=&quot;s:string&quot; /&gt; 
+      &lt;s:element minOccurs=&quot;1&quot; maxOccurs=&quot;1&quot; name=&quot;lname&quot; type=&quot;s:string&quot; /&gt; 
+      &lt;s:element minOccurs=&quot;1&quot; maxOccurs=&quot;1&quot; name=&quot;active&quot; type=&quot;s:boolean&quot; /&gt; 
+      &lt;s:element minOccurs=&quot;1&quot; maxOccurs=&quot;1&quot; name=&quot;age&quot; type=&quot;s:int&quot; /&gt; 
+      &lt;s:element minOccurs=&quot;1&quot; maxOccurs=&quot;1&quot; name=&quot;hiredate&quot; type=&quot;s:dateTime&quot; /&gt; 
+      &lt;s:element minOccurs=&quot;1&quot; maxOccurs=&quot;1&quot; name=&quot;number&quot; type=&quot;s:double&quot; /&gt; 
+   &lt;/s:sequence&gt; 
+&lt;/s:complexType&gt;
+</pre><p>The Employee data type definition includes six elements, the data type of each element, and the name of each element. </p>
+<p>Another excerpt from the WSDL file shows a message definition using the Employee data type. This message defines an input parameter, as the following code shows: </p>
+<pre>&lt;message name=&quot;updateEmployeeInfoSoapIn&quot;&gt; 
+   <code><strong>&lt;part name=&quot;thestruct&quot; type=&quot;s0:Employee&quot; /&gt;</strong></code> 
+&lt;/message&gt;
+</pre><p>A third excerpt from the WSDL file shows the definition of an operation, named updateEmployeeInfo, possibly one that updates the employee database with the employee information. This operation takes as input a parameter of type Employee, as the following code shows: </p>
+<pre>&lt;operation name=&quot;updateEmployeeInfo&quot;&gt; 
+<strong>   &lt;input message=&quot;s0:updateEmployeeInfoSoapIn&quot; /&gt; </strong>
+&lt;/operation&gt;
+</pre><p>To call the updateEmployeeInfo operation, you create a ColdFusion structure, initialize six fields of the structure that correspond to the six elements of Employee, then call the operation, as the following code shows: </p>
+<pre>&lt;!--- Create a structure using CFScript, then call the web service. ---&gt;
+&lt;cfscript&gt;
+   stUser = structNew();
+   stUser.active = TRUE;
+   stUser.fname = &quot;John&quot;;
+   stUser.lname = &quot;Smith&quot;;
+   stUser.age = 23;
+   stUser.hiredate = createDate(2002,02,22);
+   stUser.number = 123.321;
+
+   ws = createObject(&quot;webservice&quot;, &quot;http://somehost/echosimple.asmx?wsdl&quot;);
+   ws.echoStruct(stUser);
+
+&lt;/cfscript&gt; 
+</pre><p>You can use structures for passing input parameters as complex types in many situations. However, to build a structure to model a complex type, you have to inspect the WSDL file for the web service to determine the layout of the complex type. This can take some practice. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser39.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

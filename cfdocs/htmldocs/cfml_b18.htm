@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Specifying quotation marks around values</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Specifying quotation marks around values</h1>
+<p>When assigning literal values to variables, you must surround the literal value with double quotation marks or single quotation marks. ColdFusion interprets the content between the quotation marks as a literal value and assigns that value to the variable; for example:</p>
+<pre>&lt;cfset my_first_name = &quot;Kaleigh&quot;&gt;
+&lt;cfset my_last_name = &quot;Smith&quot;&gt;
+&lt;cfset my_age = 5&gt;
+</pre><p>ColdFusion instantiates the variable <code>my_first_name</code> to the string literal <code>Kaleigh</code>. Further, <code>Smith</code> is assigned to the variable <code>my_last_name </code>and <code>5</code> is assigned to age. </p>
+<p>When referencing a variable by its name, you do not surround the name with quotation marks; for example:</p>
+<pre>&lt;cfset the_string = &quot;My name is &quot; &amp; variables.my_first_name &amp; <br />&quot; and my age is &quot; &amp; variables.my_age&gt;
+</pre><p><code>My name is</code> is literal text and, you therefore, surround it with quotation marks. The variable references <code>variables.my_first_name </code>and <code>variables.my_age</code> are not surrounded by quotation marks. ColdFusion uses the values of the referenced variables (<code>Kaleigh</code> and <code>5</code>, respectively) when assigning the value to the variable <code>the_string</code>.</p>
+<p>To display quotation marks on a page as literal characters, you must double the quotation marks; for example:</p>
+<pre>&lt;cfset mystring = &quot;We all shouted &quot;&quot;Happy Birthday&quot;&quot; when he entered the room.&quot;&gt;
+&lt;cfoutput&gt;
+#mystring#
+&lt;/cfoutput&gt;
+</pre><p>The result is the following output:</p>
+<p>We all shouted &quot;Happy Birthday&quot; when he entered the room.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfml_b18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

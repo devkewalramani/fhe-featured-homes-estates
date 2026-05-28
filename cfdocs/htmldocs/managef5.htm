@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Resolving conflicting filenames </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Resolving conflicting filenames </h1>
+<p>When you save a file to the server, there is a risk that a file with the same name might already exist. To resolve this problem, assign one of these values to the <code>nameConflict</code> attribute of the <a  href="tags-p27.htm#wp1098395"><code>cffile</code></a> tag:</p>
+<ul><li><strong>Error</strong> (default)&#160;ColdFusion stops processing the page and returns an error. The file is not saved.</li>
+<li><strong>Skip</strong>&#160;Allows custom behavior based on file properties. Neither saves the file nor returns an error.</li>
+<li><strong>Overwrite</strong>&#160;Overwrites a file that has the same name as the uploaded file.</li>
+<li><strong>MakeUnique</strong>&#160;Generates a unique filename for the uploaded file. The name is stored in the file object variables serverFile and serverFileName. You can use this variable to record the name used when the file was saved. The unique name might not resemble the attempted name. For more information on file upload status variables, see <a  href="managef8.htm#wp1096305">Evaluating the results of a file upload</a>.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/managef5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

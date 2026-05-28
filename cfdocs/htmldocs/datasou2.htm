@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About JDBC</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About JDBC</h1>
+<p>JDBC is a Java Application Programming Interface (API) that you use to execute SQL statements. JDBC enables an application, such as ColdFusion MX, to interact with a variety of relational databases, without using interfaces that are database- and platform-specific.</p>
+<p>The following table describes the four types of JDBC drivers:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Type
+</th>
+<th>Name
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>1</p>
+</td>
+<td><p>JDBC-ODBC bridge</p>
+</td>
+<td><p>Translates JDBC calls into ODBC calls, and sends them to the ODBC driver. </p>
+<p><strong>Advantages</strong>&#160;Allows access to many different databases.</p>
+<p><strong>Disadvantages</strong>&#160;The ODBC driver, and possibly the client database libraries, must reside on the ColdFusion server computer. Performance is also below par.</p>
+<p>Macromedia does not recommend this driver type unless your application requires specific features of these drivers.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>2</p>
+</td>
+<td><p>Native-API/partly Java driver </p>
+</td>
+<td><p>Converts JDBC calls into database-specific calls.</p>
+<p><strong>Advantages</strong>&#160;Better performance than Type 1 Driver.</p>
+<p><strong>Disadvantages</strong>&#160;The vendor's client database libraries must reside on the same computer as ColdFusion.</p>
+<p>Macromedia does not recommend this driver type unless your application requires specific features of these drivers, such as the Unicode support offered by the ColdFusion MX Microsoft Access with Unicode driver.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>3</p>
+</td>
+<td><p>JDBC-Net pure Java driver </p>
+</td>
+<td><p>Translates JDBC calls to the middle-tier server, which then translates the request to the database-specific native-connectivity interface.</p>
+<p><strong>Advantages</strong>&#160;No need for vendor's database libraries to be present on client computer. Can be tailored for small size (faster loading).</p>
+<p><strong>Disadvantages</strong>&#160;Database-specific code must be executed in the middle-tier.</p>
+<p>ColdFusion MX includes an ODBC socket type 3 driver for use with Microsoft Access databases and ODBC data sources.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>4</p>
+</td>
+<td><p>Native-protocol/all-Java driver </p>
+</td>
+<td><p>Converts JDBC calls into the network protocol used directly by the database.</p>
+<p><strong>Advantages</strong>&#160;Fast performance. No special software needed on the computer on which you run ColdFusion MX.</p>
+<p><strong>Disadvantages</strong>&#160;Many of these protocols are proprietary, requiring a different driver for each database.</p>
+<p>ColdFusion MX includes type 4 drivers for many popular DBMSs, however, not all DBMSs are supported in ColdFusion MX Standard Edition.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/datasou2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

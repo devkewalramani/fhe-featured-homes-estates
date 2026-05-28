@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Handling runtime exceptions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Handling runtime exceptions</h1>
+<p>You have many choices for handling exceptions, and the exact path you take depends on your application and its needs. The following table provides a guide to selecting an appropriate technique:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Technique
+</th>
+<th>Use
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+</td>
+<td><p>Place <code>cftry</code> blocks around specific code sections where exceptions can be expected and you want to handle those exceptions in a context-specific manner; for example, if you want to display an error message that is specific to that code. </p>
+<p>Use <code>cftry</code> blocks where you can recover from an exception. For example, you can retry an operation that times out, or access an alternate resource. You can also use the <code>cftry</code> tag to continue processing where a specific exception will not harm your application; for example, if a missing resource is not required. </p>
+<p>For more information, see <a  href="errors26.htm#wp1153612">Handling runtime exceptions with ColdFusion tags</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p24.htm#wp2022557"><code>cferror</code></a> <code>with</code> exception- specific error handler pages</p>
+</td>
+<td><p>Use the <code>cferror</code> tag to specify error pages for specific exception types. These pages cannot recover from errors, but they can provide the user with information about the error's cause and steps that they can take to prevent the problem.</p>
+<p>For more information, see <a  href="errors20.htm#wp1211975">Specifying custom error messages with cferror</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><code>cferror</code> with a Request error page</p>
+</td>
+<td><p>Use the <code>cferror</code> tag to specify a Request error handler that provides a customized, application-specific message for unrecoverable exceptions. Put the tag in the Application.cfm page to make it apply to all pages in an application.</p>
+<p>A Request error page cannot use CFML tags, but it can display error variables. As a result, you can use it to display common error information, but you cannot provide error-specific instructions. Typically, Request pages display error variable values and application-specific information, including support contact information.</p>
+<p>For example code, see <a  href="errors23.htm#wp1096230">Example of a request error page</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Site-wide error handler page</p>
+</td>
+<td><p>Specify a site-wide error handler in the Administrator to provide consistent appearance and contents for all otherwise-unhandled exceptions in <i>all</i> applications on your server. </p>
+<p>Like the Request page, the site-wide error handler cannot perform error recovery. However, it can include CFML tags in addition to the error variables. </p>
+<p>Because a site-wide error handler prevents ColdFusion from displaying the default error message, it allows you to limit the information reported to users. It also lets you provide all users with default contact information or other instructions.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

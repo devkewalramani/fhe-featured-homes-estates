@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Outputting debugging information </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Outputting debugging information </h1>
+<p>Before using interactive debuggers became the norm, programmers typically debugged their programs by inserting output statements in their programs to indicate information such as variable values and control paths taken. Often, when a new platform emerges, this technique comes back into vogue while programmers wait for more sophisticated debugging technology to develop for the platform.</p>
+<p>If you need to debug a Java CFX tag while running against a live production server, this is the technique you must use. In addition to outputting debugging text using the <code>Response.write</code> method, you can also call your Java CFX tag with the <code>debug=&quot;On&quot;</code> attribute. This attribute flags the CFX tag that the request is running in debug mode and therefore should output additional extended debugging information. For example, to call the <code>HelloColdFusion</code> CFX tag in debugging mode, use the following CFML code:</p>
+<pre><code>&lt;cfx_HelloColdFusion name=&quot;Robert&quot;</code> debug=&quot;On&quot;&gt;
+</pre><p>To determine whether a CFX tag is invoked with the <code>debug</code> attribute, use the <code>Request.debug</code> method. To write debugging output in a special debugging block after the tag finishes executing, use the <code>Response.writeDebug</code> method. For information on using these methods, see <a  href="cfxref_j.htm#wp1116669">ColdFusion Java CFX Reference</a> in <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxtag19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

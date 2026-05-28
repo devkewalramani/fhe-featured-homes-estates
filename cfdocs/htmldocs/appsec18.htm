@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Logging users out</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Logging users out</h1>
+<p>After a user logs in, the ColdFusion user authorization and authentication information remains valid until any of the following happens:</p>
+<ul><li>The application uses a <code>cflogout</code> tag to log out the user, usually in response to the user clicking a log-out link or button.</li>
+<li>If your application uses the Session scope for login information, the session ends.</li>
+<li>If your application does not use the Session scope for login information, the user does not request a new page for the <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> tag <code>idleTimeout</code> period.</li>
+<li>If your application does not use Session scope for login information, or if you use J2EE-based session identification, the user closes all browser windows. </li>
+</ul><p><strong>Note: </strong>If you use CFHTTP-based authentication, for example, if your web server logs in users and your <a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a> tag uses the credentials from that login, your web browser continues to send the original credentials, even if you log out the user with the <code>cflogout</code> tag. As a result, following the <a  href="tags-p75.htm#wp2871521"><code>cflogout</code></a> and before the browser closes, the cflogin structure in the <code>cflogin</code> tag will have the old user information.</p><p><strong>Caution: </strong>If you use web server-based authentication or any form authentication that uses a Basic HTTP Authorization header, the browser continues to send the authentication information to your application until the user closes the browser, or in some cases, all open browser windows. This action continues even after you use the <code>cflogout</code> tag to log out the user. As a result, following a <a  href="tags-p75.htm#wp2871521"><code>cflogout</code></a> and before the browser closes, the cflogin structure in the <code>cflogin</code> tag will have the same user information. In this case, the only way to ensure that the user is fully logged out is for the user to close the browser. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

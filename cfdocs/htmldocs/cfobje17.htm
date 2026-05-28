@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating and using COM objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating and using COM objects</h1>
+<p>You must use the <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag or the <a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> function to create an instance of the COM object (component) in ColdFusion before your application pages can invoke any methods or assign any properties in the component. </p>
+<p>For example, the following code uses the <code>cfobject</code> tag to create the Windows CDO (Collaborative Data Objects) for NTS NewMail object to send mail: </p>
+<pre>&lt;<code>cfobject</code> type=&quot;COM&quot;
+      action=&quot;Create&quot;
+      name=&quot;Mailer&quot;
+      class=&quot;CDONTS.NewMail&quot;&gt;
+</pre><p>The following line shows how to use the corresponding <code>CreateObject</code> function in CFScript:</p>
+<pre><code>Mailer = CreateObject</code>(&quot;COM&quot;, &quot;CDONTS.NewMail&quot;);
+</pre><p>The examples in later sections in this chapter use this object.</p>
+<p><strong>Note: </strong>CDO is installed by default on all Windows NT and 2000 operating systems that have installed the Microsoft SMTP server. In Windows NT Server environments, the SMTP server is part of the Option Pack 4 setup. In Windows 2000 Server and Workstation environments, it is bundled with the operating system. For more information on CDO for NTS, see http://msdn.microsoft.com/library/default.asp?URL=/library/psdk/cdo/_olemsg_overview_of_cdo.htm.</p><p>The CDO for NTS NewMail component includes a number of methods and properties to perform a wide range of mail-handling tasks. (In the OLE/COM Object Viewer, methods and properties might be grouped together, so you could find it difficult to distinguish between them at first.)</p>
+<p>The CDO for NTS NewMail object includes the following properties:</p>
+<pre>Body [ String ]
+Cc  [ String ]
+From  [ String ]
+Importance  [ Long ]
+Subject  [ String ]
+To  [ String ]
+</pre><p>You use these properties to define elements of your mail message. The CDO for NTS NewMail object also includes a <code>send</code> method which has a number of optional arguments to send messages.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfobje17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

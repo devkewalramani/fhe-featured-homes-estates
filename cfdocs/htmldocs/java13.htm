@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using custom JSP tags in a ColdFusion page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using custom JSP tags in a ColdFusion page</h1>
+<p>Follow these steps to use a custom JSP tag on a ColdFusion page:</p>
+<h4>To use a custom tag:</h4>
+<ol><li>Put the tag library, consisting of the <i>taglibname</i>.jar file, and the <i>taglibname</i>.tld file, if one is supplied, in the <i>web_root</i>/WEB-INF/lib directory. The JSP custom tag library must be in this directory for you to use the <code>cfimport</code> tag.</li><li>In the ColdFusion page that uses a JSP tag from the tag library, specify the tag library name in a <a  href="tags-p62.htm#wp2693767"><code>cfimport</code></a> tag; for example:</li><pre>&lt;cfimport taglib=&quot;/WEB-INF/lib/random.jar&quot; prefix=&quot;random&quot;&gt;</pre><p>If the TLD file is not included in the JAR file, use the .tld suffix in place of the .jar suffix.</p>
+<p><strong>Note: </strong>The <code>cfimport</code> tag must be on the page that uses the imported tag. You cannot put the <code>cfimport</code> tag in Application.cfm.</p><li>Use the custom tag using the form <i>prefix</i>:<i>tagName</i>; for example:</li><pre>&lt;random:number id=&quot;myNum&quot; range=&quot;000000-999999&quot; /&gt;</pre></ol><p><strong>Note: </strong>You cannot use the <code>cfsavecontent</code> tag to suppress output of a custom JSP tag.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

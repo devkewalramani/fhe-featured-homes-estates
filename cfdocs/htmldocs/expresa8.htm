@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Operator precedence and evaluation ordering</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Operator precedence and evaluation ordering</h1>
+<p>The order of precedence controls the order in which operators in an expression are evaluated. The order of precedence is as follows:</p>
+<pre>Unary +, Unary -
+^
+*, /
+\
+MOD
++, -
+&amp;
+EQ, NEQ, LT, LTE, GT, GTE, CONTAINS, DOES NOT CONTAIN
+NOT
+AND
+OR
+XOR
+EQV
+IMP
+</pre><p>To enforce a non-standard order of evaluation, you must parenthesize expressions. For example:</p>
+<ul><li>6 - 3 * 2 is equal to 0</li>
+<li>(6 - 3) * 2 is equal to 6</li>
+</ul><p>You can nest parenthesized expressions. When in doubt about the order in which operators in an expression will be evaluated, use parentheses to force the order of evaluation.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/expresa8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

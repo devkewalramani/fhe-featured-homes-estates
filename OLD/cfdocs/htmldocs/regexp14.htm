@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using backreferences</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using backreferences</h1>
+<p>You use parenthesis to group components of a regular expression into subexpressions. For example, the regular expression &quot;(ha)+&quot; matches one or more occurrences of the string &quot;ha&quot;.</p>
+<p>ColdFusion performs an additional operation when using subexpressions; it automatically saves the characters in the search string matched by a subexpression for later use within the regular expression. Referencing the saved subexpression text is called <i>backreferencing</i>. </p>
+<p>You can use backreferencing when searching for repeated words in a string, such as &quot;the the&quot; or &quot;is is&quot;. The following example uses backreferencing to find all repeated words in the search string and replace them with an asterisk:</p>
+<pre>REReplace(&quot;There is is coffee in the the kitchen&quot;,<br />&quot;<strong>[ ]+([A-Za-z]+)[ ]+\1</strong>&quot;,&quot; * &quot;,&quot;ALL&quot;)
+</pre><p>Using this regular expression, ColdFusion detects the two occurrences of &quot;is&quot; as well as the two occurrences of &quot;the&quot;, replaces them with an asterisk enclosed in spaces, and returns the following string:</p>
+<pre>There * coffee in * kitchen
+</pre><p>You interpret the regular expression [ ]+([A-Za-z]+)[ ]+\1 as follows:</p>
+<p>Use the subexpression ([A-Za-z]+) to search for character strings consisting of one or more letters, enclosed by one or more spaces, [ ]+, followed by the same character string that matched the first subexpression, \1. </p>
+<p>You reference the matched characters of a subexpression using a slash followed by a digit <i>n</i> (\<i>n</i>) where the first subexpression in a regular expression is referenced as \1, the second as \2, etc. The next section includes an example using multiple backreferences. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

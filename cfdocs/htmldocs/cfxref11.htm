@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CCFXQuery::GetColumns</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CCFXQuery::GetColumns</h1>
+<h4></h4>
+<pre>CCFXStringSet* CCFXQuery::GetColumns(void)
+</pre><h4></h4>
+<p>Retrieves a list of the column names contained in a query.</p>
+<h4></h4>
+<p>Returns an object of <a  href="cfxref32.htm#wp1098541">CCFXStringSet class</a> that contains a list of the columns in the query. ColdFusion automatically frees the memory that is allocated for the returned string set, after the request is completed.</p>
+<h4></h4>
+<p>The following example gets the list of columns, then iterates over the list, writing each column name back to the user:</p>
+<pre>// Get the list of columns from the query<br />CCFXStringSet* pColumns = pQuery-&gt;GetColumns() ;<br />int nNumColumns = pColumns-&gt;GetCount() ;<br />&#160;<br />// Print the list of columns to the user<br />pRequest-&gt;Write( &quot;Columns in query: &quot; ) ;<br />for( int i=1; i&lt;=nNumColumns; i++ )<br />{<br />   pRequest-&gt;Write( pColumns-&gt;GetString( i ) ) ;<br />   pRequest-&gt;Write( &quot; &quot; ) ;<br />}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxref11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

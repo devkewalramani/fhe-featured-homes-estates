@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfbreak</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfbreak</h1>
+<h4></h4>
+<p>Used within a <code>cfloop</code> tag. Breaks out of a loop. </p>
+<h4></h4>
+<p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+<h4></h4>
+<pre>&lt;cfbreak&gt;
+</pre><h4></h4>
+<p><a  href="tags-pt1.htm#wp3400401"><code>cfabort</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p60.htm#wp1100123"><code>cfif</code></a><code>, </code><a  href="tags-p70.htm#wp1100753"><code>cflocation</code></a><code>, </code><a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a><code>, </code><a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+<h4></h4>
+<pre>&lt;!--- This shows the use of cfbreak to exit a loop when a condition is met ---&gt;
+&lt;!--- select courses; use cfloop to find a condition; then break the loop ---&gt;
+&lt;!--- check that number is numeric ---&gt;
+&lt;cfif IsDefined(&quot;form.number&quot;)&gt;
+   &lt;cfif Not IsNumeric(form.number)&gt;
+      &lt;cfabort&gt; 
+      &lt;/cfif&gt; 
+   &lt;/cfif&gt; 
+&lt;cfquery name=&quot;GetCourses&quot; datasource=&quot;cfsnippets&quot;&gt;
+   SELECT * 
+   FROM Courses 
+   ORDER by Course_Number 
+&lt;/cfquery&gt; 
+&lt;p&gt; This example uses CFLOOP to cycle through a query to find a value.
+(In our example, a list of values corresponding to courses in the Snippets
+datasource). When the conditions of the query are met, CFBREAK stops the loop.
+&lt;p&gt; Please enter a Course Number, and hit the &quot;submit&quot; button: 
+&lt;form action=&quot;index.cfm&quot; method=&quot;POST&quot;&gt; 
+      &lt;select name=&quot;courseNum&quot;&gt; 
+   &lt;cfoutput query=&quot;GetCourses&quot;&gt; 
+      &lt;option value=&quot;#Course_Number#&quot;&gt;#Course_Number# 
+      &lt;/cfoutput&gt; 
+      &lt;/select&gt; 
+   &lt;input type=&quot;Submit&quot; name=&quot;&quot; value=&quot;Search on my Number&quot;&gt; 
+&lt;/form&gt; 
+&lt;!---- if the courseNum variable is not defined, don&#39;t loop through the query ---&gt;
+&lt;cfif IsDefined (&quot;form.courseNum&quot;) IS &quot;True&quot;&gt;
+   &lt;!--- loop through query until value found, then use CFBREAK to exit query---&gt;
+   &lt;cfloop query=&quot;GetCourses&quot;&gt; 
+      &lt;cfif GetCourses.Course_Number IS form.courseNum&gt; 
+         &lt;cfoutput&gt; 
+            &lt;h4&gt;Your Desired Course was found:&lt;/h4&gt; 
+            &lt;pre&gt;#Course_Number# #Descript#&lt;/pre&gt; 
+         &lt;/cfoutput&gt; 
+         &lt;cfbreak&gt; 
+      &lt;cfelse&gt; 
+            &lt;br&gt; Searching... 
+      &lt;/cfif&gt; 
+   &lt;/cfloop&gt; 
+&lt;/cfif&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pa7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

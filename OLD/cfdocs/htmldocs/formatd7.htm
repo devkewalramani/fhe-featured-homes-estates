@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Processing form variables on action pages </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Processing form variables on action pages </h1>
+<p>The action page gets a form variable for every form control that contains a value when the form is submitted.</p>
+<p><strong>Note: </strong>If multiple controls have the same name, one form variable is passed to the action page with a comma-delimited list of values.</p><p>A form variable&#39;s name is the name that you assigned to the form control on the form page. Refer to the form variable by name within tags, functions, and other expressions on an action page. </p>
+<p>Because form variables extend beyond the local page-their scope is the action page-prefix them with &quot;Form.&quot; to explicitly tell ColdFusion that you are referring to a form variable. For example, the following code references the LastName form variable for output on an action page:</p>
+<pre>&lt;cfoutput&gt;
+   #Form.LastName#
+&lt;/cfoutput&gt;
+</pre><p>The <code>Form</code> scope also contains a list variable called <code>Form.fieldnames</code>. It contains a list of all form variables submitted to the action page. If no form variables are passed to the action page, ColdFusion does not create the <code>Form.fieldnames</code> list. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/formatd7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

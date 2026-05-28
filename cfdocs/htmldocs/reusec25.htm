@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Nesting custom tags </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Nesting custom tags </h1>
+<p>A custom tag can call other custom tags from within it's body text, thereby <i>nesting</i> tags. ColdFusion uses nested tags such as <a  href="tags-p44.htm#wp2031302"><code>cfgraph</code></a> and <a  href="tags-p45.htm#wp2031975"><code>cfgraphdata</code></a>, <a  href="tags-p58.htm#wp1632966"><code>cfhttp</code></a> and <a  href="tags-p59.htm#wp1100049"><code>cfhttpparam</code></a>, and <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a> and <a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a>. The ability to nest tags allows you to provide similar functionality. </p>
+<p>The following example shows a <code>cftreeitem</code> tag nested within a <code>cftree</code> tag: </p>
+<pre>&lt;cftree name=&quot;tree1&quot; 
+   required=&quot;Yes&quot; 
+   hscroll=&quot;No&quot;&gt;
+   <strong>&lt;cftreeitem value=fullname</strong>
+<strong>      query=&quot;engquery&quot;</strong>
+<strong>      queryasroot=&quot;Yes&quot;</strong>
+<strong>      img=&quot;folder,document&quot;&gt;</strong>
+&lt;/cftree&gt;
+</pre><p>The calling tag is known as an <i>ancestor</i>, <i>parent</i>, or <i>base</i> tag, while the tags that ancestor tags call are known as <i>descendant</i>, <i>child</i>, or <i>sub</i> tags. Together, the ancestor and all descendant tags are called <i>collaborating</i> tags.</p>
+<p>In order to nest tags, the parent tag must have a closing tag. </p>
+<p>The following table lists the terms that describe the relationships between nested tags:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th><br />Calling tag
+</th>
+<th>Tag nested within the calling tag
+</th>
+<th><br />Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Ancestor</p>
+</td>
+<td><p>Descendant</p>
+</td>
+<td><p>An ancestor is any tag that contains other tags between its start and end tags. A descendant is any tag called by a tag.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Parent</p>
+</td>
+<td><p>Child</p>
+</td>
+<td><p>Parent and child are synonyms for ancestor and descendant.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Base tag</p>
+</td>
+<td><p>Sub tag</p>
+</td>
+<td><p>A base tag is an ancestor that you explicitly associate with a descendant, called a sub tag, with <code>cfassociate</code>.</p>
+</td>
+</tr>
+</table>
+<p>You can create multiple levels of nested tags. In this case, the sub tag becomes the base tag for its own sub tags. Any tag with an end tag present can be an ancestor to another tag.</p>
+<p>Nested custom tags operate through three modes of processing, which are exposed to the base tags through the variable <code>thisTag.ExecutionMode</code>:</p>
+<ul><li>The <i>start</i> mode, in which the base tag is processed for the first time.</li>
+<li>The <i>inactive</i> mode, in which sub tags and other code contained within the base tag are processed. No processing occurs in the base tag during this phase.</li>
+<li>The <i>end</i> mode, in which the base tag is processed a second time. The end mode occurs when ColdFusion reaches the custom tag's end tag.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusec25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>String functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>String functions</h1>
+<h4></h4>
+<p>ColdFusion MX: ColdFusion now supports the Java UCS-2 representation of Unicode character values 0-65535. (Earlier releases supported ASCII values.) </p>
+<p>String-processing functions process any of these characters (including ASCII 0 (NUL) characters), and continue counting subsequent characters of the string, if any. (In earlier releases, some string-processing functions processed the ASCII 0 (NUL) character, but did not process subsequent characters of the string.) </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa20.htm#wp1101046">Asc</a></p>
+</td>
+<td><p><a  href="funct148.htm#wp1106993">JSStringFormat</a></p>
+</td>
+<td><p><a  href="functa46.htm#wp1109961">MonthAsString</a></p>
+</td>
+<td><p><a  href="functa85.htm#wp1112267">SpanExcluding</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi35.htm#wp4749523">Chr</a></p>
+</td>
+<td><p><a  href="functiob.htm#wp3715250">LCase</a></p>
+</td>
+<td><p><a  href="functa49.htm#wp4105902">ParagraphFormat</a></p>
+</td>
+<td><p><a  href="functa86.htm#wp1112320">SpanIncluding</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi36.htm#wp4749554">CJustify</a></p>
+</td>
+<td><p><a  href="functib2.htm#wp4926453">Left</a></p>
+</td>
+<td><p><a  href="functa51.htm#wp1110355">ParseDateTime</a></p>
+</td>
+<td><p><a  href="functa88.htm#wp1112410">StripCR</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi37.htm#wp1101820">Compare</a></p>
+</td>
+<td><p><a  href="functib3.htm#wp1107139">Len</a></p>
+</td>
+<td><p><a  href="functa63.htm#wp1111015">REFind</a></p>
+</td>
+<td><p><a  href="funca108.htm#wp1113775">ToBase64</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi38.htm#wp1101887">CompareNoCase</a></p>
+</td>
+<td><p><a  href="functb24.htm#wp1108358">LJustify</a></p>
+</td>
+<td><p><a  href="functa64.htm#wp1111121">REFindNoCase</a></p>
+</td>
+<td><p><a  href="funca109.htm#wp1113854">ToBinary</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi63.htm#wp1103560">DayOfWeekAsString</a></p>
+</td>
+<td><p><a  href="functb22.htm#wp1108205">ListValueCount</a></p>
+</td>
+<td><p><a  href="functa66.htm#wp5134296">RemoveChars</a></p>
+</td>
+<td><p><a  href="funca110.htm#wp1225944">ToString</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi70.htm#wp1103962">Decrypt</a></p>
+</td>
+<td><p><a  href="functb23.htm#wp1108281">ListValueCountNoCase</a></p>
+</td>
+<td><p><a  href="functa67.htm#wp1111289">RepeatString</a></p>
+</td>
+<td><p><a  href="funca111.htm#wp1113998">Trim</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi75.htm#wp1104201">Encrypt</a></p>
+</td>
+<td><p><a  href="functa31.htm#wp1108928">LSIsCurrency</a></p>
+</td>
+<td><p><a  href="functa68.htm#wp1111342">Replace</a></p>
+</td>
+<td><p><a  href="funca112.htm#wp1114048">UCase</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi85.htm#wp1104705">FormatBaseN</a></p>
+</td>
+<td><p><a  href="functa32.htm#wp1108965">LSIsDate</a></p>
+</td>
+<td><p><a  href="functa69.htm#wp1111398">ReplaceList</a></p>
+</td>
+<td><p><a  href="funca113.htm#wp1114097">URLDecode</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi80.htm#wp1104451">Find</a></p>
+</td>
+<td><p><a  href="functa33.htm#wp1109005">LSIsNumeric</a></p>
+</td>
+<td><p><a  href="functa70.htm#wp1111466">ReplaceNoCase</a></p>
+</td>
+<td><p><a  href="funca114.htm#wp1114140">URLEncodedFormat</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi81.htm#wp1104504">FindNoCase</a></p>
+</td>
+<td><p><a  href="functa35.htm#wp1109235">LSParseCurrency</a></p>
+</td>
+<td><p><a  href="functa71.htm#wp1111522">REReplace</a></p>
+</td>
+<td><p><a  href="funca116.htm#wp4471244">Val</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functi82.htm#wp1104557">FindOneOf</a></p>
+</td>
+<td><p><a  href="functa36.htm#wp1109393">LSParseDateTime</a></p>
+</td>
+<td><p><a  href="functa72.htm#wp1111577">REReplaceNoCase</a></p>
+</td>
+<td><p><a  href="funca119.htm#wp5114794">Wrap</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funct112.htm#wp3732032">GetToken</a></p>
+</td>
+<td><p><a  href="functa37.htm#wp1109483">LSParseEuroCurrency</a></p>
+</td>
+<td><p><a  href="functa73.htm#wp1111632">Reverse</a></p>
+</td>
+<td><p><a  href="funca123.htm#wp4569342">XmlFormat</a></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funct113.htm#wp1105551">Hash</a></p>
+</td>
+<td><p><a  href="functa38.htm#wp1109542">LSParseNumber</a></p>
+</td>
+<td><p><a  href="functa74.htm#wp1111684">Right</a></p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funct120.htm#wp1105995">Insert</a></p>
+</td>
+<td><p><a  href="functa40.htm#wp1109650">LTrim</a></p>
+</td>
+<td><p><a  href="functa75.htm#wp1111739">RJustify</a></p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funct147.htm#wp1106957">JavaCast</a></p>
+</td>
+<td><p><a  href="functa42.htm#wp1109750">Mid</a></p>
+</td>
+<td><p><a  href="functa77.htm#wp1111837">RTrim</a></p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+</table>
+<p>See also <a  href="functio5.htm#wp1098761">Conversion functions</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

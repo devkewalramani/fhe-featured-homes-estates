@@ -1,0 +1,48 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="ISO-8859-1">
+<cfsilent>
+<!--
+L10N Resource File
+Section: migrate
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="mig_startedodbc"><cfoutput>migration of #FORM.dsn# [#FORM.dstype#] datasource started</cfoutput></cfcase>
+<cfcase value="mig_odbccouldnotsetfield"><cfoutput>#CALLER.tempfieldname# could not be set with value #CALLER.value#</cfoutput></cfcase>
+<cfcase value="mig_odbccouldnotsetfield2"><cfoutput>#CALLER.tempfieldname# could not be set with value #CALLER.value#</cfoutput></cfcase>
+<cfcase value="mig_passwordwarningodbc"><cfoutput>The password for [#CALLER.dsn#] may not have been migrated properly.  The password may be blank and may need to be edited manually before this datasource will function properly.</cfoutput></cfcase>
+<cfcase value="mig_usernamewarningodbc"><cfoutput>The username for [#CALLER.dsn#] may not have been migrated properly.  The username may be blank and may need to be edited manually before this datasource will function properly.</cfoutput></cfcase>
+<cfcase value="mig_sqlserverversionwarningodbc">The Type VI JDBC Driver for Microsoft SQL Server only supports versions 7.0 and 2000 SP1 or higher.  SQL Server 6.5 connections must be made via the ODBC Socket driver or an alternate JDBC driver.</cfcase>
+<cfcase value="mig_sidwarning"><cfoutput>The SID setting for this datasource [#CALLER.dsn#] may be incorrect.  Please check your TNSNAMES.ora file if you have trouble verifying/using this datasource.</cfoutput></cfcase>
+<cfcase value="mig_portwarning"><cfoutput>The PORT setting for this datasource [#CALLER.dsn#] may be set to the default value.  Please check the setting in the CF Administrator if you have trouble verifying/using this datasource.</cfoutput></cfcase>
+<cfcase value="mig_typeviinformixwarning">The Type VI JDBC Driver for Informix only supports versions 9.0 and 2000 (9.2).  Informix 7.3 connections must be made via the ODBC Socket driver or an alternate JDBC driver.</cfcase>
+<cfcase value="mig_db2warning"><cfoutput>The [#CALLER.dsn#] datasource could not be Migrated.  All DB2 datasources must be migrated by hand using the CFMX Administrator.</cfoutput></cfcase>
+<cfcase value="mig_advancedsettings"><cfoutput>migrating #CALLER.dsn#'s advanced settings</cfoutput></cfcase>
+<cfcase value="mig_completed"><cfoutput>#CALLER.dsn# migrations completed successfully</cfoutput></cfcase>
+<cfcase value="mig_started"><cfoutput>migration of #FORM.dsn# [native] datasource started</cfoutput></cfcase>
+<cfcase value="mig_nativedetected"><cfoutput>#FORM.dsType# native drive detected for #CALLER.dsn#</cfoutput></cfcase>
+<cfcase value="mig_fieldcouldnotbeset"><cfoutput>#CALLER.tempfieldname# could not be set with value #CALLER.value#</cfoutput></cfcase>
+<cfcase value="mig_oracle73warning">Oracle73 migration not supported in this version.</cfcase>
+<cfcase value="mig_notcfdatasource"><cfoutput>#CALLER.dsn# migration failed - message: #CALLER.cfcatch.message# . If #CALLER.dsn# is not a CF datasource, it will not be migrated.</cfoutput></cfcase>
+<cfcase value="mig_migratingadvancedsettings"><cfoutput>migrating #CALLER.dsn#'s advanced settings.</cfoutput></cfcase>
+<cfcase value="mig_migrationcompleted"><cfoutput>#CALLER.dsn# migrations completed successfully</cfoutput></cfcase>
+<cfcase value="windows_only">This driver is only available on Microsoft Windows.</cfcase>
+<cfcase value="mig_notcfdserror"><cfoutput>#CALLER.dsn# migration failed - message: #CALLER.cfcatch.message#. If #CALLER.dsn# is not a CF datasource, it will not be migrated.</cfoutput></cfcase>
+<cfcase value="mig_abortederror"><cfoutput>migration of #CALLER.dsn# aborted due to missing registry keys</cfoutput></cfcase>
+<cfcase value="edit_error"><cfoutput>
+Error editing/creating this dsn (#CALLER.dsn#)<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="access_sqlexecutive_error"><cfoutput>
+Unable to update the ColdFusion MX ODBC Server.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

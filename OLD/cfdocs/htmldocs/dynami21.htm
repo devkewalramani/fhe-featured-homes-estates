@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building slider bar controls </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building slider bar controls </h1>
+<p>You can use the <a  href="tags-pc8.htm#wp2612389"><code>cfslider</code></a> control in a <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag to create a slider control and define a wide range of formatting options for slider label text, label font name, size, boldface, italics, and color, as well as slider scale increments, range, positioning, tick marks, and behavior. Slider bars are useful because they are highly visual and users cannot enter invalid values.</p>
+<h4>To create a slider control:</h4>
+<ol><li>Create a ColdFusion page with the following content: </li><pre>&lt;cfform name=&quot;Form1&quot; action=&quot;submit.cfm&quot;&gt;
+   &lt;cfslider name=&quot;myslider&quot;
+      bgcolor=&quot;cyan&quot;
+      bold=&quot;Yes&quot;
+      range=&quot;0,1000&quot;
+      scale=&quot;100&quot;
+      value=&quot;600&quot;
+      fontsize=&quot;14&quot;
+      label=&quot;Slider %value%&quot;
+      height=&quot;60&quot;
+      tickmarkmajor=&quot;True&quot;
+      width=&quot;400&quot;&gt;
+&lt;/cfform&gt;</pre> 
+<li>Save the file as slider.cfm and view it in your browser. The following figure shows the output of this code:</li><br />
+<img src="images/slider4.jpg" alt="Example slider control" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p>To get the value of the slider in the action page, use the variable Form.<i>slider_name</i>; in this case, Form.myslider.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

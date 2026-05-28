@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Specifying the CFC location</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Specifying the CFC location</h1>
+<p>When you instantiate or invoke a component, you can specify the component name only, or you can specify a <i>qualified</i> path. To specify a qualified path, separate the directory names with periods, not slashes; for example, myApp.cfcs.myComponent specifies the component defined in myApp\cfcs\myComponent.cfc.</p>
+<p>ColdFusion uses the following rules to find the specified CFC. </p>
+<ul><li>If you use a <a  href="tags-p67.htm#wp2650065">cfinvoke</a> or <a  href="tags-pb5.htm#wp1810139">cfobject</a> tag, or the <a  href="functi42.htm#wp1102241">CreateObject</a> function to access the CFC from a CFML page, ColdFusion searches directories in the following order:</li>
+<ol><li>Local directory of the calling CFML page</li><li>Directories specified on the ColdFusion Mappings page of the ColdFusion MX Administrator</li><li>Web root</li><li>Directories specified on Custom Tag Paths page of the Administrator</li><p>If you specify only a component name, ColdFusion searches each of these directories, in turn, for the component. </p>
+<p><strong>Note: </strong>If you use only the component name to specify the CFC, ColdFusion does not search the directories specified in the Administrator on the ColdFusion Mappings page. If you specify a qualified path that starts with a mapped directory name, ColdFusion does find the component.</p><p>If you specify a qualified path, such as myApp.cfcs.myComponent, ColdFusion looks for a directory matching the first element of the path in each of these directories (in this example, myApp). If it finds a matching directory, it then looks for a file in the specified path beneath that directory, such as myApp\cfcs\myComponent.cfc relative to each of these directories. </p>
+<p><strong>Note: </strong>If ColdFusion finds a directory that matches the first path element, but does not find a CFC under that directory, ColdFusion returns a not found error and does <i>not</i> search for another directory.</p></ol><li>If you invoke a CFC method remotely, using a specific URL, form field, Flash Remoting MX, or a web service invocation, ColdFusion looks in the specified path relative to the web root. For form fields and URLs specified directly on local web pages, ColdFusion also searches relative to the page directory.</li>
+</ul><p><strong>Note: </strong>On UNIX and Linux systems, ColdFusion MX attempts to match a CFC name or Custom tag name with a filename as follows: First, it attempts to find a file with the name that is all lowercase. If it fails, it then tries to find a file whose case matches the CFML case. For example, if you specify <code>&lt;cfobject name=&quot;myObject&quot; Component=&quot;myComponent&quot;&gt;</code>, ColdFusion first looks for mycomponent.cfc and, if it doesn&#39;t find it, ColdFusion looks for myComponent.cfc.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

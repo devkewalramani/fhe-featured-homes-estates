@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>MonthAsString</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>MonthAsString</h1>
+<h4></h4>
+<p>Determines the name of the month that corresponds to <i>month_number</i>.</p>
+<h4></h4>
+<p>A string; the name of a month.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>MonthAsString</strong></code>(<i>month_number</i>)
+</pre><h4></h4>
+<p><a  href="functi60.htm#wp1103355"><code>DatePart</code></a><code>, </code><a  href="functa45.htm#wp1109899"><code>Month</code></a><code>, </code><a  href="functa54.htm#wp1110495"><code>Quarter</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>month_number</p>
+</td>
+<td><p>An integer in the range 1 - 12.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;MonthAsString Example&lt;/h3&gt;
+
+&lt;cfif IsDefined(&quot;FORM.year&quot;)&gt;
+&lt;p&gt;More information about your date:
+&lt;cfset yourDate = CreateDate(FORM.year, FORM.month, FORM.day)&gt;
+
+&lt;cfoutput&gt;
+&lt;p&gt;Your date, #DateFormat(yourDate)#.
+&lt;br&gt;It is #DayofWeekAsString(DayOfWeek(yourDate))#, day
+ #DayOfWeek(yourDate)# in the week.
+&lt;br&gt;This is day #Day(YourDate)# in the month of
+ #<strong>MonthAsString(Month(yourDate))</strong>#, which has 
+  #DaysInMonth(yourDate)# days.
+&lt;br&gt;We are in week #Week(yourDate)# of #Year(yourDate)# 
+   (day #DayofYear(yourDate)# of #DaysinYear(yourDate)#). &lt;br&gt;
+   &lt;cfif IsLeapYear(Year(yourDate))&gt;This is a leap year
+      &lt;cfelse&gt;This is not a leap year
+   &lt;/cfif&gt;
+&lt;/cfoutput&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa46.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,127 @@
+BODY { 
+      font-family:Arial; 
+      background-color:#ffffff;  }
+H1 { 
+    font-weight:bold; 
+    margin-top:0pt; 
+    font-size:16pt; 
+    margin-bottom:5pt;  }
+LI.kadov-H1 { 
+             font-weight:bold; 
+             font-size:16pt;  }
+H2 { 
+    font-weight:bold; 
+    font-size:14pt; 
+    margin-bottom:5pt; 
+    margin-top:5pt;  }
+LI.kadov-H2 { 
+             font-weight:bold; 
+             font-size:14pt;  }
+H3 { 
+    font-weight:bold; 
+    font-size:12pt; 
+    margin-bottom:5pt;  }
+LI.kadov-H3 { 
+             font-weight:bold; 
+             font-size:12pt;  }
+H4 { 
+    font-weight:bold; 
+    font-size:12.0pt;  }
+LI.kadov-H4 { 
+             font-weight:bold; 
+             font-size:12.0pt;  }
+H5 { 
+    font-weight:bold; 
+    font-size:10.0pt; 
+    margin-top:0pt; 
+    margin-bottom:0pt;  }
+LI.kadov-H5 { 
+             font-weight:bold; 
+             font-size:10.0pt;  }
+H6 { 
+    font-weight:bold; 
+    font-size:8.0pt;  }
+LI.kadov-H6 { 
+             font-weight:bold; 
+             font-size:8.0pt;  }
+P { 
+   margin-top:0pt; 
+   margin-bottom:0pt; 
+   font-size:10pt;  }
+LI.kadov-P { 
+            font-size:10pt;  }
+A.expandspot { 
+              color:#008000; 
+              cursor:hand; 
+              font-style:italic; 
+              x-text-underline:off; 
+              x-text-overline:off; 
+              x-text-line-through:off; 
+              text-decoration:none none none;  }
+SPAN.expandtext { 
+                 font-style:italic; 
+                 font-weight:normal; 
+                 color:#ff0000;  }
+A.dropspot { 
+            cursor:hand; 
+            color:#008000; 
+            font-style:italic; 
+            x-text-underline:off; 
+            x-text-overline:off; 
+            x-text-line-through:off; 
+            text-decoration:none none none;  }
+A.glossterm { 
+             color:#800000; 
+             cursor:hand; 
+             font-style:italic; 
+             x-text-underline:off; 
+             x-text-overline:off; 
+             x-text-line-through:off; 
+             text-decoration:none none none;  }
+SPAN.glosstext { 
+                font-style:italic; 
+                font-weight:normal; 
+                color:#0000ff;  }
+OL { 
+    margin-top:0px; 
+    margin-bottom:0px;  }
+UL { 
+    margin-top:0px; 
+    margin-bottom:0px;  }
+H3.Procedure { 
+              margin-bottom:0pt; 
+              font-size:11pt;  }
+LI.kadov-H3-CProcedure { 
+                        font-size:11pt;  }
+P.NumList { 
+           font-size:10pt; 
+           list-style:decimal; 
+           margin-left:-12pt;  }
+LI.kadov-P-CNumList { 
+                     font-size:10pt; 
+                     list-style:decimal;  }
+P.Bullet { 
+          list-style:inside; 
+          margin-left:-15pt; 
+          font-size:10pt;  }
+LI.kadov-P-CBullet { 
+                    list-style:inside; 
+                    font-size:10pt;  }
+P.RelatedTopics { 
+                 font-weight:bold; 
+                 font-style:normal; 
+                 margin-top:14pt; 
+                 margin-bottom:0pt;  }
+LI.kadov-P-CRelatedTopics { 
+                           font-weight:bold; 
+                           font-style:normal;  }
+P.NumList2 { 
+            list-style:lower-alpha; 
+            text-indent:-; 
+            margin-left:-12pt;  }
+LI.kadov-P-CNumList2 { 
+                      list-style:lower-alpha; 
+                      text-indent:-;  }
+P.NormalIndented { 
+                  margin-left:18pt;  }
+LI.kadov-P-CNormalIndented {  }

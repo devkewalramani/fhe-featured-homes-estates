@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The Variables scope</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The Variables scope</h1>
+<p>The Variables scope in a CFC is private to the CFC. It includes variables defined in the CFC body (initialization or constructor code) and in the CFC methods. Variables scope variables that are set in the CFC cannot be seen by pages that invoke the CFC. </p>
+<p>The CFC Variables scope does not include any Variables scope variables that are declared or available in the page that instantiates or invokes the CFC. However, you can make the Variables scope of the page that invokes a CFC accessible to the CFC by passing Variables as an argument to the CFC method.</p>
+<p>You set a Variables scope variable by assigning a value to a name that has the Variables prefix or no prefix.</p>
+<p>Values in the Variables scope last as long as the CFC instance exists, and therefore can last between calls to CFC instance methods.</p>
+<p>The Variables scope is available to included pages, and Variables scope variables that are declared in the included page are available in the component page.</p>
+<h4>Example: sharing the Variables scope</h4>
+<p>The following example shows how a CFC can change data in the calling page's Variables scope. </p>
+<h4>The callGreetMe.cfm page</h4>
+<pre>&lt;cfset Variables.MyName=&quot;Oswaldo&quot;&gt;
+&lt;cfobject component=&quot;greetMe&quot; name=&quot;myGreetings&quot;&gt;
+&lt;cfoutput&gt;
+   Before invoking the CFC Variables.Myname is #Variables.MyName#.&lt;br&gt;
+   Calling GreetMe CFC. It returns: #myGreetings.hello(VScope=Variables)#&lt;br&gt;
+   After invoking the CFC Variables.Myname is #Variables.MyName#.
+&lt;/cfoutput&gt;
+</pre><h4>The greetMe CFC</h4>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;hello&quot;&gt;
+      &lt;cfargument name=&quot;Vscope&quot; Required=true&gt;
+      &lt;cfset oldName=Arguments.VScope.MyName&gt;
+      &lt;cfset Arguments.VScope.MyName=&quot;Sandra&quot;&gt;
+      &lt;cfreturn &quot;Hello &quot; &amp; oldName&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre><p>In this example, the callGreetMe.cfm does the following:</p>
+<ol><li>Sets the MyName variable in its Variables scope to &quot;Oswaldo&quot; </li><li>Displays the Variables.MyName value.</li><li>Calls the greetMe CFC and passes its Variables scope as a parameter.</li><li>Displays the value returned by the greetMe CFC.</li><li>Displays the Variables.MyName value.</li></ol><p>The greetme.cfc component does the following:</p>
+<ol><li>Gets the calling page's Variables scope as the Vscope parameter.</li><li>Changes the value of the MyName variable in Arguments.Vscope to &quot;Sandra&quot;</li><li>Returns a string consisting of the original name from the Arguments.Vscope variable.</li></ol><p>When you run the CFC, displays the following output, showing that the CFC changed the MyName variable the calling page's Variables scope:</p>
+<pre>Before invoking the CFC Variables.Myname is Oswaldo.
+Calling GreetMe CFC. It returns: Hello Oswaldo
+After invoking the CFC Variables.Myname is Sandra.
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi47.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

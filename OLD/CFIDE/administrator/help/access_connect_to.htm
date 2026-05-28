@@ -1,0 +1,347 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>Connect to Microsoft Access</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=1278>
+<meta name=layout-width content=634>
+<meta name=x-ignored-words content="mail.company.com;cf_root\Mail\Log;cf_root;n;C;finance\payroll;copytext;CFFORM;jvm.dll;jvm.so;path(s;c;foo;d;Xint;Xincgc;cf_root\runtime\bin;jvm.bak.;jvm.bak;jvm.config_BAD;jvm.config;jvm.config.;cfx_prefix;cfx_;dll;DLL;cf_root\bin;index.cfm;myindex.htm;cf_root\verity\collections;www.ibm.com;CFusionMX\runtime\jre;Settings\Default;Dir;CFusionMX\runtime\;lib\cfusion.jar;CFusionMX\runtime\lib\jrun.jar;Ext;Dirs;CFusionMX\runtime\jre\lib\ext">
+
+
+<!--(Links)=========================================================-->
+
+<link rel="StyleSheet" href="cfstyles.css">
+
+
+
+<style type="text/css">
+<!--
+ul.whs1 {list-style: disc;}
+p.whs2 {text-align: right;}
+hr.whs3 {float: alignleft; width: 100.145%; height: 1px;}
+table.whs4 {x-cell-content-align: top; border-spacing: 0px; border-spacing: 0px;}
+col.whs5 {width: 27.079%;}
+col.whs6 {width: 72.921%;}
+tr.whs7 {x-cell-content-align: top;}
+td.whs8 {width: 27.079%; border-left-style: Solid; border-left-color: #c0c0c0; border-left-width: 1px; border-right-style: Solid; border-right-color: #c0c0c0; border-right-width: 1px; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px; border-top-width: 1px; border-top-color: #c0c0c0; border-top-style: Solid;}
+p.whs9 {font-weight: bold;}
+td.whs10 {width: 72.921%; border-right-style: Solid; border-right-color: #c0c0c0; border-right-width: 1px; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px; border-top-width: 1px; border-top-color: #c0c0c0; border-top-style: Solid;}
+td.whs11 {width: 27.079%; border-left-style: Solid; border-left-color: #c0c0c0; border-left-width: 1px; border-right-style: Solid; border-right-color: #c0c0c0; border-right-width: 1px; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+td.whs12 {width: 72.921%; border-right-style: Solid; border-right-color: #c0c0c0; border-right-width: 1px; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; padding-right: 10px; padding-left: 10px;}
+td.whs13 {width: 27.079%; padding-right: 10px; padding-left: 10px; border-left-width: 1px; border-left-color: #c0c0c0; border-left-style: Solid; border-right-width: 1px; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-width: 1px; border-bottom-color: #c0c0c0; border-bottom-style: Solid;}
+td.whs14 {width: 72.921%; padding-right: 10px; padding-left: 10px; border-right-width: 1px; border-right-color: #c0c0c0; border-right-style: Solid; border-bottom-width: 1px; border-bottom-color: #c0c0c0; border-bottom-style: Solid;}
+p.whs15 {font-family: Arial, sans-serif;}
+td.whs16 {width: 27.079%; padding-right: 10px; padding-left: 10px; border-left-style: Solid; border-left-color: #c0c0c0; border-left-width: 1px; border-right-style: Solid; border-right-color: #c0c0c0; border-right-width: 1px; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px;}
+td.whs17 {width: 72.921%; padding-right: 10px; padding-left: 10px; border-right-style: Solid; border-right-color: #c0c0c0; border-right-width: 1px; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px;}
+-->
+</style>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+  p.WebHelpNavBar {text-align:right;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whtopic.js"></script>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("cfadminhelp.htm");
+addTocInfo("Data & Services\nData Sources\nConnect to Microsoft Access");
+addAvenueInfo("Untitled","informix_connect_to.htm","access_unicode_connect_to.htm");
+addButton("prev",BTN_TEXT,"<<","","","","",0,0,"whd_prev0.gif","whd_prev2.gif","whd_prev1.gif");
+addButton("next",BTN_TEXT,">>","","","","",0,0,"whd_next0.gif","whd_next2.gif","whd_next1.gif");
+
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(4);
+//-->
+</script>
+<ul type="disc" class="whs1">
+	
+	<li class=kadov-p><p align="right" class="whs2"><a href="about_coldfusion_data_sources.htm" title="about_coldfusion_data_sources.htm">Overview</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="100.145%" size="1" class="whs3">
+
+
+<h2>Connect to Microsoft Access</h2>
+
+<p><span style="font-weight: bold;"><B>Notes:</B></span> </p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>On Windows 98/ME, you use the JDBC-ODBC Bridge 
+ instead of ODBC Socket or Microsoft Access drivers. For more information, 
+ see <a href="about_database_drivers.htm" title="about_database_drivers.htm">About database drivers</a>.</p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p>Microsoft Access is a desktop database that is 
+ not designed for high-volume, multiuser use.</p></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p>Use the settings in the following table to connect ColdFusion MX to 
+ Microsoft Access data sources:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table x-use-null-cells cellspacing="0" summary=" &nbsp; " class="whs4">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table x-use-null-cells cellspacing='0' border='1' bordercolor='silver' bordercolorlight='silver' bordercolordark='silver'>");
+//--></script>
+<col class="whs5">
+<col class="whs6">
+
+<tr valign="top" class="whs7">
+<td width="27.079%" class="whs8">
+<p class="whs9">Option</td>
+<td width="72.921%" class="whs10">
+<p class="whs9">Description</td></tr>
+
+<tr valign="top" class="whs7">
+<td width="27.079%" class="whs11">
+<p>CF Data Source Name</td>
+<td width="72.921%" class="whs12">
+<p>The data source name (DSN) that ColdFusion MX uses to connect to the 
+ data source.</td></tr>
+
+<tr valign="top" class="whs7">
+<td width="27.079%" class="whs11">
+<p>Database File</td>
+<td width="72.921%" class="whs12">
+<p>The password required to connect to the data source.</td></tr>
+
+<tr valign="top" class="whs7">
+<td width="27.079%" class="whs11">
+<p>System Database File</td>
+<td width="72.921%" class="whs12">
+<p>To secure access to the specified database file, click Browse Server 
+ to locate and enter a database that contains database security information. 
+ The system database is usually located in winnt\system32\system.mdw.</td></tr>
+
+<tr valign="top" class="whs7">
+<td width="27.079%" class="whs11">
+<p>Use Default Username</td>
+<td width="72.921%" class="whs12">
+<p>If selected, ColdFusion MX does not pass a user name or password when 
+ requesting a connection. The Microsoft Access driver uses the ODBC default 
+ user name and password.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs11">
+<p>ColdFusion Username</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs12">
+<p>The user name that ColdFusion MX passes to the JDBC driver to connect 
+ to the data source if a ColdFusion application does not supply a user 
+ name; for example, in a <span style="font-family: 'Courier New', monospace;">cfquery</span> 
+ tag.</td></tr>
+
+<tr valign="top" class="whs7">
+<td width="27.079%" class="whs11">
+<p>ColdFusion Password</td>
+<td width="72.921%" class="whs12">
+<p>The password that ColdFusion MX passes to the JDBC driver to connect 
+ to the data source if a ColdFusion application does not supply a password; 
+ for example, in a <span style="font-family: 'Courier New', monospace;">cfquery</span> 
+ tag.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs11">
+<p>Description</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs12">
+<p>(Optional) A description for this connection.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs11">
+<p>Page Timeout</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs12">
+<p>The time (in tenths of a second) before a request for a ColdFusion page 
+ times out.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs11">
+<p>Max Buffer Size</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs12">
+<p>The total number of bytes that ColdFusion MX uses to cache application 
+ pages. Enter a value to optimize ColdFusion performance.</td></tr>
+
+<tr valign="top" class="whs7">
+<td width="27.079%" class="whs11">
+<p><a href="conxstringopt.htm" title="conxstringopt.htm">Connection String</a></td>
+<td width="72.921%" class="whs12">
+<p>A field that passes database-specific parameters, such as login credentials, 
+ to the data source.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>Default Username </td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>The user name that the driver uses to connect to the data source if 
+ an application requests a connection without supplying a user name.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>Default Password</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>The password that the driver uses to connect to the data source if an 
+ application requests a connection without supplying a password.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p class="whs15">Return Timestamp as String</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>Enable this setting if your application retrieves Date/Time data and 
+ then re-uses it in SQL statements without applying formatting (using functions 
+ such as DateFormat, TimeFormat, and CreateODBCDateTime).</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p class="whs15">Limit Connections</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>If selected, limits the number of data source connections to the value 
+ entered in the Restrict Connections To field.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>Restrict Connections To</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>The maximum number of data source connections; used with the Limit Connections 
+ option.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>Maintain Connections</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>ColdFusion MX establishes a connection to a data source for every operation 
+ that requires one. Select this option to improve performance by caching 
+ the data source connection.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs16">
+<p>Timeout (min)</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs17">
+<p>The maximum number of minutes after the data source connection is made 
+ that ColdFusion MX caches a connection.</p>
+<p>The Timeout setting does not return a connection to the cache after 
+ a specified period of time, regardless of how infrequently it is used. 
+ The default is &quot;&quot; or 0, which means that the connection timeout 
+ is never enforced.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>Interval (min)</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>The time (in minutes) that the server waits between cycles to check 
+ for expired data source connections to close.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs16">
+<p>Disable Connections</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs17">
+<p>If selected, suspends all client connections.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>Login Timeout (sec)</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>The number of seconds before ColdFusion MX times out the data source 
+ connection login attempt.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>CLOB</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>Select to return the entire contents of any CLOB/Text columns in the 
+ database for this data source. If not selected, ColdFusion MX retrieves 
+ the amount specified in the Long Text Buffer setting.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs16">
+<p>BLOB</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs17">
+<p>Select to return the entire contents of any BLOB/Image columns in the 
+ database for this data source. If not selected, ColdFusion MX retrieves 
+ the amount specified in the Blob Buffer setting.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>LongText Buffer (chr)</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>The default buffer size, used if Enable Long Text Retrieval (CLOB) is 
+ not selected. Default is 64000 bytes.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs16">
+<p>BLOB Buffer (bytes)</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs17">
+<p>The default buffer size, used if Enable Binary Large Object Retrieval 
+ (BLOB) is not selected. Default is 64000 bytes.</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="27.079%" class="whs13">
+<p>Allowed SQL</td>
+<td colspan="1" rowspan="1" width="72.921%" class="whs14">
+<p>The SQL operations that can interact with the current data source.</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p>&nbsp;</p>
+
+<p>For tips about working with a Microsoft Access database, see Configuring 
+ and <span style="font-style: italic;"><I>Administering ColdFusion MX</I></span>.</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.autoSync)
+	autoSync(0);
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating an editable grid</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating an editable grid</h1>
+<p>You can build grids to allow users to edit data within them. Users can edit individual cell data, as well as insert, update, or delete rows. To enable grid editing, you specify <code>selectmode=&quot;edit&quot; </code>in the <code>cfgrid</code> tag. </p>
+<p>To let users add or delete grid rows, you also have to set the <code>insert</code> or <code>delete</code> attributes in <a  href="tags-p46.htm#wp1836171"><code>cfgrid</code></a> to Yes. Setting <code>insert</code> or <code>delete</code> to Yes causes the <code>cfgrid</code> tag to display insert and delete buttons as part of the grid, as the following figure shows:</p>
+<br />
+<img src="images/gridupd6.jpg" alt="Grid showing the insert and delete buttons" border="0" hspace="0" vspace="0"/>
+<br />
+<p>You can use a grid in two ways to make changes to your ColdFusion data sources:</p>
+<ul><li>Create a page to which you pass the <code>cfgrid</code> form variables. In that page, perform <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> operations to update data source records based on the form values returned by <code>cfgrid</code>.</li>
+<li>Pass grid edits to a page that includes the <a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a> tag, which automatically extracts the form variable values and passes that data directly to the data source.</li>
+</ul><p>Using <code>cfquery</code> gives you complete control over interactions with your data source. The <code>cfgridupdate</code> tag provides a much simpler interface for operations that do not require the same level of control.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

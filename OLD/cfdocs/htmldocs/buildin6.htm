@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>When to use CFCs</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>When to use CFCs</h1>
+<p>You can use CFCs in several ways:</p>
+<ul><li>To develop structured, reusable ColdFusion code</li>
+<li>To create web services</li>
+<li>To create elements that can be called by Flash clients</li>
+<li>To create services that are accessed directly using a URL or form field</li>
+</ul><h4>Developing structured, reusable code</h4>
+<p>Like other CFML code reuse techniques, such as user-defined functions (UDFs) and custom tags, components let you create application functionality that can be reused wherever you need it. If you want to modify, add, or remove component functionality, you make changes in only one component file. </p>
+<p>Like UDFs and custom tags, CFCs provide an excellent method for developing structured applications that separate display elements from logical elements and encapsulate database queries.</p>
+<p>CFCs have several advantages over UDFs and custom tags. The advantages include all the following &quot;extras&quot; that CFCs automatically provide. (Later sections describe these features in detail.) </p>
+<ul><li>The ability to group related functions into a single component, and to group related components into a package</li>
+<li>Properties that can be shared by multiple functions</li>
+<li>The This scope, a component-specific scope</li>
+<li>Inheritance of component methods and properties from a base component, including the use of the Super keyword</li>
+<li>Access control</li>
+<li>Introspection into CFC functions, properties, and metadata</li>
+</ul><p>CFCs have one characteristic that prevents them from being the automatic choice for all code reuse: it takes substantially more processing time to instantiate a CFC than to process a custom tag (and it takes substantially more time to process a custom tag than to execute a user-defined function (UDF)). However, after a CFC is instantiated, calling a CFC method has about the same processing overhead as an equivalent custom tag. As a result, you should not use CFCs in place of independent, single-purpose, custom tags or UDFs. Instead, you should use CFCs to create bodies of related methods, particularly methods that share properties.</p>
+<p>For more information about UDFs, custom tags, and other ColdFusion code reuse techniques, see <a  href="reuseint.htm#wp1101532">Reusing Code in ColdFusion Pages</a>.</p>
+<h4>Creating web services</h4>
+<p>ColdFusion MX can automatically publish CFC methods as web services. To publish a CFC method as a web service, you specify the <code>access=&quot;remote&quot;</code> attribute in the method's <a  href="tags-p43.htm#wp2852457">cffunction</a> tag. ColdFusion generates all the required Web Services Description Language (WSDL) code and exports the CFC methods. For more information on creating web services in ColdFusion, see <a  href="webservi.htm#wp1141005">Using Web Services</a>.</p>
+<h4>Creating Macromedia Flash Remoting elements</h4>
+<p>Flash applications that use Flash Remoting MX can access CFC methods by using the CFC path as the service name in a NetServices <code>gatewayConnection.getService</code> method. Then you call the CFC methods by appending the method name to the service name, as the following example shows:</p>
+<pre>gatewayConnection = NetServices.createGatewayConnection();
+myServiceObject = gatewayConnection.getService(&quot;myService&quot;, this);
+myServiceOjbect.myFunction( { dept: Sales, name: BobZ });
+</pre><p>For more information on creating CFCs for Flash Remoting MX, see <a  href="usingsa8.htm#wp1162278">Using Flash with ColdFusion components</a>.</p>
+<h4>Calling CFC methods using a URL or form</h4>
+<p>Clients can directly call CFC methods using a URL or by submitting form fields. In these cases the CFC method is responsible for generating all HTML that is returned to the client.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildin6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

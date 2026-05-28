@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfmodule</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfmodule</h1>
+<h4></h4>
+<p>Invokes a custom tag for use in ColdFusion application pages. This tag processes custom tag name conflicts.</p>
+<p>For more information, see <a  href="reusecod.htm#wp1136373">Creating and Using Custom CFML Tags</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4></h4>
+<p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+<h4></h4>
+<pre>&lt;cfmodule <br />   template = &quot;path&quot;<br />   name = &quot;tag_name&quot;<br />   attributeCollection = &quot;collection_structure&quot;<br />   attribute_name1 = &quot;valuea&quot;<br />   attribute_name2 = &quot;valueb&quot;<br />   ...&gt;
+</pre><h4></h4>
+<p><a  href="tags-pa3.htm#wp1097308"><code>cfapplication</code></a><code>, </code><a  href="tags-pa5.htm#wp3393273"><code>cfassociate</code></a><code>, </code><a  href="tags-p71.htm#wp1100787"><code>cflock</code></a><code>, </code><a  href="reusecod.htm#wp1136373">Creating and Using Custom CFML Tags</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior when using this tag within a custom tag: if the <code>attribute_name</code> parameter is the same as a key element within the <code>attributeCollection</code> parameter, ColdFusion now uses the name value that is within the <code>attributeCollection</code> parameter. (Earlier releases did not process this consistently.)</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>template</p>
+</td>
+<td><p>Required unless <code>name</code> attribute is used</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Mutually exclusive with the <code>name</code> attribute. A path to the page that implements the tag. </p>
+<ul><li>Relative path: expanded from the current page</li>
+<li>Absolute path: expanded using ColdFusion mapping</li>
+</ul><p>A physical path is not valid. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>Required unless <code>template</code><code> </code>attribute is used</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Mutually exclusive with the <code>template</code> attribute. A custom tag name, in the form &quot;<code>Name.Name.Name...</code>&quot; Identifies subdirectory, under the ColdFusion tag root directory, that contains custom tag page. For example (Windows format): </p>
+<pre>&lt;cfmodule name = &quot;macromedia.Forums40.<br />GetUserOptions&quot;&gt; 
+</pre><p>This identifies the page GetUserOptions.cfm in the directory CustomTags\macromedia\Forums40 under the ColdFusion root directory.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>attributeCollection</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Structure. A collection of key-value pairs that represent attribute names and values. You can specify multiple key-value pairs. You can specify this attribute only once. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>attribute_name</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Attribute for a custom tag. You can include multiple instances of this attribute to specify the parameters of a custom tag. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>To name a ColdFusion page that contains the custom tag definition, including its path, use the <code>template</code> attribute. To refer to the custom tag in the ColdFusion installation directory, using dot notation to indicate its location, use the <code>name</code> attribute. </p>
+<p>On UNIX systems, ColdFusion searches first for a file with a name that matches the <code>name</code> attribute, but is all lower case. If it does not find the file, it looks for a file name that matches the attribute with identical character casing.</p>
+<p>You can use <code>attributeCollection</code> and <code>attribute_name</code> in the same call. </p>
+<p>Within the custom tag code, the attributes passed with <code>attributeCollection</code> are saved as independent attribute values, with no indication that they are grouped into a structure by the custom tag's caller.</p>
+<p>Similarly, if the custom tag uses a <code>cfassociate</code> tag to save its attributes, the attributes passed with <code>attributeCollection</code> are saved as independent attribute values, with no indication that they are grouped into a structure by the custom tag's caller.</p>
+<h4></h4>
+<pre>&lt;h3&gt;cfmodule Example&lt;/h3&gt;
+&lt;p&gt;This view-only example shows use of cfmodule to call a custom tag inline.&lt;/p&gt;
+&lt;p&gt;This example uses a sample custom tag that is saved in myTag.cfm in <br />the snippets directory. You can also save ColdFusion custom tags in the Cfusion\CustomTags directory.
+&lt;cfset attrCollection1 = StructNew()&gt;
+&lt;cfparam name=&quot;attrCollection1.value1&quot; default=&quot;22&quot;&gt;
+&lt;cfparam name=&quot;attrCollection1.value2&quot; default=&quot;45&quot;&gt;
+&lt;cfparam name=&quot;attrcollection1.value3&quot; default=&quot;88&quot;&gt;
+&lt;!--- Call the tag with CFMODULE with Name---&gt;
+&lt;cfmodule
+   Template=&quot;myTag.cfm&quot;
+   X=&quot;3&quot;
+   attributeCollection=#attrCollection1#
+   Y=&quot;4&quot;&gt;
+&lt;!--- show the code ---&gt;
+&lt;HR size=&quot;2&quot; color=&quot;#0000A0&quot;&gt;
+&lt;P&gt;Here is one way in which to invoke the custom tag,
+using the TEMPLATE attribute.&lt;/P&gt;
+&lt;cfoutput&gt;#HTMLCodeFormat(&quot; &lt;CFMODULE
+   Template=&quot;&quot;myTag.cfm&quot;&quot;
+   X=3
+   attributeCollection=##attrCollection1##
+   Y=4&gt;&quot;)#
+&lt;/cfoutput&gt;
+&lt;P&gt;The result: &lt;cfoutput&gt;#result#&lt;/cfoutput&gt;
+&lt;!--- Call the tag with CFMODULE with Name---&gt;
+&lt;!---
+   &lt;CFMODULE
+      Name=&quot;myTag&quot;
+      X=&quot;3&quot;
+      attributeCollection=#attrCollection1#
+      Y=&quot;4&quot;&gt;
+---&gt;
+&lt;!--- show the code ---&gt;
+&lt;HR size=&quot;2&quot; color=&quot;#0000A0&quot;&gt;
+&lt;P&gt;Here is another way to invoke the custom tag,
+using the NAME attribute.&lt;/P&gt;
+&lt;cfoutput&gt;#HTMLCodeFormat(&quot; &lt;CFMODULE
+      NAME=&#39;myTag&#39;
+      X=3
+      attributeCollection=##attrCollection1##
+      Y=4&gt;&quot;)#
+&lt;/cfoutput&gt;
+&lt;P&gt;The result: &lt;cfoutput&gt;#result#&lt;/cfoutput&gt;
+&lt;!--- Call the tag using the short cut notation ---&gt;
+&lt;!---
+&lt;CF_myTag
+   X=&quot;3&quot;
+   attributeCollection=#attrCollection1#
+   Y=&quot;4&quot;&gt;
+---&gt;
+
+
+&lt;!--- show the code ---&gt;   
+&lt;p&gt;Here is the short cut to invoking the same tag.&lt;/p&gt;
+&lt;cfoutput&gt;#HTMLCodeFormat(   &quot;&lt;cf_mytag 
+   x = 3 
+   attributeCollection = ##attrcollection1## 
+   y = 4&gt;&quot;)#
+&lt;/cfoutput&gt;   
+&lt;p&gt;The result: &lt;cfoutput&gt;#result#&lt;/cfoutput&gt;&lt;/p&gt;   
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pb4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

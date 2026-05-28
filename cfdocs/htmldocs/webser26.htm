@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating components for web services</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating components for web services</h1>
+<p>ColdFusion components encapsulate application functionality and provide a standard interface for client access to that functionality. A component typically contains one or more functions defined by the <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag. </p>
+<p>For example, the following component contains a single function:</p>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;echoString&quot; returnType=&quot;string&quot; output=&quot;no&quot;&gt;
+      &lt;cfargument name=&quot;input&quot; type=&quot;string&quot;&gt;
+      &lt;cfreturn #arguments.input#&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre><p>The function, named echoString, echoes back any string passed to it. To publish the function as a web service, you must modify the function definition to add the <code>access</code> attribute, as the following example shows:</p>
+<pre>&lt;cffunction name=&quot;echoString&quot; returnType=&quot;string&quot; output=&quot;no&quot; <code><strong>access=&quot;remote&quot;</strong></code>&gt;
+</pre><p>By defining the function as remote, ColdFusion includes the function in the WSDL file. Only those functions marked as remote are accessible as a web service.</p>
+<p>The following list defines the requirements for how to create web services for publication: </p>
+<ol><li>The value of the <code>access</code> attribute of the <code>cffunction</code> tag must be <code>remote</code>. </li><li>The <code>cffunction</code> tag must include the <code>returnType</code> attribute to specify a return type.</li><p>If the function does not return anything, set its <code>returnType</code> attribute to <code>void</code>.</p>
+<li>The <code>output</code> attribute of the <code>cffunction</code> tag must be set to <code>No</code> because ColdFusion converts all output to XML to return it to the consumer. </li><li>The attribute setting <code>required=&quot;false&quot;</code> for the <a  href="tags-pa4.htm#wp2855190"><code>cfargument</code></a> tag is ignored. ColdFusion considers all parameters as required. </li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser26.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Connecting to Oracle R3 (8.1.7), Oracle 9i</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Connecting to Oracle R3 (8.1.7), Oracle 9i</h1>
+<p>Use the settings in the following table to connect ColdFusion MX to Oracle R3 (8.1.7), Oracle 9i data sources:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Setting
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>CF Data Source Name</p>
+</td>
+<td><p>The data source name (DSN) used by ColdFusion MX to connect to the data source.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>SID Name</p>
+</td>
+<td><p>The Oracle System Identifier that refers to the instance of the Oracle database software running on the server. &#39;ORCL&#39; is the default.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Server</p>
+</td>
+<td><p>The name of the server that hosts the database that you want to use. If the database is local, enclose the word <i>local</i> in parentheses.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Port</p>
+</td>
+<td><p>The number of the TCP/IP port that the server monitors for connections.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Username</p>
+</td>
+<td><p>The user name that ColdFusion MX passes to the JDBC driver to connect to the data source if a ColdFusion application does not supply a user name; for example, in a <code>cfquery</code> tag.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Password</p>
+</td>
+<td><p>The password (16-character limit) that ColdFusion MX passes to the JDBC driver to connect to the data source if a ColdFusion application does not supply a password; for example, in a <code>cfquery</code> tag.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Description</p>
+</td>
+<td><p>(Optional) A description for this connection.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Limit Connections</p>
+</td>
+<td><p>Specifies whether ColdFusion MX limits the number of database connections for the data source. If you enable this option, use the Restrict Connections to field to specify the maximum.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Restrict Connections to</p>
+</td>
+<td><p>Specifies the maximum number of database connections for the data source. To use this restriction, you must enable Limit Connections.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Maintain Connections</p>
+</td>
+<td><p>ColdFusion MX establishes a connection to a data source for every operation that requires one. Enable this option to improve performance by caching the data source connection. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>String Format</p>
+</td>
+<td><p>Enable this option if your application uses Unicode data in DBMS-specific Unicode datatypes such as National Character or nchar.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Max Pooled Statements</p>
+</td>
+<td><p>Enables reuse of prepared statements (that is, stored procedures and queries that use the <code>cfqueryparam</code> tag). Although you tune this setting based on your application, start by setting it to the sum of the following:</p>
+<ul><li>Unique <code>cfquery</code> tags that use <code>cfqueryparam</code></li>
+<li>Unique <code>cfstoredproc</code> tags</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>Timeout (min)</p>
+</td>
+<td><p>The maximum number of minutes after the data source connection is made that you want ColdFusion MX to cache a connection after it is used.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Interval (min)</p>
+</td>
+<td><p>The time (in minutes) that the server waits between cycles to check for expired data source connections to close.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Disable Connections</p>
+</td>
+<td><p>If selected, suspends all client connections.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Login Timeout (sec)</p>
+</td>
+<td><p>The number of seconds before ColdFusion MX times out the data source connection login attempt.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>CLOB</p>
+</td>
+<td><p>Select to return the entire contents of any CLOB/Text columns in the database for this data source. If not selected, ColdFusion MX retrieves the amount specified in the Long Text Buffer setting.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>BLOB </p>
+</td>
+<td><p>Select to return the entire contents of any BLOB/Image columns in the database for this data source. If not selected, ColdFusion MX retrieves the amount specified in the Blob Buffer setting.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>LongText Buffer</p>
+</td>
+<td><p>The default buffer size, used if Enable Long Text Retrieval(CLOB) is not selected. Default is 64000 bytes.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>BLOB Buffer</p>
+</td>
+<td><p>The default buffer size, used if Enable binary large object retrieval (BLOB) is not selected. Default is 64000 bytes.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Allowed SQL</p>
+</td>
+<td><p>The SQL operations that can interact with the current data source.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dataso15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

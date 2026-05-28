@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Viewing results of the rcvdk utility</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Viewing results of the rcvdk utility</h1>
+<p>After you have attached to a collection and issued a search command successfully, you can view the results list and look at the retrieved documents. You can use the options in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>r</p>
+</td>
+<td><p>Displays the results list, starting with the first document. A maximum of 24 documents are displayed.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>r n</p>
+</td>
+<td><p>Displays the results list, starting with the nth document. A maximum of 24 documents are displayed.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>v</p>
+</td>
+<td><p>Displays the first or next document in the results list. Highlights are indicated using reverse video, if possible. If not, double angle brackets are used, as in:</p>
+<p>&gt;&gt;universal&lt;&lt; &gt;&gt;filter&lt;&lt;</p>
+<p></p>
+<p>To exit the document display, enter the letter q.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>v n</p>
+</td>
+<td><p>Displays the nth document in the results list. To exit the document display, enter the letter q.</p>
+</td>
+</tr>
+</table>
+<p>The following is the results list for the &quot;universal filter&quot; search. For each document, these fields are displayed by default: Number, Score, and VdkVgwKey.</p>
+<pre>RC&gt; r
+Retrieved: 18(18)/85
+Number SCORE VdkVgwKey
+1: 1.00 d:\search97\s97is\locale\english\doc\collbldg\08_cbg3.htm
+2: 0.97 d:\search97\s97is\locale\english\doc\collbldg\11_cbg2.htm
+3: 0.97 d:\search97\s97is\locale\english\doc\collbldg\08_cbg7.htm
+4: 0.97 d:\search97\s97is\locale\english\doc\collbldg\08_cbg1.htm
+5: 0.95 d:\search97\s97is\locale\english\doc\collbldg\cbgtoc.htm
+6: 0.95 d:\search97\s97is\locale\english\doc\collbldg\08_cbg4.htm
+7: 0.93 d:\search97\s97is\locale\english\doc\collbldg\cbgix.htm
+8: 0.92 d:\search97\s97is\locale\english\doc\collbldg\08_cbg6.htm
+9: 0.90 d:\search97\s97is\locale\english\doc\collbldg\08_cbg.htm
+10: 0.90 d:\search97\s97is\locale\english\doc\collbldg\04_cbg1.htm
+11: 0.90 d:\search97\s97is\locale\english\doc\collbldg\01_cbg1.htm
+12: 0.87 d:\search97\s97is\locale\english\doc\collbldg\f_cbg.htm
+13: 0.87 d:\search97\s97is\locale\english\doc\collbldg\08_cbg2.htm
+14: 0.84 d:\search97\s97is\locale\english\doc\collbldg\06_cbg1.htm
+15: 0.80 d:\search97\s97is\locale\english\doc\collbldg\part4.htm
+16: 0.80 d:\search97\s97is\locale\english\doc\collbldg\f_cbg1.htm
+17: 0.80 d:\search97\s97is\locale\english\doc\collbldg\11_cbg5.htm
+18: 0.80 d:\search97\s97is\locale\english\doc\collbldg\08_cbg5.htm
+RC&gt;
+</pre><p>The following table describes each of the default fields:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Field name
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Number</p>
+</td>
+<td><p>The rank of the document in the results list. The document with the highest score is ranked number 1.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Score</p>
+</td>
+<td><p>The score assigned to each retrieved document, based on its relevance to the query. For a NULL query, no scores are assigned, so the Score column in the results list is blank.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>VdkVgwKey</p>
+</td>
+<td><p>The document key used by the Verity engine to manage the document. If the document is accessed through the file system, the primary key is a pathname. If the document is accessed through a web server, using HTTP, the primary key is a URL.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/rcvdk5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

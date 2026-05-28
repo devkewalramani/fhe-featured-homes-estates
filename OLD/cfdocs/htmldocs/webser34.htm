@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Assigning security roles to functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Assigning security roles to functions</h1>
+<p>ColdFusion components offer role-based security. The following example creates a component method that deletes files:</p>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;deleteFile&quot; access=&quot;remote&quot; <code><strong>roles=&quot;admin,manager&quot;</strong></code>&gt;
+      &lt;cfargument name=&quot;filepath&quot; required=&quot;yes&quot;&gt;
+      &lt;cffile action=&quot;DELETE&quot; file=#arguments.filepath#&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt; 
+</pre><p>In the example, the <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag includes the <code>roles</code> attribute to specify the user roles allowed to access it. In this example, only users in the role <code>admin</code> and <code>manager</code> can access the function. Notice that multiple roles are delimited by a comma. </p>
+<p>Role based security can be used with any ColdFusion component, not just for web services. For more information on roles, see <a  href="appsecur.htm#wp1100022">Securing Applications</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser34.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

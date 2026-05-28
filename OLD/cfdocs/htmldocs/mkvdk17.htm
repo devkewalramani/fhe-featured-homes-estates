@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Collection maintenance options</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Collection maintenance options</h1>
+<p>The mkvdk utility provides a variety of collection maintenance options, as described in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>-backup dir
+</pre></td>
+<td><p>Backs up the collection into the specified directory. The backup does not include the tde subdirectory. The tde subdirectory is created by and for Topic Document Entry if Topic Document Entry is used to create or maintain the collection.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-repair
+</pre></td>
+<td><p>Repairs the collection, performed by an API call. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-purge
+</pre></td>
+<td><p>Waits the amount of time specified by the <code>-purgewait</code> option and then deletes all documents in the collection, but not the collection itself. It leaves the collection directory structure intact.</p>
+<p>To specify a different wait period, use the <code>-purgewait</code> option instead of the <br /><code>-purge</code> option. If you do not use the <code>-purgewait</code> option, the default is 600 seconds. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-purgeback
+</pre></td>
+<td><p>Used with the <code>-purge</code> option, performs a purge in the background.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-purgewait sec
+</pre></td>
+<td><p>Specifies to the <code>-purge</code> option how many seconds to wait. If you do not specify sec, the default is 600.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-noservice
+</pre></td>
+<td><p>Prevents collection servicing, which includes indexing, by this instance of the mkvdk command, performed by an API call.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-persist
+</pre></td>
+<td><p>Services the collection repeatedly, at default intervals of 30 seconds. Use the <br /><code>-sleeptime</code> option to set a different interval.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-sleeptime sec
+</pre></td>
+<td><p>Specifies the interval between service calls when the mkvdk utility is run with the <code>-persist</code> option.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>-optimize spec
+</pre></td>
+<td><p>Performs various optimizations on the collection, depending on the value of spec. The specifier, spec, is a string consisting of keywords separated by hyphens, such as maxmerge-squeeze-readonly. For valid keywords, see <a  href="mkvdk20.htm#wp999523">Optimization keywords</a>.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>-noexit
+</pre></td>
+<td><p>Windows only. Causes the I/O window to remain after the program is finished. By default, the window closes and the program exits, so that scripts calling the mkvdk utility do not hang.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/mkvdk17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Updating from ColdFusion MX for J2EE</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Updating from ColdFusion MX for J2EE</h1>
+<p>If you previously deployed ColdFusion MX for J2EE on your application server, you must also perform the following steps as part of the installation procedure:</p>
+<ul><li>As appropriate for your application server, either stop the ColdFusion application and RDS application (if it is running), or stop the application server before starting the installation wizard.</li>
+<li>(Windows only) If you installed the SequelLink ODBC Agent, stop the ColdFusion MX ODBC services before starting the installation wizard.</li>
+<li>Before deploying ColdFusion MX, undeploy the existing ColdFusion MX application using your application-server specific undeploy functionality.</li>
+<li>After deploying, but before running the Configuration Wizard, copy the files in the backup directory that you specified when running the installation wizard back into your ColdFusion MX web application directory structure. Ensure that files from the backup directory tree overwrite any files with the same name in the ColdFusion MX web application directory structure. Depending on your environment, you might have to stop your application server first. </li>
+<li>If you don't run the Configuration Wizard, you can run it later by performing the following steps:</li>
+<ol><li>Close the ColdFusion MX Administrator.</li><li>Open <i>cf_root</i>\WEB-INF\cfusion\lib\adminconfig.xml in a text editor, change <code>runmxmigrationwizard</code> and <code>runsetupwizard</code> to true, as necessary, and save the file.</li><li>Restart the ColdFusion MX Administrator.</li></ol></ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instal14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

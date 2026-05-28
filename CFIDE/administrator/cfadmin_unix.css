@@ -1,0 +1,38 @@
+a {text-decoration:none;}
+	
+a:hover {text-decoration:underline; color:339900;}
+	
+.text2,p,font,.text,ul,li {
+	font-size:small;
+	line-height:18px;
+	font-family: arial,Geneva,Helvetica,sans-serif;
+	font-weight:normal,bold;
+	text-decoration : none;
+}
+	
+b,.b {font-weight:bold;	font-size:small;}
+
+.h3,h3 {
+	font-size:10pt;
+	line-height:22px;
+	font-family:arial,Geneva,Helvetica,sans-serif;
+}	
+
+.subhead {
+	font-size:small;
+	font-family: arial,Geneva,Helvetica,sans-serif;
+	font-weight:normal,bold;
+	text-decoration : none;
+	color:black;
+	font-weight:bold;		
+}
+
+.buttn {font-size:9pt; width:80px;}
+
+.buttnText {font-size:9pt;}
+
+.text_bold {font-weight:bold;}
+
+.error {color:red;}
+
+.success {color:green;}

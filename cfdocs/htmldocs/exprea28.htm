@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Function argument evaluation considerations</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Function argument evaluation considerations</h1>
+<p>It is important to remember that ColdFusion always evaluates function arguments <i>before</i> the argument values are passed to a function:</p>
+<p>For example, consider the following <a  href="functi67.htm#wp1103833"><code>DE</code></a> function:</p>
+<pre>&lt;cfoutput&gt;#DE(&quot;1&quot; &amp; &quot;2&quot;)#&lt;/cfoutput&gt;
+</pre><p>You might expect this line to display &quot;&quot;&quot;1&quot;&quot; &amp; &quot;&quot;2&quot;&quot;&quot;. Instead, it displays &quot;12&quot;, because ColdFusion processes the line as follows:</p>
+<ol><li>Evaluates the expression &quot;1&quot; &amp; &quot;2&quot; as the string &quot;12&quot;. </li><li>Passes the string &quot;12&quot; (without the quotes) to the <code>DE</code> function.</li><li>Calls the <code>DE</code> function, which adds literal quotation marks around the 12. </li></ol><p>Similarly, if you use the expression DE(1 + 2), ColdFusion evaluates 1 + 2 as the integer 3 and passes it to the function. The function converts it to a string and surrounds the string in literal quotation marks: &quot;3&quot;.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

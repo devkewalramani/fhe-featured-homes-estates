@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Invoking component methods transiently using the cfinvoke tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Invoking component methods transiently using the cfinvoke tag</h1>
+<p>In ColdFusion pages or components, the <code>cfinvoke</code> tag can invoke component methods without creating a persistent CFC instance.</p>
+<p>To invoke a component method transiently, use the <code>cfinvoke</code> tag and specify the following:</p>
+<ul><li>The name or path of the component, in the <code>component</code> attribute</li>
+<li>The method name, in the <code>method</code> attribute</li>
+<li>Any parameters. For information on passing parameters, see <a  href="buildi19.htm#wp1186721">Passing parameters to methods using cfinvoke</a>.</li>
+<li>If the component method returns a result, the name of the variable that will contain the result, in the <code>returnVariable</code> attribute.</li>
+</ul><h4>To invoke a component method using the cfinvoke tag:</h4>
+<ol><li>Create the following component and save it as tellTime.cfc:</li><pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getLocalTime&quot;&gt;
+      &lt;cfoutput&gt;#TimeFormat(now())#&lt;/cfoutput&gt;   
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<p>The example defines a component with one method, <code>getLocalTime</code>, that displays the current time.</p>
+<li>Create a ColdFusion page, with the following code and save it in the same directory as the tellTime component:</li><pre>&lt;h3&gt;Time Display Page&lt;/h3&gt;
+&lt;b&gt;Server&#39;s Local Time:&lt;/b&gt;
+&lt;cfinvoke component=&quot;tellTime&quot; method=&quot;getLocalTime&quot;&gt;&lt;br&gt;</pre> 
+<p>Using the <code>cfinvoke</code> tag, the example invokes the <code>getLocalTime</code> component method without creating a persistent CFC instance.</p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

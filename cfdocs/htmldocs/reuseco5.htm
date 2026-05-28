@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Calling custom tags using the cfmodule tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Calling custom tags using the cfmodule tag</h1>
+<p>You can also use the <a  href="tags-pb4.htm#wp1810047"><code>cfmodule</code></a> tag to call custom tags if you want to specify the location of the custom tag page. The <code>cfmodule</code> tag is useful if you are concerned about possible name conflicts when invoking a custom tag, or if the application must use a variable to dynamically call a custom tag at runtime.</p>
+<p>You must use either a <code>template</code> or <code>name</code> attribute in the tag, but you cannot use both. The following table describes the basic <code>cfmodule</code> attributes:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Description &#160;
+</th>
+</tr>
+<tr valign="top">
+<td><p>template</p>
+</td>
+<td><p>Required if the <code>name</code> attribute is not used. Same as the <code>template</code> attribute in <a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a>. This attribute: </p>
+<ul><li>Specifies a path relative to the directory of the calling page.</li>
+<li>If the path value is prefixed with &quot;/&quot;, ColdFusion searches directories explicitly mapped in the ColdFusion MX Administrator for the included file.</li>
+</ul><p>Example: <code>&lt;cfmodule template=&quot;../MyTag.cfm&quot;&gt;</code> identifies a custom tag file in the parent directory.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name </p>
+</td>
+<td><p>Required if the <code>template</code> attribute is not used. Use period-separated names to uniquely identify a subdirectory under the CustomTags root directory.</p>
+<p>Example: <code>&lt;cfmodule name=&quot;MyApp.GetUserOptions&quot;&gt;</code> identifies the file GetUserOptions.cfm in the CustomTags\MyApp directory under the ColdFusion root directory.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>attributes</p>
+</td>
+<td><p>The custom tag&#39;s attributes.</p>
+</td>
+</tr>
+</table>
+<p>For example, the following code specifies to execute the custom tag defined by the mytag.cfm page in the parent directory of the calling page:</p>
+<pre><code>&lt;cfmodule template=&quot;../mytag.cfm&quot;&gt;</code> 
+</pre><p>For more information on using the <a  href="tags-pb4.htm#wp1810047"><code>cfmodule</code></a> tag, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reuseco5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Debugging on Windows </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Debugging on Windows </h1>
+<p>You can debug custom tags within the Visual C++ environment. </p>
+<h4>To debug C++ CFX tags in Windows:</h4>
+<ol><li>Build your C++ CFX tag using the debug option. </li><li>Restart ColdFusion.</li><li>Start Visual C++ 6.0. </li><li>Select <strong>Build &gt; Start Debug &gt; AttachProcess</strong>. </li><li>Select jrunsvc.exe.</li><p>Macromedia recommends that you shut down all other Java programs. </p>
+<li>Execute any ColdFusion page that calls the CFX tag. </li><li>Select <strong>File &gt; Open</strong> to open a file in VisualDev in which to set a breakpoint. </li><li>Set a breakpoint in the CFX project. </li><p>The best place is to put it in <code>ProcessRequest()</code>. Next time you execute the page you will hit the breakpoint. </p>
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxtag30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

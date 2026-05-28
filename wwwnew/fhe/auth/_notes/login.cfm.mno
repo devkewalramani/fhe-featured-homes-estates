@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<info>
+	<infoitem key="UD_Recordset1" value="name:username;datatype:,name:salt;datatype:,name:password;datatype:,name:name;datatype:" />
+	<infoitem key="UD_ValidateUser" value="name:name;datatype:,name:salt;datatype:,name:password;datatype:" />
+</info>

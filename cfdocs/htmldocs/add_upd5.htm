@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: insert trip data using SQL INSERT and cfquery</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: insert trip data using SQL INSERT and cfquery</h1>
+<p>In this exercise you will add code to pass the data entered on the Trip Maintenance collection form and insert into the Compass Travel database. To do this, you will be modifying the trip insert action page to use the SQL INSERT statement and the ColdFusion <code>cfquery</code> tag.</p>
+<h4>To add data using SQL INSERT and cfquery:</h4>
+<ol><li>Open tripeditaction.cfm in the my_app directory in your editor. </li><li>Locate the <code>&lt;cfif isOk EQ &quot;Yes&quot;&gt;</code> tag near the end of the file. After the <code>&lt;H1&gt;Trip Added<br />&lt;/H1&gt;</code> line, add the following code to insert the data from the Form variables into the Trips table.</li><p><strong>Tip: </strong>To save time, you can copy this code from the tripsinsertquery.txt file (for Windows users) or from tripinsertqueryunix.txt (for UNIX users) in the solutions directory.</p><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>For 
+</th>
+<th>Code 
+</th>
+</tr>
+<tr valign="top">
+<td><p>Windows users, using MS Access</p>
+</td>
+<td><pre>&lt;!--- Insert the new trip record into the Compass 
+   Travel Database ---&gt;
+&lt;cfquery name=&quot;AddTrip&quot; datasource=&quot;compasstravel&quot;&gt;
+   INSERT INTO Trips (tripName, eventType, tripDescription, 
+      tripLocation,departureDate, returnDate, price, tripLeader,
+      photo, baseCost, numberPeople, depositRequired)
+   VALUES (&#39;#Form.tripName#&#39;, #Form.eventType#,
+      &#39;#Form.tripDescription#&#39;,
+      &#39;#Form.tripLocation#&#39;,&#39;#Form.departureDate#&#39;,
+      &#39;#Form.returnDate#&#39;,
+      #Form.price#, &#39;#Form.tripLeader#&#39;, &#39;#Form.photo#&#39;,
+      #Form.baseCost#, #Form.numberPeople#, &#39;#Form.depositRequired#&#39;)
+&lt;/cfquery&gt;
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>UNIX users, using PointBase</p>
+</td>
+<td><pre>&lt;!--- Insert the new trip record into the 
+   Compass Travel Database ---&gt;
+&lt;!--- Use local variables to convert dates to JDBC format
+   (yyyy-mm-dd) from input format (mm/dd/yyyy) ---&gt;
+&lt;cfset JDBCdepartureDate = #Right(Form.departureDate,4)# 
+   &amp; &quot;-&quot; &amp; #Left(Form.departureDate,2)# &amp; &quot;-&quot; 
+   &amp; #Mid(Form.departureDate,4,2)#&gt; 
+&lt;cfset JDBCreturnDate = #Right(Form.returnDate,4)# &amp; &quot;-&quot; 
+   &amp; #Left(Form.returnDate,2)# &amp; &quot;-&quot; 
+   &amp; #Mid(Form.returnDate,4,2)#&gt; 
+&lt;cfquery name=&quot;AddTrip&quot; datasource=&quot;CompassTravel&quot;&gt;
+   INSERT INTO Trips (tripName, eventType, 
+   tripDescription, tripLocation, 
+      departureDate, returnDate, price, tripLeader, photo,
+      baseCost, numberPeople,   depositRequired)
+  VALUES (&#39;#Form.tripName#&#39;, #Form.eventType#, &#39;#Form.tripDescription#&#39;,
+      &#39;#Form.tripLocation#&#39;, Date&#39;#JDBCdepartureDate#&#39;,
+      Date&#39;#JDBCreturnDate#&#39;,
+      #Form.price#,&#39;#Form.tripLeader#&#39;, &#39;#Form.photo#&#39;,
+      #Form.baseCost#, #Form.numberPeople#, &#39;#Form.depositRequired#&#39;)
+&lt;/cfquery&gt;
+</pre></td>
+</tr>
+</table>
+<li>Save the page and test it by opening the tripedit.cfm page in your browser.</li><li>In the tripedit.cfm page, fill in the fields with the values in the following figure, then click Save:</li><br />
+<img src="images/newtrip2.jpg" alt="Image shows picture of fields on the Trip Maintenance page." border="0" hspace="0" vspace="0"/>
+<br />
+<p>After the new trip is written to the database, the following message appears: Trip is added.</p>
+<li>To verify that the save worked, open tripsearch.cfm in the my_app directory in your browser.</li><li>In the Trip Search page, enter Begins With <strong>Nor</strong> in the Trip Location criterion value in the Search page as in the following figure:</li><br />
+<img src="images/norsear3.jpg" alt="Image shows picture of debugging information appended to the bottom of a form page." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Click Search. </li><p>The TripResults page appears:</p>
+<br />
+<img src="images/nhtripse.jpg" alt="Image shows picture of debugging information appended to the bottom of a form page." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Click the link to the NH White Mountains to display the details of the trip you just added. Verify that all the fields were saved correctly. </li><p>The following page appears: </p>
+<br />
+<img src="images/newtrip4.jpg" alt="Image shows picture of Trip Maintenance page." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Click the Delete button to delete this record so that you can reuse steps 4-8 of this exercise in the next exercise.</li></ol><h4>Reviewing the code</h4>
+<p>The following table describes the SQL INSERT and <code>cfquery</code> code used to add data:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;AddTrip&quot;<br />datasource=&quot;CompassTravel&quot;&gt;
+</pre></td>
+<td><p>Using the <code>datasource</code> attribute, <code>cfquery</code> connects to the data source CompassTravel and returns a result set identified by the <code>name</code> attribute. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>INSERT INTO Trips (TripName,<br />EventType, tripDescription,<br />tripLocation, departureDate,<br />returnDate, price, tripLeader,photo,<br />baseCost, numberPeople,<br />depositRequired)
+  VALUES ( &#39;#Form.TripName#&#39;,<br />#Form.EventType#,<br />&#39;#Form.tripDescription#&#39;,<br />&#39;#Form.tripLocation#&#39;,<br />&#39;#Form.departureDate#&#39;,<br />&#39;#Form.returnDate#&#39;, #Form.price#,<br />&#39;#Form.tripLeader#&#39;, &#39;#Form.photo#&#39;,<br />#Form.baseCost#, Form.numberPeople#,<br />&#39;#Form.depositRequired#)
+</pre></td>
+<td><p>The SQL INSERT statement identifies that the data are to be inserted into the Trips table. The table column names are cited in a comma-separated list surrounded by parenthesis (<code>TripName</code>, <code>EventType</code>....) after the table name Trips. </p>
+<p>The <code>VALUES</code> keyword indicates the list of values that are inserted into the columns in the same order as the columns are specified earlier in the statement. </p>
+<p>The values refer to form variables passed from the data entry form to the action page. The variables are surrounded by pound signs; for example, <code>#Form.baseCost#</code>. Additionally, note that if the column data type is a string data type, then the values are surrounded by single quotation marks; for example: <code>&#39;#Form.TripName#&#39;</code>.</p>
+</td>
+</tr>
+</table>
+<p>For more information about adding data to a database using SQL and <code>cfquery</code>, see <i>Developing ColdFusion MX Applications</i>. For more information about SQL, consult any SQL primer.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/add_upd5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

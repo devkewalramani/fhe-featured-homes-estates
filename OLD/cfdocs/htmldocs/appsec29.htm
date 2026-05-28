@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example: securitytest.cfm</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example: securitytest.cfm</h1>
+<p>The securitytest.cfm page shows how any application page can use ColdFusion user authorization features. Application.cfm ensures the existence of an authenticated user before the page content appears. The securitytest.cfm page uses the <a  href="funct142.htm#wp4047189"><code>IsUserInRole</code></a> and <a  href="functi86.htm#wp4046631"><code>GetAuthUser</code></a> functions to control the information that is displayed.</p>
+<p>The securitytest.cfm page consists of the following:</p>
+<pre>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.01 Transitional//EN&quot;&gt;
+&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Security test page&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;cfoutput&gt;
+   &lt;h2&gt;Welcome #GetAuthUser()#!&lt;/h2&gt;
+&lt;/cfoutput&gt;
+
+ALL Logged-in Users see this message.&lt;br&gt;
+&lt;br&gt;
+&lt;cfscript&gt;
+   if (IsUserInRole(&quot;Human Resources&quot;))
+      WriteOutput(&quot;Human Resources members see this message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Documentation&quot;))
+      WriteOutput(&quot;Documentation members see this message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Sales&quot;))
+      WriteOutput(&quot;Sales members see this message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Manager&quot;))
+      WriteOutput(&quot;Managers see this message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Employee&quot;))
+      WriteOutput(&quot;Employees see this message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Contractor&quot;))
+      WriteOutput(&quot;Contractors see this message.&lt;br&gt;&lt;br&gt;&quot;);
+&lt;/cfscript&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the securitytest.cfm page CFML code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput&gt;
+&lt;h2&gt;Welcome #GetAuthUser()#!&lt;/h2&gt;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Displays a welcome message that includes the user's login ID.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>ALL Logged-in Users see this    message.&lt;br&gt;
+&lt;br&gt;
+</pre></td>
+<td><p>Displays this message in all cases. The page does not display until a user is logged-in.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfscript&gt;
+   if (IsUserInRole(&quot;Human Resources&quot;))
+      WriteOutput(&quot;Human Resources members
+      see this message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Documentation&quot;))
+      WriteOutput(&quot;Documentation members see
+      this message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Sales&quot;))
+      WriteOutput(&quot;Sales members see this
+      message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Manager&quot;))
+      WriteOutput(&quot;Managers see this
+      message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Employee&quot;))
+      WriteOutput(&quot;Employees see this
+      message.&lt;br&gt;&lt;br&gt;&quot;);
+   if (IsUserInRole(&quot;Contractor&quot;))
+      WriteOutput(&quot;Contractors see this
+      message.&lt;br&gt;&lt;br&gt;&quot;);
+&lt;/cfscript&gt;
+</pre></td>
+<td><p>Tests whether the user belongs to each of the valid roles. If the user is in a role, displays a message with the role name.</p>
+<p>The user sees one message per role to which he or she belongs.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

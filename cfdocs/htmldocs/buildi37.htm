@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Defining component methods</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Defining component methods</h1>
+<p>You define component methods using <a  href="tags-p43.htm#wp2852457">cffunction</a> tags, as the following example shows, which defines a <code>getEmp</code> method:</p>
+<pre>&lt;cffunction name=&quot;getEmp&quot; displayname=&quot;Get Employee&quot; access=&quot;remote&quot;&gt;
+    &lt;cfquery name=&quot;empQuery&quot; datasource=&quot;ExampleApps&quot; dbtype=&quot;ODBC&quot; &gt;
+       SELECT FIRSTNAME, LASTNAME, EMAIL
+       FROM tblEmployees
+    &lt;/cfquery&gt;
+    &lt;cfreturn empQuery&gt;
+&lt;/cffunction&gt;
+</pre><p>Because component methods are ColdFusion functions, most of their features and coding techniques are identical to those of user defined functions. For more information on using the <code>cffunction</code> tag to create functions, see <a  href="udfs.htm#wp1167055">Writing and Calling User-Defined Functions</a>. </p>
+<p><strong>Tip: </strong>To improve performance, avoid using the <a  href="tags-b13.htm#wp1101730">cfparam</a> tag in CFC methods. Instead, use the <code>cfset </code>tag or CFScript assignment statements.</p><p>The following <code>cffunction</code> tag attributes are used only for CFCs: </p>
+<ul><li>The <code>displayname</code> and <code>hint</code> attributes document the CFC; for more information, see <a  href="buildi43.htm#wp1177847">Documenting CFCs</a>.</li>
+<li>The <code>access </code>attribute controls access to the CFC; for more information , see <a  href="buildi56.htm#wp1194213">Using access security</a>.</li>
+</ul><p>For detailed reference information on the <code>cffunction</code> tag, see <i>CFML Reference</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi37.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

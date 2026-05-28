@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: formatting the display </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: formatting the display </h1>
+<p>In this exercise, you format the currency and date fields in the Trip Search Results page and the Trip Detail page. Additionally, you modify the Trip Search Results page to alternate the background color of the result table rows.</p>
+<h4>To format the table:</h4>
+<ol><li>To format the Trip Detail page dollar and date fields, open the tripdetail.cfm in the my_app directory in your editor and make the following changes:</li><table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Existing code
+</th>
+<th>Change to
+</th>
+</tr>
+<tr valign="top">
+<td><pre>#departureDate#
+</pre></td>
+<td><pre>#dateformat(departureDate, &quot;mm/dd/yyyy&quot;)#
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>#returnDate#
+</pre></td>
+<td><pre>#dateformat(returnDate, &quot;mm/dd/yyyy&quot;)#
+</pre></td>
+</tr>
+<tr valign="top">
+<td><pre>#price#
+</pre></td>
+<td><pre>#dollarformat(price)#
+</pre></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>#baseCost#
+</pre></td>
+<td><pre>#dollarformat(baseCost)#
+</pre></td>
+</tr>
+</table>
+<li>To format the currency and date fields on the Trips Search Results page, open the tripsearchresult.cfm in your editor and make the same changes for <code>departureDate</code>, <code>returnDate</code>, and <code>price</code> as in <a  href="main_a11.htm#wp1152827">step 1</a>.</li><li>To alternate the background color of the rows of the search results table, delete the table row tag <code>&lt;tr&gt;</code> that immediately follows the <code>&lt;cfoutput query=&quot;TripResult&quot;&gt;</code>, and replace it with the following code:</li><pre>&lt;cfif CurrentRow Mod 2&gt;
+   &lt;cfset BackColor=&quot;White&quot;&gt;
+&lt;cfelse&gt;
+   &lt;cfset BackColor=&quot;Yellow&quot;&gt;
+&lt;/cfif&gt;
+&lt;TR bgcolor= #BackColor#&gt;</pre> 
+<li>Save the files then open your browser and navigate to the tripsearch.cfm page in the my_app directory. Again, enter <strong>Begins With</strong> and <strong>C </strong>in the location search criteria, and click Search. </li><p>The Trip Search Results page appears:</p>
+<br />
+<img src="images/trips_s3.jpg" alt="This image shows a picture of debugging information appended to the bottom of a form page." border="0" hspace="0" vspace="0"/>
+<br />
+<li>In the Trip Search Result page, click the link for Riding the Rockies. </li><p>The properly formatted Trip Detail page appears:</p>
+<br />
+<img src="images/ridingt4.jpg" alt="This image shows a picture of the Trip Detail page." border="0" hspace="0" vspace="0"/>
+<br />
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/main_a11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

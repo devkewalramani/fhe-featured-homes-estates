@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>HTML form tag syntax</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>HTML form tag syntax</h1>
+<p>Use the following syntax for the HTML form tag:</p>
+<pre>&lt;form action=&quot;actionpage.cfm&quot; method=&quot;post&quot;&gt;
+   ...
+&lt;/form&gt;
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Specifies an action page to which you pass form variables for processing.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>method</p>
+</td>
+<td><p>Specifies how the variables are submitted from the browser to the action page on the server. All ColdFusion forms <i>must</i> be submitted with an attribute setting of <code>method=</code>&quot;<code>post</code>&quot;<code>.</code></p>
+</td>
+</tr>
+</table>
+</pre><p>You can override the server request timeout (set on the ColdFusion MX Administrator Server Settings page) by adding a RequestTimeout parameter to the action page URL. Requests that take longer than the specified time are terminated. The following example specifies a request time-out of two minutes:</p>
+<pre>&lt;form name=&quot;getReportCriteria&quot;<br />      action=&quot;runReport.cfm?RequestTimeout=120&quot; method=&quot;post&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/formatd3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

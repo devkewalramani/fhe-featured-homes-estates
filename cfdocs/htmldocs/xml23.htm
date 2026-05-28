@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Functions for XML object management</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Functions for XML object management</h1>
+<p>The following table lists the ColdFusion array and structure functions that you can use to manage XML document objects and their functions, and describes their common uses. In several cases you can use either an array function or a structure function for a purpose, such as for deleting all of an element's attributes or children.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Function
+</th>
+<th>Use
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="functia9.htm#wp1100537"><code>ArrayLen</code></a></p>
+</td>
+<td><p>Determines the number of child elements in an element, that is, the number of elements in an element's <code>XmlChildren</code> array.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functia8.htm#wp1100494"><code>ArrayIsEmpty</code></a></p>
+</td>
+<td><p>Determines whether an element has any elements in its <code>XmlChildren</code> array.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa92.htm#wp1112768"><code>StructCount</code></a></p>
+</td>
+<td><p>Determines the number of attributes in an element's <code>XmlAttributes</code> structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa99.htm#wp1113111"><code>StructIsEmpty</code></a></p>
+</td>
+<td><p>Determines whether an element has any attributes in its <code>XmlAttributes</code> structure.</p>
+<p>Returns True if the specified structure, including the XML document object or an element, exists and is empty.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funca100.htm#wp1113183"><code>StructKeyArray</code></a></p>
+<p><a  href="funca102.htm#wp1113381"><code>StructKeyList</code></a></p>
+</td>
+<td><p>Gets an array or list with the names of all of the attributes in an element's <code>XmlAttributes</code> structure. Returns the names of the children of an XML element.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functia7.htm#wp1100451"><code>ArrayInsertAt</code></a></p>
+</td>
+<td><p>Adds a new element at a specific location in an element's <code>XmlChildren</code> array.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functia3.htm#wp1100231"><code>ArrayAppend</code></a></p>
+<p><a  href="functa13.htm#wp1100739"><code>ArrayPrepend</code></a></p>
+</td>
+<td><p>Adds a new element at the end or beginning of an element's <code>XmlChildren</code> array.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa18.htm#wp1100966"><code>ArraySwap</code></a></p>
+</td>
+<td><p>Swaps the children in the <code>XmlChildren</code> array at the specified position.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa15.htm#wp1100826"><code>ArraySet</code></a></p>
+</td>
+<td><p>Sets a range of entries in an <code>XmlChildren</code> array to equal the contents of a specified element structure. Each entry in the array range will be a copy of the structure. Can be used to set a single element by specifying the same index as the beginning and end of the range.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functia6.htm#wp1100409"><code>ArrayDeleteAt</code></a></p>
+</td>
+<td><p>Deletes a specific element from an element's <code>XmlChildren</code> array.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functia5.htm#wp1100366"><code>ArrayClear</code></a></p>
+</td>
+<td><p>Deletes all child elements from an element's <code>XmlChildren</code> array.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa93.htm#wp1112839"><code>StructDelete</code></a></p>
+</td>
+<td><p>Deletes a selected attribute from an element's <code>XMLAttributes</code> structure.</p>
+<p>Deletes all children with a specific element name from an element's <code>XmlChildren</code> array.</p>
+<p>Deletes all attributes of an element.</p>
+<p>Deletes all children of an element.</p>
+<p>Deletes a selected property value.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa90.htm#wp2978386">StructClear</a></p>
+</td>
+<td><p>Deletes all attributes from an element's <code>XMLAttributes</code> structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functi74.htm#wp1104156">Duplicate</a></p>
+</td>
+<td><p>Copies an XML document object, element, or node structure. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="funct122.htm#wp1106086">IsArray</a></p>
+</td>
+<td><p>Returns True for the <code>XmlChildren</code> array. Returns false if you specify an element name, such as mydoc.XmlRoot.name, even if there are multiple name elements in XmlRoot.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funct141.htm#wp1106910">IsStruct</a></p>
+</td>
+<td><p>Returns False for XML document objects, elements, and nodes. Returns True for <code>XmlAttributes</code> structures.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa97.htm#wp2999086">StructGet</a></p>
+</td>
+<td><p>Returns the specified structure, including XML document objects, elements, nodes, and <code>XmlAttributes</code> structures.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="functa89.htm#wp2978710">StructAppend</a></p>
+</td>
+<td><p>Appends a document fragment XML document object to another XML document object. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="functa98.htm#wp1113006">StructInsert</a></p>
+</td>
+<td><p>Adds a new entry to an <code>XmlAttributes</code> structure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="funca105.htm#wp1113595">StructUpdate</a></p>
+</td>
+<td><p>Sets or replaces the value of a document object property such as <code>XmlName</code>, or of a specified attribute in an <code>XmlAttributes</code> structure.</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Array and structure functions not in the preceding or table or the table in the next section, <strong>do not</strong> work with XML document objects, XML elements, or XML node structures.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Queries</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Queries</h1>
+<p>A <i>query object</i>, sometimes referred to as a query, query result, or record set, is a complex ColdFusion data type that represents data in a set of named columns, similar to the columns of a database table. The following ColdFusion tags can create query objects: </p>
+<ul><li><a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a></li>
+<li><a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a></li>
+<li><a  href="tags-p58.htm#wp1632966"><code>cfhttp</code></a></li>
+<li><a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a></li>
+<li><a  href="tags-b14.htm#wp1101854"><code>cfpop</code></a></li>
+<li><a  href="tags-b17.htm#wp1102246"><code>cfprocresult</code></a></li>
+</ul><p>In these tags, the <code>name</code> attribute specifies the query object's variable name. The <a  href="functa57.htm#wp1110689"><code>QueryNew</code></a> function also creates query objects.</p>
+<p>When you assign a query to a new variable, ColdFusion does <i>not </i>copy the query object. Instead, both names point to the same record set data. For example, the following line creates a new variable, myQuery2, that references the same record set as the myQuery variable:</p>
+<pre>&lt;cfset myQuery2 = myQuery&gt;
+</pre><p>If you make changes to data in myQuery, myQuery2 also shows those changes.</p>
+<p>You reference query columns by specifying the query name, a period, and the column name; for example:</p>
+<pre>myQuery.Dept_ID
+</pre><p>When you reference query columns inside tags, such as <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> and <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a>, in which you specify the query name in a tag attribute, you do not have to specify the query name.</p>
+<p>You can access query columns as if they are one-dimensional arrays. For example, the following line assigns the contents of the Employee column in the second row of the myQuery query to the variable myVar: </p>
+<pre>&lt;cfset myVar = myQuery.Employee[2]&gt;
+</pre><p><strong>Note: </strong>You cannot use array notation to refer to a row (of all columns) of a query. For example, myQuery[2] does not refer to the second row of the myQuery query object.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

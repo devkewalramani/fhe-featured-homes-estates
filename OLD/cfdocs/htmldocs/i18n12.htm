@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the locale</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the locale</h1>
+<p>The <a  href="functa80.htm#wp5042691"><code>SetLocale</code></a> function determines the default formats that ColdFusion uses to output date, time, number, and currency values. ColdFusion MX supports 26 locales. For the complete list, see <i>CFML Reference</i>. You use the <a  href="funct101.htm#wp4552309"><code>GetLocale</code></a> function to determine the current locale setting of ColdFusion MX. If you have not made a call to <code>SetLocale</code>, <code>GetLocale</code> returns the locale of the JVM. </p>
+<p>The current locale has two effects: </p>
+<ul><li>When ColdFusion formats date, time, currency, or numeric output, it determines how to format the output. You can change the locale multiple times on a ColdFusion page to format information according to different locale conventions. This enables you to output a page that properly formats different currency values, for example.</li>
+<li>When ColdFusion returns a page to the client, it includes the HTTP <code>Content-Language</code> header. ColdFusion uses the last locale setting on the page for this information.</li>
+</ul><p><strong>Note: </strong>Prior to ColdFusion MX, the default locale was always English, not the operating system's locale. For the Japanese version of ColdFusion, the default was Japanese. </p><p>The following example uses the <a  href="functa27.htm#wp1108537"><code>LSCurrencyFormat</code></a> function to output the value 100,000 in monetary units for all the ColdFusion-supported locales. You can run this code to see how the locale affects the data returned to a browser. </p>
+<pre>&lt;p&gt;LSCurrencyFormat returns a currency value using the locale convention. 
+&lt;!--- loop through list of locales; show currency values for 100,000 units ---&gt;
+&lt;cfloop LIST = &quot;#Server.Coldfusion.SupportedLocales#&quot;<br />index = &quot;locale&quot; delimiters = &quot;,&quot;&gt;
+&lt;cfset oldlocale = SetLocale(locale)&gt;
+   &lt;cfoutput&gt;&lt;p&gt;&lt;b&gt;&lt;I&gt;#locale#&lt;/I&gt;&lt;/b&gt;&lt;br&gt;
+      Local: #LSCurrencyFormat(100000, &quot;local&quot;)#&lt;br&gt;
+      International: #LSCurrencyFormat(100000, &quot;international&quot;)#&lt;br&gt;
+      None: #LSCurrencyFormat(100000, &quot;none&quot;)#&lt;br&gt;
+      &lt;hr noshade&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+</pre><p>This example uses the ColdFusion variable <code>Server.Coldfusion.SupportedLocales</code>, which contains a list of all supported ColdFusion locales. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

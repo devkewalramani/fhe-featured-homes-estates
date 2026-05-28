@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Returning results to Flash</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Returning results to Flash</h1>
+<p>In ColdFusion pages, only the value of <code>Flash.Result</code> variable is returned to the Flash application. For more information about supported data types between ColdFusion and Flash, see the data type table in <a  href="usingsa4.htm#wp1157699">Using the Flash Remoting service with ColdFusion pages</a>. The following procedure creates the service function <code>helloWorld</code>, which returns a structure containing simple messages to the Flash application. </p>
+<h4>To create a ColdFusion page that passes a structure to Flash:</h4>
+<ol><li>Create a folder in your web root, and name it helloExamples.</li><li>Create a ColdFusion page, and save it as helloWorld.cfm in the helloExamples directory. </li><li>Modify helloWorld.cfm so that the CFML code appears as follows:</li><pre>&lt;cfset tempStruct = StructNew()&gt;
+&lt;cfset tempStruct.timeVar = DateFormat(Now ())&gt;
+&lt;cfset tempStruct.helloMessage = &quot;Hello World&quot;&gt;</pre> 
+<li>In the example, two string variables are added to a structure, one with a formatted date and one with a simple message. The structure is passed back to the Flash application using the <code>Flash.Result</code> variable.</li><li>Save the file.</li></ol><p>Remember, the directory name is used the service address, and the helloWorld.cfm file is a method of the <code>helloExamples</code> Flash Remoting service. The following ActionScript example calls the helloWorld ColdFusion page:</p>
+<pre>include &quot;NetServices.as&quot;
+NetServices.setDefaultGatewayUrl(&quot;http://localhost:8500/flashservices/gateway&quot;);
+gatewayConnection = NetServices.createGatewayConnection();
+CFMService = gatewayConnection.getService(<code><strong>&quot;helloExamples&quot;, </strong></code>this);
+<code><strong>CFMService.helloWorld();</strong></code>
+</pre><p><strong>Note: </strong>Due to ActionScript&#39;s automatic type conversion, do not return a boolean literal to Flash from ColdFusion. Return <code>1</code> to indicate true, and return <code>0</code> to indicate false.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usingsa6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ColdFusion and J2EE session management</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ColdFusion and J2EE session management</h1>
+<p>The ColdFusion server can use either of the following types of session management: </p>
+<ul><li>ColdFusion session management</li>
+<li>J2EE servlet session management</li>
+</ul><p>ColdFusion session management uses the same client identification method as ColdFusion client management. </p>
+<p>J2EE session management provides the following advantages over ColdFusion session management:</p>
+<ul><li>J2EE session management uses a session-specific session identifier, <code>jsessionid</code>, which is created afresh at the start of each session. </li>
+<li>You can share session variables between ColdFusion pages and JSP pages or Java servlets that you call from the ColdFusion pages. </li>
+<li>The session automatically ends when the user closes all browser windows.</li>
+<li>The Session scope is serializable (convertible into a sequence of bytes that can later be fully restored into the original object). With ColdFusion session management, the Session scope is not serializable. Only seriablizable scopes can be shared across servers.</li>
+</ul><p>Therefore, consider using J2EE session management in any of the following cases:</p>
+<ul><li>You want to maximize session security, particularly if you also use client variables</li>
+<li>You want to share session variables between ColdFusion pages and JSP pages or servlets in a single application.</li>
+<li>You want to be able to manually terminate a session while maintaining the client identification cookie for use by the Client scope.</li>
+<li>You want to support clustered sessions; for example, to support session failover among servers.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared29.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

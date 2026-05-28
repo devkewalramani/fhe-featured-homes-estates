@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CreateObject: COM object</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CreateObject: COM object</h1>
+<h4></h4>
+<p>The <code>CreateObject</code> function can create a Component Object Model (COM) object. </p>
+<p>To create a COM object, you must provide this information:</p>
+<ul><li>The object's program ID or filename </li>
+<li>The methods and properties available to the object through the IDispatch interface</li>
+<li>The arguments and return types of the object&#39;s methods</li>
+</ul><p>For most objects, you can get this information from the OLEView utility. </p>
+<p><strong>Note: </strong>On UNIX, this function does not support COM objects.</p><h4></h4>
+<p>A COM object.</p>
+<h4></h4>
+<pre><code><strong>CreateObject</strong></code>(<i>type, class, context, serverName</i>) 
+</pre><h4></h4>
+<p><a  href="functa65.htm#wp5135048">ReleaseComObject</a><code>, </code><a  href="tags-pb5.htm#wp1810139">cfobject</a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Type of object to create.</p>
+<ul><li>com</li>
+<li>corba</li>
+<li>java</li>
+<li>component</li>
+<li>webservice</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>class</p>
+</td>
+<td><p>Component ProgID for the object to invoke</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>context</p>
+</td>
+<td><ul><li>InProc</li>
+<li>Local</li>
+<li>Remote</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>serverName</p>
+</td>
+<td><p>Server name, using UNC or DNS convention, in one of these forms: </p>
+<ul><li>\\lanserver</li>
+<li>lanserver</li>
+<li>http://www.servername.com</li>
+<li>www.servername.com</li>
+<li>127.0.0.1</li>
+</ul><p>If <code>context = &quot;remote&quot;</code>, this parameter is required.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example creates the Windows Collaborative Data Objects (CDO) for NTS NewMail object to send mail. You would use this code within a <code>cfscript</code> tag.</p>
+<pre><code>Mailer = CreateObject</code>(&quot;COM&quot;, &quot;CDONTS.NewMail&quot;);
+</pre><p>For more information, see <a  href="cfobject.htm#wp1100380">Integrating COM and CORBA Objects in CFML Applications</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi44.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

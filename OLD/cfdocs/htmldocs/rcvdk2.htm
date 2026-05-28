@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the Verity rcvdk utility</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the Verity rcvdk utility</h1>
+<p>Using the Verity rcvdk utility, you can check the contents of a collection from the command line. The rcvdk utility lets you write a variety of queries, using words and phrases separated by commas and Verity query language. A viewing option lets you see document contents and highlights in a simple text display.</p>
+<p>The rcvdk executable is located in the <i>cf_root</i>\lib\_nti40\bin directory in Windows, and in the <i>cf_root</i>/lib/<i>platform/</i>bin directory on UNIX.</p>
+<p>In these pathnames, <i>cf_root</i> refers to the ColdFusion MX root directory. In Windows, this is typically C:\CFusionMX; on UNIX, this is typically /opt/coldfusionmx. On UNIX, <i>platform</i> refers to the UNIX version of the server that runs ColdFusion: _solaris,  _hpux11, or _ilnx21.</p>
+<p>To start the rcvdk utility on most systems, type the path and executable name at a command prompt. The following examples assume you have set your PATH variable, so you just have to enter <code>rcvdk</code> at a command prompt to run it.</p>
+<p>For example:</p>
+<pre>c:\cfusionmx\lib\platform\bin\rcvdk /common = c:\cfusionmx\lib\common
+</pre><p>When you start the rcvdk utility with no arguments, you get the following message, followed by the rcvdk prompt:</p>
+<pre>Type `help' for a list of commands.
+RC&gt;
+</pre><p>The <code>help</code> command produces the following list of available commands:</p>
+<pre>RC&gt; help
+Available commands:
+search     s Search documents.
+results    r Display search results.
+clusters   c Display clustered search results.
+view       v View document.
+summarize  z Summarize documents.
+attach     a Attach to one or more collections.
+detach     d Detach from one or more collections.
+quit       q Leave application.
+about      Display VDK `About' info
+help       ? Display help text; `help help' for details.
+expert     x Toggle expert mode on/off.
+RC&gt;
+</pre><p>You can enter the letter q at the RC prompt at any time to quit the application.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/rcvdk2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

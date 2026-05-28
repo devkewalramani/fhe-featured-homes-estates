@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>GetTempDirectory</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>GetTempDirectory</h1>
+<h4></h4>
+<p>Gets the path of the directory that ColdFusion uses for temporary files. The directory depends on the account under which ColdFusion is running and other factors. Before using this function in an application, test to determine the directory it returns under your account.</p>
+<h4></h4>
+<p>The absolute pathname of a directory, including a trailing slash, as a string.</p>
+<h4></h4>
+<p><a  href="functi19.htm#wp1100017">System functions</a></p>
+<h4></h4>
+<pre><code><strong>GetTempDirectory</strong></code>()
+</pre><h4></h4>
+<p><a  href="funct108.htm#wp1105336"><code>GetTempFile</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Changed behavior: on Windows, this function now returns the temporary directory of the embedded Java application server. On other platforms, it returns the temporary directory of the operating system. </p>
+<h4></h4>
+<pre>&lt;h3&gt;GetTempDirectory Example&lt;/h3&gt;
+
+&lt;p&gt;The temporary directory for this ColdFusion server is<br />&lt;cfoutput&gt;#<strong>GetTempDirectory()</strong>#&lt;/cfoutput&gt;.
+&lt;p&gt;We have created a temporary file called:
+&lt;cfoutput&gt;#GetTempFile(<strong>GetTempDirectory(),</strong>&quot;testFile&quot;)#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct107.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

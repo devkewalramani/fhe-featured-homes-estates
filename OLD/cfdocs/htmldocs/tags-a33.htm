@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Invoking ColdFusion components with the cfscript tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Invoking ColdFusion components with the cfscript tag</h1>
+<p>CFScript invokes component methods using the <code>createObject</code> function. </p>
+<p>The following example shows how to invoke a component object with the <code>cfscript</code> tag, using ordered arguments:</p>
+<pre>&lt;cfscript&gt;
+quote = createObject( &quot;component&quot;, &quot;nasdaq.quote&quot; ) ;
+&lt;!--- invocation using ordered arguments ---&gt;
+res = quote.getLastTradePrice( &quot;macr&quot; ) ;
+&lt;/cfscript&gt;
+</pre><p>The following example shows how to use an attribute collection within the <code>cfscript</code> tag to pass parameters when invoking a component object. An attribute collection is a structure in which each key corresponds to a parameter name and each value is the parameter value passed for the corresponding key. </p>
+<pre>&lt;cfscript&gt;
+   stArgs = structNew();
+   stArgs.translationmode = &quot;en_es&quot;;
+   stArgs.sourceData= &quot;Hello world, friend&quot;;
+&lt;/cfscript&gt;
+...
+&lt;cfinvoke
+   webservice = &quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;
+   method     = &quot;BabelFish&quot;
+   argumentCollection = &quot;#stArgs#&quot;
+   returnVariable = &quot;varName&quot;   &gt; 
+&lt;cfoutput&gt;#varName#&lt;/cfoutput&gt;   
+</pre><p>In this example, the structure is created in a <code>cfscript</code> block, but you can use any ColdFusion method to create the structure. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a33.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

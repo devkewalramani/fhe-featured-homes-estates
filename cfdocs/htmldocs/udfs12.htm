@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>CFScript function definition syntax</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>CFScript function definition syntax</h1>
+<p>A CFScript function definition has the following syntax:</p>
+<pre><code><strong>function</strong></code><strong> </strong><i>functionName</i>( <code><i>[</i></code><i>argName1</i><code><i>[, </i></code><i>argName2</i><code><i>...]]</i></code> )<br />{<br />   CFScript Statements<br />}
+</pre><p>The following table describes the function variables:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Function variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><i>functionName</i></p>
+</td>
+<td><p>The name of the function. You cannot use the name of a standard ColdFusion function or any name that starts with &quot;cf&quot;. You cannot use the same name for two different function definitions. Function names cannot include periods.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><i>argName1...</i></p>
+</td>
+<td><p>Names of the arguments required by the function. The number of arguments passed into the function must equal or exceed the number of arguments in the parentheses at the start of the function definition. If the calling page omits any of the required arguments, ColdFusion generates a mismatched argument count error.</p>
+</td>
+</tr>
+</table>
+<p>The body of the function definition must consist of one or more valid CFScript statements. The body must be in curly braces, even if it is a single statement.</p>
+<p>The following two statements are allowed only in function definitions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Statement
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><code><strong>var</strong></code> <i>variableName = expression</i>;</p>
+</td>
+<td><p>Creates and initializes a variable that is local to the function (function variable). This variable has meaning only inside the function and is not saved between calls to the function. It has precedence in the function body over any variables with the same name that exist in any other scopes. You never prefix a function variable with a scope identifier, and the name cannot include periods. The initial value of the variable is the result of evaluating the expression. The expression can be any valid ColdFusion expression, including a constant or even another UDF.</p>
+<p>All var statements must be at the top of the function declaration, before any other statements. You must initialize all variables when you declare them. You cannot use the same name for a function variable and an argument.</p>
+<p>Each var statement can initialize only one variable.</p>
+<p>You should use the var statement to initialize all function-only variables, including loop counters and temporary variables.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><code><strong>return</strong></code> <i>expression</i>;</p>
+</td>
+<td><p>Evaluates expression (which can be a variable), returns its value to the page that called the function, and exits the function. You can return any ColdFusion variable type.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

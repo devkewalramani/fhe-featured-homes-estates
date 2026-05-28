@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cftrace</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cftrace</h1>
+<h4></h4>
+<p>Displays and logs debugging data about the state of an application at the time the <code>cftrace</code> tag executes. Tracks runtime logic flow, variable values, and execution time. Displays output at the end of the request or in the debugging section at the end of the request; or, in Dreamweaver MX and later, in the Server Debug tab of the Results window. </p>
+<p>ColdFusion logs <code>cftrace</code> output to the file logs\cftrace.log, in the ColdFusion installation directory.</p>
+<p><strong>Note: </strong>To permit this tag to execute, you must enable debugging in the ColdFusion Administrator. Optionally, to report trace summaries, enable the Trace section.</p><h4></h4>
+<p><a  href="tags-pt6.htm#wp2459702">Debugging tags</a>, <a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cftrace <br />   abort = &quot;Yes or No&quot;<br />   category = &quot;string&quot;<br />   inline = &quot;Yes or No&quot;<br />   text = &quot;string&quot;<br />   type = &quot;format&quot;<br />   var = &quot;variable_name&quot;<br />&lt;/cftrace&gt;
+</pre><h4></h4>
+<p><a  href="tags-p21.htm#wp1734655"><code>cfdump</code></a><code>, </code><a  href="tags-p24.htm#wp2022557"><code>cferror</code></a><code>, </code><a  href="tags-a27.htm#wp1102913"><code>cfrethrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a><code>, </code><a  href="debug.htm#wp1096654">Debugging and Troubleshooting Applications</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>abort</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: calls <code>cfabort</code> tag when the tag is executed</li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>category</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>User-defined string for identifying trace groups</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>inline</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><ul><li>Yes: displays trace code in line on the page in the location of the <code>cftrace</code> tag, addition to the debugging information output. </li>
+<li>No</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>text</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>User-defined string, which can include simple variable, but not complex variables such as arrays. Outputs to <code>cflog</code> <code>text</code> attribute. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Information</p>
+</td>
+<td><p>Corresponds to the <code>cflog</code> <code>type</code> attribute; displays an appropriate icon.</p>
+<ul><li>Information</li>
+<li>Warning</li>
+<li>Error </li>
+<li>Fatal Information</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>var</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>The name of a simple or complex variable to display. </p>
+<p>Useful for displaying a temporary value, or a value that does not display on any CFM page.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>You cannot put application code within this tag. (This avoids problems that can occur if you disable debugging.) </p>
+<p>This tag is useful for debugging CFML code during application development. </p>
+<p>You can display <code>cftrace</code> tag output in the following ways:</p>
+<ul><li>As a section in the debugging output</li>
+<li>In-line in an application page, and as a section in debugging output. If you specify in-line tracing, ColdFusion flushes all output up to the <code>cftrace</code> tag, and displays the trace output when it encounters the tag.</li>
+</ul><p>This is an example of a log file entry:</p>
+<pre>&quot;Information&quot;,&quot;web-4&quot;,&quot;04/08/02&quot;,&quot;23:21:30&quot;,   ,&quot;[30 ms (1st trace)]      
+[C:\cfusion\wwwroot\generic.cfm @ line: 9] - 
+   [thisPage = /generic.cfm]  &quot;
+&quot;Information&quot;,&quot;web-0&quot;,&quot;04/08/02&quot;,&quot;23:58:58&quot;,   ,&quot;[5187 ms (10)]  
+[C:\cfusion\wwwroot\generic.cfm @ line: 14] - [category]
+   [thisPage = /generic.cfm] [ABORTED] thisPage &quot;
+</pre><p>For a complex variable, ColdFusion lists the variable name and the number of elements in the object; it does not log the contents of the variable.</p>
+<p>The following example traces a FORM variable that is evaluated by a <code>cfif</code> block:</p>
+<h4></h4>
+<pre>&lt;cftrace var=&quot;FORM.variable&quot;
+   text=&quot;doing equivalency check for FORM.variable&quot;
+   category=&quot;form_vars&quot;
+   inline=&quot;true&quot;&gt;
+&lt;cfif isDefined(&quot;FORM.variable&quot;) AND #FORM.variable# EQ 1&gt;
+   &lt;h1&gt;Congratulations, you&#39;re a winner!&lt;/h1&gt;
+&lt;cfelse&gt;
+   &lt;h1&gt;Sorry, you lost!&lt;/h1&gt;
+&lt;/cfif&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

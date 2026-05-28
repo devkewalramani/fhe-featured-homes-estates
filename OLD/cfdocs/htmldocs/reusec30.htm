@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>High-level data exchange</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>High-level data exchange</h1>
+<p>While the ability to create nested custom tags is a tremendous productivity gain, keeping track of complex nested tag hierarchies can become a chore. The <a  href="tags-pa5.htm#wp3393273"><code>cfassociate</code></a> tag lets the parent know what the children are up to. By adding this tag to a sub tag, you enable communication of its attributes to the base tag.</p>
+<p>In addition, there are many cases in which descendant tags are used only as a means for data validation and exchange with an ancestor tag, such as <a  href="tags-p58.htm#wp1632966"><code>cfhttp</code></a>/<a  href="tags-p59.htm#wp1100049"><code>cfhttpparam</code></a> and <a  href="tags-c16.htm#wp1104271"><code>cftree</code></a><code>/</code><a  href="tags-c17.htm#wp1104421"><code>cftreeitem</code></a>. You can use the <code>cfassociate</code> tag to encapsulate this processing.</p>
+<p>The <code>cfassociate</code> tag has the following format:</p>
+<pre><code>&lt;cfassociate baseTag=&quot;tagName&quot; dataCollection=&quot;collectionName&quot;&gt;</code>
+</pre><p>The <code>baseTag</code> attribute specifies the name of the base tag that gets access to this tag's attributes. The <code>dataCollection</code> attribute specifies the name of the structure in which the base tag stores the sub-tag data. Its default value is AssocAttribs. You only need to specify a <code>dataCollection</code> attribute if the base tag can have more than one type of subtag. It is convenient for keeping separate collections of attributes, one per tag type.</p>
+<p><strong>Note: </strong>If the custom tag requires an end tag, the code processing the structure referenced by the <code>dataCollection</code> attribute must be part of end-tag code. </p><p>When <code>cfassociate</code> is encountered in a sub tag, the sub tag's attributes are automatically saved in the base tag. The attributes are in a structure appended to the end of an array whose name is thisTag.collectionName. </p>
+<p>The <code>cfassociate</code> tag performs the following operations:</p>
+<pre>&lt;!--- Get base tag instance data ---&gt;<br />&lt;cfset data = getBaseTagData(baseTag)&gt;<br />&lt;!--- Create a string with the attribute collection name ---&gt;<br />&lt;cfset collection_Name = &quot;data.#dataCollection#&quot;&gt;<br />&lt;!--- Create the attribute collection, if necessary ---&gt;<br />&lt;cfif not isDefined(collectionName)&gt;<br />   &lt;cfset #collection_Name# = arrayNew(1)&gt;<br />&lt;/cfif&gt;<br />&lt;!--- Append the current attributes to the array ---&gt;<br />&lt;cfset temp=arrayAppend(evaluate(collectionName), attributes)&gt;
+</pre><p>The code accessing sub-tag attributes in the base tag could look like the following:</p>
+<pre>&lt;!--- Protect against no sub-tags ---&gt;<br />&lt;cfparam Name=&#39;thisTag.assocAttribs&#39; default=#arrayNew(1)#&gt;<br /><br />&lt;!--- Loop over the attribute sets of all sub tags ---&gt;<br />&lt;cfloop index=i from=1 to=#arrayLen(thisTag.assocAttribs)#&gt;<br /><br />   &lt;!--- Get the attributes structure ---&gt;<br />   &lt;cfset subAttribs = thisTag.assocAttribs[i]&gt;<br />   &lt;!--- Perform other operations ---&gt;<br /><br />&lt;/cfloop&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reusec30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

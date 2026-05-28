@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Displaying a field</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Displaying a field</h1>
+<p>The <code>fields</code> command includes the field name and length to be displayed. When used, the <code>fields</code> command overrides the default Score and VdkVgwKey fields for the results list.</p>
+<p>The search engine returns fields for the results list, so if you do a search, then go to expert mode to use the <code>fields</code> command, you must run the search again in order to see the results list with the fields you requested. For example:</p>
+<pre>RC&gt; expert
+Expert mode enabled
+RC&gt; fields title 20
+RC&gt; s universal filter
+Search update: finished (100%). Retrieved: 18(18)/85.
+RC&gt; r
+Retrieved: 18(18)/85
+Number title
+1: Using the Universal Filter
+2: Using the Zone Filter
+3: The Zone Filter
+4: Overview
+5: Table of Contents
+6: Universal Filter Configuration Using the
+7: Index
+8: The PDF Filter
+9: Document Filters and Formatting
+10: Collection Style Summary
+11: Collection Basics
+12: Universal Filter Document Types
+13: Using the style.dft File
+14: Supported Field Types
+15:
+16: Recognized Document Types
+17: Custom Zone Definitions
+18: The KeyView Filter Kit
+RC&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/rcvdk7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

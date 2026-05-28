@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IIf</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IIf</h1>
+<h4></h4>
+<p>Evaluates a Boolean conditional dynamic expression. Depending on whether the expression is true or false, dynamically evaluates one of two string expressions and returns the result. This function is convenient for incorporating a <code>cfif</code> tag in-line in HTML.</p>
+<p>For general conditional processing, see <a  href="tags-p60.htm#wp1100123"><code>cfif</code></a>. For error handling, see <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a>. For more information, see <i>Developing ColdFusion MX Applications</i>. </p>
+<h4></h4>
+<p>If result is True, returns the value of <code>Evaluate(string_expression1)</code>; otherwise, returns the value of <code>Evaluate(string_expression2)</code>.</p>
+<h4></h4>
+<p><a  href="functio7.htm#wp3485787">Decision functions</a>, <a  href="functio9.htm#wp1099242">Dynamic evaluation functions</a></p>
+<h4></h4>
+<pre><code><strong>IIf</strong></code>(<i>condition</i>, <i>string_expression1</i>, <i>string_expression2</i>)
+</pre><h4></h4>
+<p><a  href="functi67.htm#wp1103833"><code>DE</code></a><code>, </code><a  href="functi76.htm#wp1104252"><code>Evaluate</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>condition</p>
+</td>
+<td><p>An expression that can be evaluated as a Boolean.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>string_expression1</p>
+</td>
+<td><p>A string or a variable that contains one. Expression to evaluate and return if condition is True.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>string_expression2</p>
+</td>
+<td><p>A string or a variable that contains one. Expression to evaluate and return if condition is False.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>IIf</code> function is a shortcut for the following construct:</p>
+<pre>&lt;cfif condition&gt;
+   &lt;cfset result = Evaluate(string_expression1)&gt;
+&lt;cfelse&gt;
+   &lt;cfset result = Evaluate(string_expression2)&gt;
+&lt;/cfif&gt;
+</pre><p>The expressions <i>string_expression1</i> and <i>string_expression2</i> must be string expressions, so that they are not evaluated immediately as the parameters of <code>IIf</code>. For example:</p>
+<pre>IIf(y is 0, DE(&quot;Error&quot;), x/y)
+</pre><p>If <code>y = 0</code>, this generates an error, because the third expression is the value of x/0 (invalid expression).</p>
+<p>ColdFusion evaluates <i>string_expression1</i> and <i>string_expression2</i>. To return the string itself, use the <a  href="functi67.htm#wp1103833"><code>DE</code></a> function.</p>
+<p><strong>Note: </strong>If you use pound signs (#) in string_expression1 or string_expression2, ColdFusion evaluates the part of the expression in pound signs first. If you misuse the pound signs, you can cause unexpected results from the <code>IIf</code> function. For example, if you use pound signs around the whole expression in string_expression1, and if there is an undefined variable in string_expression1, the function might fail, with the error &#39;Error Resolving Parameter,&#39; </p><p>If a variable is undefined, ColdFusion throws an error when it processes this function. The following example shows this problem:</p>
+<pre>#IIf(IsDefined(&quot;Form.Deliver&quot;), DE(Form.Deliver), DE(&quot;no&quot;))# 
+</pre><p>This returns &quot;Error resolving parameter FORM.DELIVER&quot;.</p>
+<p>To avoid this problem, use the <code>DE</code> and <code>Evaluate</code> functions in code such as the following:</p>
+<pre>#IIf(IsDefined(&quot;Form.Deliver&quot;), Evaluate(DE(&quot;Form.Deliver&quot;)), DE(&quot;no&quot;))#
+</pre><p>This returns &quot;no&quot;; ColdFusion does not throw an error.</p>
+<p>In the following example, <code>LocalVar</code> is undefined; however, if you omit pound signs around <code>LocalVar</code>, the code works properly:</p>
+<pre>&lt;cfoutput&gt;
+   #IIf(IsDefined(&quot;LocalVar&quot;), &quot;LocalVar&quot;, 
+      DE(&quot;The variable is not defined.&quot;))#
+&lt;/cfoutput&gt;
+</pre><p>The output is:</p>
+<pre>   The variable is not defined.
+</pre><p>The pound signs around <code>LocalVar</code> in the following code cause it to fail with the error message &#39;Error Resolving Parameter&#39;, because ColdFusion never evaluates the original condition <code>IsDefined(&quot;LocalVar&quot;)</code>.</p>
+<p>Here is another example:</p>
+<pre>&lt;cfoutput&gt;
+#IIf(IsDefined(&quot;LocalVar&quot;), DE(&quot;#LocalVar#&quot;), DE(&quot;The variable is not defined.&quot;))#
+&lt;/cfoutput&gt;
+</pre><p>The error message would be as follows:</p>
+<pre><code>   Error resolving parameter LOCALVAR</code>
+</pre><p>The <code>DE</code> function has no effect on the evaluation of <code>LocalVar</code>, because the pound signs cause it to be evaluated immediately.</p>
+<h4></h4>
+<pre>&lt;h3&gt;IIf Function Example&lt;/h3&gt;
+&lt;p&gt;IIf evaluates a condition, and does an Evaluate on string <br />expression 1 or string expression 2 depending on the Boolean <br />outcome &lt;I&gt;(True: run expression 1; False: run expression 2)&lt;/I&gt;.&lt;/p&gt;
+&lt;p&gt;The result of the expression 
+<strong>IIf( Hour(Now())</strong> GTE 12, 
+   DE(&quot;It is afternoon or evening&quot;), 
+   DE(&quot;It is morning&quot;))
+is:&lt;br&gt;&lt;b&gt;
+&lt;cfoutput&gt;
+   #<strong>IIf( Hour(Now()) </strong>GTE 12, <br />DE(&quot;It is afternoon or evening&quot;), <br />DE(&quot;It is morning&quot;))#
+&lt;/cfoutput&gt;
+&lt;/b&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct117.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

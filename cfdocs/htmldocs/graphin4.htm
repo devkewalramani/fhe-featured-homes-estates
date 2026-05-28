@@ -1,0 +1,101 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating a basic chart</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating a basic chart</h1>
+<p>To create a chart, you use the <code>cfchart</code> tag along with at least one <a  href="tags-a13.htm#wp2741830">cfchartseries</a> tag. You can optionally include one or more <a  href="tags-a12.htm#wp2748541">cfchartdata</a> tags within a <code>cfchartseries</code> tag. The following table describes these tags:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Tag
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a11.htm#wp2619630"><code>cfchart</code></a></p>
+</td>
+<td><p>Specifies the container in which the chart appears. This container defines the height, width, background color, labels, fonts, and other characteristics of the chart. </p>
+<p>You must include at least one <code>cfchartseries</code> tag within the <code>cfchart</code> tag. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a13.htm#wp2741830"><code>cfchartseries</code></a></p>
+</td>
+<td><p>Specifies a database query that supplies the data to the chart and/or one or more <code>cfchartdata</code> tags specifying individual data points. Specifies the chart type, colors for the chart, and other optional attributes.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a12.htm#wp2748541"><code>cfchartdata</code></a></p>
+</td>
+<td><p>Optionally specifies individual data point to the <code>cfchartseries</code> tag. </p>
+</td>
+</tr>
+</table>
+<p>The following shows the basic code you use to create a chart:</p>
+<pre><strong>&lt;cfchart</strong>
+   &lt;!--- optional attributes to cfchart ---&gt;
+   &gt;
+
+   &lt;!--- one or more cfchartseries tags ---&gt;
+   <code><strong>&lt;cfchartseries</strong></code>
+      type=&quot;type&quot;
+      &lt;!--- optional attributes to cfchartseries ---&gt;
+      /&gt;
+
+   <strong>&lt;cfchartseries</strong>
+      type=&quot;type&quot;
+      &lt;!--- optional attributes to cfchartseries ---&gt;
+      &gt;
+         &lt;!--- zero or more cfchartdata tags ---&gt;
+   <strong>      &lt;cfchartdata</strong>
+            value=&quot;number&quot;
+            &lt;!--- optional attributes to cfchartdata ---&gt;
+            &gt;
+   &lt;/cfchartseries&gt;
+
+&lt;/chart&gt;
+</pre><p>Often, you use these tags to chart the data stored in a ColdFusion query. If you have a query that contains average salary information by department, the following code displays a bar chart that shows the data in the query:</p>
+<pre>&lt;cfchart
+      xAxisTitle=&quot;Department&quot;
+      yAxisTitle=&quot;Salary Average&quot;
+   &gt;
+   &lt;cfchartseries 
+      type=&quot;bar&quot; 
+      query=&quot;DataTable&quot; 
+      valueColumn=&quot;AvgByDept&quot; 
+      itemColumn=&quot;Dept_Name&quot;
+      /&gt;
+&lt;/cfchart&gt;
+</pre><p>In this example, the data from the query column AvgByDept supplies the data for the y-axis, and the query column Dept_Name provides the data for the x-axis. </p>
+<p>The resulting chart looks like the following:</p>
+<br />
+<img src="images/simpleb4.jpg" alt="Example bar chart containing data from a query" border="0" hspace="0" vspace="0"/>
+<br />
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphin4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

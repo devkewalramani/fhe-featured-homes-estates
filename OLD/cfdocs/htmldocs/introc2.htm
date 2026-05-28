@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About the Verity utilities</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About the Verity utilities</h1>
+<p>ColdFusion MX includes several Verity utilities to diagnose and manage your collections. These tools include the mkvdk, rcvdk, rck2, and vspider utilities. </p>
+<p>The following table describes the relationship between the major Verity utilities and the corresponding <code>cfcollection</code>, <code>cfsearch</code>, and <code>cfindex</code> ColdFusion tags (the <code>cfcollection</code> tag operates on the entire collection; the <code>cfindex</code> tag operates on records within a collection). For more information, see <a  href="verityut.htm#wp1003879">Troubleshooting Collections with Verity Utilities</a>.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>
+</th>
+<th colspan="4" rowspan="1">cfcollection
+</th>
+<th colspan="4" rowspan="1">cfindex
+</th>
+<th>cfsearch
+</th>
+</tr>
+<tr valign="top">
+<th>utility
+</th>
+<th>create
+</th>
+<th>repair
+</th>
+<th>delete
+</th>
+<th>optimize
+</th>
+<th>update
+</th>
+<th>delete
+</th>
+<th>purge
+</th>
+<th>refresh
+</th>
+<th>search
+</th>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>mkvdk</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p></p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>rcvdk</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p>VDK mode search</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>rck2</p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p></p>
+</td>
+<td><p>K2 mode search</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>vspider</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p></p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p></p>
+</td>
+<td><p>X</p>
+</td>
+<td><p>X</p>
+</td>
+<td><p></p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Collections created with ColdFusion MX and those created externally using native Verity tools differ in structure. When performing operations on Verity collections created with ColdFusion MX, you may be required to include the full path to the collection. For more information, see <a  href="introc4.htm#wp1025584">Collection structure and ColdFusion MX</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/introc2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

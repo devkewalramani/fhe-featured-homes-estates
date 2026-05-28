@@ -1,0 +1,81 @@
+﻿<cfprocessingdirective suppresswhitespace="yes" pageencoding="UTF-8">
+
+<cfsilent>
+
+<!--
+
+L10N Resource File
+
+Section: migrate
+
+Locale: Japanese (ja)
+
+Find the requested resource by id
+
+-->
+
+</cfsilent>
+
+<cfswitch expression="#ATTRIBUTES.id#">
+
+
+<cfcase value="mig_startedodbc"><cfoutput>#FORM.dsn# [#FORM.dstype#] データソースの移行が開始されました</cfoutput></cfcase>
+
+<cfcase value="mig_odbccouldnotsetfield"><cfoutput>#CALLER.tempfieldname# を値 #CALLER.value# で設定できませんでした</cfoutput></cfcase>
+
+<cfcase value="mig_odbccouldnotsetfield2"><cfoutput>#CALLER.tempfieldname# を値 #CALLER.value# で設定できませんでした</cfoutput></cfcase>
+
+<cfcase value="mig_passwordwarningodbc"><cfoutput>[#CALLER.dsn#] 用のパスワードが適切に移行されなかった可能性があります。パスワードが空白のままで、まず手動でそれを編集しないと、このデータソースが適切に機能しない可能性があります。</cfoutput></cfcase>
+
+<cfcase value="mig_usernamewarningodbc"><cfoutput>[#CALLER.dsn#] 用のユーザー名が適切に移行されなかった可能性があります。ユーザー名が空白のままで、まず手動でそれを編集しないと、このデータソースが適切に機能しない可能性があります。</cfoutput></cfcase>
+
+<cfcase value="mig_sqlserverversionwarningodbc">Type VI JDBC Driver for Microsoft SQL Server は、バージョン 7.0 と 2000 SP1、またはそれ以上のみをサポートします。SQL Server 6.5 接続は、ODBC Socket ドライバまたは代わりの JDBC ドライバを介して行われる必要があります。</cfcase>
+
+<cfcase value="mig_sidwarning"><cfoutput>このデータソース [#CALLER.dsn#] 用の SID 設定が不適切である可能性があります。このデータソースを検証/使用する際に問題がある場合は、TNSNAMES.ora ファイルを調べてください。</cfoutput></cfcase>
+
+<cfcase value="mig_portwarning"><cfoutput>このデータソース [#CALLER.dsn#] 用の SID 設定が不適切である可能性があります。このデータソースを検証/使用する際に問題がある場合は、CF Administrator の設定を調べてください。</cfoutput></cfcase>
+
+<cfcase value="mig_typeviinformixwarning">Type VI JDBC Driver for Informix は、バージョン 9.0 と 2000 (9.2) のみをサポートします。Informix 7.3 接続は、ODBC Socket ドライバまたは代わりの JDBC ドライバを介して行われる必要があります。</cfcase>
+
+<cfcase value="mig_db2warning"><cfoutput>[#CALLER.dsn#] データソースを移行できませんでした。すべての DB2 データソースを、CFMX Administrator を使用して手動で移行する必要があります。</cfoutput></cfcase>
+
+<cfcase value="mig_advancedsettings"><cfoutput>#CALLER.dsn# の詳細設定を移行中</cfoutput></cfcase>
+
+<cfcase value="mig_completed"><cfoutput>#CALLER.dsn# の移行に成功し、完了しました</cfoutput></cfcase>
+
+<cfcase value="mig_started"><cfoutput>#FORM.dsn# [native] データソースの移行が開始されました</cfoutput></cfcase>
+
+<cfcase value="mig_nativedetected"><cfoutput>#CALLER.dsn# 用に検出された #FORM.dsType# ネイティブドライブ</cfoutput></cfcase>
+
+<cfcase value="mig_fieldcouldnotbeset"><cfoutput>#CALLER.tempfieldname# を値 #CALLER.value# で設定できませんでした</cfoutput></cfcase>
+
+<cfcase value="mig_oracle73warning">Oracle73 移行はこのバージョンではサポートされません。</cfcase>
+
+<cfcase value="mig_notcfdatasource"><cfoutput>#CALLER.dsn# 移行に失敗しました - メッセージ:#CALLER.cfcatch.message# 。#CALLER.dsn# が CF データソースではない場合は移行されません。</cfoutput></cfcase>
+
+<cfcase value="mig_migratingadvancedsettings"><cfoutput>#CALLER.dsn# の詳細設定を移行中。</cfoutput></cfcase>
+
+<cfcase value="mig_migrationcompleted"><cfoutput>#CALLER.dsn# の移行に成功し、完了しました</cfoutput></cfcase>
+
+<cfcase value="windows_only">このドライバは Microsoft Windows のみで使用できます。</cfcase>
+
+<cfcase value="mig_notcfdserror"><cfoutput>#CALLER.dsn# 移行に失敗しました - メッセージ:#CALLER.cfcatch.message# 。#CALLER.dsn# が CF データソースではない場合は移行されません。</cfoutput></cfcase>
+
+<cfcase value="mig_abortederror"><cfoutput>#CALLER.dsn# の移行は、レジストリキーが見つからないため、中止されました。</cfoutput></cfcase>
+
+<cfcase value="edit_error"><cfoutput>
+この DSN (#CALLER.dsn#) を編集/作成する際のエラー。<br/> #CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+<cfcase value="access_sqlexecutive_error"><cfoutput>
+ColdFusion MX ODBC サーバーを更新できません。<br/>#CALLER.CFCATCH.Message#<br/> #CALLER.CFCATCH.Detail#<br/>
+</cfoutput></cfcase>
+
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+
+</cfswitch>
+
+</cfprocessingdirective>
+
+

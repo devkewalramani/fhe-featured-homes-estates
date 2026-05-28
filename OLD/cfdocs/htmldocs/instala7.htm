@@ -1,0 +1,194 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Preparing to install using the J2EE configuration</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Preparing to install using the J2EE configuration</h1>
+<p>This section provides installation instructions for the ColdFusion MX J2EE configuration. When installing the J2EE configuration, you have the following options:</p>
+<ul><li><strong>New installation - install JRun 4</strong>&#160;Select this option to install a copy of Macromedia JRun 4 with ColdFusion MX deployed and configured as an enterprise application in a JRun server. For installation details, see <a  href="instala8.htm#wp117594">Installing the J2EE configuration with JRun</a>. This is the recommended J2EE configuration option if JRun or another J2EE application server is not already installed on the computer.</li>
+<li><strong>New installation - create EAR or WAR</strong>&#160;Select this option if you already have a J2EE application server running on the computer. The installation wizard creates an EAR file or two WAR files, which you deploy using J2EE application server-specific tools or utilities. For installation details, see <a  href="instaa11.htm#wp117629">Installing an EAR file or WAR files</a>.</li>
+<li><strong>Update existing </strong><strong>ColdFusion MX</strong><strong> - redeploy existing EAR or WAR</strong>&#160;Select this option if ColdFusion MX is already deployed in a J2EE application server running on the computer. With this option, the installation wizard backs up ColdFusion MX settings, backs up CFM pages, and creates and EAR file or two WAR files. You undeploy the current ColdFusion MX application, deploy ColdFusion MX 6.1, and copy the saved settings from the backup directory. For installation details, see <a  href="instaa11.htm#wp117629">Installing an EAR file or WAR files</a>.</li>
+</ul><p><strong>Note: </strong>Migration from ColdFusion 4.5 or 5 to the ColdFusion MX J2EE configuration is not supported. In addition, the J2EE configuration is not supported by ClusterCATS.</p><p>Although the ColdFusion MX 6.1 installation wizard provides an intuitive interface, it helps to plan your answers to the questions:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Question
+</th>
+<th>Answer
+</th>
+</tr>
+<tr valign="top">
+<td colspan="2" rowspan="1"><p><strong>All install types</strong></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Platform-specific installer name?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>New installation or ColdFusion MX update?</p>
+</td>
+<td><p>New install | ColdFusion MX update</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Install JRun 4 or create EAR/WAR files?</p>
+</td>
+<td><p>JRun 4 | EAR/WAR files</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion MX Administrator password?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Context root (JRun 4 and EAR file only: default is cfmx)</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ColdFusion MX Administrator password?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="2" rowspan="1"><p><strong>JRun4 install</strong></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>JRun Management Console (JMC) username and password</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Planned location of JRun directory?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Will you configure an external web server (such as Apache or IIS)?</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>(Apache and iPlanet) Configuration directory?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>(Apache) Path to server binary?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>If using an external web server, location of your web root directory?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top">
+<td colspan="2" rowspan="1"><p><strong>EAR/WAR install</strong></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>EAR file or WAR files?</p>
+</td>
+<td><p>EAR file | WAR files</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Directory for ColdFusion MX archive files (default is C:\cfmx or /opt/cfmx)?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="2" rowspan="1"><p><strong>Update from ColdFusion MX for J2EE</strong></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Location of ColdFusion MX web application root directory?</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Location of backup directory?<br />(The update install copies CFM files, and other settings files from the web application root to the backup directory.)</p>
+</td>
+<td><p>______________________________________________</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>The Windows installer requires a computer that supports at least 256 colors.</p><p>After running the installation wizard, you must complete the installation process by deploying ColdFusion MX (performed automatically if you also installed JRun 4) and running the Configuration Wizard. You start the Configuration Wizard by opening the ColdFusion MX Administrator. You should also plan your answers to the questions asked by the Configuration Wizard:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Question
+</th>
+<th>Answer
+</th>
+<th>Comment
+</th>
+</tr>
+<tr valign="top">
+<td><p>RDS password?</p>
+</td>
+<td><p>_________________________</p>
+</td>
+<td><p>&#160;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Install ODBC services?<br />(Windows only)</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+<td><p>The ODBC socket JDBC driver allows ColdFusion MX to access ODBC data sources.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Install example applications and getting started tutorial application?</p>
+</td>
+<td><p>Yes | No</p>
+</td>
+<td><p>ColdFusion MX ships with a variety of example applications. Installing the example applications also installs the supporting files used by the <i>Getting Started Building ColdFusion MX Applications</i> tutorial lessons. Do not use the example applications if you are installing into a production environment.</p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>If you exit the browser before completing the Configuration Wizard, it continues from where you stopped the next time you open the ColdFusion MX Administrator.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instala7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

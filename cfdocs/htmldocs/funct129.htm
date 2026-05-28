@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IsDebugMode</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IsDebugMode</h1>
+<h4></h4>
+<p>Determines whether debugging output is enabled.</p>
+<h4></h4>
+<p>True, if debugging mode is set in the ColdFusion Administrator; False if debugging mode is disabled.</p>
+<h4></h4>
+<p><a  href="functio7.htm#wp3485787">Decision functions</a></p>
+<h4></h4>
+<pre><code><strong>IsDebugMode</strong></code>()
+</pre><h4></h4>
+<p><a  href="tags-pc6.htm#wp1103514"><code>cfsetting</code></a></p>
+<h4></h4>
+<p>If debugging output is enabled in ColdFusion Administrator and has not been overridden by setting the <code>cfsetting</code> tag <code>showDebugOutput</code> attribute to No, the <code>IsDebugMode</code> function returns Yes; otherwise, No.</p>
+<h4></h4>
+<pre>&lt;h3&gt;IsDebugMode Example&lt;/h3&gt;
+&lt;cfif <strong>IsDebugMode()</strong>&gt;
+ &lt;h3&gt;Debugging is set in the ColdFusion Administrator&lt;/h3&gt;
+&lt;cfelse&gt;
+ &lt;h3&gt;Debugging is disabled&lt;/h3&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct129.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

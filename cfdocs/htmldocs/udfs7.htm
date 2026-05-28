@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Rules for function definitions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Rules for function definitions</h1>
+<p>The following rules apply to functions that you define using CFScript or the <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag:</p>
+<ul><li>The function name must be unique. It must be different from any existing variable, UDF, or built-in function name. </li>
+<li>The function name must not start with the letters <strong>cf</strong> in any form. (For example, CF_MyFunction cfmyFunction, and cfxMyFunction are not valid UDF names.)</li>
+<li>You cannot redefine or overload a function. If a function definition is active, ColdFusion generates an error if you define a second function with the same name.</li>
+<li>You cannot nest function definitions; that is, you cannot define one function inside another function definition.</li>
+<li>The function can be recursive, that is, the function definition body can call the function.</li>
+<li>The function does not have to return a value.</li>
+</ul><p>You can define a function in the following places:</p>
+<ul><li>On the page where it is called. You can even define it below the place on the page where it is called, but this poor coding practice can result in confusing code.</li>
+<li>On a page that you include using a <a  href="tags-p63.htm#wp1100248"><code>cfinclude</code></a> tag. The <code>cfinclude</code> tag must be executed before the function gets called. For example, you can define all your application's functions on a single page and place a <code>cfinclude</code> tag at the top of pages that use the functions.</li>
+<li>On any page that puts the function name in a scope common with the page on which you call the function.</li>
+<li>On the Application.cfm page.</li>
+</ul><p>For recommendations on selecting where you define functions, see the sections <a  href="udfs28.htm#wp1108938">Using Application.cfm and function include files</a> and <a  href="udfs29.htm#wp1117954">Specifying the scope of a function</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

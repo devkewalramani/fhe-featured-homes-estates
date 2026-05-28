@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>A web server authentication security scenario</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>A web server authentication security scenario</h1>
+<p>An application that uses web server authentication might work as follows. The example in <a  href="appsec23.htm#wp1131857">Web-server-based authentication user security example</a> implements this scenario.</p>
+<ol><li>When the user requests a page from a particular directory on the server for the first time after starting the browser, the web server displays a login page and logs in the user. The web server handles all user authentication.</li><li>Because the user requested a ColdFusion page, the web server hands the request to ColdFusion.</li><li>When ColdFusion receives a request for a ColdFusion page, it runs the contents of the Application.cfm page before it runs the requested page. The Application.cfm page contains a <code>cflogin</code> tag. ColdFusion executes the <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> tag body if the user is not logged into ColdFusion. The user is logged-in if the <code>cfloginuser</code> tag has run successfully for this application and the user has not been logged out.</li><li>Code in the <code>cflogin</code> tag body uses the user ID and password from the browser login, contained in the cflogin.name and cflogin.password variables, as follows. (With Digest or NTLM web server authentication, the cflogin.password variable is the empty string.)</li><ol><li>It checks the user's name against information it maintains about users and roles. In a simple case, the application might have two roles, one for users and one for administrators. The CFML assigns the Admin role to any user logged on with the user ID <strong>Admin</strong> and assigns the User role to all other users.</li><li>It calls the <a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a> tag with the user's ID, password, and roles, to identify the user to ColdFusion.</li></ol><li>The Application.cfm page completes processing, and ColdFusion processes the requested application page.</li><li>The application pages use the <a  href="funct142.htm#wp4047189"><code>IsUserInRole</code></a> function to check whether the user belongs to a role before they run protected code that must be available only to users in that role. </li><li>The application can use the <a  href="functi86.htm#wp4046631"><code>GetAuthUser</code></a> function to determine the user ID; for example, to display the ID for personalization. It can also use the ID as a database key to get user-specific data.</li></ol><p><strong>Caution: </strong>If you use web-server-based authentication, the browser continues to send the authentication information to your application until the user closes the browser, or in some cases, all open browser windows. This action continues even after you use the <code>cflogout</code> tag to log out the user. As a result, if a user requests another page in your application after logging out, the <code>cflogout</code> tag will have a cflogin structure and the structure will contain the logged-out user's UserID and password. If one user logs out and does not close the browser, another user might access your pages with the first user's login.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

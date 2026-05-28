@@ -1,0 +1,22 @@
+.color-title	{background-color:888885; color:white;}
+.color-header	{background-color:ddddd5;}
+.color-buttons	{background-color:ccccc5;}
+.color-border	{background-color:666666;}
+
+.color-row		{background-color:fffff5;}
+.color-rowalert	{background-color:ffddaa;}
+
+.sentance	 	{font-size:.7em; line-height:1em; font-family: arial,Geneva,Helvetica,sans-serif;}
+.label		 	{font-family:arial,geneva,sans-serif; font-size: .65em;}
+.link		 	{font-family:arial,geneva,sans-serif; font-size: .65em;}
+.tabs		 	{font-family:arial,geneva,sans-serif; font-size: 10px;}
+
+.form-title		{color:white;}
+
+a 				{text-decoration:none;}
+a:hover 		{text-decoration:underline; color:339900;}
+
+th				{text-align:left;font-weight:normal;}
+.buttn 			{font-size:.7em;font-family: tahoma,arial,Geneva,Helvetica,sans-serif;background-color:e0e0d5;}
+
+.success {color:green;}

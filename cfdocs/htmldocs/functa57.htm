@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>QueryNew</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>QueryNew</h1>
+<h4></h4>
+<p>Creates an empty query (query object).</p>
+<h4></h4>
+<p>An empty query with a set of named columns, or an empty query. </p>
+<h4></h4>
+<p><a  href="functi16.htm#wp1099653">Query functions</a></p>
+<h4></h4>
+<pre><code><strong>QueryNew</strong></code>(<i>columnlist</i>)
+</pre><h4></h4>
+<p><a  href="functa55.htm#wp1110533"><code>QueryAddColumn</code></a><code>, </code><a  href="functa56.htm#wp1110633"><code>QueryAddRow</code></a><code>, </code><a  href="functa58.htm#wp1110745"><code>QuerySetCell</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>columnlist</p>
+</td>
+<td><p>A string or a variable that contains one. Delimited list of column names, or an empty string. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>If you specify an empty string, you can add a column to the query and populate its rows with the contents of a one-dimensional array using <code>QueryAddColumn</code>.</p>
+<h4></h4>
+<pre>&lt;h3&gt;QueryNew Example&lt;/h3&gt;
+&lt;p&gt;We will construct a new query with two rows:
+&lt;cfset myQuery = QueryNew(&quot;name, address, phone&quot;)&gt;
+&lt;!--- make some rows in the query ---&gt;
+&lt;cfset newRow = QueryAddRow(MyQuery, 2)&gt;
+&lt;!--- set the cells in the query ---&gt;
+&lt;cfset temp = QuerySetCell(myQuery, &quot;name&quot;, &quot;Fred&quot;, 1)&gt;
+&lt;cfset temp = QuerySetCell(myQuery, &quot;address&quot;, &quot;9 Any Lane&quot;, 1)&gt;
+&lt;cfset temp = QuerySetCell(myQuery, &quot;phone&quot;, &quot;555-1212&quot;, 1)&gt;
+&lt;cfset temp = QuerySetCell(myQuery, &quot;name&quot;, &quot;Jane&quot;, 2)&gt;
+&lt;cfset temp = QuerySetCell(myQuery, &quot;address&quot;, &quot;14 My Street&quot;, 2)&gt;
+&lt;cfset temp = QuerySetCell(myQuery, &quot;phone&quot;, &quot;555-1444&quot;, 2)&gt;
+&lt;!--- output the query ---&gt;
+&lt;cfoutput query = &quot;myQuery&quot;&gt;
+&lt;pre&gt;#name#   #address#   #phone#&lt;/pre&gt;
+&lt;/cfoutput&gt;   
+To get any element in the query, we can output it individually
+&lt;cfoutput&gt;
+   &lt;p&gt;#MyQuery.name[2]#'s phone number: #MyQuery.phone[2]#
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa57.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

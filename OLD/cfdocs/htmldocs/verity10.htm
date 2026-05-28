@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the Verity merge utility</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the Verity merge utility</h1>
+<p>The merge utility lets you combine multiple collections with identical schemas. This is useful for merging smaller collections built from different sources into one, large collection. Also, you can use the merge utility to break up the collection into smaller collections of a roughly uniform size.</p>
+<p><strong>Note: </strong>The Verity merge utility is available only in Windows.</p><p>Collections can be merged only if they have identical schemas. Collections can be merged if they have exactly the same set of style files (and style file entries).</p>
+<p>Breaking up a large collection helps to optimize search performance, because it allows many applications to perform multiple concurrent search requests over the different collections. After breaking up a large collection, you can also discard older collections to reclaim limited disk storage space.</p>
+<p>The merge executable, which starts the merge application, is located in the <i>cf_root</i>\lib\_nti40\bin directory.</p>
+<p>In the above location, <i>cf_root</i> refers to the ColdFusion MX root directory.</p>
+<p>For example:</p>
+<pre>c:\cfusionmx\lib\_nti40\bin\merge /common = c:\cfusionmx\lib\common
+</pre><p>To obtain help for the merge utility, enter the following command:</p>
+<pre>merge -help
+</pre><p><strong>Note: </strong>After running the merge utility, you must optimize the collection, using the mkvdk <code>-optimize</code> option.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/verity10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

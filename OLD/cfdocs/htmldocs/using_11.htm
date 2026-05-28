@@ -1,0 +1,123 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using Query of Queries with non-SQL record sets</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using Query of Queries with non-SQL record sets</h1>
+<p>A Query of Queries can operate on any CFML tag or function that returns a record set; you are not limited to operating on <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> results. You can perform queries on non-SQL record sets, such as a <a  href="tags-a20.htm#wp1097918"><code>cfdirectory</code></a> tag, Verity searches, a <a  href="tags-p69.htm#wp1100581"><code>cfldap</code></a> tag, and so on. </p>
+<p>The following example shows how a Query of Queries interacts with the record set of a Verity search. This example assumes that you have a valid Verity collection, called bbb, which contains documents with a target word, film, or its variants (films, filmed, filming). Change the name of the collection and the search criteria to as appropriate for your Verity collection. For more information on Verity, see <a  href="indexsea.htm#wp1164916">Building a Search Interface</a>.</p>
+<h4>To use Query of Queries with a Verity record set:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;QoQ and Verity&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;!--- master query: retrieve all documents from the bbb collection 
+that contain 'film' (or its stemmed variants); change values for 
+collection and criteria as needed for your Verity collection ---&gt;
+&lt;cfsearch name = &quot;quick&quot;
+   collection=&quot;bbb&quot; 
+   type = &quot;simple&quot;
+   criteria=&quot;film&quot;&gt;
+
+&lt;h3&gt;Master query dump:&lt;/h3&gt;
+&lt;cfdump var=&quot;#quick#&quot;&gt;
+
+&lt;!--- detail query: retrieve from the master query only those 
+documents with a score greater than a criterion (here, 
+0.7743) ---&gt;
+&lt;cfquery name=&quot;qoq&quot; dbtype=&quot;query&quot;&gt;
+   SELECT * from quick
+   WHERE quick.score &gt; 0.7743
+&lt;/cfquery&gt;
+
+&lt;h3&gt;Detail query dump:&lt;/h3&gt;
+&lt;cfdump var=&quot;#qoq#&quot;&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as qoq_verity.cfm in the myapps directory under the <i>web_root</i>.</li><li>In your web browser, enter the following URL to display the query results:</li><p>http://127.0.0.1/myapps/qoq_verity.cfm</p>
+<p>The following figure shows how the output appears:</p>
+<br />
+<img src="images/verity_4.jpg" alt="Using a query of queries with a Verity data set" border="0" hspace="0" vspace="0"/>
+<br />
+<p><strong>Note: </strong>This figure shows a collapsed master query output and an expanded detail query output. Click an output to expand or collapse it.</p><p>The first <a  href="tags-p21.htm#wp1734655"><code>cfdump</code></a> tag shows the master query, which retrieves all records. The second <code>cfdump</code> shows the Query of Queries results.</p>
+<p><strong>Tip: </strong>Adjust the score criterion of the detail query to reflect the contents of your collection.</p></ol><p>The next example shows how a Query of Queries combines record sets from a <code>cfdirectory</code> tag, which is limited to retrieval of one file type per use.</p>
+<h4>To use Query of Queries to combine record sets:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Images Folder&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h2&gt;Image Retrieval with QoQ&lt;/h2&gt; 
+&lt;!--- set the images directory ---&gt;
+&lt;cfset dir = (&quot;C:\pix\&quot;)&gt;
+
+&lt;!--- retrieve all GIFs ---&gt;
+&lt;cfdirectory name=&quot;GetGIF&quot;
+  action=&quot;list&quot;
+  directory=&quot;#dir#&quot;
+  filter=&quot;*.gif&quot;&gt;
+
+&lt;!--- retrieve all JPGs ---&gt;
+&lt;cfdirectory name=&quot;GetJPG&quot;
+  action=&quot;list&quot;
+  directory=&quot;#dir#&quot;
+  filter=&quot;*.jpg&quot;&gt;
+  
+&lt;!--- join the queries with a UNION in a QoQ (cfdirectory 
+         automatically returns the directory name as &quot;Name&quot;) ---&gt;
+&lt;cfquery dbtype=&quot;query&quot; name=&quot;GetBoth&quot;&gt;
+  SELECT * FROM GetGIF
+  UNION 
+  SELECT * FROM GetJPG
+  ORDER BY Name
+&lt;/cfquery&gt;
+
+&lt;!--- display output in a linked, ordered list ---&gt;
+&lt;cfoutput&gt;
+  &lt;p&gt;The &lt;strong&gt;#dir#&lt;/strong&gt; directory contains #GetBoth.RecordCount#<br />images:&lt;br&gt;
+  &lt;ol&gt;
+    &lt;cfloop query=&quot;GetBoth&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;../images/#Name#&quot;&gt;#GetBoth.Name#&lt;/a&gt;&lt;br&gt;
+    &lt;/cfloop&gt;  
+  &lt;/ol&gt;
+&lt;/cfoutput&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as qoq_cfdirectory.cfm in the myapps directory under the <i>web_root</i>.</li><li>In your web browser, enter the following URL to display the query results:</li><p>http://127.0.0.1/myapps/qoq_cfdirectory.cfm</p>
+<p>The following figure shows how the output appears:</p>
+<br />
+<img src="images/qoq_uni2.jpg" alt="Using query of queries to combine record sets" border="0" hspace="0" vspace="0"/>
+<br />
+</ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

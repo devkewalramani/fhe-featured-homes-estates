@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Built-in functions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Built-in functions</h1>
+<p>ColdFusion built-in functions perform a variety of tasks, including, but not limited to, the following:</p>
+<ul><li>Creating and manipulating complex data variables, such as arrays, lists, and structures</li>
+<li>Creating and manipulating queries</li>
+<li>Creating, analyzing, manipulating, and formatting strings and date and time values</li>
+<li>Evaluating the values of dynamic data </li>
+<li>Determining the type of a variable value</li>
+<li>Converting data between formats</li>
+<li>Performing mathematical operations</li>
+<li>Getting system information and resources</li>
+</ul><p>For alphabetical and categorized lists of ColdFusion functions, see <a  href="function.htm#wp3082862">ColdFusion Functions</a> in <i>CFML Reference</i>.</p>
+<p>You use built-in functions throughout ColdFusion pages. Built-in functions are frequently used in a <a  href="tags-pc5.htm#wp1103445"><code>cfset</code></a> or <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> tag to prepare data for display or further use. For example, the following line displays today's date in the format October 12, 2001:</p>
+<pre>&lt;cfoutput&gt;#DateFormat(Now(), &quot;mmmm d, yyyy&quot;)#&lt;/cfoutput&gt;
+</pre><p>Note that this code uses two <i>nested</i> functions. The <a  href="functa47.htm#wp1110012"><code>Now</code></a> function returns a ColdFusion date-time value representing the current date and time. The <a  href="functi59.htm#wp1103264"><code>DateFormat</code></a> function takes the value returned by the <code>Now</code> function and converts it to the desired string representation.</p>
+<p>Functions are also valuable in CFScript scripts. ColdFusion does not support ColdFusion tags in CFScript, so you must use functions to access ColdFusion functionality in scripts.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/element9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

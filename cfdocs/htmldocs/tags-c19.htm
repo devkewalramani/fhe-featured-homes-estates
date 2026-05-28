@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfupdate</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfupdate</h1>
+<h4></h4>
+<p>Updates records in a data source from data in a ColdFusion form or form Scope.</p>
+<h4></h4>
+<p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cfupdate <br />   dataSource = &quot;ds_name&quot;<br />   tableName = &quot;table_name&quot;<br />   tableOwner = &quot;name&quot;<br />   tableQualifier = &quot;qualifier&quot;<br />   username = &quot;username&quot;<br />   password = &quot;password&quot;<br />   formFields = &quot;field_names&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p66.htm#wp1100472"><code>cfinsert</code></a><code>, </code><a  href="tags-b16.htm#wp1102102"><code>cfprocparam</code></a><code>, </code><a  href="tags-b17.htm#wp1102246"><code>cfprocresult</code></a><code>, </code><a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a><code>, </code><a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a><code>, </code><a  href="tags-pc9.htm#wp2607555"><code>cfstoredproc</code></a><code>, </code><a  href="tags-c15.htm#wp1104164"><code>cftransaction</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Deprecated the <code>connectString</code>, <code>dbName</code>, <code>dbServer</code>, <code>dbtype, provider</code> and <code>providerDSN</code> attributes. They do not work, and might cause an error, in releases later than ColdFusion 5. </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>dataSource</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of the data source that contains the table.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>tableName</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of table to update. </p>
+<ul><li>For ORACLE drivers, must be uppercase.</li>
+<li>For Sybase driver: case-sensitive; must be in same case as used when the table was created</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>tableOwner</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>For data sources that support table ownership (for example, SQL Server, Oracle, Sybase SQL Anywhere), the table owner.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>tableQualifier</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>For data sources that support table qualifiers. The purpose of table qualifiers is as follows:</p>
+<ul><li>SQL Server and Oracle: name of database that contains table</li>
+<li>Intersolv dBASE driver: directory of DBF files</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>username</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Overrides <code>username</code> value specified in ODBC setup.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>password</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Overrides <code>password</code> value specified in ODBC setup.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>formFields</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>(all on form, except keys)</p>
+</td>
+<td><p>Comma-delimited list of form fields to update.</p>
+<p>If a form field is not matched by a column name in the database, ColdFusion throws an error. </p>
+<p>The formFields lies must include the database table primary key field, which must be present in the form. It can be hidden. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of CFUPDATE to change
+records in a datasource. ---&gt;
+&lt;!--- if course_ID has been passed to this form, then
+perform the update on that record in the datasource ---&gt;
+
+&lt;cfif IsDefined(&quot;form.Course_ID&quot;)&gt;
+   &lt;!--- check that course_id is numeric ---&gt;
+      &lt;cfif Not IsNumeric(form.Course_ID)&gt;
+         &lt;cfabort&gt;
+      &lt;/cfif&gt;
+   &lt;!--- Now, do the update ---&gt;
+   &lt;cfupdate datasource=&quot;cfsnippets&quot;
+      tablename=&quot;Courses&quot; 
+      formfields=&quot;Course_ID,Number,Descript&quot;&gt;
+&lt;/cfif&gt;
+
+&lt;!--- Perform a query to reflect any updated information if Course_ID is passed
+through a url, we are selecting a record to update ... select only that 
+record with the WHERE clause. ---&gt;
+&lt;cfquery name=&quot;GetCourseInfo&quot; DATASOURCE=&quot;cfsnippets&quot;&gt;
+   SELECT Course_Number, Course_ID, Descript
+   FROM Courses
+      &lt;cfif IsDefined(&quot;url.Course_ID&quot;)&gt;
+         WHERE Course_ID = #Trim(url.Course_ID)#
+      &lt;/cfif&gt;
+   ORDER by Course_Number
+&lt;/cfquery&gt;
+&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;CFUPDATE Example&lt;/title&gt;
+   &lt;cfset css_path = &quot;../../css&quot;&gt;
+   &lt;cfinclude template=&quot;../../resource/include/mm_browsersniff.cfm&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;H3&gt;CFUPDATE Example&lt;/H3&gt;
+&lt;!--- If we are updating a record, don&#39;t show the entire list. ---&gt;
+&lt;cfif IsDefined(&quot;url.Course_ID&quot;)&gt;
+   &lt;form method=&quot;post&quot; action=&quot;index.cfm&quot;&gt;
+   &lt;H3&gt;You can alter the contents of this record, and then click &quot;Update&quot; 
+      to use CFUPDATE and alter the database&lt;/H3&gt;
+   &lt;P&gt;Course Number &lt;INPUT TYPE=&quot;Text&quot; name=&quot;Number&quot; value=&quot;&lt;cfoutput&gt;#Trim(GetCourseInfo.Course_Number)#&lt;/cfoutput&gt;&quot;&gt;
+   &lt;P&gt;Course Description&lt;BR&gt;
+   &lt;textarea name=&quot;Descript&quot; cols=&quot;40&quot; rows=&quot;5&quot;&gt;
+      &lt;cfoutput&gt;#Trim(GetCourseInfo.Descript)#&lt;/cfoutput&gt;
+   &lt;/textarea&gt;&lt;br&gt;
+   &lt;input type=&quot;Hidden&quot; NAME=&quot;Course_ID&quot;
+      value=&quot;&lt;cfoutput&gt;#Trim(GetCourseInfo.Course_ID)#&lt;/cfoutput&gt;&quot;&gt;
+   &lt;p&gt;&lt;input type=&quot;Submit&quot; value=&quot;Click to Update&quot;&gt;
+   &lt;/form&gt;
+
+&lt;cfelse&gt;
+   &lt;!--- Show the entire record set in CFTABLE form ---&gt;
+   &lt;cftable query=&quot;GetCourseInfo&quot; htmltable colheaders&gt;
+      &lt;cfcol text=&quot;&lt;a href=&#39;index.cfm?Course_ID=#Trim(Course_ID)#&#39;&gt;Edit Me&lt;/a&gt;&quot; 
+         width=10 header=&quot;Edit&lt;br&gt;this Entry&quot;&gt;
+      &lt;cfcol text=&quot;#Trim(Course_Number)#&quot; WIDTH=&quot;4&quot; HEADER=&quot;Course Number&quot;&gt;
+      &lt;cfcol text=&quot;#Trim(Descript)#&quot; WIDTH=100 HEADER=&quot;Course Description&quot;&gt;
+   &lt;/cftable&gt;
+&lt;/cfif&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

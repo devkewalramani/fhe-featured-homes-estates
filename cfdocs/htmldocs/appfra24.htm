@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the cfcache tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the cfcache tag</h1>
+<p>You tell ColdFusion to cache the page results by putting a <a  href="tags-pa8.htm#wp1097532"><code>cfcache</code></a> tag on your ColdFusion page above code that outputs text. The tag lets you specify the following information:</p>
+<ul><li>Whether to cache the page results on the server, the client system, or both. The default is both. The default is optimal for pages that are identical for all users. If the pages contain client-specific information, or are secured with ColdFusion user security, set the <code>action</code> attribute in the <code>cfcache</code> tag to <code>ClientCache</code>.</li>
+<li>The directory on the server in which to store the cached pages. The default directory is <i>cf_root</i>/cache. It is a good practice to create a separate cache directory for each application. Doing so can prevent the <code>cfcache</code> tag <code>flush</code> action from inappropriately flushing more than one application's caches at a time.</li>
+<li>The time span indicating how long the page lasts in the cache from when it is stored until it is automatically flushed.</li>
+</ul><p>You can also specify several attributes for accessing a cached page on the web server, including a user name and password (if required by the web server), the port, and the protocol (HTTP or HTTPS) to use to access the page.</p>
+<p>Place the <code>cfcache</code> tag above any code on your page that generates output, typically at the top of the page body. For example, the following tag tells ColdFusion to cache the page on both the client and the server. On the server, the page is cached in the e:/temp/page_cache directory. ColdFusion retains the cached page for one day.</p>
+<pre>&lt;cfcache timespan=&quot;#CreateTimespan(1, 0, 0, 0)#&quot; directory=&quot;e:/temp/page_cache&quot;&gt;
+</pre><p><strong>Caution: </strong>If your Application.cfm page displays text; for example, if it includes a header page, use the <code>cfcache</code> tag on the Application.cfm page in addition to the pages that you cache. Otherwise, ColdFusion displays the Application.cfm page output twice on each cached page.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appfra24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

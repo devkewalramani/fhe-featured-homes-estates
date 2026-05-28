@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Try/catch code rules and recommendations</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Try/catch code rules and recommendations</h1>
+<p>Follow these rules and recommendations when you use <code>cftry</code> and <code>cfcatch</code> tags:</p>
+<ul><li>The <code>cfcatch</code> tags must follow all other code in a <code>cftry</code> tag body.</li>
+<li>You can nest <code>cftry</code> blocks. For example, the following structure is valid:</li>
+<pre>&lt;cftry&gt;
+   code that may cause an exception
+   &lt;cfcatch ...&gt;
+      &lt;cftry&gt;
+         First level of exception handling code
+         &lt;cfcatch ...&gt;
+            Second level of exception handling code
+         &lt;/cfcatch
+      &lt;/cftry&gt;
+   &lt;/cfcatch&gt;
+&lt;/cftry&gt;</pre> 
+<p>If an exception occurs in the first level of exception-handling code, the inner <code>cfcatch</code> block can catch and handle it. (An exception in a <code>cfcatch</code> block cannot be handled by <code>cfcatch</code> blocks at the same level as that block.)</p>
+<li>ColdFusion always responds to the latest exception that gets raised. For example, if code in a <code>cftry</code> block causes an exception that gets handled by a <code>cfcatch</code> block, and the <code>cfcatch</code> block causes an exception that has no handler, ColdFusion will display the default error message for the exception in the <code>cfcatch</code> block, and you will not be notified of the original exception.</li>
+<li>If an exception occurs when the current tag is nested inside other tags, the CFML processor checks the entire stack of open tags until it finds a suitable <code>cftry/cfcatch</code> combination or reaches the end of the stack.</li>
+<li>Use <code>cftry</code> with <code>cfcatch</code> to handle exceptions based on their point of origin within an application page, or based on diagnostic information.</li>
+<li>The entire <code>cftry</code> tag, including all its <code>cfcatch</code> tags, must be on a single ColdFusion page. You cannot put the <code>&lt;cftry&gt;</code> start tag on one page and have the <code>&lt;/cftry&gt;</code> end tag on another page.</li>
+<li>For cases when a <code>cfcatch</code> block is not able to successfully handle an error, consider using the <a  href="tags-a27.htm#wp1102913"><code>cfrethrow</code></a> tag, as described in <a  href="errors37.htm#wp1133574">Using the cfrethrow tag</a>.</li>
+<li>If an exception can be safely ignored, use a <code>cfcatch</code> tag with no body; for example:</li>
+<pre><code>&lt;cfcatch Type = Database /&gt;</code></pre><li>In particularly problematic cases, you might enclose an exception-prone tag in a specialized combination of <code>cftry</code> and <code>cfcatch</code> tags to immediately isolate the tag&#39;s exceptions.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

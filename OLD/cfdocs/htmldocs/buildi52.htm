@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using inheritance and the Super keyword</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using inheritance and the Super keyword</h1>
+<p>Component inheritance and the Super keyword are two important tools for creating structured, object-oriented ColdFusion components. </p>
+<ul><li>Component inheritance lets you create a single, typically more general, base component and reuse this code in multiple, typically more specific, subclasses that are derived from the base component. Each subclass does not have to redefine the code in the base component, but can override it if necessary.</li>
+<li>The Super keyword lets a component that overrides a base component method execute the original base component method. This technique lets your subclassed component override a method without losing the ability to call the original version of the method.</li>
+</ul><p>The following sections describe these coding techniques in greater detail.</p>
+<h4>Using component inheritance</h4>
+<p>Component inheritance lets you import component methods and properties from one component into another component. Inherited components share any component methods or properties that they inherit from other components, and ColdFusion MX initializes instance data in the parent CFC when you instantiate the CFC that extends it. </p>
+<p>When using component inheritance, inheritance should define an <i>is a</i> relationship between components. For example, a component named president.cfc inherits its methods and properties from manager.cfc, which inherits its methods and properties from employee.cfc. In other words, president.cfc <i>is a</i> manager.cfc; manager.cfc <i>is an</i> employee.cfc; and president.cfc <i>is an</i> employee.cfc.</p>
+<p>When CFC B extends CFC A, CFC A is called the <i>base</i> or parent component; CFC B is called the the <i>sub</i> or child component.</p>
+<p><strong>Note: </strong>When you use a component that extends another component, the This scope is not available in the base (parent) component. Therefore, any component that you extend must not access the contents of the This scope. However, a component that extends another component, and is not itself extended, has full access to the This scope. </p><h4>To use component inheritance:</h4>
+<ol><li>Open the corpQuery.cfc file, and modify the code so that it appears as follows, or create a new corpQuery.cfc with the following contents:</li><pre><strong>&lt;cfcomponent extends=&quot;appResources.components.tellTime&quot;&gt;</strong>
+   &lt;cffunction name=&quot;getEmp&quot; returnType=&quot;query&quot;&gt;
+   &lt;cfargument name=&quot;lastName&quot; required=&quot;yes&quot;&gt;    
+       &lt;cfquery name=&quot;empQuery&quot; datasource=&quot;ExampleApps&quot; dbtype=&quot;ODBC&quot;&gt;
+          SELECT LASTNAME, FIRSTNAME, EMAIL
+          FROM tblEmployees
+         WHERE LASTNAME LIKE '#arguments.lastName#'
+       &lt;/cfquery&gt;
+       &lt;cfif empQuery.recordcount LT 1&gt;
+          &lt;cfthrow type=&quot;noQueryResult&quot; 
+            message=&quot;No results were found. Please try again.&quot;&gt;
+         &lt;cfelse&gt;
+              &lt;cfreturn empQuery&gt;
+         &lt;/cfif&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<p>In the example, the <a  href="tags-a16.htm#wp3350776">cfcomponent</a> tag's <code>extends</code> attribute points to the <code>tellTime</code> component. </p>
+<li>If you do not already have a tellTime.cfc with a <code>getLocalTime</code> method, create one with the following contents, in the same directory as the corpQuery.cfc:</li><pre>&lt;cfcomponent&gt;
+   &lt;cffunction name=&quot;getLocalTime&quot;&gt;
+      &lt;cfoutput&gt;#TimeFormat(now())#&lt;/cfoutput&gt;   
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<li>Create a ColdFusion page with the following code, and save it as inherit.cfm in your web root directory: </li><pre>&lt;cfinvoke component=&quot;corpQuery&quot; method=&quot;getEmp&quot; lastName=&quot;gilson&quot;&gt;
+&lt;cfinvoke component=&quot;corpQuery&quot; method=&quot;getLocalTime&quot;&gt;</pre> 
+</ol><p>When you execute the inherit.cfm file, the <code>getLocalTime</code> component method executes even though it is invoked using the corpQuery component.</p>
+<h4>Using component.cfc</h4>
+<p>All CFCs automatically extend the ColdFusion WEB-INF\cftags\component.cfc component. (WEB-INF is in the <i>cf_root</i>/wwwroot directory on ColdFusion configured with an embedded J2EE server. It is in the <i>cf_root</i> directory when you deploy ColdFusion on a J2EE server.) This CFC is distributed as a zero-length file. You can use it for any core methods or properties that you want <i>all</i> CFCs in your ColdFusion application server instance to inherit. </p>
+<h4>Using the Super keyword</h4>
+<p>You use the <i>Super</i> keyword only on CFCs that use the Extends attribute to extend another CFC. Unlike ColdFusion scopes, it is not used for variables; it is only used for CFC methods, and it is not available on ColdFusion pages that invoke CFCs. </p>
+<p>The Super keyword lets you refer to original, base component, versions of methods that the current component extends. Therefore if CFC B extends CFC A, and CFC B overrides some of the methods in CFC A, CFC B can use the original versions of the overridden methods, as defined in CFC A, by prefixing the method name with Super. </p>
+<p>For example, assume the following:</p>
+<ul><li>CFC B extends CFC A.</li>
+<li>CFC A defines a Remove method that removes spaces from text.</li>
+<li>CFC B defines a Replace method that removes invalid characters.</li>
+</ul><p>With these functions, in CFC B, you can invoke <code>Replace(StringVar=&quot;some str%^ing&quot;)</code> to replace invalid characters in your text. CFC B could call <code>Super.Replace(StringVar=Arguments.StringVar)</code> to remove the spaces before removing other invalid characters. </p>
+<p>Included pages can use the Super keyword. </p>
+<h4>Super keyword limitations</h4>
+<p>The following limitations apply to the use of the Super keyword:</p>
+<ul><li>The Super keyword supports only one level of inheritance. If you use multiple levels of inheritance, you can only use the Super keyword to access the current component's immediate parent. For example, if C.cfc extends B.cfc and B.cfc extends A.cfc, you can use Super.myFunc in C.cfc to invoke the version of myFunc that is defined in B.cfc. You cannot use Super.Super.cfc to invoke the version of myFunc that is defined in A.cfc. To get around this limitation, you could define a super_MyFunc method in B.cfc that invokes Super.myFunc. The C.cfc could then invoke Super.super_MyFunc. </li>
+<li>Because base components do not have access to the This scope, you cannot use the Super keyword for any method that uses a variable in the This scope.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi52.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

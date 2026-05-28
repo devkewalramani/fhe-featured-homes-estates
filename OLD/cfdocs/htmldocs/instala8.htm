@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Installing the J2EE configuration with JRun</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Installing the J2EE configuration with JRun</h1>
+<p>When deploying ColdFusion MX as an enterprise application and installing JRun 4 as part of the installation procedure, the installation wizard performs the following actions:</p>
+<ul><li>Installs JRun 4.</li>
+<li>Creates a JRun server named cfusion (in addition to the default, admin, and samples JRun servers, which are part of the default JRun installation).</li>
+<li>(Windows) Creates and starts Windows services for the admin, default, and cfusion JRun servers.</li>
+<li>Deploys the ColdFusion MX EAR in the JRun cfusion server.</li>
+<li>Configures <i>jrun_root</i>/bin/jvm.config, as appropriate for the platform.</li>
+<li>(Optional) Configures the JRun cfusion server for use with an external web server. In Windows, the installation wizard runs the Web Server Configuration Tool. On UNIX, the installation wizard creates a shell script that you can run to execute the Web Server Configuration Tool with the settings specified in the installation wizard.</li>
+<p><strong>Note: </strong>The default JRun web server port for the cfusion server is 8300.</p></ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instala8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

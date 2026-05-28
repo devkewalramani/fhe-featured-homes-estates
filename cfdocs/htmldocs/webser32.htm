@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using your web server to control access</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using your web server to control access</h1>
+<p>Most web servers, including IIS and Apache, implement directory access protection using the basic HTTP authentication mechanism. When a client attempts to access one of the resources under a protected directory, and has not properly authenticated, the web server automatically sends back an authentication challenge, typically an HTTP Error 401 Access Denied error. </p>
+<p>In response, the client's browser opens a login prompt containing a username and password field. When the user submits this information, the browser sends it back to the web server. If authentication passes, the web server allows access to the directory. The browser also caches the authentication data as long as it is open, so subsequent requests automatically include the authentication data. </p>
+<p>Web service clients can also pass the username and password information as part of the request. The <a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a> tag includes the <code>username</code> and <code>password</code> attributes that let you pass login information to a web server using HTTP basic authentication. You can include these attributes when invoking a web service, as the following example shows:</p>
+<pre>&lt;cfinvoke 
+   webservice = &quot;http://some.wsdl&quot;
+   returnVariable = &quot;foo&quot;
+   ...
+<strong>   username=&quot;aName&quot;</strong>
+<strong>   </strong><code><strong>password=&quot;aPassword&quot;</strong></code>&gt;
+&lt;cfoutput&gt;#foo#&lt;/cfoutput&gt;</pre> 
+<p>ColdFusion inserts the username/password string in the <code>authorization</code> request header as a base64 binary encoded string, with a colon separating the username and password. This method of passing the username/password is compatible with the HTTP basic authentication mechanism used by web servers. </p>
+<p>The ColdFusion MX Administrator lets you predefine web services. As part of defining the web service, you can specify the username and password that ColdFusion includes as part of the request to the web service. Therefore, you do not have to encode this information using the <code>cfinvoke</code> tag. For information on defining a web service in the ColdFusion MX Administrator, see <a  href="webser22.htm#wp1199304">Configuring web services in the ColdFusion MX Administrator</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

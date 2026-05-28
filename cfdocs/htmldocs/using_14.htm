@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using joins</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using joins</h1>
+<p>A join operation uses a single SELECT statement to return a result set from multiple tables. The re are two main types of JOIN operations:</p>
+<ul><li><strong>INNER JOIN</strong>&#160;includes in the result set only records that are present in both tables</li>
+<li><strong>OUTER JOIN</strong>&#160;includes in the result set all records in one of the tables.</li>
+</ul><p>ColdFusion does not support OUTER JOINs, nor does it support the INNER JOIN syntax, as the following example shows:</p>
+<pre>SELECT Dog_ID, Breed_ID,
+FROM Dogs INNER JOIN Breed
+ON Dogs.Dog_ID = Breed.Dog_ID;
+</pre><p>ColdFusion supports INNER JOINs between two tables, as the following example shows. This operation is the most common type of join.</p>
+<pre>SELECT Dog_ID, Breed_ID
+FROM Dogs, Breed
+WHERE Dogs.Dog_ID = Breed.Dog_ID;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

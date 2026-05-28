@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About persistent scope variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About persistent scope variables</h1>
+<p>ColdFusion MX provides four variable scopes, described in the following table, that let you maintain data that must be available to multiple applications or users or must last beyond the scope of the current request.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable scope
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Client </p>
+</td>
+<td><p>Contains variables that are available for a single client browser over multiple browser sessions in an application. For information about browser sessions, see, <a  href="shared28.htm#wp1181066">What is a session?</a>.</p>
+<p>Useful for client-specific information, such as client preferences, that you want to store for a significant period of time.</p>
+<p>Data is stored as cookies, database entries, or Registry values. Client variables can time out after an extended period. </p>
+<p>Although do not have to use the Client scope prefix in the variable name, code that uses the prefix is more efficient and easier to maintain.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Session </p>
+</td>
+<td><p>Contains variables that are available for a single client browser for a single browser session in an application. </p>
+<p>Useful for client-specific information, such as shopping cart contents, that you want to persist while the client is visiting your application.</p>
+<p>Data is stored in memory and times out after a period of inactivity or when the server shuts down. </p>
+<p>ColdFusion MX Administrator lets you select between two kinds of session management, Standard ColdFusion Session management and J2EE session management. For information about types of session management, see, <a  href="shared29.htm#wp1162204">ColdFusion and J2EE session management</a></p>
+<p>You must use the Session scope prefix in the variable name.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Application </p>
+</td>
+<td><p>Contains variables that are available to all pages in an application for all clients. </p>
+<p>Useful for application-specific information, such as contact information, that can vary over time and should be stored in a variable.</p>
+<p>Data is stored in memory and times out after a period of inactivity or when the server shuts down.</p>
+<p>You must use the Application scope prefix in the variable name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Server </p>
+</td>
+<td><p>Contains variables that are available to all applications in a server and all clients. </p>
+<p>Useful for information that applies to all pages on the server, such as an aggregate page-hit counter.</p>
+<p>Data is stored in memory. The variables do not time out, but you can delete variables you create, and all server variables are automatically deleted when the server stops running.</p>
+<p>You must use the Server scope prefix in the variable name.</p>
+</td>
+</tr>
+</table>
+<p>The following sections provide information that is common to all or several of these variables. Later sections describe how to use the Client, Session, Application, and Server scopes in your applications, and provide detailed information about locking code.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/sharedv2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

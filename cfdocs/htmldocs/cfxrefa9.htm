@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>getColumnIndex</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>getColumnIndex</h1>
+<h4></h4>
+<p>Returns the index of the column, or 0 if no such column exists. </p>
+<h4></h4>
+<p><a  href="cfxrefa6.htm#wp1096914">Query interface</a></p>
+<h4></h4>
+<pre>public int getColumnIndex(String <code><i>name</i></code>)
+</pre><h4></h4>
+<p><a  href="cfxrea10.htm#wp1114329"><code>getColumns</code></a>, <a  href="cfxrea11.htm#wp1115058"><code>getData</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Name of column to get index of (lookup is case-insensitive) </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example retrieves the index of the EMAIL column and uses it to output a list of the addresses contained in the column:</p>
+<pre>// Get the index of the EMAIL column
+int iEMail = query.getColumnIndex( &quot;EMAIL&quot; ) ;
+
+// Iterate over the query and output list of addresses
+int nRows = query.getRowCount() ;
+for( int iRow = 1; iRow &lt;= nRows; iRow++ )
+{
+   response.write( query.getData( iRow, iEMail ) + &quot;&lt;BR&gt;&quot; ) ;
+} 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxrefa9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

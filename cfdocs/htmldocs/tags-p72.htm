@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cflog</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cflog</h1>
+<h4></h4>
+<p>Writes a message to a log file. </p>
+<h4></h4>
+<p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+<h4></h4>
+<pre>&lt;cflog <br />   text = &quot;text&quot;<br />   log = &quot;log type&quot;<br />   file = &quot;filename&quot;<br />   type = &quot;message type&quot;<br />   application = &quot;application name yes or no&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-a14.htm#wp1097607"><code>cfcol</code></a><code>, </code><a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a><code>, </code><a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a><code>, </code><a  href="tags-c11.htm#wp1103885"><code>cftable</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: Deprecated the <code>thread</code>, <code>date</code>, and <code>time</code> attributes. They might not work, and might cause an error, in later releases. (In earlier releases, these attributes determined whether the respective data items were output to the log. In ColdFusion MX, this data is always output.) </p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>text</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message text to log. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>log</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If you omit the <code>file</code> attribute, writes messages to standard log file. Ignored, if you specify <code>file</code> attribute. </p>
+<ul><li>Application: writes to Application.log, normally used for application-specific messages.</li>
+<li>Scheduler: writes to Scheduler.log, normally used to log the execution of scheduled tasks.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>file</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Message file. Specify only the main part of the filename. For example, to log to the Testing.log file, specify &quot;Testing&quot;. </p>
+<p>The file must be located in the default log directory. You cannot specify a directory path. If the file does not exist, it is created automatically, with the suffix .log.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Information</p>
+</td>
+<td><p>Type (severity) of the message: </p>
+<ul><li>Information</li>
+<li>Warning</li>
+<li>Error</li>
+<li>Fatal Information</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>application</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><ul><li>Yes: log application name, if it is specified in a <code>cfapplication</code> tag.</li>
+<li>No</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag logs custom messages to standard or custom log files. You can specify a file for the log message or send messages to the default application or scheduler log. The log message can include ColdFusion expressions. Log files must have the suffix .log and must be located in the ColdFusion log directory. </p>
+<p>Log entries are written as comma-delimited lists with these fields:</p>
+<ul><li>type</li>
+<li>coio</li>
+<li>date</li>
+<li>time</li>
+<li>application</li>
+<li>text</li>
+</ul><p>Values are enclosed in double quotation marks. If you specify <code>No</code> for the <code>application</code> attribute, the corresponding entry in the list is empty.</p>
+<p>You can disable <code>cflog</code> tag execution. For more information, see the ColdFusion Administrator, Basic Security page. </p>
+<p>The following example logs the name of a user that logs on an application. The message is logged to the file myAppLog.log in the ColdFusion log directory. It includes the date, time, and thread ID, but not the application name. </p>
+<pre>&lt;Cflog file=&quot;myAppLog&quot; application=&quot;No&quot;
+   text=&quot;User #Form.username# logged on.&quot;&gt;
+</pre><p>For example, if a user enters &quot;Sang Thornfield&quot; in a form's username field, this entry is added to the myApplog.log file entry:</p>
+<p>&quot;Information&quot;,&quot;153&quot;,&quot;02/28/01&quot;,&quot;14:53:40&quot;,,&quot;User Sang Thornfield logged on.&quot; </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p72.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

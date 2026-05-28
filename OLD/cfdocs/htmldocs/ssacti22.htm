@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About the CF.query record set</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About the CF.query record set</h1>
+<p>The <code>CF.query</code> function returns a RecordSet object, which is an instance of the RecordSet class of objects. The RecordSet class provides a wide range of functions for handling record set data. </p>
+<p>You use methods in the RecordSet ActionScript class in your client-side ActionScript to change data returned in the <code>CF.query</code> record set. </p>
+<p>Currently, the following methods are available in the RecordSet class:</p>
+:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Method
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>addItem</p>
+</td>
+<td><p>Appends a record to the end of the specified RecordSet</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>addItemAt</p>
+</td>
+<td><p>Inserts a record at the specified index</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>addView</p>
+</td>
+<td><p>Requests notification of changes in a RecordSet object's state</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>filter</p>
+</td>
+<td><p>Creates a new RecordSet object that contains selected records from the original RecordSet object</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>getColumnNames</p>
+</td>
+<td><p>Returns the names of all the columns of the RecordSet</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>getItemAt</p>
+</td>
+<td><p>Retrieves a record from a RecordSet object</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>getItemID</p>
+</td>
+<td><p>Gets the unique ID corresponding to a record</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>getLength</p>
+</td>
+<td><p>Returns the total number of records in a RecordSet object</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>getNumberAvailable</p>
+</td>
+<td><p>Returns the number of records that have been downloaded from the server</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>isFullyPopulated</p>
+</td>
+<td><p>Determines whether a RecordSet object can be edited or manipulated</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>isLocal</p>
+</td>
+<td><p>Determines whether a RecordSet object is local or server-associated</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>removeAll</p>
+</td>
+<td><p>Removes all records from the RecordSet object</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>removeItemAt</p>
+</td>
+<td><p>Removes a specified record</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>replaceItemAt</p>
+</td>
+<td><p>Replaces the entire contents of a record</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>setDeliveryMode</p>
+</td>
+<td><p>Changes the delivery mode of a server-associated record set</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>setField</p>
+</td>
+<td><p>Replaces one field of a record with a new value</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>sort</p>
+</td>
+<td><p>Sorts all records by a specified compare function</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>sortItemsBy</p>
+</td>
+<td><p>Sorts all the records by a selected field</p>
+</td>
+</tr>
+</table>
+<p>These functions are available for every RecordSet object returned by the <code>CF.query</code> function to the Flash MX client. You invoke these functions as follows:</p>
+<pre>objectName.functionName();
+</pre><p>For example, in the result function that you create to handle record set data returned by the <code>CF.query</code> function, you can reference the database column names returned in the record set using the <code>getColumnNames</code> RecordSet function:</p>
+<pre>function selectData_Result ( result )
+{
+   //result holds the query data; employeesView is a Flash list box
+   stringOutput.text = result.getColumnNames();
+   _root.employeesView.setDataProvider(result);
+}
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/ssacti22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

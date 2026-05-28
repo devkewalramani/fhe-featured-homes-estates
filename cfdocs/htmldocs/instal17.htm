@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Configuration</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Configuration</h1>
+<p>After you deploy the ColdFusion MX application, you define JVM arguments. Each J2EE application server has a different method of defining JVM arguments. Depending on your server, you can update variables in a batch file or shell script, define arguments in an administrative interface, modify the java.library.path JVM argument directly, or modify the system path directly. You define two types of JVM arguments:</p>
+<ul><li>Platform-specific items for the <code>java.library.path</code> argument.</li>
+<li>Java arguments for the <code>java.args</code> argument.</li>
+</ul><p><strong>Note: </strong>When running JRun 4, you configure these settings through the Settings panel of the JRun Management Console (JMC) or by using a text editor to modify the <i>jrun_root</i>/bin/jvm.config file.</p><p>After you deploy the ColdFusion MX for J2EE application, you can run basic ColdFusion pages and start the ColdFusion MX Administrator. However, certain types of ColdFusion MX functionality are performed through platform-specific binary files (that is, compiled C++ files, not Java bytecode), which are provided for Windows, Solaris, and Linux. In addition, some of these features require server-specific environment settings. The following list includes platform-specific functionality and the steps you must perform to enable their use:</p>
+<ul><li><strong>Verity</strong>&#160; Add Verity binary directories to the JVM&#39;s native library path (<code>java.library.path</code>). The directories are as follows:</li>
+<pre>WEB-INF/cfusion/lib 
+WEB-INF/cfusion/lib/<i>platform</i>/bin (where <i>platform</i> is _nti40, _solaris, or _ilnx21) </pre> 
+<li><strong>Verity and C++ CFX support&#160;</strong>Add WEB-INF/cfusion/lib to the JVM's classpath.</li>
+<li><strong>COM (Windows only)</strong>&#160;Add jIntegra binary directories to the JVM's native library path (<code>java.library.path</code>). The directories are as follows:</li>
+<pre>WEB-INF/cfusion/jintegra/bin
+WEB-INF/cfusion/jintegra/bin/international</pre> 
+<li><strong>Microsoft Access for Unicode database driver and cfreport (Windows only)</strong>&#160;Add WEB-INF/cfusion/lib to the JVM's classpath. </li>
+</ul><p><strong>Note: </strong>If your J2EE server runs on an operating system other than Windows, Solaris, or Linux, you can still run ColdFusion MX, but the functionality in the previous list is unavailable. For a complete list of supported platforms, see <a  href="intro4.htm#wp1231894">System requirements</a>.</p><p>Depending on your operating system, you might have to add the following to the <code>java.args</code> JVM argument:</p>
+<ul><li><strong>COM (Windows only)</strong>&#160;Add the following arguments:</li>
+<pre>-DJINTEGRA_NATIVE_MODE -DJINTEGRA_PREFETCH_ENUMS</pre><li><strong>CORBA (optional)</strong>&#160;Copy vbjorb.jar to WEB-INF/cfusion/lib and define the following argument:</li>
+<pre>  -Xbootclasspath/a:&quot;cf_root/WEB-INF/cfusion/lib/vbjorb.jar&quot;</pre><li><strong>Charting </strong>&#160;Define the following argument (or ensure that WEB-INF/cfusion/lib is in the JVM&#39;s classpath): </li>
+<pre>  -Xbootclasspath/a:$cf_root/WEB-INF/cfusion/lib/webchartsJava2D.jar </pre><p><strong>Note: </strong>For JDK 1.4.1 and later versions, specify com.gp.java2d.ExHeadlessGraphicsEnvironment instead of com.gp.java2d.ExGraphicsEnvironment.</p><li><strong>Charting (UNIX only)</strong>&#160;Define the following argument: </li>
+<pre>-Djava.awt.graphicsenv=com.gp.java2d.ExGraphicsEnvironment&quot;</pre><p><strong>Note: </strong>For JDK 1.4.1 and later versions, specify com.gp.java2d.ExHeadlessGraphicsEnvironment instead of com.gp.java2d.ExGraphicsEnvironment.</p><li><strong>Security</strong>&#160;In addition to enabling sandbox security in the ColdFusion MX Administrator, the application server must be running a security manager (<code>java.lang.SecurityManager</code>) and you must define the following JVM arguments:</li>
+<pre>-Djava.security.manager 
+  -Djava.security.policy=&quot;<i>cf_root</i>/WEB-INF/cfusion/lib/coldfusion.policy&quot; 
+  -Djava.security.auth.policy=&quot;<i>cf_root</i>/WEB-INF/cfusion/lib/neo_jaas.policy&quot;</pre> 
+<p>Additionally certain application servers require that you disable server-specific policy-file permissions in order to enable the ColdFusion security manager. For more information, see the application-server-specific instructions at www.macromedia.com/go/cfmxj2ee-cert.</p>
+</ul><p>If the version of tools.jar in your application server's JRE is different from the version of tools.jar in WEB-INF/cfusion/lib, you should rename or delete WEB-INF/cfusion/lib/tools.jar to ensure that your application server's tools.jar file is used.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instal17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

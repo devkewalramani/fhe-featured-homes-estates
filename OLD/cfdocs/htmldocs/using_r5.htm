@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating a record set with a function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating a record set with a function</h1>
+<p>In addition to creating a record set by using a <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> or other CFML tags, you can create it with the <a  href="functa57.htm#wp1110689"><code>QueryNew</code></a><code>()</code> function.</p>
+<h4>To create a record set with the QueryNew() function:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;The queryNew function&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h2&gt;QueryNew Example&lt;/h2&gt;
+
+&lt;!--- create a query ---&gt;&lt;cfset qInstruments = queryNew(&quot;name, instrument, years_playing&quot;)&gt;
+
+&lt;!--- add rows ---&gt;
+&lt;cfset newrow = queryaddrow(qInstruments, 3)&gt;
+
+&lt;!--- set values in cells ---&gt;
+&lt;cfset temp = querysetcell(qInstruments, &quot;name&quot;, &quot;Thor&quot;, 1)&gt;
+&lt;cfset temp = querysetcell(qInstruments, &quot;instrument&quot;, &quot;hammer&quot;, 1)&gt;
+&lt;cfset temp = querysetcell(qInstruments, &quot;years_playing&quot;, &quot;1000&quot;, 1)&gt;
+
+&lt;cfset temp = querysetcell(qInstruments, &quot;name&quot;, &quot;Bjorn&quot;, 2)&gt;
+&lt;cfset temp = querysetcell(qInstruments, &quot;instrument&quot;, &quot;sitar&quot;, 2)&gt;
+&lt;cfset temp = querysetcell(qInstruments, &quot;years_playing&quot;, &quot;24&quot;, 2)&gt;
+
+&lt;cfset temp = querysetcell(qInstruments, &quot;name&quot;, &quot;Raoul&quot;, 3)&gt;
+&lt;cfset temp = querysetcell(qInstruments, &quot;instrument&quot;, &quot;flute&quot;, 3)&gt;
+&lt;cfset temp = querysetcell(qInstruments, &quot;years_playing&quot;, &quot;12&quot;, 3)&gt;
+
+&lt;!--- output the query ---&gt;
+&lt;cfoutput query=&quot;qInstruments&quot;&gt;
+   &lt;pre&gt;#name#   #instrument# #years_playing#&lt;/pre&gt;
+&lt;/cfoutput&gt;   
+
+&lt;h3&gt;Individual record retrieval:&lt;/h3&gt;
+&lt;cfoutput&gt;
+&lt;p&gt;#qInstruments.name[2]# has played #qInstruments.instrument[2]# for<br />#qInstruments.years_playing[2]# years.
+&lt;/cfoutput&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as queryNew.cfm in the myapps directory under the <i>web_root </i>directory.</li><li>In your browser, enter the following URL to display the query results:</li><p>http://127.0.0.1/myapps/queryNew.cfm</p>
+<p>The following figure shows how the output appears:</p>
+<br />
+<img src="images/queryne5.jpg" alt="The output from running queryNew.cfm showing the resultant record set" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p><strong>Note: </strong>When you create a record set, you can store in it complex objects, such as arrays and structures. However, you cannot use Query Of Queries on a record set that contains complex objects. For more information on Query of Queries, see <a  href="using_r6.htm#wp1157970">About Query of Queries</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_r5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

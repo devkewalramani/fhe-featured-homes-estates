@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>XML DOM node structure</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>XML DOM node structure</h1>
+<p>The following table lists the contents of an XML DOM node structure:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Entry name 
+</th>
+<th>Type 
+</th>
+<th>Description 
+</th>
+</tr>
+<tr valign="top">
+<td><p>XmlName </p>
+</td>
+<td><p>String </p>
+</td>
+<td><p>The node name. For nodes such as Element or Attribute, the node name is the element or attribute name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>XmlType </p>
+</td>
+<td><p>String </p>
+</td>
+<td><p>The node XML DOM type, such as Element or Text. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>XmlValue </p>
+</td>
+<td><p>String </p>
+</td>
+<td><p>The node value. This entry is used only for Attribute, CDATA, Comment, and Text type nodes. </p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>The <a  href="tags-p21.htm#wp1734655"><code>cfdump</code></a> tag does not display XmlNode structures. If you try to dump an XmlNode structure, the <code>cfdump</code> tag displays &quot;Empty Structure&quot;.</p><p>The following table lists the contents of the XmlName and XmlValue fields for each node type that is valid in the XmlType entry. The node types correspond to the objects types in the XML DOM hierarchy.</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Node type
+</th>
+<th>XmlName
+</th>
+<th>xmlValue
+</th>
+</tr>
+<tr valign="top">
+<td><pre>CDATA 
+</pre></td>
+<td><pre>#cdata-section 
+</pre></td>
+<td><p>Content of the CDATA section </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>COMMENT 
+</pre></td>
+<td><pre>#comment 
+</pre></td>
+<td><p>Content of the comment </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>ELEMENT 
+</pre></td>
+<td><p>Tag name </p>
+</td>
+<td><p>Empty string </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>ENTITYREF 
+</pre></td>
+<td><p>Name of entity referenced </p>
+</td>
+<td><p>Empty string </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>PI (processing instruction)
+</pre></td>
+<td><p>Target entire content excluding the target </p>
+</td>
+<td><p>Empty string </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>TEXT 
+</pre></td>
+<td><pre>#text 
+</pre></td>
+<td><p>Content of the text node </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>ENTITY 
+</pre></td>
+<td><p>Entity name </p>
+</td>
+<td><p>Empty string </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>NOTATION 
+</pre></td>
+<td><p>Notation name </p>
+</td>
+<td><p>Empty string </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>DOCUMENT 
+</pre></td>
+<td><pre>#document 
+</pre></td>
+<td><p>Empty string </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>FRAGMENT 
+</pre></td>
+<td><pre>#document-fragment 
+</pre></td>
+<td><p>Empty string </p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>DOCTYPE 
+</pre></td>
+<td><p>Document type name </p>
+</td>
+<td><p>Empty string </p>
+</td>
+</tr>
+</table>
+<p><strong>Note: </strong>Although XML attributes are nodes on the DOM tree, ColdFusion does not expose them as XML DOM node data structures. To view an element's attributes, use the element structure's XMLAttributes structure.</p><p>The XML document object and all its elements are exposed as DOM node structures. For example, you can use the following variable names to reference nodes in the DOM tree created from the XML example in <a  href="xml4.htm#wp1127213">A simple XML document</a>:</p>
+<pre>mydoc.XmlName
+mydoc.XmlValue
+mydoc.XmlRoot.XmlName
+mydoc.employee.XmlType
+mydoc.employee.XmlNodes[1].XmlType
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

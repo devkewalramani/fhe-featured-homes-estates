@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>RemoveChars</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>RemoveChars</h1>
+<h4></h4>
+<p>Removes characters from a string. </p>
+<h4></h4>
+<p>A copy of the string, with <i>count</i> characters removed from the specified start position. If no characters are found, returns zero.</p>
+<h4></h4>
+<p><a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>RemoveChars</strong></code>(<i>string</i>, <i>start</i>, <i>count</i>)
+</pre><h4></h4>
+<p><a  href="funct120.htm#wp1105995"><code>Insert</code></a><code>, </code><a  href="functib3.htm#wp1107139"><code>Len</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one. String in which to search.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>start</p>
+</td>
+<td><p>A positive integer or a variable that contains one. Position at which to start search.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>count</p>
+</td>
+<td><p>Number of characters to remove</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<pre>&lt;h3&gt;RemoveChars Example&lt;/h3&gt;
+Returns a string with &lt;I&gt;count&lt;/I&gt; characters removed from the <br />start position. Returns 0 if no characters are found.
+
+&lt;cfif IsDefined(&quot;FORM.myString&quot;)&gt;
+   &lt;cfif (FORM.numChars + FORM.start) GT Len(FORM.myString)&gt;
+      &lt;p&gt;Your string is only &lt;cfoutput&gt;#Len(FORM.myString)#
+       &lt;/cfoutput&gt; characters long.
+      Please enter a longer string, select fewer characters to remove or
+      begin earlier in the string.
+   &lt;cfelse&gt;
+      &lt;cfoutput&gt;
+      &lt;p&gt;Your original string:    #FORM.myString#
+      &lt;p&gt;Your modified string:   #RemoveChars(FORM.myString,
+       FORM.numChars, FORM.start)#
+      &lt;/cfoutput&gt;
+
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functa66.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

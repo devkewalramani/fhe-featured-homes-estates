@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Updating the database with cfgridupdate</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Updating the database with cfgridupdate</h1>
+<p>The <a  href="tags-p55.htm#wp1099751"><code>cfgridupdate</code></a> tag provides a simple mechanism for updating the database, including inserting and deleting records. It can add, update, and delete records simultaneously. It is particularly convenient because it automatically handles collecting the <code>cfgrid</code> changes from the various form variables and generates appropriate SQL statements to update your data source.</p>
+<p>In most cases, use the <code>cfgridupdate</code> tag to update your database. However, this tag does not provide the complete SQL control that <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> provides. In particular, using the <code>cfgridupdate</code> tag, you can make the following changes: </p>
+<ul><li>Update only a single table.</li>
+<li>Rows are deleted first, then rows are inserted, then any changes are made to existing rows. You cannot modify the order of changes.</li>
+<li>Updating stops when an error occurs. It is possible that some database changes are made, but the tag does not provide any information on them.</li>
+</ul><h4>To update the data source with cfgridupdate: </h4>
+<ol><li>Create a file ColdFusion page with the following contents: </li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Update grid values&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h3&gt;Updating grid using cfgridupdate tag.&lt;/h3&gt;
+
+<code><strong>&lt;cfgridupdate grid=&quot;employee_grid&quot;</strong></code>
+<code><strong>   datasource=&quot;CompanyInfo&quot;</strong></code>
+<code><strong>   tablename=&quot;Employee&quot;&gt;</strong></code>
+   
+Click &lt;a href=&quot;grid2.cfm&quot;&gt;here&lt;/a&gt; to display updated grid.   
+   
+   &lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as handle_grid.cfm.</li><li>View grid2.cfm in your browser, make changes to the grid, and then submit them.</li></ol><p><strong>Note: </strong>To update a grid cell, modify the cell contents, then press Return. </p><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfgridupdate grid=&quot;employee_grid&quot;
+</pre></td>
+<td><p>Update the database from the Employee_grid grid.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>datasource=&quot;CompanyInfo&quot;
+</pre></td>
+<td><p>Update the CompanyInfo data source.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>tablename=&quot;Employee&quot;
+</pre></td>
+<td><p>Update the Employee table.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

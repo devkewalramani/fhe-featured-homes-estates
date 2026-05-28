@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>GetPageContext</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>GetPageContext</h1>
+<h4></h4>
+<p>Gets the current ColdFusion MX PageContext object that provides access to page attributes and configuration, request and response objects.</p>
+<h4></h4>
+<p>The current ColdFusion MX Java PageContext Java object.</p>
+<h4></h4>
+<p><a  href="functi19.htm#wp1100017">System functions</a></p>
+<h4></h4>
+<pre><code><strong>GetPageContext</strong></code>() 
+</pre><h4></h4>
+<p>ColdFusion MX: Added this function. </p>
+<h4></h4>
+<p>The ColdFusion MX PageContext class is a wrapper class for the Java PageContext object that can resolve scopes and perform case-insensitive variable lookups.</p>
+<p>The PageContext object exposes fields and methods that can be useful in J2EE integration. It includes the include and forward methods that provide the equivalent of the corresponding standard JSP tags. You use these methods to call JSP pages and servlets. For example, you use the following code in CFScript to include the JSP page hello.jsp and pass it a <code>name</code> parameter:</p>
+<pre>GetPageContext().include(&quot;hello.jsp?name=Bobby&quot;); ===
+</pre><p>For more information, see your Java Server Pages (JSP) documentation).</p>
+<h4></h4>
+<pre>&lt;!--- this example shows using the page context to set a page <br />variable and access the language of the current locale ---&gt;
+&lt;cfset pc = <strong>GetPageContext()</strong>&gt;
+
+&lt;cfset pc.setAttribute(&quot;name&quot;,&quot;John Doe&quot;)&gt;
+&lt;cfoutput&gt;name: #variables.name#&lt;br&gt;&lt;/cfoutput&gt;
+
+&lt;cfoutput&gt;Language of the current locale is<br />#pc.getRequest().getLocale().getDisplayLanguage()#&lt;/cfoutput&gt;&gt;. 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct104.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

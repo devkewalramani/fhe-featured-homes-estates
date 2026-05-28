@@ -1,0 +1,114 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Searching with wildcards</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Searching with wildcards</h1>
+<p>The following table shows the wildcard characters that you can use to search Verity collections:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Wildcard
+</th>
+<th>Description
+</th>
+<th>Example
+</th>
+<th>Search result
+</th>
+</tr>
+<tr valign="top">
+<td><p>?</p>
+</td>
+<td><p>Matches any single alphanumeric character.</p>
+</td>
+<td><p>apple?</p>
+</td>
+<td><p>apples or applet</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>*</p>
+</td>
+<td><p>Matches zero or more alphanumeric characters. Avoid using the asterisk as the first character in a search string. An asterisk is ignored in a set, ([]) or an alternative pattern ({}).</p>
+</td>
+<td><p>app*ed</p>
+</td>
+<td><p>Appleseed, applied, appropriated, and so on.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>[ ]</p>
+</td>
+<td><p>Matches any one of the characters in the brackets. Square brackets indicate an implied OR.</p>
+</td>
+<td><p>&lt;WILDCARD&gt; &#39;sl[iau]m&#39;</p>
+</td>
+<td><p>slim, slam, or slum</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>{ }</p>
+</td>
+<td><p>Matches any one of a set of patterns separated by a comma,</p>
+</td>
+<td><p>&lt;WILDCARD&gt; &#39;hoist{s,ing,ed}&#39;</p>
+</td>
+<td><p>hoists, hoisting, or hoisted</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>^</p>
+</td>
+<td><p>Matches any character not in the set.</p>
+</td>
+<td><p>&lt;WILDCARD&gt;&#39;sl[^ia]m&#39;</p>
+</td>
+<td><p>slum, but not slim or slam.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>-</p>
+</td>
+<td><p>Specifies a range for a single character in a set.</p>
+</td>
+<td><p>&lt;WILDCARD&gt; &#39;c[a-r]t&#39;</p>
+</td>
+<td><p>cat, cot, but not cut (that is, every word beginning with c, ending with t, and containing any single letter from a to r)</p>
+</td>
+</tr>
+</table>
+<p>To search for a wildcard character as a literal, place a backslash character before it; for example:</p>
+<ul><li>To match a question mark or other wildcard character, precede the ? with one backslash. For example, type the following in a search form: Checkers\?</li>
+<li>To match a literal asterisk, you precede the * with two backslashes, and enclose the search term with either single or double quotation marks. For example, type the following in a search form: 'M\\*' (or &quot;M\\*&quot;) The following is the corresponding CFML code:</li>
+<pre>&lt;cfsearch name = &quot;quick_search&quot;
+   collection=&quot;bbb&quot; 
+   type = &quot;simple&quot;
+   criteria=&quot;&#39;M\\*&#39;&quot;&gt;</pre> 
+<p><strong>Note: </strong>The last line is equivalent to <code>criteria='&quot;M\\*&quot;'&gt;</code>.</p></ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexsa9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

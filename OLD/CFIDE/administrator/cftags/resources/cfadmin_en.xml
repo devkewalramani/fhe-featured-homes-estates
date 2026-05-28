@@ -1,0 +1,2445 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="ISO-8859-1">
+<cfsilent>
+<!--
+L10N Resource File
+Section: CFAdmin
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="cfadmin_about">About ColdFusion Administrator</cfcase>
+<cfcase value="coldfusionmx">ColdFusion MX</cfcase>
+<cfcase value="version6">Version:</cfcase>
+<cfcase value="ssnumabout">Serial number:</cfcase>
+<cfcase value="copyright">Copyright (c) 1995-2003 Macromedia, Inc. All rights reserved<br />
+Macromedia, the Macromedia logo, Macromedia ColdFusion and ColdFusion are<br />
+trademarks or registered trademarks of Macromedia, Inc.</cfcase>
+<cfcase value="ContributingMembers">Contributing Members</cfcase>
+<cfcase value="launchmigrationwizard">
+ColdFusion has launched the post-install setup wizard in a separate window. <br>
+If you don't see it, most likely because of pop-up window blocking software. <br>
+Please click here to launch the setup wizard. 
+<a href="setup/index.cfm">Launch Wizard</a>
+</cfcase>
+<cfcase value="cfadmin_title">ColdFusion Administrator</cfcase>
+<cfcase value="home">Home</cfcase>
+<cfcase value="logout">Logout</cfcase>
+<cfcase value="productname_ibm_extended"><cfoutput>Macromedia &reg; ColdFusion MX for #CALLER.getEdition()# &reg;, a member of the WebSphere Application Server product family</cfoutput></cfcase>
+<cfcase value="productname_extended"><cfoutput>Macromedia &reg; #CALLER.productName# &reg;</cfoutput></cfcase>
+<cfcase value="cfmx">ColdFusion MX</cfcase>
+<cfcase value="daysleft"><cfoutput>You have <font color="ff6600">#CALLER.days#</font> days remaining in your trial period</cfoutput></cfcase>
+<cfcase value="trialtextifedition">
+You are using the ColdFusion MX Developer Edition in Trial Mode.  
+Trial Mode lets you access the server from multiple IP addresses 
+and enables you to evaluate the full capabilities of 
+ColdFusion MX Enterprise for a 30-day trial period <br /><br />
+</cfcase>
+<cfcase value="trialtext"><cfoutput>
+You have <font color="ff6600">#CALLER.days#</font> days remaining in your trial period. At the end of the 30 day trial, 
+the software will automatically turn off Trial Mode.  At that time you will be 
+able to access the Developer Edition from a single IP address and develop ColdFusion 
+applications on your standalone workstation.
+<br /><br />
+To deploy your ColdFusion applications, you will need to purchase a license 
+to the ColdFusion MX Edition of your choice or utilize ColdFusion hosting services
+</cfoutput></cfcase>
+<cfcase value="hpdevdescifedition">
+Build Web Applications in Record Time <br /><br />
+You are using the ColdFusion MX Developer Edition. This free edition provides 
+the features of ColdFusion Enterprise, but can only be accessed from 
+the local machine and one additional IP address.  
+<br /><br />
+The Developer Edition enables you to learn and develop ColdFusion applications 
+on your standalone workstation. To deploy your ColdFusion applications, you 
+will need to purchase a license to the ColdFusion MX Edition of your choice 
+or utilize ColdFusion hosting services.  
+</cfcase>
+<cfcase value="websphrenttxt">Macromedia &reg; ColdFusion MX for IBM WebSphere &reg; is a member of the WebSphere Application Server product family. ColdFusion MX for IBM WebSphere provides a gateway to growth and flexibility, allowing ColdFusion applications to access WebSphere resources.</cfcase>
+<cfcase value="ibmenttext">To learn more about how you can take advantage of the features of ColdFusion MX for IBM WebSphere, follow the links below. </cfcase>
+<cfcase value="enttextifedition">You can use your licensed version of ColdFusion, and build, test and deploy ColdFusion applications in record time.</cfcase>
+<cfcase value="enttext">To learn more about different editions and capabilities of ColdFusion MX, follow the links below.</cfcase>
+<cfcase value="learneditions"><cfoutput>Learn more about #CALLER.productName#</cfoutput></cfcase>
+<cfcase value="learnhosting">Find a ColdFusion MX hosting partner</cfcase>
+<cfcase value="techsupprtwebsphr">CUSTOMER TECHNICAL SUPPORT</cfcase>
+<cfcase value="websphrcsent">
+Customer remote technical support for this version of ColdFusion MX for IBM WebSphere is provided by IBM. The links below provide access to details about the support, training and other product related information available from IBM.  In addition, direct links to other helpful information on Macromedia's websites have been provided.
+</cfcase>
+<cfcase value="learncfmxwebsphrsupport">Get details about available support</cfcase>
+<cfcase value="hpgetstart">GETTING STARTED</cfcase>
+<cfcase value="newwebsphr">ColdFusion MX for WebSphere for Newcomers</cfcase>
+<cfcase value="hpgetstartwin">Getting Started Resources</cfcase>
+<cfcase value="hpgetstartwinIBM">Getting Started Resources</cfcase>
+<cfcase value="hpexwin">Example Applications</cfcase>
+<cfcase value="hpwelcomewin">Welcome to ColdFusion MX</cfcase>
+<cfcase value="hpprodreg">PRODUCT REGISTRATION</cfcase>
+<cfcase value="prodregtext">Register today and get your free hard copy of D<font style="font-size:85%;">EVELOPING </font>C<font style="font-size:85%;">OLD</font>F<font style="font-size:85%;">USION </font>A<font style="font-size:85%;">PPLICATIONS</font> and the CFML R<font style="font-size:85%;">EFERENCE</font> documentation.</cfcase>
+<cfcase value="onlineregcfmx">Online Registration</cfcase>
+<cfcase value="printregcfmx">Print Registration</cfcase>
+<cfcase value="hpprodpurchase">PURCHASE COLDFUSION MX</cfcase>
+<cfcase value="prodbuytext">Buy ColdFusion MX today and move your applications into a production environment quickly and easily.</cfcase>
+<cfcase value="hpbuycfmx">Buy ColdFusion MX</cfcase>
+<cfcase value="hpprodup">PRODUCT UPDATES</cfcase>
+<cfcase value="produptext">Keep ColdFusion MX running at optimal performance. Stay up to date with the latest product updates, hot fixes, and service packs.</cfcase>
+<cfcase value="checkprodup">Check for product updates</cfcase>
+<cfcase value="hptechsup">TECHNICAL SUPPORT AND TRAINING</cfcase>
+<cfcase value="cfmxtechdocs">ColdFusion TechDocs</cfcase>
+<cfcase value="cfmxtechnotes">ColdFusion TechNotes</cfcase>
+<cfcase value="supcenter">ColdFusion Support Center</cfcase>
+<cfcase value="cfmxforums">ColdFusion Forums</cfcase>
+<cfcase value="hplatedoc">Additional Documentation</cfcase>
+<cfcase value="hptrainingbooks">Online/classroom training</cfcase>
+<cfcase value="hpbooks">ColdFusion Books</cfcase>
+<cfcase value="hpcommunity">COMMUNITY</cfcase>
+<cfcase value="hptechart">ColdFusion Development Center</cfcase>
+<cfcase value="hpdevex">ColdFusion Developers Exchange</cfcase>
+<cfcase value="hpnewsletters">Newsletters</cfcase>
+<cfcase value="hpusergroups">User groups</cfcase>
+<cfcase value="hpprodinfo">PRODUCT INFORMATION</cfcase>
+<cfcase value="prodinfotext">Find out about development tools for ColdFusion MX, related products, seminars, and events, and get the latest news about the product.</cfcase>
+<cfcase value="prodlnews">See the latest product news</cfcase>
+<cfcase value="hpseczone">SECURITY ZONE</cfcase>
+<cfcase value="keepsecure">Learn how to keep your server secure</cfcase>
+<cfcase value="secemail">Sign up to receive security bulletins</cfcase>
+<cfcase value="hpcontactus">CONTACT US</cfcase>
+<cfcase value="enhreq">Contacting IBM</cfcase>
+<cfcase value="enhreq2">Enhancement requests</cfcase>
+<cfcase value="lclsalesrp">Contacting Macromedia</cfcase>
+<cfcase value="copyrightinforhp"><cfoutput>
+Copyright &copy; 1995-2003 Macromedia, Inc. and its licensors.  All rights reserved.<hr noshade="true" size="1" />
+Notices, terms and conditions pertaining to third party software are located at <a href="http://www.macromedia.com/go/thirdparty#CALLER.golocale#" target="extwebsite">http://www.macromedia.com/go/thirdparty/</a> and incorporated by reference herein.
+</cfoutput></cfcase>
+<cfcase value="ibmcopyright"> &reg; IBM and WebSphere are trademarks or registered trademarks of IBM Corp. in the United States, other countries, or both.</cfcase>
+<cfcase value="frmnavttle">Navigation</cfcase>
+<cfcase value="frmmainttle">Main window</cfcase>
+<cfcase value="browser_warning">
+The ColdFusion MX Administrator requires a browser that supports frames.<br />
+Please obtain a browser that is HTML 3.0-compliant or better.
+</cfcase>
+<cfcase value="frmhomettle">Home and logout</cfcase>
+<cfcase value="documentation">Documentation</cfcase>
+<cfcase value="default_pagename">ColdFusion Administrator</cfcase>
+<cfcase value="ld_electdoc"><cfoutput><p class="sentance">Electronic documentation is not installed on this system.</p>
+<p class="sentance"><a href="#CALLER.doclink#" target="macromedia website">Click here</a> to browse the online documentation from Macromedia.com<br /><br />
+
+</p></cfoutput></cfcase>
+<cfcase value="ld_exmples"><cfoutput><p class="sentance">Examples are not currently installed.</p>
+<p class="sentance"><a href="http://www.macromedia.com/go/prod_examples#CALLER.golocale#" target="macromedia website">Click here</a> to download example applications for ColdFusion.<br /></p></cfoutput></cfcase>
+<cfcase value="ld_studio"><p class="sentance">The ColdFusion Studio Tag Upgrade is not installed.<br />
+The update is included with the electronic documentation.</p>
+
+<p class="sentance"> 
+<a href="http://www.allaire.com/developer/REFERENCEDESK/ProductUpdates.cfm">Click here</a> to download the ColdFusion Studio Tag Upgrade<br /></p></cfcase>
+<cfcase value="cfadmin_login">ColdFusion Administrator Login</cfcase>
+<cfcase value="enterpasswordlogin">Enter your ColdFusion Administrator password below</cfcase>
+<cfcase value="required_password">Password Required</cfcase>
+<cfcase value="password_button">Login</cfcase>
+<cfcase value="invalid_password">Invalid password. Please try again.</cfcase>
+<cfcase value="cfcbrowser_login">Component Browser Login</cfcase>
+<cfcase value="componentbrowser">Component Browser</cfcase>
+<cfcase value="enterrdsoradminpasswordlogin">Enter your RDS or Admin password below</cfcase>
+<cfcase value="configAndSettingsWizard">Configuration and Settings Migration Wizard</cfcase>
+<cfcase value="configAndSettingsWizardDesc">
+ColdFusion MX 6.1 has been successfully installed. This wizard will guide 
+you through the remaining server configuration steps and, if applicable, 
+migrate settings from a previous version of ColdFusion.</cfcase>
+<cfcase value="configAndSettingsWizardSecurity">To guarantee the security of your server, please enter your ColdFusion Administrator password.</cfcase>
+<cfcase value="l10n_nav_serversettings">Server Settings</cfcase>
+<cfcase value="l10n_nav_settings">Settings</cfcase>
+<cfcase value="l10n_nav_caching">Caching</cfcase>
+<cfcase value="l10n_nav_cvariables">Client Variables</cfcase>
+<cfcase value="l10n_nav_mvariables">Memory Variables</cfcase>
+<cfcase value="l10n_nav_mappings">Mappings</cfcase>
+<cfcase value="l10n_nav_mailserver">Mail</cfcase>
+<cfcase value="l10n_nav_charting">Charting</cfcase>
+<cfcase value="l10n_nav_java">Java and JVM</cfcase>
+<cfcase value="l10n_nav_managearch">Archives and Deployment</cfcase>
+<cfcase value="l10n_nav_serversum">Settings Summary</cfcase>
+<cfcase value="l10n_nav_dataserv">Data &amp;  Services</cfcase>
+<cfcase value="l10n_nav_data">Data Sources</cfcase>
+<cfcase value="l10n_nav_verity">Verity Collections</cfcase>
+<cfcase value="l10n_nav_k2">Verity K2 Server</cfcase>
+<cfcase value="l10n_nav_webservices">Web Services</cfcase>
+<cfcase value="l10n_nav_debug">Debugging &amp;  Logging</cfcase>
+<cfcase value="l10n_nav_debugset">Debugging Settings</cfcase>
+<cfcase value="l10n_nav_dbugip">Debugging IP Addresses</cfcase>
+<cfcase value="l10n_nav_logset">Logging Settings</cfcase>
+<cfcase value="l10n_nav_log">Log Files</cfcase>
+<cfcase value="l10n_nav_sched">Scheduled Tasks</cfcase>
+<cfcase value="l10n_nav_sysprobe">System Probes</cfcase>
+<cfcase value="l10n_nav_anyzr">Code Analyzer</cfcase>
+<cfcase value="l10n_nav_exten">Extensions</cfcase>
+<cfcase value="l10n_nav_applets">Java Applets</cfcase>
+<cfcase value="l10n_nav_cfx">CFX Tags</cfcase>
+<cfcase value="l10n_nav_customtag">Custom Tag Paths</cfcase>
+<cfcase value="l10n_nav_corba">CORBA Connectors</cfcase>
+<cfcase value="l10n_nav_security">Security</cfcase>
+<cfcase value="l10n_nav_secset">Settings</cfcase>
+<cfcase value="l10n_nav_adminpass">CF Admin Password</cfcase>
+<cfcase value="l10n_nav_studiopass">RDS Password</cfcase>
+<cfcase value="l10n_nav_ressec">Resource Security</cfcase>
+<cfcase value="l10n_nav_sandbox">Sandbox Security</cfcase>
+<cfcase value="mm_extensions">Macromedia</cfcase>
+<cfcase value="custom_extensions">Custom Extensions</cfcase>
+<cfcase value="frmresttle">Resource links</cfcase>
+<cfcase value="tabs">Tabs</cfcase>
+<cfcase value="knowledge_base">TechNotes</cfcase>
+<cfcase value="ibmtechdocs">TechDocs</cfcase>
+<cfcase value="release_notes">Release Notes</cfcase>
+<cfcase value="version_information">System Information</cfcase>
+<cfcase value="help">Help</cfcase>
+<cfcase value="wlcwelcometitle">Welcome to ColdFusion MX</cfcase>
+<cfcase value="cfmxlogo">ColdFusion MX</cfcase>
+<cfcase value="regcfmxwlc">REGISTER COLDFUSION MX</cfcase>
+<cfcase value="regbonustext">Get your free copy of D<font style="font-size:85%;">EVELOPING </font>C<font style="font-size:85%;">OLD</font>F<font style="font-size:85%;">USION </font>A<font style="font-size:85%;">PPLICATIONS</font> 
+and CFML R<font style="font-size:85%;">EFERENCE</font> documentation when you register.</cfcase>
+<cfcase value="gswcfmxwlcm">GETTING STARTED WITH COLDFUSION MX</cfcase>
+<cfcase value="usetuttextwlcm">Use these articles, tutorials, feature tour and more to learn all about ColdFusion MX.</cfcase>
+<cfcase value="exapswlcmtttl">EXAMPLE APPLICATIONS</cfcase>
+<cfcase value="exapwltxt">The ColdFusion MX Example Applications provide brief, real-world example of core ColdFusion concepts and new ColdFusion MX features.</cfcase>
+<cfcase value="dcttlwlcm195">DOCUMENTATION</cfcase>
+<cfcase value="495930txtwlc">The ColdFusion MX documentation is carefully crafted to assist you in every facet of ColdFusion.</cfcase>
+<cfcase value="wlcdctitle1">ColdFusion MX Documentation</cfcase>
+<cfcase value="wlcdocdoc">DOCUMENTATION</cfcase>
+<cfcase value="docdoctext">
+The ColdFusion MX documentation is carefully crafted to assist you in every facet of ColdFusion use.
+The documentation has been extensively revised to make this exciting release approachable to all.</cfcase>
+<cfcase value="getdoc">Get ColdFusion MX documentation from Macromedia.com</cfcase>
+<cfcase value="checkdocs">Check for documentation installed on this server</cfcase>
+<cfcase value="acslclmchn123">Access from local machine is required:</cfcase>
+<cfcase value="wlcexaptitle">ColdFusion MX example application</cfcase>
+<cfcase value="exapplic">EXAMPLE APPLICATIONS</cfcase>
+<cfcase value="exappltext">
+  The ColdFusion MX Example Applications provide brief, real-world examples of core ColdFusion concepts and new ColdFusion MX features. 
+  These examples explain key CFML tags and functions and provide the source code for use in your applications. 
+  The Example Applications from earlier versions of ColdFusion are included.</cfcase>
+<cfcase value="getexampleapps">Get example applications from Macromedia.com</cfcase>
+<cfcase value="checkexamples">Check for example applications installed on this server</cfcase>
+<cfcase value="acslclmchn">Access from local machine is required:</cfcase>
+<cfcase value="shwmess">Show this message on next visit</cfcase>
+<cfcase value="wlcgsttitle">Getting Started with ColdFusion MX</cfcase>
+<cfcase value="wlcgetstartcfmx">GETTING STARTED WITH COLDFUSION MX</cfcase>
+<cfcase value="gtsrtdtext">
+Whether you are interested in learning how to build your first dynamic application, 
+or want to experience all the powerful new features of ColdFusion MX first-hand, 
+our online resource center will help you learn all about ColdFusion MX. 
+Choose the category that best fits you.</cfcase>
+<cfcase value="wlchtmlauth">HTML DEVELOPER</cfcase>
+<cfcase value="htmlauttext">
+I use products like Dreamweaver or HomeSite to author static HTML pages.</cfcase>
+<cfcase value="getstartlink">Getting Started</cfcase>
+<cfcase value="wlccfdev">COLDFUSION DEVELOPER</cfcase>
+<cfcase value="cfdevtext">
+I already use ColdFusion and want to experience the new features in ColdFusion MX.
+</cfcase>
+<cfcase value="wlcmmflashuse">MACROMEDIA FLASH USER</cfcase>
+<cfcase value="mmflashtext">
+I use Flash and want to learn how to create dynamic Rich Internet Applications with Flash and ColdFusion.</cfcase>
+<cfcase value="wlcwbappdev">WEB APP DEVELOPER</cfcase>
+<cfcase value="wbappdevtext">
+I use ASP, PHP, Perl, JSP or another language and want to see why ColdFusion MX is easier, more powerful and open.
+</cfcase>
+<cfcase value="wlcnvtitle1">Gettings Started Navigation</cfcase>
+<cfcase value="wlcnvwelc">Welcome to ColdFusion MX</cfcase>
+<cfcase value="wlcnvgetstrt">Getting Started with CFMX</cfcase>
+<cfcase value="wlcnvexap">Example Applications</cfcase>
+<cfcase value="wlcnvdoc">Documentation</cfcase>
+<cfcase value="wlctitle">Welcome to ColdFusion MX</cfcase>
+<cfcase value="welcomecontent">welcome content</cfcase>
+<cfcase value="welcomenav">welcome navigation</cfcase>
+<cfcase value="weclomefooter">welcome footer</cfcase>
+<cfcase value="doc_addCFSnippets">Example datasource 'cfsnippets' was added successfully.</cfcase>
+<cfcase value="doc_addCompanyInfo">Example datasource 'CompanyInfo' was added successfully.</cfcase>
+<cfcase value="doc_addExampleApp">Example datasource 'exampleapps' was added successfully.</cfcase>
+<cfcase value="doc_title">Example Applications</cfcase>
+<cfcase value="back">Back</cfcase>
+<cfcase value="next">Next</cfcase>
+<cfcase value="language_select">
+Select a language for the online Help in the ColdFusion MX Administrator 
+and for the example applications (if applicable).
+</cfcase>
+<cfcase value="language">Language</cfcase>
+<cfcase value="install_examples">
+Would you like to install the example applications? If you select Yes, 
+ColdFusion MX installs the example applications and supporting files for the getting started tutorial.
+ For security reasons, it is recommended that you do not install the example applications on production servers.
+</cfcase>
+<cfcase value="odbc_inst">
+Make your selection, then click Next
+</cfcase>
+<cfcase value="examples_yes"><b>Yes</b>, I want to install the example applications.</cfcase>
+<cfcase value="examples_no"><b>No</b>, I do not want to install the example applications.</cfcase>
+<cfcase value="cant_install_examples">
+Example applications cannot be installed on Windows without ODBC support.
+</cfcase>
+<cfcase value="jvmLibraryPath_description">
+Some ColdFusion features require additional configuration steps, such as modifying the 
+library path of your J2EE server. For information on the steps that are required for 
+your application server, see Installing and Configuring ColdFusion MX or the 
+<a href="http://www.macromedia.com/go/cf_j2ee/" target="_blank">
+ColdFusion J2EE Support Center</a> on the Macromedia website.
+</cfcase>
+<cfcase value="envVar_checksystem32">Error accessing winnt/system32 file to check if cfregisty.dll or CFXNeo.dll exists in the folder. If either file exists delete the file.</cfcase>
+<cfcase value="finish_creatingfolders">Error Creating folders: '/cfusion/cache', '/cfusion/cfx', and '/cfusion/verity/collections'.</cfcase>
+<cfcase value="finish_veritysymboliclink">Could not create symbolic link for verity.</cfcase>
+<cfcase value="finish_changefilepermissions">Error changing permissions on cfusion\lib files.</cfcase>
+<cfcase value="finish_deployadminhelp">Could not unzip and deploy cfadmin help.</cfcase>
+<cfcase value="finish_registerdll">Could not register TypeViewer.dll.</cfcase>
+<cfcase value="finish_deletedbfiles"><cfoutput>Could not delete file '#CALLER.accessSamples#' or '#CALLER.pbSamples#'.</cfoutput></cfcase>
+<cfcase value="finish_deletefile"><cfoutput>Could not delete file '#CALLER.fname#'.</cfoutput></cfcase>
+<cfcase value="finish_deleteZips"><cfoutput>Could not delete zip files from '#CALLER.zips#'.</cfoutput></cfcase>
+<cfcase value="export_applets">Exporting Applets</cfcase>
+<cfcase value="mig_skip">Skip</cfcase>
+<cfcase value="mig_back">Back</cfcase>
+<cfcase value="mig_continue">Next</cfcase>
+<cfcase value="mig_skip_warn">Are you sure you want to skip migration?</cfcase>
+<cfcase value="mig_intro">
+ColdFusion will now migrate your previous ColdFusion 4.5/5 settings and resources including data sources, 
+custom tags, and Verity collections. NOTE:  If you skip this migration, 
+applications that require these resources will not run correctly on ColdFusion MX.
+<br /><br /> 
+At any time during this migration if you need additional data or need to install the Verity Asian/European Search Pack,
+you can close the this wizard. When you are ready to continue, the wizard will continue from where you stopped.
+<br /><br /> 
+</cfcase>
+<cfcase value="checkClientVarmigration_title">CFMX Migration: Confirm Client Variable Migration</cfcase>
+<cfcase value="back_title">Back</cfcase>
+<cfcase value="skip_title">Don't Migrate</cfcase>
+<cfcase value="continue_title">Next</cfcase>
+<cfcase value="corba_desc">
+ColdFusion has detected that client variables are being stored in the registry. 
+This migration may take a long time. Unless you are storing client data that must 
+be preserved, Macromedia recommends that you do not migrate these variables.
+<br />
+Do you want to migrate client variables?
+</cfcase>
+<cfcase value="MigrateClientVariables">Migrate Client Variables</cfcase>
+<cfcase value="checkCorbamigration_title">CFMX Migration: Verify Corba Settings</cfcase>
+<cfcase value="l10n_corbaconnector">CORBA Connector</cfcase>
+<cfcase value="corba_orb_name">ORB Name</cfcase>
+<cfcase value="corba_class_name">ORB Class Name</cfcase>
+<cfcase value="corba_class_path">Classpath</cfcase>
+<cfcase value="corba_ptoperty_file">ORB Property File</cfcase>
+<cfcase value="mig_typeviinformixwarning">The Type VI JDBC Driver for Informix only supports versions 9.0 and 2000 (9.2).  Informix 7.3 connections must be made via the ODBC Socket driver or an alternate JDBC driver.</cfcase>
+<cfcase value="mig_sqlserverversionwarningodbc">The Type VI JDBC Driver for Microsoft SQL Server only supports versions 7.0 and 2000 SP1 or higher.  SQL Server 6.5 connections must be made via the ODBC Socket driver or an alternate JDBC driver.</cfcase>
+<cfcase value="MissingTemplateHandlerLabel">Missing Template Handler</cfcase>
+<cfcase value="checkvertiymigration_title">CFMX Migration: Verify Verity Collections</cfcase>
+<cfcase value="export_clientvar">Client Variables</cfcase>
+<cfcase value="export_corba">Corba Settings</cfcase>
+<cfcase value="export_customTag">Custom Tag Paths</cfcase>
+<cfcase value="export_cfxtags">CFX Tags</cfcase>
+<cfcase value="export_datasources">Datasources</cfcase>
+<cfcase value="export_debugging">Debugging Settings</cfcase>
+<cfcase value="export_logsettings">Log Settings</cfcase>
+<cfcase value="export_general">General Settings</cfcase>
+<cfcase value="export_cfmappings">CF Mappings</cfcase>
+<cfcase value="export_mailsettings">Mail Settings</cfcase>
+<cfcase value="export_scheduledtasks">Scheduled Tasks</cfcase>
+<cfcase value="export_restrictedtags">Restricted Tags</cfcase>
+<cfcase value="export_verity">Verity Collections</cfcase>
+<cfcase value="miglog_export_rootdir">Could not determine the ColdFusion rootdir.</cfcase>
+<cfcase value="miglog_export_applets">Could not export your ColdFusion applets.</cfcase>
+<cfcase value="miglog_export_clientvars">Could not export your ColdFusion client variables and settings.</cfcase>
+<cfcase value="miglog_export_corba">Could not export your ColdFusion corba settings.</cfcase>
+<cfcase value="miglog_export_customtagpaths">Could not export your ColdFusion custom tag paths.</cfcase>
+<cfcase value="miglog_export_CFXTags">Could not export your ColdFusion CFX tags.</cfcase>
+<cfcase value="miglog_export_datasources">Could not export your ColdFusion data sources.</cfcase>
+<cfcase value="miglog_export_debugsettings">Could not export your ColdFusion debug settings.</cfcase>
+<cfcase value="miglog_export_logsettings">Could not export your ColdFusion log settings.</cfcase>
+<cfcase value="miglog_export_generalsettings">Could not export your ColdFusion general settings.</cfcase>
+<cfcase value="miglog_export_mappings">Could not export your ColdFusion mappings.</cfcase>
+<cfcase value="miglog_export_mailsettings">Could not export your ColdFusion mail settings.</cfcase>
+<cfcase value="miglog_export_scheduledtasks">Could not export your ColdFusion scheduled tasks.</cfcase>
+<cfcase value="miglog_export_restrictedtags">Could not export your ColdFusion restricted tag settings.</cfcase>
+<cfcase value="miglog_export_verity">Could not export your ColdFusion verity collections.</cfcase>
+<cfcase value="mig_exportStatus">
+ColdFusion MX has successfully exported the following from your previous ColdFusion installation:</cfcase>
+<cfcase value="mig_exportFailStatus">
+The following items did not export successfully. For more information, see the migration.log file in the cfusion\log folder.
+</cfcase>
+<cfcase value="mig_import">
+Click Next to continue
+</cfcase>
+<cfcase value="finish_title">Migration Complete</cfcase>
+<cfcase value="ok">OK</cfcase>
+<cfcase value="finish_migration">Migration Complete</cfcase>
+<cfcase value="mig_uninstallCF">
+The migration wizard has successfully completed the migration of your ColdFusion 
+4.5/5 settings. The previous version of ColdFusion has not been removed.  
+Please use the uninstaller to remove the older version.
+</cfcase>
+<cfcase value="mig_restart">
+Note: You must restart ColdFusion MX for the following changes to take effect:
+</cfcase>
+<cfcase value="mig_restartK2">
+<li>ColdFusion MX has migrated your Verity K2 server address
+</cfcase>
+<cfcase value="mig_restartForSandbox">
+<li>ColdFusion MX has migrated your restricted tags into a default sandbox.
+</cfcase>
+<cfcase value="mig_filesnote">
+Note: ColdFusion MX has copied Verity collections from your previous installation directory 
+and updated the corresponding settings. However, any other data files under your old 
+directory (such as databases, Custom Tags and CFX Tags), have not been copied and the 
+corresponding settings still point to their original locations. If you have such files, 
+make sure that you move them and update the settings before deleting your old installation directory.
+</cfcase>
+<cfcase value="mig_clickok">
+Click OK to open the ColdFusion MX Administrator.
+</cfcase>
+<cfcase value="finish_setup">Setup Complete</cfcase>
+<cfcase value="mig_importapplets">Applets</cfcase>
+<cfcase value="mig_importclientvars">Client Variables</cfcase>
+<cfcase value="mig_importcorba">Corba Connectors</cfcase>
+<cfcase value="mig_importcustomtags">Custom Tag Paths</cfcase>
+<cfcase value="mig_importcfxtags">CFX Tags</cfcase>
+<cfcase value="mig_importdebug">Debug settings</cfcase>
+<cfcase value="mig_importdsn">Datasources</cfcase>
+<cfcase value="mig_importgeneral">General Settings</cfcase>
+<cfcase value="mig_importlog">Log settings</cfcase>
+<cfcase value="mig_importmappings">CF Mappings</cfcase>
+<cfcase value="mig_importmail">Mail settings</cfcase>
+<cfcase value="mig_importscheduledtasks">Scheduled Tasks</cfcase>
+<cfcase value="mig_importrestrictedTags">Restricted Tags</cfcase>
+<cfcase value="mig_importverity">Verity Collections</cfcase>
+<cfcase value="miglog_import_applets">Could not import your ColdFusion applets.</cfcase>
+<cfcase value="miglog_import_clientvars">Could not import your ColdFusion client variables and settings.</cfcase>
+<cfcase value="miglog_import_corba">Could not import your Corba settings.</cfcase>
+<cfcase value="miglog_import_customtagpaths">Could not import your ColdFusion custom tag paths.</cfcase>
+<cfcase value="miglog_import_CFXtags">Could not import your ColdFusion CFX tags.</cfcase>
+<cfcase value="miglog_import_debugsettings">Could not import your ColdFusion debug settings.</cfcase>
+<cfcase value="miglog_import_datasources">Could not import your ColdFusion Datasources.</cfcase>
+<cfcase value="miglog_import_generalsettings">Could not import your ColdFusion general settings.</cfcase>
+<cfcase value="miglog_import_logsettings">Could not import your ColdFusion Log Settings.</cfcase>
+<cfcase value="miglog_import_mappings">Could not import your ColdFusion Mappings.</cfcase>
+<cfcase value="miglog_import_mailsettings">Could not import your mail settings.</cfcase>
+<cfcase value="miglog_import_scheduledtasks">Could not import your scheduled tasks.</cfcase>
+<cfcase value="miglog_import_restrictedtags">Could not import your restricted tags to the default sandbox.</cfcase>
+<cfcase value="miglog_import_veritycollections">Could not import your verity collections.</cfcase>
+<cfcase value="mig_importStatus">
+The following items have been successfully migrated.</cfcase>
+<cfcase value="mig_importFailStatus">
+The following items did not export successfully. For more information, see the migration.log file in the cfusion\log folder.
+</cfcase>
+<cfcase value="migrationImport_inst">
+To continue migrating to ColdFusion MX, click Next.
+</cfcase>
+<cfcase value="importingSettings">
+Importing your ColdFusion settings. This might take a few minutes.
+</cfcase>
+<cfcase value="odbc_uninstall">Could not remove the ODBC service, this could be because it doesn't exist.</cfcase>
+<cfcase value="mxmigration_updatedsn">Could not update your CFMX data sources.</cfcase>
+<cfcase value="updatingSettings">
+Updating your ColdFusion MX settings. This might take a few minutes.
+</cfcase>
+<cfcase value="odbc_install">Could not install the ODBC service.</cfcase>
+<cfcase value="odbc_title">ODBC Services</cfcase>
+<cfcase value="installODBCwarning">
+Installing the ODBC Services. This may take a few minutes.
+</cfcase>
+<cfcase value="odbc_yes"><b>Yes</b>, install the ODBC services.</cfcase>
+<cfcase value="odbc_no"><b>No</b>, do not install the ODBC services.</cfcase>
+<cfcase value="odbc_desc">
+ColdFusion requires MDAC version 2.6 sp2 or greater. We've detected that you have an older version installed.
+<br /><br />
+Macromedia recommends that you download and install the newest version from the Microsoft website at<br />
+<a href="http://www.microsoft.com/data" target="_blank">www.microsoft.com/data</a>
+<br /><br />
+Macromedia also recommends that you run Windows update and verify that you have the latest version of the Microsoft Jet drivers.
+</cfcase>
+<cfcase value="rds_pw_required">If you enable RDS you must supply a password.</cfcase>
+<cfcase value="rds_pw_mismatch">The RDS password and confirm must match.</cfcase>
+<cfcase value="security_title">RDS Settings</cfcase>
+<cfcase value="security_nords">The Remote Development Service were not installed or have been disabled. Click next to continue.</cfcase>
+<cfcase value="Rds_desc">
+The ColdFusion Remote Development Service (RDS) lets developers using Macromedia 
+tools remotely connect to this server for development purposes.
+<br /><br />
+If this is a production server, Macromedia recommends that you disable RDS. 
+After completing this wizard, you must restart the server for this to take effect.
+<br /><br />
+Note: Disabling RDS also disables the directory browsing applets in the ColdFusion Administrator.
+</cfcase>
+<cfcase value="RdsInstallInstruction">
+For RDS configuration instructions, 
+see <i><a href="http://www.macromedia.com/go/proddoc_getdoc">Installing and Using ColdFusion MX</a></i>.
+</cfcase>
+<cfcase value="disableRds_desc">
+Disable RDS Service
+</cfcase>
+<cfcase value="rdspassword_desc">
+Enter a password for the Remote Development Service (RDS), then click Next.
+</cfcase>
+<cfcase value="password">Password</cfcase>
+<cfcase value="confirm">Confirm</cfcase>
+<cfcase value="serial_invalid">You entered an invalid serial number.</cfcase>
+<cfcase value="serial_title">Serial Number</cfcase>
+<cfcase value="submit">Submit</cfcase>
+<cfcase value="trial">Continue in Trial Mode</cfcase>
+<cfcase value="serial_desc">
+Welcome to ColdFusion MX. This wizard will guide you through the steps necessary to complete your installation.
+</cfcase>
+<cfcase value="serial_enter">
+If you purchased a license for ColdFusion MX, please enter your serial number.
+</cfcase>
+<cfcase value="serial_number">Serial number</cfcase>
+<cfcase value="trial_desc">If you did not purchase a license, you can use the Trial Edition for 30 days.</cfcase>
+<cfcase value="tryagain">Run Wizard Again</cfcase>
+<cfcase value="endWizard">End Wizard</cfcase>
+<cfcase value="wrapper_rdssetup">RDS Setup</cfcase>
+<cfcase value="wrapper_odbcsetup">ODBC Setup</cfcase>
+<cfcase value="wrapper_exampleapps">Example Applications</cfcase>
+<cfcase value="wrapper_envsettings">System Configuration</cfcase>
+<cfcase value="wrapper_migration">Migration</cfcase>
+<cfcase value="wrapper_exportsettings">Export Settings</cfcase>
+<cfcase value="wrapper_validatesettings">Validate Settings</cfcase>
+<cfcase value="wrapper_clientvars">Client Variables</cfcase>
+<cfcase value="wrapper_corba">Corba</cfcase>
+<cfcase value="wrapper_verity">Verity</cfcase>
+<cfcase value="wrapper_datasources">Data Sources</cfcase>
+<cfcase value="wrapper_importsettings">Import Settings</cfcase>
+<cfcase value="wrapper_mxmigration">MX Migration</cfcase>
+<cfcase value="wrapper_finish">Finish</cfcase>
+<cfcase value="mig_db2NeedMoreInfo">
+The information in bold is required to migrate this data source. 
+Please complete this information and click Next to continue. 
+Click Don't Migrate to skip migrating this data source.
+<br /><br />
+For additional information about the requirements for the Initialization and Connection arguments, 
+read the following Macromedia TechNote: 
+<a href="http://www.macromedia.com/support/coldfusion/ts/documents/tn18337.htm" target="_blank">
+www.macromedia.com/support/coldfusion/ts/documents/tn18337.htm</a>
+</cfcase>
+<cfcase value="database">Database</cfcase>
+<cfcase value="database_title">Enter the database name that corresponds to the data source.</cfcase>
+<cfcase value="server">Server</cfcase>
+<cfcase value="server_title">Enter the IP address or host name of the server on which the database resides.</cfcase>
+<cfcase value="port">Port</cfcase>
+<cfcase value="port_title">Enter the port that is used to access the database server.</cfcase>
+<cfcase value="username">Username</cfcase>
+<cfcase value="username_title">Enter the user name if the database requires authentication.</cfcase>
+<cfcase value="password_title">Enter the password corresponding to the Username if the database requires authentication.</cfcase>
+<cfcase value="initArgs">Initialization Arguments</cfcase>
+<cfcase value="args">Connection Arguments</cfcase>
+<cfcase value="mig_informix73OtherWarning"><cfoutput>
+ColdFusion MX cannot migrate the data source <b>#CALLER.item.name#</b>. 
+To continue using this data source you must add it as a data source in the 
+ColdFusion MX Administrator after completing the Migration Wizard. 
+This might require a 3rd party driver.
+</cfoutput></cfcase>
+<cfcase value="skipOK_title">OK</cfcase>
+<cfcase value="mig_informixNeedMoreInfo">
+ColdFusion MX only supports Informix version 9 data sources. 
+</cfcase>
+<cfcase value="mig_informixNeedMoreInfoWin">
+For other versions of Informix, ColdFusion MX will register 
+the data source using the ODBC socket driver on Windows.
+</cfcase>
+<cfcase value="mig_informixNeedMoreInfoUnix">
+ColdFusion MX will not migrate an Informix 7 data source. 
+In order to use an Informix 7 data source, 
+you must obtain a third-party JDBC driver that supports Informix 7. 
+</cfcase>
+<cfcase value="mig_informixdbinstructions">
+Please indicate the version of this Informix data source. 
+Click Don't Migrate to skip migrating this data source.
+</cfcase>
+<cfcase value="dbversion">Informix Version</cfcase>
+<cfcase value="mig_mssqlNeedMoreInfo">
+This data source is currently using trusted connections for access to the Microsoft SQL Server. 
+ColdFusion MX does not support trusted connections. Please enter a user name and password 
+for the database and click Next. Click Don't Migrate to skip migrating this data source.
+</cfcase>
+<cfcase value="mig_oleMSAccessNeedMoreInfo">
+ColdFusion MX does not support OLE data sources, but this Microsoft Access 
+data source can be migrated as a JDBC data source. Please note that 
+some OLE specific syntax may not work properly.
+</cfcase>
+<cfcase value="mig_oldDbSQLInstruction">
+Click Next to continue. Click Don't Migrate to skip migrating this data source.
+</cfcase>
+<cfcase value="datasourcename">CF Data Source Name</cfcase>
+<cfcase value="datasourcename_title">ColdFusion datasouce name</cfcase>
+<cfcase value="DatabaseFile">Database File</cfcase>
+<cfcase value="UseDefaultUsername">Use Default Username</cfcase>
+<cfcase value="UseTrustedConnection_title"></cfcase>
+<cfcase value="CFusername">ColdFusion Username</cfcase>
+<cfcase value="CFpassword">ColdFusion Password</cfcase>
+<cfcase value="description">Description</cfcase>
+<cfcase value="mig_oledbOtherWarning"><cfoutput>
+We are unable to support the OleDb named '#CALLER.item.name#' of Type '#CALLER.item.provider#'
+</cfoutput></cfcase>
+<cfcase value="mig_olemssqlNeedMoreInfo">
+ColdFusion MX does not support OLE data sources. If this is Microsoft SQL Server 7 database 
+or greater ColdFusion MX can register this data source as a regular JDBC data source. 
+Please note that some OLE specific syntax may not work.
+</cfcase>
+<cfcase value="mig_oracleNeedMoreInfo">
+The information in bold is required to migrate this data source. 
+Please complete this information, and click Next to continue. 
+Click Don't Migrate to skip migrating this data source.
+<br /><br />
+NOTE: You can find the SID value in the tnsnames.ora file.
+</cfcase>
+<cfcase value="SID">SID Name</cfcase>
+<cfcase value="sid_title">Enter the System Identifier that corresponds to the data source.</cfcase>
+<cfcase value="mig_sybaseNeedMoreInfo">
+In order to migrate this db properly, We need some additional Infomation. 
+Please fill in the blanks below or press skip datasource and 
+this datasource will not be migrated.
+</cfcase>
+<cfcase value="mig_portwarning"><cfoutput>
+The PORT setting for this datasource [#CALLER.dsn#] may be set to the default value.  <br>
+</cfoutput></cfcase>
+<cfcase value="mig_dbinstructions">
+To skip migrating this datasource, click Don't Migrate
+</cfcase>
+<cfcase value="export_exportclientvarsettings">Client Variables storage settings exported</cfcase>
+<cfcase value="export_exportregistryclientvars">Client variables stored in the registry exported</cfcase>
+<cfcase value="export_dsnverificationchecks">Error While do verification checks on the dsn properties</cfcase>
+<cfcase value="export_debugsettingsexported">Debug settings exported</cfcase>
+<cfcase value="export_generalsettingsexported">General Settings exported</cfcase>
+<cfcase value="export_cachesettingsexported">Caching settings exported</cfcase>
+<cfcase value="export_memoryvariablesexported">Memory Variable Settings exported</cfcase>
+<cfcase value="export_logdirsystemdefault">log directory is the system default, it was not exported</cfcase>
+<cfcase value="export_logdirexported">log directory exported</cfcase>
+<cfcase value="export_tagrestrictions">Tag restrictions exported</cfcase>
+<cfcase value="import_clientregvars">Client registry variables have been migrated.</cfcase>
+<cfcase value="import_generalSettings">General settings imported.</cfcase>
+<cfcase value="import_sessionVars">Session variable settings imported.</cfcase>
+<cfcase value="import_appliationVars">Application variable settings imported.</cfcase>
+<cfcase value="import_tasks_importtask"><cfoutput>Scheduled task '#CALLER.task#' imported.</cfoutput></cfcase>
+<cfcase value="import_verity_copyK2ini"><cfoutput>Copied k2server.ini from '#CALLER.cf5ini#' to '#CALLER.cf6ini#'.</cfoutput></cfcase>
+<cfcase value="import_verity_updateVDKHome"><cfoutput>Updated k2server.ini vdkHome to '#CALLER.vdkHome#'.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionExists"><cfoutput>'#CALLER.collection#': Collection already exists, it was not modified.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionCopied"><cfoutput>'#CALLER.collection#' copied to '#CALLER.newdir#\#CALLER.collection#'.</cfoutput></cfcase>
+<cfcase value="import_verity_updatek2server_ini"><cfoutput>Updated k2server.ini section #CALLER.section# path to '#CALLER.newK2Path#'.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionMapped"><cfoutput>'#CALLER.collection#' mapped to '#CALLER.arguments.collections[collection].TopLevelDirectory#'.</cfoutput></cfcase>
+<cfcase value="import_verity_collectionMapped2"><cfoutput>'#CALLER.collection#' mapped to '#CALLER.arguments.collections[collection].TopLevelDirectory#'.</cfoutput></cfcase>
+<cfcase value="baddir">You have entered an invalid directory name.</cfcase>
+<cfcase value="map_no_name">Please enter a valid name for the mapping</cfcase>
+<cfcase value="map_invalid_path">Please enter a valid path for the mapping</cfcase>
+<cfcase value="security_invalidTag">This tag can not be added to the restricted tag list.</cfcase>
+<cfcase value="detail_report_by_feature">Detail Report -- By Feature</cfcase>
+<cfcase value="session_expired">
+<p class="sentance">
+Your analysis information has expired. Please close this window and rerun
+your report.
+</p>
+</cfcase>
+<cfcase value="feat_sv_er">Error</cfcase>
+<cfcase value="feat_sv_inf">Info</cfcase>
+<cfcase value="how_to_fix">How to Fix</cfcase>
+<cfcase value="line">Line</cfcase>
+<cfcase value="mainwindowfr">main content</cfcase>
+<cfcase value="topwindowfr">controls</cfcase>
+<cfcase value="compat_report_listed_by_features">Compatibility Report: Listed by features</cfcase>
+<cfcase value="return_to_feature">Return to Feature:</cfcase>
+<cfcase value="print_report">Print Report</cfcase>
+<cfcase value="close_window">Close Window</cfcase>
+<cfcase value="detail_report_by_file">Detail Report -- By File</cfcase>
+<cfcase value="feat_sv_er_f">Error</cfcase>
+<cfcase value="feat_sv_inf_f">Info</cfcase>
+<cfcase value="code_except">Code Excerpt</cfcase>
+<cfcase value="compat_report_listed_by_files">Compatibility Report: Listed by files</cfcase>
+<cfcase value="return_to_file">Return to File:</cfcase>
+<cfcase value="code_analyzer">CFML Code Analyzer</cfcase>
+<cfcase value="must_have_app_vars">
+To use this application, you must enable session variables on the
+Memory Variables page.
+</cfcase>
+<cfcase value="anal_slct">Please select at least one feature to analyze!</cfcase>
+<cfcase value="welcone_code_analyzer">
+The Code Compatibility Analyzer helps migrate your applications to ColdFusion MX from earlier versions of ColdFusion. 
+</cfcase>
+<cfcase value="code_analyzer_review">
+The Code Compatibility Analyzer reviews the CFML pages that you specify and inform you of any potential compatibility issues. It detects unsupported and deprecated CFML features, and outlines the required implementation changes that ensure a smooth migration. 
+</cfcase>
+<cfcase value="l10n_codecomp">Code Compatibility Analyzer</cfcase>
+<cfcase value="directory_to_analyze">Directory to Analyze</cfcase>
+<cfcase value="browse_server">Browse Server</cfcase>
+<cfcase value="subdir">Analyze subdirectories</cfcase>
+<cfcase value="fitype">Analyze file types</cfcase>
+<cfcase value="slctall">All</cfcase>
+<cfcase value="slcterr">Error</cfcase>
+<cfcase value="slctinf">Info</cfcase>
+<cfcase value="flsev">Filter by severity</cfcase>
+<cfcase value="valcfm">Validate CFML</cfcase>
+<cfcase value="fitfet">Filter by product feature</cfcase>
+<cfcase value="selct">Select All</cfcase>
+<cfcase value="clear">Clear All</cfcase>
+<cfcase value="runan">Run Analyzer</cfcase>
+<cfcase value="basicop">Basic View</cfcase>
+<cfcase value="tag">Tags</cfcase>
+<cfcase value="func">Function</cfcase>
+<cfcase value="other">Operators,
+                            Variables, and Other Constructs</cfcase>
+<cfcase value="run_analyzer">Run Analyzer</cfcase>
+<cfcase value="advanced_options">Advanced Options</cfcase>
+<cfcase value="basic_options">Basic Options</cfcase>
+<cfcase value="jsplzspctmp">Please specify your template directory!</cfcase>
+<cfcase value="coult_not_find_dir">Compatibility Code Analyzer could not find directory or file:</cfcase>
+<cfcase value="codecapantitle">CFMX Code Compatibility Report</cfcase>
+<cfcase value="reanlyzethis">Re-analyze CFML code for MX compatibility</cfcase>
+<cfcase value="err">Error</cfcase>
+<cfcase value="inf">Info</cfcase>
+<cfcase value="ttl">Total</cfcase>
+<cfcase value="total">Total</cfcase>
+<cfcase value="resultssummaryblurb">Results Summary</cfcase>
+<cfcase value="actions">Actions</cfcase>
+<cfcase value="fet">Feature</cfcase>
+<cfcase value="sev">Severity</cfcase>
+<cfcase value="doc">Document</cfcase>
+<cfcase value="featdetail">Details by feature</cfcase>
+<cfcase value="pagedeatil">Details by file</cfcase>
+<cfcase value="archive_wizard">Archive Wizard</cfcase>
+<cfcase value="buildarchive">Build CAR File Archive</cfcase>
+<cfcase value="archive_and_deploy">Archives and Deployment</cfcase>
+<cfcase value="must_have_session_vars">Sorry, but in order to use this application, you must enable session variables.
+You may do so by enabling session variables on the "Memory Variables" page.</cfcase>
+<cfcase value="previous_cf_archive_files">
+Previously created ColdFusion archive files can be re-deployed to this server. 
+Enter the path or browse to the appropriate *.car file to deploy the files to this server and 
+update the relevant server settings. 
+</cfcase>
+<cfcase value="l10n_deployarchive">Deploy an Existing Archive</cfcase>
+<cfcase value="archiveNameRequired">A valid archive name is required</cfcase>
+<cfcase value="CreateArchive">Create</cfcase>
+<cfcase value="browswServer">Browse Server</cfcase>
+<cfcase value="deployeArchive">Deploy </cfcase>
+<cfcase value="archive_header">
+ColdFusion MX lets developers define applications
+for organizing work, archiving files, and
+migrating and deploying sites. You can create and store ColdFusion Archive definitions to archive, migrate, or re-deploy applications at a later date. 
+</cfcase>
+<cfcase value="l10n_createarchive">Create New Archive</cfcase>
+<cfcase value="l10n_archivename">Archive Name</cfcase>
+<cfcase value="l10n_crntarchives">Current Archive Definition List</cfcase>
+<cfcase value="ct_mapping">Mapping</cfcase>
+<cfcase value="archivename">Archive Name</cfcase>
+<cfcase value="edit_archive_def">Edit Archive Definition</cfcase>
+<cfcase value="build_archive">Build Archive</cfcase>
+<cfcase value="delete_archive">Delete Archive</cfcase>
+<cfcase value="delete_archive_confirmation">Are you sure you want to delete this archive?</cfcase>
+<cfcase value="arch_noarch">No Archives have been defined</cfcase>
+<cfcase value="archive_summary">Archive Information</cfcase>
+<cfcase value="application_name">Application Name</cfcase>
+<cfcase value="files_and_directories">Files and Directories</cfcase>
+<cfcase value="dirfiles_to_include">Dir/Files to Include</cfcase>
+<cfcase value="dirfiles_to_exclude">Dir/Files to Exclude</cfcase>
+<cfcase value="cfx_tags">CFX Tags</cfcase>
+<cfcase value="directory_mappings">Directory Mappings</cfcase>
+<cfcase value="data_sources">Data Sources</cfcase>
+<cfcase value="collections">Collections</cfcase>
+<cfcase value="applets">Applets</cfcase>
+<cfcase value="scheduled_tasks">Scheduled Tasks</cfcase>
+<cfcase value="settings">Settings</cfcase>
+<cfcase value="pre_restore_to_do_list">Pre-Restore To Do List</cfcase>
+<cfcase value="post_restore_to_do_list">Post-Restore To Do List</cfcase>
+<cfcase value="archive_information">Archive Information</cfcase>
+<cfcase value="name_and_file_location">Assoc. Files/Dirs</cfcase>
+<cfcase value="server_settings">Server Settings</cfcase>
+<cfcase value="cf_mappings">CF Mappings</cfcase>
+<cfcase value="verity_collections">Verity Collections</cfcase>
+<cfcase value="java_applets">Java Applets</cfcase>
+<cfcase value="archive_to_do_list">Archive To Do List</cfcase>
+<cfcase value="archive_app">Archive Applets</cfcase>
+<cfcase value="l10n_archjavaapp">Registered Java Applets</cfcase>
+<cfcase value="name">Name</cfcase>
+<cfcase value="code">Code</cfcase>
+<cfcase value="path">Path</cfcase>
+<cfcase value="l10n_archsum">Archive Summary</cfcase>
+<cfcase value="category">Catagory</cfcase>
+<cfcase value="details">Details</cfcase>
+<cfcase value="archive_dirmap">Archive ColdFusion Directory Mappings</cfcase>
+<cfcase value="l10n_archinclude">Included Files and Directories in Archive</cfcase>
+<cfcase value="logical_path">Logical Path</cfcase>
+<cfcase value="directory_path">Directory Path</cfcase>
+<cfcase value="archive_cfx">Archive CFX</cfcase>
+<cfcase value="l10n_archcfx">Registered CFX Tags</cfcase>
+<cfcase value="class_path_or_library_path">Class Path or Library Path</cfcase>
+<cfcase value="archive_ds">Archive Data Sources</cfcase>
+<cfcase value="l10n_archdata1z1">DSN and Data Source Settings</cfcase>
+<cfcase value="driver">Driver</cfcase>
+<cfcase value="button_cancel">Cancel</cfcase>
+<cfcase value="button_apply">Apply</cfcase>
+<cfcase value="Archive_File_Browser_pagename">Archive File Browser</cfcase>
+<cfcase value="include_exclude_assoc_files_folders">Include/Exclude Associated Files and Directories</cfcase>
+<cfcase value="add_path">Add Path</cfcase>
+<cfcase value="browse">Browse</cfcase>
+<cfcase value="included_paths">Included Paths</cfcase>
+<cfcase value="remove_path_from_archive">Remove path from archive</cfcase>
+<cfcase value="no_files_have_beed_added_to_this_archive">No files have been added to this archive</cfcase>
+<cfcase value="l10n_archexclude">Excluded Files and Directories in Archive</cfcase>
+<cfcase value="excluded_paths">Excluded Paths</cfcase>
+<cfcase value="remove_path_from_archive_seclusion_list">Remove path from archive seclusion list</cfcase>
+<cfcase value="no_files_have_been_excluded_from_this_archive">No files have been excluded from this archive</cfcase>
+<cfcase value="select_all">Select All</cfcase>
+<cfcase value="deselect_all">Deselect All</cfcase>
+<cfcase value="description_page_information">
+Click Select All to create an archive definition that backs up all objects on your ColdFusion Server. Click Deselect All to create an archive definition that does not archive any objects.
+</cfcase>
+<cfcase value="archive_set">Archive Settings</cfcase>
+<cfcase value="ychbsaarch">You changes have been saved as Archive:</cfcase>
+<cfcase value="archive_asb">Archive Schedule Build</cfcase>
+<cfcase value="archive_ast">Archive Scheduled Tasks</cfcase>
+<cfcase value="l10n_archssched">Regestered Scheduled Tasks</cfcase>
+<cfcase value="date">Date</cfcase>
+<cfcase value="url">URL</cfcase>
+<cfcase value="archive_arset">Archive Settings</cfcase>
+<cfcase value="l10n_archset">General Server Settings</cfcase>
+<cfcase value="server_settings_examples">Examples: limit the number of simultaneously processed requests; timeout requests 
+after X seconds.  See the Settings section of the ColdFusion Administrator for more 
+details.</cfcase>
+<cfcase value="caching">Caching</cfcase>
+<cfcase value="caching_examples">Examples: set template cache size; limit the maximum number of cached queries. See the Caching section 
+for more details.</cfcase>
+<cfcase value="basic_security">Basic Security</cfcase>
+<cfcase value="basic_security_examples">Examples: enable and assign ColdFusion Administrator/Studio passwords; restrict use of certain tags. See the 
+Basic Security section for more details.</cfcase>
+<cfcase value="variables">Variables</cfcase>
+<cfcase value="variables_examples">Examples: enable client and memory variables. See the Variables section for more details.</cfcase>
+<cfcase value="java_jvm">Java and JVM</cfcase>
+<cfcase value="java_examples">Examples: specify the JVM location; specify JVM arguments. For more information, see the online Help for the Java &amp; JVM page.</cfcase>
+<cfcase value="java_warning"><b>WARNING:</b> The Java settings contain system-specific paths that are used to start ColdFusion. If you deploy these settings to another machine and the paths are invalid, ColdFusion will fail to start.</cfcase>
+<cfcase value="locking">Locking</cfcase>
+<cfcase value="locking_examples">Examples: specify whether simultaneous access to variables is allowed; configure variable scope lock 
+settings. See the Locking section for more details.</cfcase>
+<cfcase value="logging">Logging</cfcase>
+<cfcase value="logging_examples">Examples: set the server administrator e-mail address; log the names of pages that take over a 
+specified length of time to return. See the Logging section for more details.</cfcase>
+<cfcase value="mail">Mail</cfcase>
+<cfcase value="mail_examples">Examples: specify the mail server; log all e-mail messages sent by ColdFusion. See the Mail section
+ for more details.</cfcase>
+<cfcase value="debugging1">Debugging</cfcase>
+<cfcase value="debugging_examples">Examples: display the names and values of all CGI, URL, form, and cookie variables; display 
+detailed processing time. See the Debugging section for more details.</cfcase>
+<cfcase value="debugging">Charting</cfcase>
+<cfcase value="charting_examples">Examples: How many charts to cache,  maximum number of charting threads, cache location, type of cache</cfcase>
+<cfcase value="customtagpaths">Custom Tag Paths</cfcase>
+<cfcase value="customtagpaths_examples">Examples: The custom tag path settings</cfcase>
+<cfcase value="archive_tdlist">Archive To Do List</cfcase>
+<cfcase value="l10n_archpre">Pre-restore List</cfcase>
+<cfcase value="l10n_archpost">Post-restore List</cfcase>
+<cfcase value="archive_avc">Archive Verity Collection</cfcase>
+<cfcase value="l10n_archdata">Registered Verity Collections</cfcase>
+<cfcase value="collection_directory">Collection Directory</cfcase>
+<cfcase value="close">Close</cfcase>
+<cfcase value="pick_archive_file">Archive Location</cfcase>
+
+<cfcase value="build_status">Build Status</cfcase>
+<cfcase value="buildWizard_status_pagetitle">Build Status Log</cfcase>
+<cfcase value="buildSuccessful">Build Successful</cfcase>
+<cfcase value="buildReadLogTimeout">Reading the log file has timed out. \nThis doesn't mean there is an error. \nPlease check the archive log file to verify build process finished.</cfcase>
+<cfcase value="buildWizard_pickfile_pagetitle">Archive File Location</cfcase>
+<cfcase value="pickcarLocation">Choose Archive File Location</cfcase>
+<cfcase value="buildarchive_pickfile_description">
+Select or enter the path and file name (with a .car extension) to use for this archive.<br />
+Note: If this file already exists, it will be overwritten.
+</cfcase>
+<cfcase value="buildWizard_summary_pagetitle">Archive Summary</cfcase>
+<cfcase value="bkbtndw">Back</cfcase>
+<cfcase value="nxbtndw">Next</cfcase>
+<cfcase value="clsbtndw">Close</cfcase>
+<cfcase value="l10n_deploysum">Archive Summary</cfcase>
+<cfcase value="l10n_deployloc">Deploy Location</cfcase>
+<cfcase value="l10n_deploystat">Deploy Status</cfcase>
+<cfcase value="deployWizard_status_pagetitle">Deploy Status Log</cfcase>
+<cfcase value="DeploySuccessful">Deploy Successful</cfcase>
+<cfcase value="Deploy_Archive">Deploy Archive</cfcase>
+<cfcase value="l10n_deplfiletitle">Select Archive to Deploy on this Server</cfcase>
+<cfcase value="l10n_deplfile">
+To restore an archive, specify the retrieval method 
+(Local, HTTP, or FTP), the current location of the 
+archive (.car) file, and the destination for the .car file. </cfcase>
+<cfcase value="pageName">Deploy Location</cfcase>
+<cfcase value="pickLocationInstructions">Deploy Locations</cfcase>
+<cfcase value="l10n_depldirpath">Directory Path Translation</cfcase>
+<cfcase value="deploy">Deploy</cfcase>
+<cfcase value="ar_sev">Severity</cfcase>
+<cfcase value="ar_dat">Date</cfcase>
+<cfcase value="ar_tim">Time</cfcase>
+<cfcase value="ar_mes">Message</cfcase>
+<cfcase value="yes">Yes</cfcase>
+<cfcase value="no">No</cfcase>
+<cfcase value="years">years</cfcase>
+<cfcase value="months">months</cfcase>
+<cfcase value="days">days</cfcase>
+<cfcase value="hours">hours</cfcase>
+<cfcase value="minutes">minutes</cfcase>
+<cfcase value="seconds">seconds</cfcase>
+<cfcase value="milliseconds">milliseconds</cfcase>
+<cfcase value="milliseconds_abbrev">ms</cfcase>
+<cfcase value="kilobytes_abbrev">KB</cfcase>
+<cfcase value="megabytes_abbreb">MB</cfcase>
+<cfcase value="severity_debug">Debug</cfcase>
+<cfcase value="severity_information">Information</cfcase>
+<cfcase value="severity_warning">Warning</cfcase>
+<cfcase value="once">Once</cfcase>
+<cfcase value="daily">Daily</cfcase>
+<cfcase value="weekly">Weekly</cfcase>
+<cfcase value="monthly">Monthly</cfcase>
+<cfcase value="custom">Custom</cfcase>
+<cfcase value="memory_cache">Memory Cache</cfcase>
+<cfcase value="disk_cache">Disk Cache</cfcase>
+<cfcase value="db2">DB2 Universal Database</cfcase>
+<cfcase value="passwordCharLimit">(16-character limit)</cfcase>
+<cfcase value="hideAdvancedSettings">Hide Advanced Settings</cfcase>
+<cfcase value="showAdvancedSettings">Show Advanced Settings</cfcase>
+<cfcase value="Cancel">Cancel</cfcase>
+<cfcase value="ConnectionString">Connection String</cfcase>
+<cfcase value="ConnectionString_title">Enter name/value pairs for vendor-specific connection string arguments. The format is typically name=value.</cfcase>
+<cfcase value="maxConnections_limit">Limit Connections</cfcase>
+<cfcase value="enablemaxconnections_title">Select the checkbox to enable the max connection limit.</cfcase>
+<cfcase value="maxConnections_enable">Restrict connections to</cfcase>
+<cfcase value="maintainConnections">Maintain Connections</cfcase>
+<cfcase value="maintainConnections_title">Select the checkbox to enable server connection pooling for your data source. This is highly recommended to increase performance.</cfcase>
+<cfcase value="maintainConnectionsAcrossRequests">Maintain connections across client requests.</cfcase>
+<cfcase value="sendStringParametersAsUnicodelabel">String Format</cfcase>
+<cfcase value="sendStringParametersAsUnicode_title">By default, ColdFusion MX uses ASCII to format string characters. This optimizes performance for languages with Latin based alphabets.</cfcase>
+<cfcase value="sendStringParametersAsUnicode">Enable Unicode for data sources configured for non-Latin characters</cfcase>
+<cfcase value="MaxPooledStatements">Max Pooled Statements</cfcase>
+<cfcase value="timeout">Timeout (min)</cfcase>
+<cfcase value="timeout_title">Enter a time, in minutes, that the server allows a data source connection to remain inactive before closing that connection.</cfcase>
+<cfcase value="Interval">Interval (min)</cfcase>
+<cfcase value="interval_title">Enter a time, in minutes, that the server waits before closing an expired data source connection.</cfcase>
+<cfcase value="defaultdriver">Default Driver</cfcase>
+<cfcase value="JDBCURL">JDBC URL</cfcase>
+<cfcase value="jdbcurl_title">Enter the JDBC Connection URL for this datasource.</cfcase>
+<cfcase value="DriverClass">Driver Class</cfcase>
+<cfcase value="class_title">Enter the JDBC Class.</cfcase>
+<cfcase value="Driver Name">Driver Name</cfcase>
+<cfcase value="driver_title">Enter the JDBC Driver.</cfcase>
+<cfcase value="othermeomy">other</cfcase>
+<cfcase value="updatedSuccessfully">
+datasource updated successfully.
+</cfcase>
+<cfcase value="welcome">
+Add and manage your data source connections and Data Source Names (DSNs).<br />
+You use a DSN to connect ColdFusion to a variety of data sources.
+</cfcase>
+<cfcase value="add_new_dsn">Add New Data Source</cfcase>
+<cfcase value="dsn">Data Source Name</cfcase>
+<cfcase value="button_add"> Add </cfcase>
+<cfcase value="connected">Connected Data Sources</cfcase>
+<cfcase value="sort_dsn">Sort by data source name</cfcase>
+<cfcase value="sort_driver">Sort by driver</cfcase>
+<cfcase value="status">Status</cfcase>
+<cfcase value="ds_stat_ok">OK</cfcase>
+<cfcase value="button_edit">Edit</cfcase>
+<cfcase value="button_verify">Verify</cfcase>
+<cfcase value="button_delete">Delete</cfcase>
+<cfcase value="delete_datasource_confirmation">Are you sure you want to delete this datasource?</cfcase>
+<cfcase value="defaultClientStore_cantdelete">This datasource is currently the default client variable database. \n Please select a new default client store before deleting this datasource.</cfcase>
+<cfcase value="button_verifyall">Verify All Connections</cfcase>
+<cfcase value="informixdriver">Informix</cfcase>
+<cfcase value="informixServer">Informix Server</cfcase>
+<cfcase value="informixServer_title">Enter the Informix server name that corresponds to the data source.</cfcase>
+<cfcase value="bridge">JDBC to ODBC Bridge</cfcase>
+<cfcase value="odbc_dsn">ODBC DSN</cfcase>
+<cfcase value="odbc_dsn_tip">
+Enter the ODBC data source name that the bridge will connect to.
+</cfcase>
+<cfcase value="msaccessdrvr">Microsoft Access</cfcase>
+<cfcase value="sequelLinkDisabled">
+The ColdFusion MX ODBC Server service is not running or has not been installed.
+</cfcase>
+<cfcase value="BrowseServer">Browse Server</cfcase>
+<cfcase value="SystemDatabaseFile">System Database File</cfcase>
+<cfcase value="PageTimeout">Page Timeout</cfcase>
+<cfcase value="MaxBufferSize">Max Buffer Size</cfcase>
+<cfcase value="DefaultUsername">Default Username</cfcase>
+<cfcase value="defaultusername_title">Enter the default user name if the database requires authentication.</cfcase>
+<cfcase value="DefaultPassword">Default Password</cfcase>
+<cfcase value="DefaultPassword_title">Enter the default password corresponding to the default username.</cfcase>
+<cfcase value="returnTimeStamp">Return TimeStamp as String</cfcase>
+<cfcase value="returnTimeStamp_title">Select the checkbox to enable the max connection limit.</cfcase>
+<cfcase value="mysqldriver">MySQL</cfcase>
+<cfcase value="socketdrvr">ODBC Socket</cfcase>
+<cfcase value="UseTrustedConnection">Trusted Connection</cfcase>
+<cfcase value="oracledrvr">Oracle</cfcase>
+<cfcase value="sqlserverdrvr">Microsoft SQL Server</cfcase>
+<cfcase value="selectmethod">Select Method</cfcase>
+<cfcase value="sybasedrvr">Sybase</cfcase>
+<cfcase value="disableConnections">Disable Connections</cfcase>
+<cfcase value="disableConnections_title">Check this box to disable connections to data sources.</cfcase>
+<cfcase value="suspendAllConnections">Suspend all client connections.</cfcase>
+<cfcase value="LoginTimeout">Login Timeout (sec)</cfcase>
+<cfcase value="longTextRetrieval_clob">CLOB</cfcase>
+<cfcase value="longTextRetrieval_clob_title">Check this box to enable long text retrieval.</cfcase>
+<cfcase value="enableLongTextRetrieval_clob">Enable long text retrieval (CLOB).</cfcase>
+<cfcase value="largeObjectRetrieval_blob">BLOB</cfcase>
+<cfcase value="largeObjectRetrieval_blob_title">Check this box to enable binary large object retrieval.</cfcase>
+<cfcase value="enbaleLargeObjectRetrieval_blob">Enable binary large object retrieval (BLOB).</cfcase>
+<cfcase value="LongTextBuffer">Long Text Buffer (chr)</cfcase>
+<cfcase value="blobBuffer">Blob Buffer(bytes)</cfcase>
+<cfcase value="AllowedSQL">Allowed SQL</cfcase>
+<cfcase value="select">SELECT</cfcase>
+<cfcase value="Create">Create</cfcase>
+<cfcase value="GRANT">GRANT</cfcase>
+<cfcase value="INSERT">INSERT</cfcase>
+<cfcase value="DROP">DROP</cfcase>
+<cfcase value="REVOKE">REVOKE</cfcase>
+<cfcase value="UPDATE">UPDATE</cfcase>
+<cfcase value="ALTER">ALTER</cfcase>
+<cfcase value="StoredProcedures">Stored Procedures</cfcase>
+<cfcase value="DELETE">DELETE</cfcase>
+<cfcase value="options_pagename">Debugging Settings</cfcase>
+<cfcase value="enable_robust">Enable Robust Exception Information</cfcase>
+<cfcase value="enable_robust_desc">
+Allow visitors to see the following information in the exceptions page:
+<li>physical path of template</li>
+<li>URI of template</li>
+<li>line number and line snippet</li>
+<li>SQL statement used (if any)</li>
+<li>Data source name (if any)</li>
+<li>Java stack trace</li>
+</cfcase>
+<cfcase value="enable">Enable Debugging</cfcase>
+<cfcase value="enable_tip">
+Select this check box to enable the debugging service. 
+When this check box is clear, the setting overrides all of the settings below. 
+Note: Debugging information is appended to the end of each request. 
+</cfcase>
+<cfcase value="selectIP">Custom Debugging Output</cfcase>
+<cfcase value="debug_template_output">Select Debugging Output Format</cfcase>
+<cfcase value="debug_template_tip">
+ColdFusion MX offers several debugging output formats: <br />
+<b>classic.cfm</b> - The format available in ColdFusion 5 and earlier. It provides a basic view and few browser restrictions. <br />
+<b>dockable.cfm</b> - A dockable tree-based debugging panel. For details about the panel and browser restrictions, see the online Help.<br /></cfcase>
+<cfcase value="template">Report Execution Times</cfcase>
+<cfcase value="debugslowtemplathighlight">Highlight templates taking longer than the following (ms)</cfcase>
+<cfcase value="template_using">Using the following output mode</cfcase>
+<cfcase value="template_mode_summary">summary</cfcase>
+<cfcase value="template_mode_tree">tree</cfcase>
+<cfcase value="template_tip">
+        Execution times for templates, includes, modules, custom tags, and component method calls. <br />
+   Template execution times over this minimum highlight time will be displayed in red. The default is 250 ms. <br />
+        ColdFusion MX offers the following template modes: <br />
+        <b>summary</b> - A summary of each page called. Colums include Total Time, Avg Time, Count, and template. Sorted by highest Total Time. <br />
+        <b>tree</b> - Hierarchical tree view of individual page executions. <i>Note: Processing time and output will be longer than summary.</i><br />
+</cfcase>
+<cfcase value="general">General Debug Information</cfcase>
+<cfcase value="general_tip">
+Select this check box to show general information about this request. 
+General items are ColdFusion Server Version, Template, Time Stamp, User Locale, User Agent, User IP, and Host Name.
+</cfcase>
+<cfcase value="da">Database Activity</cfcase>
+<cfcase value="da_tip">
+Select this check box to show the database activity for the SQL Query events and Stored Procedure events in the debugging output.
+</cfcase>
+<cfcase value="exception">Exception Information</cfcase>
+<cfcase value="exception_tip">
+Select this check box to collect the all ColdFusion exceptions raised for the request in the debugging output. 
+</cfcase>
+<cfcase value="trace">Tracing Information</cfcase>
+<cfcase value="trace_tip">
+Select this check box to show trace event information in the debugging output. 
+Tracing lets a developer track program flow and efficiency through the use of the CFTRACE tag. 
+</cfcase>
+<cfcase value="vars">Variables</cfcase>
+<cfcase value="vars_tip">
+Select this check box to enable variable reporting. Select the following variables:
+</cfcase>
+<cfcase value="applicationvar">Application</cfcase>
+<cfcase value="cookievar">Cookie</cfcase>
+<cfcase value="servervar">Server</cfcase>
+<cfcase value="cgivar">CGI</cfcase>
+<cfcase value="formvar">Form</cfcase>
+<cfcase value="sessionvar">Session</cfcase>
+<cfcase value="clientvar">Client</cfcase>
+<cfcase value="requestvar">Request</cfcase>
+<cfcase value="urlvar">URL</cfcase>
+<cfcase value="enable_perfmon">Enable Performance Monitoring</cfcase>
+<cfcase value="enable_perfmon_desc">
+Select this check box so the standard NT Performance Monitor application shows information about a running ColdFusion application server.
+</cfcase>
+<cfcase value="enable_cfstat">Enable CFSTAT</cfcase>
+<cfcase value="enable_cfstat_desc">
+The cfstat command-line utility provides real-time performance metrics for ColdFusion. 
+Using a socket connection to obtain metric data, cfstat displays the information 
+that ColdFusion writes to System Monitor without actually using the System Monitor application.
+</cfcase>
+<cfcase value="ip_pagename">Debugging IP Address</cfcase>
+<cfcase value="ip_welcometext">
+Select the IP addresses that receive debugging messages. 
+To include an IP address in the list, enter the address and click Add. 
+To delete an IP address from the list, select the address and click Remove. 
+When no IP addresses are selected, all users receive debugging information. 
+</cfcase>
+<cfcase value="ip_address">IP Address</cfcase>
+<cfcase value="add_button">Add</cfcase>
+<cfcase value="add_current_button">Add Current</cfcase>
+<cfcase value="viewdeleteIP">View / Remove Selected IP Addresses for Debug Output</cfcase>
+<cfcase value="remove_button">Remove Selected</cfcase>
+<cfcase value="applets_edit_pagename">Add/Edit Registered Java Applet</cfcase>
+<cfcase value="l10n_editjavaapplet">Add/Edit Registered Java Applet</cfcase>
+<cfcase value="applets_name">Applet Name</cfcase>
+<cfcase value="applet_name_Required">Applet name required</cfcase>
+<cfcase value="applets_code">Code</cfcase>
+<cfcase value="applet_code_Required">Applet code required</cfcase>
+<cfcase value="applets_codebase">Code Base</cfcase>
+<cfcase value="applet_codebase_Required">Applet code base required</cfcase>
+<cfcase value="applets_archive">Archive</cfcase>
+<cfcase value="applets_method">Method</cfcase>
+<cfcase value="applets_height">Height</cfcase>
+<cfcase value="applets_width">Width</cfcase>
+<cfcase value="applets_vspace">VSpace</cfcase>
+<cfcase value="applets_hspace">HSpace</cfcase>
+<cfcase value="applets_align">Align</cfcase>
+<cfcase value="applets_nsmessage">Not Supported Message</cfcase>
+<cfcase value="applets_parameters">Applet Parameters</cfcase>
+<cfcase value="applets_parameter_name">Parameter Name</cfcase>
+<cfcase value="applets_value">Value</cfcase>
+<cfcase value="delete_param">Delete Parameter</cfcase>
+<cfcase value="add">Add</cfcase>
+<cfcase value="applets_pagename">Java Applets</cfcase>
+<cfcase value="applets_welcome">
+ColdFusion has several Java applets that you access using the CFFORM tag.  
+You can register your own applets and add them to your CFFORM forms using the 
+CFAPPLET tag. Before you can use CFAPPLET to place a Java applet in your 
+CFFORM, you must register the applet in the ColdFusion Administrator.
+</cfcase>
+<cfcase value="delete_applet_confirmation">Are you sure you want to delete this applet?</cfcase>
+<cfcase value="applet_register_button">Register New Applet</cfcase>
+<cfcase value="applet_registered">Registered Java Applets</cfcase>
+<cfcase value="applet_actions">Actions</cfcase>
+<cfcase value="applet_applet">Applet</cfcase>
+<cfcase value="applet_code">Code</cfcase>
+<cfcase value="applet_method">Method</cfcase>
+<cfcase value="applet_codebase">Code Base</cfcase>
+<cfcase value="edit_applet">Edit Applet</cfcase>
+<cfcase value="delete_applet">Delete Applet</cfcase>
+<cfcase value="noappletsfound">No applets found.</cfcase>
+<cfcase value="pagenameq1">CFX Tags</cfcase>
+<cfcase value="cfx_welcome">
+CFX tags are custom tags written against the ColdFusion Application Programming 
+Interface (API) to extend and enhance CFML. You build CFX tags using C++ as a 
+dll on Windows platforms and as shared objects .so/sl on the Unix platforms. 
+Java CFXs are built by extending the java interfaces defined within the cfx.jar 
+file.
+</cfcase>
+<cfcase value="javacfx_register_button">Register Java CFX</cfcase>
+<cfcase value="cppcfx_register_button">Register C++ CFX</cfcase>
+<cfcase value="delete_cfx_confirmation">Are you sure you want to delete cfx tag?</cfcase>
+<cfcase value="cfx_registered_tags">Registered CFX Tags</cfcase>
+<cfcase value="tag_name">Tag Name</cfcase>
+<cfcase value="type">Type</cfcase>
+<cfcase value="edit_cfx">Edit CFX</cfcase>
+<cfcase value="delete_cfx">Delete CFX</cfcase>
+<cfcase value="nocfxsfound">No CFXs found.</cfcase>
+<cfcase value="l10n_blurb_cpp">Enter the tag name (after the cfx_ prefix) and the path to the .dll, .so, or .sl server library.<br />
+See the online Help for additional information.</cfcase>
+<cfcase value="l10n_editjavacfx">Add/Edit C++ CFX Tag</cfcase>
+<cfcase value="server_library">Server Library</cfcase>
+<cfcase value="button_browse">Browse Server</cfcase>
+<cfcase value="procedure">Procedure</cfcase>
+<cfcase value="keep_library_loaded">Keep Library Loaded</cfcase>
+<cfcase value="check_box_library_ram">Check this box to retain the library in RAM.</cfcase>
+<cfcase value="javapagetitle">Add/Edit Java CFX Tag</cfcase>
+<cfcase value="l10n_blurb_java">
+Enter the tag name (after the cfx_ prefix) and the class name (without the .class extension) that implements the interface. 
+The class file should be accessible from the server Class Path.
+</cfcase>
+<cfcase value="l10n_editjava_cfx">Add/Edit Java CFX Tag</cfcase>
+<cfcase value="class_name">Class Name</cfcase>
+<cfcase value="corba_pagename">CORBA Connectors</cfcase>
+<cfcase value="corba_welcome">
+ColdFusion dynamically loads the ORB Java libraries using a connector. You can add a connector and specify the location of the library. Each of these connectors depends on the vendor's runtime library. You can also specify the ORB initialization options via a property file. 
+</cfcase>
+<cfcase value="corba_changes_tip">
+<b>Note:</b> Changes to the connector setting will be reflected after the server is restarted. 
+</cfcase>
+<cfcase value="corba_buttons_register">
+Register CORBA Connector
+</cfcase>
+<cfcase value="delete_corba_confirmation">
+Are you sure you want to delete this corba object?
+</cfcase>
+<cfcase value="corba_registered">Registered CORBA Connectors</cfcase>
+<cfcase value="l0n_actions">Actions</cfcase>
+<cfcase value="corba_name">Name</cfcase>
+<cfcase value="l10n_dllpath">Classpath</cfcase>
+<cfcase value="edit">Edit</cfcase>
+<cfcase value="corba_buttons_submit">Select ORB Connector</cfcase>
+<cfcase value="noorbsregistered">No ORBs have been registered.</cfcase>
+<cfcase value="corba_no_name">
+Please enter an ORB name.
+</cfcase>
+<cfcase value="corba_invalid_name">
+ORB names are restricted to alphanumeric characters.
+</cfcase>
+<cfcase value="corba_edit_pagename">CORBA Connector</cfcase>
+<cfcase value="corba_edit">Edit CORBA Connector:</cfcase>
+<cfcase value="corba_new">New CORBA Connector</cfcase>
+<cfcase value="corba_button_browse">Browse Server</cfcase>
+<cfcase value="sbzmet">Submit</cfcase>
+<cfcase value="cazlbtn">Cancel</cfcase>
+<cfcase value="ct_pagename">Custom Tag Paths</cfcase>
+<cfcase value="ct_path">
+Custom tags extend the functionality of the ColdFusion Markup Language (CFML).
+The default custom tag path is under the installation directory. You can
+specify other paths to your custom tags.</cfcase>
+<cfcase value="ct_register">Register New Custom Tag Paths</cfcase>
+<cfcase value="ct_newpath">New Path</cfcase>
+<cfcase value="button_add_path">Add Path</cfcase>
+<cfcase value="button_edit_path">Edit Path</cfcase>
+<cfcase value="delete_customtagpath_confirmation">
+Are you sure you want to delete this custom tag path?
+</cfcase>
+<cfcase value="tagpaths">Current Custom Tag Paths</cfcase>
+<cfcase value="cf_path">Path</cfcase>
+<cfcase value="ct_nopathsfound">No custom tag paths found.</cfcase>
+<cfcase value="webservice_pagename">Web Services</cfcase>
+<cfcase value="webservice_welcome">
+ColdFusion lets you map names to your web service URLs.
+</cfcase>
+<cfcase value="l10n_aewebservices">Add / Edit ColdFusion Web Service</cfcase>
+<cfcase value="webservice_logical_path">Web Service Name</cfcase>
+<cfcase value="webservice_name_required">Please enter in a name for the web service.</cfcase>
+<cfcase value="webservice_dir_path">WSDL URL</cfcase>
+<cfcase value="webservice_dir_path_required">Please enter in a valid URL to a wsdl file.</cfcase>
+<cfcase value="webservice_username">Username</cfcase>
+<cfcase value="webservice_username_optional">Please enter username [optional]</cfcase>
+<cfcase value="webservice_password">Password</cfcase>
+<cfcase value="webservice_password_optional">Please enter password [optional]</cfcase>
+<cfcase value="button_webservice_update">Update Web Service</cfcase>
+<cfcase value="button_webservice_delete">Delete Web Service</cfcase>
+<cfcase value="button_webservice_add">Add Web Service</cfcase>
+<cfcase value="l10n_awservices">Active ColdFusion Web Services</cfcase>
+<cfcase value="webservice_path">Web Service Name</cfcase>
+<cfcase value="webservice_wsdl_url">WSDL URL</cfcase>
+<cfcase value="webservice_edit">Edit</cfcase>
+<cfcase value="webservice_refresh">Refresh</cfcase>
+<cfcase value="webservice_delete">Delete</cfcase>
+<cfcase value="no_webservice">No Web Services are available.</cfcase>
+<cfcase value="fd_selectdir">Select Directory on the Server</cfcase>
+<cfcase value="fs_selectfile">Select File on the Server</cfcase>
+<cfcase value="fd_caption">ColdFusion Server</cfcase>
+<cfcase value="fd_applet_tip">
+This applet displays a file-tree of the server to enable the user to browse its contents.
+Your browser is not configured correctly to use java applets.  Please install the Java Runtime Environment (JRE) and be sure to install the browser plugins.
+</cfcase>
+<cfcase value="fd_pagename">Browse Server</cfcase>
+<cfcase value="statmess">Server has been updated successfully</cfcase>
+<cfcase value="click_normal">Click the button on the right to update</cfcase>
+<cfcase value="alert">ALERT!</cfcase>
+<cfcase value="important_notice">Important notice about last submission</cfcase>
+<cfcase value="click_return">Click arrow on left to return without submitting changes</cfcase>
+<cfcase value="lic_dev">Developer</cfcase>
+<cfcase value="lic_eva">Evaluation</cfcase>
+<cfcase value="lic_pro">Professional</cfcase>
+<cfcase value="lic_standard">Standard</cfcase>
+<cfcase value="lic_ent">Enterprise</cfcase>
+<cfcase value="productname_ibm">ColdFusion MX for IBM WebSphere</cfcase>
+<cfcase value="productname_j2ee">ColdFusion MX</cfcase>
+<cfcase value="productname_standalone">ColdFusion MX</cfcase>
+<cfcase value="cfmxtrial"><cfoutput>#CALLER.productName# Trial Edition</cfoutput></cfcase>
+<cfcase value="cfmxdeved"><cfoutput>#CALLER.productName# Developer Edition</cfoutput></cfcase>
+<cfcase value="cfmxedued"><cfoutput>#CALLER.productName# #CALLER.getEdition()#</cfoutput></cfcase>
+<cfcase value="cfmxcomed"><cfoutput>#CALLER.productName# #CALLER.getEdition()#</cfoutput></cfcase>
+<cfcase value="are_you_sure_delete">Are you sure you want to delete</cfcase>
+<cfcase value="pagenameq2">Log Files</cfcase>
+<cfcase value="logblurb">
+ColdFusion creates several log files that can help you troubleshoot applications and track events.  Use this page to search, view, download, archive, and delete log files.
+</cfcase>
+<cfcase value="needappvars">
+The log viewer needs application variables enabled in order to work. Because you have disabled application variables, you will
+not be able to use the log viewer to display and search log files.
+</cfcase>
+<cfcase value="available_log_files">Available Log Files</cfcase>
+<cfcase value="filename">File Name</cfcase>
+<cfcase value="size">Size</cfcase>
+<cfcase value="lastmodified">Last Modified</cfcase>
+<cfcase value="search_view_log_file">Search/View log file</cfcase>
+<cfcase value="download_log_file">Download log file</cfcase>
+<cfcase value="store_log_file">Archive log file</cfcase>
+<cfcase value="delete_log_file">Delete log file</cfcase>
+<cfcase value="delete_logfile_confirmation">Are you sure you want to delete this log file?</cfcase>
+<cfcase value="view_log_files">View Log Files</cfcase>
+<cfcase value="nologsfound">No log files found.</cfcase>
+<cfcase value="log_directory">Log directory</cfcase>
+<cfcase value="logfilepath_instructions">Type in the directory to which error log files should be written or click Browse 
+Server to select from the directory tree. The drive you specify must have 
+sufficient disk space and security privileges for the ColdFusion system service. 
+You will need to shut down  and restart the ColdFusion Services for this change to 
+take effect.
+</cfcase>
+<cfcase value="max_file_size">Maximum file size (kb)</cfcase>
+<cfcase value="maxfilesize_instructions">Type in the maximum file size that ColdFusion MX should use for log files.
+Once a file hits this size, it will be automatically archived.
+</cfcase>
+<cfcase value="max_archives">Maximum number of archives</cfcase>
+<cfcase value="maxfilebackups_instructions">Type in the maximum number of log archives ColdFusion MX should create. After
+reaching this limit, files will be deleted in order of oldest to newest.
+</cfcase>
+<cfcase value="use_os_fac">Use operating system logging facilities</cfcase>
+<cfcase value="use_os_fac_instructions">When enabled, some ColdFusion log messages will be written using your operating system's logging facility.
+Regardless of this setting, all ColdFusion log messages are also always written to the standard ColdFusion log files.
+</cfcase>
+<cfcase value="log_slow_pages">Log slow pages taking longer than</cfcase>
+<cfcase value="log_slow_pages_instructions">
+To help diagnose potential problems or bottlenecks in your site, you can have ColdFusion log the names of any pages that 
+take longer than a specified length of time to return. When enabled, any output will be written to the "server.log". 
+</cfcase>
+<cfcase value="log_corba">Log all CORBA calls</cfcase>
+<cfcase value="log_corba_instructions">
+Log all CORBA calls to help diagnose configuration. When enabled, any output is
+written to "server.log".
+</cfcase>
+<cfcase value="enable_logging_tasks">Enable logging for scheduled tasks</cfcase>
+<cfcase value="log_tasks_instructions">
+Log ColdFusion Executive task scheduling.
+</cfcase>
+<cfcase value="coldfusion_log_viewer">ColdFusion Log Viewer</cfcase>
+<cfcase value="dont_commit">Do not commit changes and return to previous page.</cfcase>
+<cfcase value="click_array_to_return">Click arrow on left to return to the log file list.</cfcase>
+<cfcase value="Launch Filter">Launch Filter</cfcase>
+<cfcase value="search_limit">Search within limit reached.</cfcase>
+<cfcase value="show_severity">Show Severity</cfcase>
+<cfcase value="fatlgvw">Fatal</cfcase>
+<cfcase value="erlgvw">Error</cfcase>
+<cfcase value="wrlgvw">Warning</cfcase>
+<cfcase value="inflgvw">Information</cfcase>
+<cfcase value="keywords">Keywords</cfcase>
+<cfcase value="find">Find</cfcase>
+<cfcase value="exact_phrase">exact phrase</cfcase>
+<cfcase value="any_word">any word</cfcase>
+<cfcase value="all_words">all words</cfcase>
+<cfcase value="applications">Applications</cfcase>
+<cfcase value="threadids">ThreadIDs</cfcase>
+<cfcase value="most_recent">Most recent</cfcase>
+<cfcase value="anytime">Anytime</cfcase>
+<cfcase value="last_6_hours">Last 6 hours</cfcase>
+<cfcase value="last_12_hours">Last 12 hours</cfcase>
+<cfcase value="last_24_hours">Last 24 hours</cfcase>
+<cfcase value="last_2_days">Last 2 days</cfcase>
+<cfcase value="last_3_days">Last 3 days</cfcase>
+<cfcase value="last_1_week">Last 1 week</cfcase>
+<cfcase value="last_2_weeks">Last 2 weeks</cfcase>
+<cfcase value="last_1_month">Last 1 month</cfcase>
+<cfcase value="last_3_months">Last 3 months</cfcase>
+<cfcase value="specify_date_range">(or specify time/date range below)</cfcase>
+<cfcase value="date_range">Date Range</cfcase>
+<cfcase value="to">to</cfcase>
+<cfcase value="time_span">Time Span</cfcase>
+<cfcase value="search_within">Search within:</cfcase>
+<cfcase value="show_matches">Show Matches</cfcase>
+<cfcase value="hide_matches">Hide Matches</cfcase>
+<cfcase value="select_no_more">Please select no more than four log files to concatenate.</cfcase>
+<cfcase value="bad_log_file_name">Your log file name includes incorrect characters, such as a space.</cfcase>
+<cfcase value="could_not_combine">For some reason we are not able to combine these logs files together. Please try searching each one seperatly.</cfcase>
+<cfcase value="searching_files">Searching files</cfcase>
+<cfcase value="searching_file">Searching file</cfcase>
+<cfcase value="view_raw_data">View Raw Data</cfcase>
+<cfcase value="compact_view">Compact View</cfcase>
+<cfcase value="Previous">Previous</cfcase>
+<cfcase value="of">of</cfcase>
+<cfcase value="Time">Time</cfcase>
+<cfcase value="Severity">Severity</cfcase>
+<cfcase value="ThreadID">ThreadID</cfcase>
+<cfcase value="l10n_znext">Next</cfcase>
+<cfcase value="l10n_zprevious">Previous</cfcase>
+<cfcase value="logvw_searchfiles">Searching file(s)</cfcase>
+<cfcase value="conn_ok">Connection Verification Successful.</cfcase>
+<cfcase value="conn_fail">Connection Verification Failed!</cfcase>
+<cfcase value="connection">Mail Server Settings</cfcase>
+<cfcase value="server_tip"> Specify the server for 
+    sending SMTP mail messages. You can specify an Internet address (for 
+    example, mail.company.com) or the IP address of the mail server (for example, 
+    127.0.0.1). If your mail server requires authentication, you can specify a 
+    user name and password in the format <tt>user:password@mail.company.com.</tt> 
+    </cfcase>
+<cfcase value="verify">Verify mail server connection</cfcase>
+<cfcase value="verify_tip"> Select this check box 
+      to have ColdFusion verify that it can connect to this mail server when you 
+      submit this form. </cfcase>
+<cfcase value="port_tip"> The default port number for 
+    mail servers. The standard SMTP mail server port is 25. </cfcase>
+<cfcase value="BackupMailServers">Backup Mail Servers</cfcase>
+<cfcase value="BackupMailServers_tip"> Specify 
+      backup servers for sending SMTP mail messages. Use a comma to separate 
+      the names of multiple servers. To specify a port number other than the default, 
+      use a colon (for example, mail.company.com:123). If your mail server requires 
+      authentication, you can specify a user name and password in the format <tt>user:password@mail.company.com</tt>. 
+      </cfcase>
+<cfcase value="MaintainConnections_tip"> Select 
+        this check box to keep the connection to a mail server open for reuse
+after delivering a message (recommended).</cfcase>
+<cfcase value="timeout_tip"> Specify the time that 
+    ColdFusion should wait for a response from the mail server.</cfcase>
+<cfcase value="spoolsettings">Mail Spool Settings</cfcase>
+<cfcase value="scheduler">Spool Interval (seconds)</cfcase>
+<cfcase value="scheduler_tip"> Specify the time the 
+    mail spooler waits to process spooled mail. </cfcase>
+<cfcase value="MaxDeliveryThreads">Mail 
+            Delivery Threads</cfcase>
+<cfcase value="MaxDeliveryThreads_tip"> 
+  Specify the maximum number of simultaneous threads that ColdFusion uses to deliver 
+      spooled mail. A higher number indicates an increase in the volume of mail 
+      messages that are delivered. 
+  </cfcase>
+<cfcase value="SpoolEnable">Spool mail messages 
+      for delivery</cfcase>
+<cfcase value="SpoolToMemory">to</cfcase>
+<cfcase value="spoolto_disk">Disk</cfcase>
+<cfcase value="spoolto_memory">Memory</cfcase>
+<cfcase value="SpoolEnable_tip"> Select this check 
+      box to spool messages for delivery by the mail spooler (recommended). When 
+      not selected, the mail spooler attempts to deliver messages during page 
+      processing.</cfcase>
+<cfcase value="SpoolToMemory_tip"> Spooling to disk is more robust, because 
+        the messages are written to disk and are delivered even if you restart 
+        ColdFusion MX. Spooling to memory substantially increases performance, 
+        but it requires additional memory and places the messages in volatile 
+        storage. </cfcase>
+<cfcase value="MaxMessagesInMemory">Maximum 
+            number of messages spooled to memory</cfcase>
+<cfcase value="MaxMessagesInMemory_tip"> 
+  Specify the maximum number of messages that ColdFusion holds in memory before switching 
+      to spooling messages to disk. </cfcase>
+<cfcase value="severity_tip">
+Select the type of SMTP-related error messages to log.
+</cfcase>
+<cfcase value="logsent">Log all mail messages sent 
+      by ColdFusion</cfcase>
+<cfcase value="logsent_tip"> Select this check box 
+      to save the To, From, and Subject fields of messages to a log file. </cfcase>
+<cfcase value="charsetsetting">Mail Charset Setting</cfcase>
+<cfcase value="charset"><strong>Default CFMail Charset</strong></cfcase>
+<cfcase value="Settings_Summary">Settings Summary</cfcase>
+<cfcase value="report_generated">Report generated on</cfcase>
+<cfcase value="settings_description">
+This report shows the status of all ColdFusion configuration settings. 
+To display the area of the ColdFusion Administrator where you can edit the group settings, 
+click any of the groups in the report.
+</cfcase>
+<cfcase value="rendering">Rendering</cfcase>
+<cfcase value="report_process">Please wait while the report is processing.</cfcase>
+<cfcase value="status_pagename">System Status</cfcase>
+<cfcase value="status_description">This page allows you to confirm the operational status of various ColdFusion MX features. See the documentation on installing ColdFusion MX for more information.</cfcase>
+<cfcase value="sqllink">ODBC Support</cfcase>
+<cfcase value="nativeregistry">Windows Registry Access</cfcase>
+<cfcase value="verity">Verity Full-Text Search</cfcase>
+<cfcase value="graph">Charting and Graphing</cfcase>
+<cfcase value="cfx">CFX Support</cfcase>
+<cfcase value="com">COM</cfcase>
+<cfcase value="feature">Feature</cfcase>
+<cfcase value="enabled">Enabled?</cfcase>
+<cfcase value="max_requests">Simultaneous request limit</cfcase>
+<cfcase value="timeoutrequests">Timeout requests</cfcase>
+<cfcase value="requesttimelimit">Request time limit</cfcase>
+<cfcase value="default_store">Default client variable store</cfcase>
+<cfcase value="clientstores">Client Stores</cfcase>
+<cfcase value="purgedata">Purge data after time limit</cfcase>
+<cfcase value="timelimit">Time limit</cfcase>
+<cfcase value="appvars">Application Variables</cfcase>
+<cfcase value="sessvars">Session Variables</cfcase>
+<cfcase value="restricted_sql">Restricted SQL operations</cfcase>
+<cfcase value="k2_address">K2 server address</cfcase>
+<cfcase value="DocCountExceeded">Doc count exceeded</cfcase>
+<cfcase value="debug_format">Display format</cfcase>
+<cfcase value="execution_times">Execution times</cfcase>
+<cfcase value="times_format">Execution time format</cfcase>
+<cfcase value="times_highlight">Execution time highlight threshold</cfcase>
+<cfcase value="log_slow">Log slow pages</cfcase>
+<cfcase value="log_slow_limit">Slow page time limit</cfcase>
+<cfcase value="proxy_port">Proxy port</cfcase>
+<cfcase value="pub_path">Publish path</cfcase>
+<cfcase value="pub_filename">Publish filename</cfcase>
+<cfcase value="corba_selected">Selected connector</cfcase>
+<cfcase value="passwordsecurity">Password Security</cfcase>
+<cfcase value="securitysandboxes">Security Sandboxes</cfcase>
+<cfcase value="read">Read</cfcase>
+<cfcase value="write">Write</cfcase>
+<cfcase value="execute">Execute</cfcase>
+<cfcase value="enabledDS">Enabled Data Sources</cfcase>
+<cfcase value="disabledTags">Disabled Tags</cfcase>
+<cfcase value="disabledFuncs">Disabled Functions</cfcase>
+<cfcase value="filedir">File/Directory Permissions</cfcase>
+<cfcase value="severport">Sever/Port Permissions</cfcase>
+<cfcase value="none">None</cfcase>
+<cfcase value="all">All</cfcase>
+<cfcase value="allfiledir">All files/directories</cfcase>
+<cfcase value="allserverport">All servers/ports</cfcase>
+<cfcase value="pagename_runprobe">Run System Probe</cfcase>
+<cfcase value="proberun_ok">This probe succeeded.</cfcase>
+<cfcase value="proberun_fail">The probe failed.</cfcase>
+<cfcase value="proberun_disabled">The probe is disabled and cannot be run.</cfcase>
+<cfcase value="proberun_unknown">The probe status is unknown.</cfcase>
+<cfcase value="proberun_bad">There was a problem running the probe.</cfcase>
+<cfcase value="pagename_probes">System Probes</cfcase>
+<cfcase value="define_new_probe">Define New Probe</cfcase>
+<cfcase value="probes_blurb">System probes can monitor the health of a web application by checking the contents of a URL at a regular interval. If the contents are not what was expected, probes can send a failure notification email or execute a script.</cfcase>
+<cfcase value="system_probes">System Probes</cfcase>
+<cfcase value="probe_name">Probe Name</cfcase>
+<cfcase value="l10n_noprobes">No probes have been defined.</cfcase>
+<cfcase value="delete_probe_confirmation">Are you sure you want to delete this system probe?</cfcase>
+<cfcase value="run_probe">Run Probe</cfcase>
+<cfcase value="edit_probe">Edit Probe</cfcase>
+<cfcase value="delete_probe">Delete Probe</cfcase>
+<cfcase value="disable_probe">Disable Probe</cfcase>
+<cfcase value="enable_probe">Enable Probe</cfcase>
+<cfcase value="status_ok">OK</cfcase>
+<cfcase value="status_failed">Failed</cfcase>
+<cfcase value="status_disabled">Disabled</cfcase>
+<cfcase value="status_unknown">Unknown</cfcase>
+<cfcase value="every">Every</cfcase>
+<cfcase value="mins">min(s)</cfcase>
+<cfcase value="secs">second(s)</cfcase>
+<cfcase value="from">from</cfcase>
+<cfcase value="probe_email_settings">Probe Failure Notification Settings</cfcase>
+<cfcase value="probe_email_recip">Notification Email Recipients</cfcase>
+<cfcase value="probe_email_from">Notification Sent From</cfcase>
+<cfcase value="probe_cfm_settings">Probe.cfm Settings</cfcase>
+<cfcase value="probecfm_url">Probe.cfm URL</cfcase>
+<cfcase value="probe_username">Probe.cfm Username</cfcase>
+<cfcase value="probe_password">Probe.cfm Password</cfcase>
+<cfcase value="pagename_addeditprobe">Add/Edit System Probe</cfcase>
+<cfcase value="pagename_addedit">Add/Edit Scheduled Task</cfcase>
+<cfcase value="need_valid_task_name">You need to enter a valid Task Name in order to proceed.</cfcase>
+<cfcase value="need_valid_start_date">You need to enter a valid Start Date in order to proceed.</cfcase>
+<cfcase value="need_valid_start_time">You need to enter a valid Start Time in order to proceed. Valid times should either be in 24 hour format or include AM/PM.</cfcase>
+<cfcase value="need_numeric_interval">You need to enter a numeric time interval, greater then 0, in order to proceed.</cfcase>
+<cfcase value="interval_60second_minimum">The task interval must be greater then 60 seconds.</cfcase>
+<cfcase value="need_valid_end_date">You need to enter a valid End Date.</cfcase>
+<cfcase value="need_valid_end_time">You need to enter a valid End Time in order to proceed. Valid times should either be in 24 hour format or include AM/PM.</cfcase>
+<cfcase value="need_valid_request_timeout">The value specified for Request Timeout must be greater than 0.</cfcase>
+<cfcase value="need_file_path">You need to specify a valid file path if you want to publish the results of this task.</cfcase>
+<cfcase value="need_valid_file_path">If you want to publish the result of this task, you must use an existing, valid directory name.</cfcase>
+<cfcase value="need_valid_proxy_port">The value specified for Proxy Port must be between 1 and 65535.</cfcase>
+<cfcase value="need_scheduled_url">You must specify a URL to hit.</cfcase>
+<cfcase value="end_date_after_start">The end date must be after the start date.</cfcase>
+<cfcase value="interval_one_day">The interval must be less than one day.</cfcase>
+<cfcase value="proxy_server_name">Proxy server names can only contain letters, numbers and periods.</cfcase>
+<cfcase value="proxy_port_and_server">If a proxy port is specified, a proxy server must be defined.</cfcase>
+<cfcase value="task_name">Task Name</cfcase>
+<cfcase value="duration">Duration</cfcase>
+<cfcase value="start_date">Start Date</cfcase>
+<cfcase value="end_date">End Date</cfcase>
+<cfcase value="optional">(optional)</cfcase>
+<cfcase value="l10n_frequency">Frequency</cfcase>
+<cfcase value="one_time">One-Time</cfcase>
+<cfcase value="at">at</cfcase>
+<cfcase value="recurring">Recurring</cfcase>
+<cfcase value="daily_every">Daily every</cfcase>
+<cfcase value="l10n_dailystart">Start Time</cfcase>
+<cfcase value="l10n_dailystop">End Time</cfcase>
+<cfcase value="l10n_ipschedule">URL</cfcase>
+<cfcase value="request_timeout">Timeout (sec)</cfcase>
+<cfcase value="proxy_sever">Proxy Server</cfcase>
+<cfcase value="pfailure">Probe Failure</cfcase>
+<cfcase value="fail if the response">Fail if the response</cfcase>
+<cfcase value="contains">contains</cfcase>
+<cfcase value="does_not_contain">does not contain</cfcase>
+<cfcase value="the">the</cfcase>
+<cfcase value="string">string</cfcase>
+<cfcase value="regex">regular expression</cfcase>
+<cfcase value="faction">Failure Actions</cfcase>
+<cfcase value="sned_an_email_notification">Send an e-mail notification</cfcase>
+<cfcase value="execute_the_program">Execute the program</cfcase>
+<cfcase value="publish">Publish</cfcase>
+<cfcase value="save_output">Save output to a file</cfcase>
+<cfcase value="file">File</cfcase>
+<cfcase value="resolve_url">Resolve URL</cfcase>
+<cfcase value="resolve_url_ins">Resolve internal URLs so that links remain intact</cfcase>
+<cfcase value="l10n_cancel">Cancel</cfcase>
+<cfcase value="l10n_submit">Submit</cfcase>
+<cfcase value="taskrun_ok">This scheduled task was completed successfully.</cfcase>
+<cfcase value="taskrun_bad">
+There was an error running your scheduled task. Reasons for which scheduled tasks might fail include:<br />
+<ul>
+<li>The URL is a redirection URL.</li>
+<li>The URL is protected by IIS NT Challenge/Response or Apache .htaccess password.  The Username and Password text fields for editing a scheduled task are intended to support Basic Authentication only.</li>
+<li>The Domain Name lookup failed.  Try using the IP address of the domain whenever possible.</li>
+<li>The URL is an SSL site, but the SSL port was specified incorrectly.</li>
+<li>The Web site is not responding.</li>
+<li>The directory specified for published results does not exist.</li>
+</ul>
+</cfcase>
+<cfcase value="pagename_tasks">Scheduled Tasks</cfcase>
+<cfcase value="schedule_new_task">Schedule New Task</cfcase>
+<cfcase value="tasks_blurb">Scheduled tasks can create static web pages from dynamic data sources. You can also schedule tasks to update Verity searches and to create reports.</cfcase>
+<cfcase value="operation">Operation</cfcase>
+<cfcase value="l10n_notasks">No tasks have been scheduled.</cfcase>
+<cfcase value="delete_task_confirmation">Are you sure you want to delete this ColdFusion server task?</cfcase>
+<cfcase value="run_scheduled_task">Run Scheduled Task</cfcase>
+<cfcase value="edit_scheduled_task">Edit Scheduled Task</cfcase>
+<cfcase value="delete_scheduled_task">Delete Scheduled Task</cfcase>
+<cfcase value="indefinitely">INDEFINITELY</cfcase>
+<cfcase value="daily_at"><cfoutput>Daily at #CALLER.taskTime_l10n#.</cfoutput></cfcase>
+<cfcase value="monthly_at"><cfoutput>Monthly at #CALLER.taskTime_l10n#.</cfoutput></cfcase>
+<cfcase value="weekly_at"><cfoutput>Weekly at #CALLER.taskTime_l10n#.</cfoutput></cfcase>
+<cfcase value="probeSettings">Probe Settings</cfcase>
+<cfcase value="probes">Probes</cfcase>
+<cfcase value="adminpasswordpagename">ColdFusion Administrator Password</cfcase>
+<cfcase value="cfadmin_password">Use a ColdFusion Administration Password.</cfcase>
+<cfcase value="cfadmin_password_explanation">
+The ColdFusion Administrator should be restricted exclusively to trusted 
+users. By default, an administrative password is required to access 
+these pages. If you configure your web server to restrict access to 
+these pages you may opt to disable this administrative password and 
+rely on your web server's security instead. (Consult your web server 
+documentation for details on securing pages.) To change the ColdFusion 
+administrator password, enter a new password and confirm it below:
+</cfcase>
+<cfcase value="cfadmin_Newpassword">New Password</cfcase>
+<cfcase value="cfadmin_NewpasswordConfirm">Confirm Password</cfcase>
+<cfcase value="cfadmin_passwordlength">(50-character limit.)</cfcase>
+<cfcase value="RDSpagename">RDS Password</cfcase>
+<cfcase value="disableRDSLabel">Enable RDS Service</cfcase>
+<cfcase value="enableRDS_desc">
+The ColdFusion RDS service allows you to connect to this server using the RDS Password you define below. 
+This is intended for development use only. If this is a production machine please check the checkbox to disable RDS.
+</cfcase>
+<cfcase value="cfrds_password">Use an RDS password for Dreamweaver MX or ColdFusion Studio</cfcase>
+<cfcase value="rds_password_explanation">
+Access to ColdFusion servers via Dreamweaver MX, HomeSite+ or ColdFusion Studio should be restricted 
+exclusively to trusted users. By default, an RDS password 
+is required to access a ColdFusion server. To change the RDS 
+password, enter a new password and confirm it below:
+</cfcase>
+<cfcase value="rdsN_Newpassword">New Password</cfcase>
+<cfcase value="rdsN_NewpasswordConfirm">Confirm Password</cfcase>
+<cfcase value="pagename1">Sandbox Security Permissions</cfcase>
+<cfcase value="delete_sandbox_confirmation">
+Are you sure you want to delete this security sandbox?
+</cfcase>
+<cfcase value="pagename2">Security Settings</cfcase>
+<cfcase value="enable_switch">Enable ColdFusion Security</cfcase>
+<cfcase value="jrun_turn_off_security">
+To disable Sandbox Security, see the JRun section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="jrun_turn_on_security">
+To enable Sandbox Security, see the JRun section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="sunone_turn_off_security">
+To diable Sandbox Security, see the Sun ONE section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="sunone_turn_on_security">
+To enable Sandbox Security, see the Sun ONE section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="oracle_turn_off_security">
+To disable Sandbox Security, see the Oracle section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="oracle_turn_on_security">
+To enable Sandbox Security, see the Oracle section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="weblogic_turn_off_security">
+To disable Sandbox Security, see the BEA WebLogic section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="weblogic_turn_on_security">
+To enable Sandbox Security, see the BEA WebLogic section of the <a href="http://www.macromedia.com/go/prod_releasenotes" target="macromedia website">release notes</a>.
+</cfcase>
+<cfcase value="l10n_addsandbox">Add Security Sandbox</cfcase>
+<cfcase value="browse_button">Browse Server</cfcase>
+<cfcase value="new_sandbox">New Sandbox, or pick one to copy from</cfcase>
+<cfcase value="defined_dirs">Defined Directory Permissions</cfcase>
+<cfcase value="dirpat">Directory</cfcase>
+<cfcase value="default">Root Security Context</cfcase>
+<cfcase value="cfide_dir">( ColdFusion CFIDE system directory )</cfcase>
+<cfcase value="webinf_dir">( ColdFusion WEB-INF system directory )</cfcase>
+<cfcase value="no_dir_perm">No directory permissions exist.</cfcase>
+<cfcase value="pagename3">Resource Security</cfcase>
+<cfcase value="directory">Directory</cfcase>
+<cfcase value="webapp">Web Application</cfcase>
+<cfcase value="pagename5">Security Settings</cfcase>
+<cfcase value="l10n_secdsource">Data Sources</cfcase>
+<cfcase value="l10n_cftags">CF Tags</cfcase>
+<cfcase value="l10n_cffunctions">CF Functions</cfcase>
+<cfcase value="l10n_cfilesdir">Files/Dirs</cfcase>
+<cfcase value="ipports">Server/Ports</cfcase>
+<cfcase value="l10n_enfunc">Enabled Functions</cfcase>
+<cfcase value="l10n_disfunc">Disabled Functions</cfcase>
+<cfcase value="finish">Finish</cfcase>
+<cfcase value="step_functions">
+Select ColdFusion functions that you want to disable.
+ColdFusion pages in this sandbox cannot use functions that are listed in the Disabled Functions box. 
+</cfcase>
+<cfcase value="l10nentags">Enabled Tags</cfcase>
+<cfcase value="l10n_distags">Disabled Tags</cfcase>
+<cfcase value="step_tags">
+Select the ColdFusion tags that you want to disable. 
+ColdFusion pages in this sandbox cannot use tags that are listed in the Disabled Tags box. 
+</cfcase>
+<cfcase value="allDatasources">
+&lt;&lt;ALL DATASOURCES&gt;&gt;
+</cfcase>
+<cfcase value="l10n_endata">Enabled Data sources</cfcase>
+<cfcase value="l10n_disdata">Disabled Data sources</cfcase>
+<cfcase value="step_ds">
+Select the data sources that can be used by ColdFusion pages in this directory. 
+To select more than one data source, hold down the Control key and click the name of the data source. 
+ColdFusion pages in the directory cannot use data sources listed in the Disabled Data Sources box. <br />
+<br />
+<b>Please note:</b> The ALL DATASOURCES option includes all data sources not otherwise specified as enabled or disabled 
+as well as all future data sources created in the Data Sources section of the ColdFusion MX administrator.</cfcase>
+<cfcase value="map_dir_path">Permissions</cfcase>
+<cfcase value="addFile">Add Files / Paths</cfcase>
+<cfcase value="editFile">Edit Files / Paths</cfcase>
+<cfcase value="file_active">Secured Files and Directories</cfcase>
+<cfcase value="permissions">Permissions</cfcase>
+<cfcase value="map_nomappings">No mappings are active.</cfcase>
+<cfcase value="step_files">
+Enter files that you would like to <b>grant</b> access for 
+templates operations under this directory.
+</cfcase>
+<cfcase value="step_files_tip">
+A file permission consists of a pathname and a set of actions valid 
+for that pathname. A pathname is the pathname of the file or 
+directory granted the specified actions. A pathname that ends in "/*" 
+indicates all the files and directories contained in that directory. 
+A pathname that ends with "/-" indicates (recursively) all files and 
+subdirectories contained in that directory. A pathname consisting of the 
+special token &quot;&lt;&lt;ALL FILES&gt;&gt;&quot; matches any file.
+</cfcase>
+<cfcase value="ip">Server/IP Address</cfcase>
+<cfcase value="l10n_secip_sport">single port</cfcase>
+<cfcase value="l10n_secip_portheigh">This port and higher</cfcase>
+<cfcase value="l10n_secip_portlow">This port and lower</cfcase>
+<cfcase value="l10n_secip_portrange">port range (xxxx-xxxx)</cfcase>
+<cfcase value="enabled_ipport">Enabled IP/Ports</cfcase>
+<cfcase value="ipport">IP:Port</cfcase>
+<cfcase value="no_ipports">All ip:ports are open. There are currently no restrictions.</cfcase>
+<cfcase value="ip_port_explanation1">
+These settings restrict the IP addresses and ports that ColdFusion can access with the tags that call third-party resources; 
+for example, the cfmail, cfpop, cfldap, and cfhttp tags. 
+</cfcase>
+<cfcase value="caching_pagename">Caching</cfcase>
+<cfcase value="template_cache_size">Maximum number of cached templates</cfcase>
+<cfcase value="caching_template_cacheSize_desc">
+Limits the number of templates cached using template caching. If the cache is set to a small value, ColdFusion server might re-process your templates. If your server has sufficient amount of memory, you can achieve optimum performance by setting this value to the total number of all of your ColdFusion templates. Setting cache to a high value does not automatically reduce available memory because ColdFusion caches templates incrementally.
+</cfcase>
+<cfcase value="caching_trusted_cache">Trusted cache</cfcase>
+<cfcase value="caching_trusted_cache_desc">
+When checked, any requested files found to currently reside in the template cache will not be inspected for potential updates. For sites where
+templates are not updated during the life of the server, this minimizes
+file system overhead. This setting does not require restarting the server.
+</cfcase>
+<cfcase value="save_class_files">Save Class Files</cfcase>
+<cfcase value="save_class_files_desc">
+When you select this option, the class files generated by ColdFusion are saved to disk for reuse after the server restarts.
+Macromedia recommends this for production systems.  During development, Macromedia recommends that you do not select this option.</cfcase>
+<cfcase value="cacheRealPath">Cache web server paths</cfcase>
+<cfcase value="cacheRealPath_desc">
+Caches page paths on single-site web server installations, which provides improved performance. 
+You must restart the server for this change to take effect.
+<br /><br />
+Note: Do not select this option when you use ColdFusion with multiple website systems.  
+</cfcase>
+<cfcase value="caching_Max_cachedQueries">Maximum number of cached queries</cfcase>
+<cfcase value="caching_Max_cachedQueries_desc">
+Limits the maximum number of cached queries that the server will maintain.
+Cached queries allow for retrieval of result sets from memory rather
+than through a database transaction. Since the queries reside in memory,
+and query result set sizes differ, there must be some user imposed limit
+to the number of queries that are cached. When this value is exceeded,
+the oldest query is dropped from the cache and is replaced with the
+specified query.
+</cfcase>
+<cfcase value="provide_cache_path">You must specify a cache path.</cfcase>
+<cfcase value="maxEngineRange">Please enter in an integer number between 1 and 5 for number of charting threads.</cfcase>
+<cfcase value="max_cache_size">Please enter in a number between 1 and 250 for number of cached images.</cfcase>
+<cfcase value="charting_pagename">Charting Settings</cfcase>
+<cfcase value="l10n_graphmem">Memory Cache</cfcase>
+<cfcase value="l10n_graphdisk">Disk Cache</cfcase>
+<cfcase value="l10n_graphct">Cache type</cfcase>
+<cfcase value="l10n_graphcache">Charts can be cached either in memory or to disk.  In memory caching is faster, but more memory intensive.</cfcase>
+<cfcase value="l10n_graphmax">Maximum number of cached images</cfcase>
+<cfcase value="l10n_graphmaxtext">
+You can specify the maximum number of charts to store in the cache. After the cache is full, if a new chart is generated, then the oldest chart in the cache will be discarded. Caching of charts allows multiple requests for the same chart to be much faster, as the chart is only generated once. 
+</cfcase>
+<cfcase value="l10n_graphthread">Maximum Number of charting threads</cfcase>
+<cfcase value="l10n_graphthreadtext">Specify the maximum number of chart requests that can be processed concurrently.  The minimum number is 1 and the maximum is 5.  The higher the number the more memory intensive.</cfcase>
+<cfcase value="l10n_cachelocation">Disk cache location</cfcase>
+<cfcase value="l10n_cachelocationtext">When caching to disk, specify the directory in which to store the generated charts.</cfcase>
+<cfcase value="registry_label">Registry</cfcase>
+<cfcase value="registry_desc">System registry.</cfcase>
+<cfcase value="cookie_label">Cookie</cfcase>
+<cfcase value="cookie_desc">Client based text file.</cfcase>
+<cfcase value="cv_edit_pagename"><cfoutput>Add/Edit Client Store: #CALLER.thisStore#</cfoutput></cfcase>
+<cfcase value="cv_pagename">Client Variables</cfcase>
+<cfcase value="cv_desc">Description</cfcase>
+<cfcase value="cv_create_tables_manual_instructions.">
+Your data source requires you to manually create the necessary database tables to store your client variables. See the Online Help for details.
+</cfcase>
+<cfcase value="cv_create_tables">Create Client database tables</cfcase>
+<cfcase value="cv_create_tables_tip">
+Enable this option only if this is the first time you are configuring
+the current data source for client variable storage. If the current data source has
+already been configured for client variable storage, do not enable this option.
+</cfcase>
+<cfcase value="cv_purge">Purge data for clients that remain unvisited for</cfcase>
+<cfcase value="cv_purge_tip">
+Enable this option if you want ColdFusion to periodically purge client data 
+that has not been accessed in the specified number of days. 
+</cfcase>
+<cfcase value="cv_edit_cluster_warn">
+If this data source is being used by more than one ColdFusion server, as in the case of clustered servers,
+make sure that only one server in the cluster is configured to purge client data.
+</cfcase>
+<cfcase value="cv_disable_globals">Disable global client variable updates</cfcase>
+<cfcase value="cf_disable_globals_tip">
+This option controls how ColdFusion updates global client variables, such as HITCOUNT and LASTVISIT. If updates
+are disabled, ColdFusion updates these variables only when they are set or modified. If updates are enabled, 
+ColdFusion updates global client variables for each page request.
+</cfcase>
+<cfcase value="configure_datasources">
+To configure a data source for client variable storage, first 
+configure a data source, then select it from the drop-down list below.
+Then select the system-wide default for client variable storage. 
+This setting is used when no ClientStorage attribute is specified in a CFAPPLICATION tag. 
+</cfcase>
+<cfcase value="selectDS">Select Data Source to Add as Client Store</cfcase>
+<cfcase value="activateCS">Select Default Storage Mechanism for Client Sessions</cfcase>
+<cfcase value="storage_name">Storage Name</cfcase>
+<cfcase value="delete_client_confirmation">Are you sure you want to delete this Client Variable Store?</cfcase>
+<cfcase value="button_submit">Apply</cfcase>
+<cfcase value="no_stores">No client stores defined.</cfcase>
+<cfcase value="cant_read_file">The file containing the JVM and Java settings cannot be read.</cfcase>
+<cfcase value="invalid_jvm_path">The JVM path you entered is not a valid JVM path.  The JVM path must have a bin directory with a JVM executable located in it.</cfcase>
+<cfcase value="cant_update_settings">The settings updates cannot be saved.  This is often a result of a permissions issue with the jvm.config file or a result of the jvm.config file being marked read only.</cfcase>
+<cfcase value="vm_pagename">Java and JVM Settings</cfcase>
+<cfcase value="jvm_header">
+Java and JVM settings control the way ColdFusion starts the Java Virtual Machine when it starts.  You can control settings like
+what classpaths are used and how memory is allocated as well as add custom command line arguments.  Changing these settings requires
+restarting ColdFusion.  If you enter an incorrect setting, ColdFusion may not restart properly.
+</cfcase>
+<cfcase value="jvm_backups">
+Backups of the jvm.config file are created when you hit the submit button. You can use this backup
+to restore from a critical change.
+</cfcase>
+<cfcase value="jvm_virtual_path">Java Virtual Machine Path</cfcase>
+<cfcase value="specify_location_jvm">Specify the location of the Java Virtual Machine.</cfcase>
+<cfcase value="megabyte">MB</cfcase>
+<cfcase value="initial_memory_size">Initial Memory Size</cfcase>
+<cfcase value="max_memory_size">Maximum Memory Size</cfcase>
+<cfcase value="max_min_mem_desc">The Memory Size settings determines the memory range to be used by ColdFusion server.</cfcase>
+<cfcase value="class_path">Class Path</cfcase>
+<cfcase value="specify_class_paths_jvm">Specify any additional class paths for the JVM. Separate multiple directories with commas.</cfcase>
+<cfcase value="jvm_args">JVM Arguments</cfcase>
+<cfcase value="jvm_args_desc">Specify any specific JVM initialization options separated by space(s).</cfcase>
+<cfcase value="jvm_alert">For these changes to take effect, you must restart the ColdFusion MX Service.</cfcase>
+<cfcase value="not_valid_license">The license entered was not valid.</cfcase>
+<cfcase value="license_pagename">Licensing Settings</cfcase>
+<cfcase value="enter_license">Enter a license number.</cfcase>
+<cfcase value="license_intro">
+Use the form below to enter a new serial number. Depending on the serial
+number you enter, various features will be turned on or turned off.
+Your current edition is:
+</cfcase>
+<cfcase value="new_license">New License</cfcase>
+<cfcase value="map_pagename">ColdFusion Mappings</cfcase>
+<cfcase value="map_welcome">
+ColdFusion mappings apply only to pages processed by the ColdFusion Server with the cfinclude and cfmodule tags.
+If you save CFML pages outside of the Web root (or whatever directory is mapped to "/"), 
+you must add a mapping to the location of those files on your server. <br />
+<br />
+<b>Note:</b> these mappings are independent of webserver virtual directories.  
+If you'd like to create a virtual directory to access a given directory via a URL, 
+please consult your webserver's documentation. 
+</cfcase>
+<cfcase value="add_edit_mapping">Add / Edit ColdFusion Mappings</cfcase>
+<cfcase value="map_logical_path">Logical Path</cfcase>
+<cfcase value="button_map_update">Update Mapping</cfcase>
+<cfcase value="button_map_delete">Delete Mapping</cfcase>
+<cfcase value="button_add_map">Add Mapping</cfcase>
+<cfcase value="map_active">Active ColdFusion Mappings</cfcase>
+<cfcase value="sort_lpath">Sort by Logical Path</cfcase>
+<cfcase value="sort_dpath">Sort by Drive Path</cfcase>
+<cfcase value="delete_mapping_confirmation">Are you sure you want to delete this ColdFusion Mapping?</cfcase>
+<cfcase value="numeric_value">All timeout values must be numeric and greater than or equal to 0.</cfcase>
+<cfcase value="mem_pagename">Memory Variables</cfcase>
+<cfcase value="mem_welcome">
+Application variables expire only when you restart the ColdFusion server, 
+unless you define a timeout value in Application.cfm. Session variables 
+expire when the user's session ends.  To change these behaviors, enter 
+default or maximum timeout values below.
+</cfcase>
+<cfcase value="mem_useJ2eeSession">Use J2EE session variables</cfcase>
+<cfcase value="mem_appenable">Enable Application Variables</cfcase>
+<cfcase value="mem_sessenable">Enable Session Variables</cfcase>
+<cfcase value="maxtime">Maximum Timeout</cfcase>
+<cfcase value="mem_appvars">Application Variables</cfcase>
+<cfcase value="mem_days">days</cfcase>
+<cfcase value="mem_hours">hours</cfcase>
+<cfcase value="mem_mins">mins</cfcase>
+<cfcase value="mem_secs">secs</cfcase>
+<cfcase value="mem_sessvars">Session Variables</cfcase>
+<cfcase value="defaultime">Default Timeout</cfcase>
+<cfcase value="cant_find_template_handler">
+The file specified as the site wide missing template handler does not exist.
+The default missing template handler will be used until a replacement is created.
+</cfcase>
+<cfcase value="ss_pagename">Server Settings</cfcase>
+<cfcase value="ss_max_req">Maximum number of simultaneous requests</cfcase>
+<cfcase value="ss_max_req_tip">
+Restricts the number of simultaneously processed requests. Use this setting to increase overall
+system performance for heavy load applications. Requests beyond the specified limit are queued.
+You must restart the ColdFusion Application Server to enable this setting.
+</cfcase>
+<cfcase value="ss_timeout">Timeout Requests after</cfcase>
+<cfcase value="ss_timeout_tip">
+When checked, requests that take longer than the specified time are terminated.
+This prevents unusually long requests from occupying server resources and
+impairing the performance of other requests.
+</cfcase>
+<cfcase value="ws_enable">Use UUID for cftoken</cfcase>
+<cfcase value="ws_welcome">
+Configures the cftoken cookie to use a UUID as a token identifier,
+rather than a random number. A UUID guarantees a unique identifier for the token.
+</cfcase>
+<cfcase value="enablehttpst">Enable HTTP status codes</cfcase>
+<cfcase value="enablehttpsttext">
+Enables ColdFusion MX to set status codes when unhandled error pages occur.
+</cfcase>
+<cfcase value="enablewhite">Enable Whitespace Management</cfcase>
+<cfcase value="enablewhitetext">
+Reduces the file size of the pages the ColdFusion server returns to the browser by removing many of the
+extra spaces, tabs, and carriage returns that ColdFusion might otherwise persist from the CFML source file.
+</cfcase>
+<cfcase value="ss_missing_template">Missing Template Handler</cfcase>
+<cfcase value="ss_missing_template_tip">
+Specify the relative path to a template to execute a cfinclude tag cannot find a requested template.<br />
+</cfcase>
+<cfcase value="ss_err_handler">Site-wide Error Handler</cfcase>
+<cfcase value="ss_err_handler_tip">
+Specify the relative path to a template to execute when the ColdFusion Application Server
+encounters errors while processing a request.
+</cfcase>
+<cfcase value="not_valid_pair">
+This combination of license keys does not constitute a valid upgrade.</cfcase>
+<cfcase value="l10n_version">System Information</cfcase>
+<cfcase value="need_upgrade"><cfoutput>You have entered an upgrade license key <b style="color:669966;">(#FORM.new_license#)</b> 
+, which requires you to enter the license key of your previous version of ColdFusion.</cfoutput></cfcase>
+<cfcase value="cancel_upg">Cancel Upgrade</cfcase>
+<cfcase value="old_license">Original license key</cfcase>
+<cfcase value="l10n_versioninformation">System Information</cfcase>
+<cfcase value="l10n_serverdetails">Server Details</cfcase>
+<cfcase value="serverprdvrsinf">Server Product</cfcase>
+<cfcase value="vrsvrsinf">Version</cfcase>
+<cfcase value="editionvrsinf">Edition</cfcase>
+<cfcase value="sernlnumbervrsinf">Serial Number</cfcase>
+<cfcase value="opsysiam">Operating System</cfcase>
+<cfcase value="osversionxyz">OS Version</cfcase>
+<cfcase value="l10n_jvmdetails">JVM Details</cfcase>
+<cfcase value="javaversionvrs">Java Version</cfcase>
+<cfcase value="jvavendvrsninf">Java Vendor</cfcase>
+<cfcase value="javavendurl">Java Vendor URL</cfcase>
+<cfcase value="javahomeverioninfo">Java Home</cfcase>
+<cfcase value="filesepjava">File Separator</cfcase>
+<cfcase value="pathsepjvainfo">Path Separator</cfcase>
+<cfcase value="linesepjavainfo">Line Separator</cfcase>
+<cfcase value="usenamejavainfo">User Name</cfcase>
+<cfcase value="userhomejavainfo">User Home</cfcase>
+<cfcase value="userdirjavainfo">User Dir</cfcase>
+<cfcase value="vmjavaspecversion">Java VM Specification Version</cfcase>
+<cfcase value="sweetmaryjvmvendor">Java VM Specification Vendor</cfcase>
+<cfcase value="specvmjavaname">Java VM Specification Name</cfcase>
+<cfcase value="javavmversionyeah">Java VM Version</cfcase>
+<cfcase value="jvavend">Java VM Vendor</cfcase>
+<cfcase value="javavmname">Java VM Name</cfcase>
+<cfcase value="versionjavaspec">Java Specification Version</cfcase>
+<cfcase value="specfvendjaca">Java Specification Vendor</cfcase>
+<cfcase value="javaspecnam">Java Specification Name</cfcase>
+<cfcase value="jvaclsssvers">Java Class Version</cfcase>
+<cfcase value="javaclspth">Java Class Path</cfcase>
+<cfcase value="javaextdirs">Java Ext Dirs</cfcase>
+<cfcase value="pagenameq8">Verity Collections</cfcase>
+<cfcase value="verity_welcome">
+The Verity indexing engine allows you to easily develop search capabilities for your ColdFusion applications. 
+A Verity collection is a group of information that can be indexed and searched as a set. Use this form to create, map, and manage your Verity collections. 
+</cfcase>
+<cfcase value="l10n_add">Add New Verity Collections</cfcase>
+<cfcase value="verity_name_required">A name for your verity collection is required.</cfcase>
+<cfcase value="lang">Language</cfcase>
+<cfcase value="arabic">Arabic</cfcase>
+<cfcase value="simplified_chinese">Chinese (simplified)</cfcase>
+<cfcase value="traditional_chinese">Chinese (traditional)</cfcase>
+<cfcase value="czech">Czech</cfcase>
+<cfcase value="danish">Danish</cfcase>
+<cfcase value="dutch">Dutch</cfcase>
+<cfcase value="english">English</cfcase>
+<cfcase value="finnish">Finnish</cfcase>
+<cfcase value="french">French</cfcase>
+<cfcase value="german">German</cfcase>
+<cfcase value="greek">Greek</cfcase>
+<cfcase value="hebrew">Hebrew</cfcase>
+<cfcase value="hungarian">Hungarian</cfcase>
+<cfcase value="italian">Italian</cfcase>
+<cfcase value="japanese">Japanese</cfcase>
+<cfcase value="korean">Korean</cfcase>
+<cfcase value="norwegian">Norwegian</cfcase>
+<cfcase value="bokmal">Norwegian (Bokmal)</cfcase>
+<cfcase value="nynorsk">Norwegian (Nynorsk)</cfcase>
+<cfcase value="polish">Polish</cfcase>
+<cfcase value="portuguese">Portuguese</cfcase>
+<cfcase value="russian">Russian</cfcase>
+<cfcase value="spanish">Spanish</cfcase>
+<cfcase value="swedish">Swedish</cfcase>
+<cfcase value="turkish">Turkish</cfcase>
+<cfcase value="l10n_addcol">Create Collection</cfcase>
+<cfcase value="verity_repair_warn"><cfoutput>
+Repairing a collection can take several minutes. #CALLER.nl# 
+No other action should be taken on the collection until the repair is complete. #CALLER.nl# Proceed?
+</cfoutput></cfcase>
+<cfcase value="verity_optimize_warn"><cfoutput>Optimizing a collection can take several minutes. #CALLER.nl# Proceed?</cfoutput></cfcase>
+<cfcase value="verity_purge_warn"><cfoutput>Purging a collection cannot be undone. #CALLER.nl# Remove all indices in this collection?</cfoutput></cfcase>
+<cfcase value="verity_delete_warn"><cfoutput>Deleting a collection cannot be undone. #CALLER.nl# Destroy this collection?</cfoutput></cfcase>
+<cfcase value="l10n_irepair3">Repair Collection</cfcase>
+<cfcase value="l10n_ioptimize3">Optimize Collection</cfcase>
+<cfcase value="l10n_ipurge3">Purge Collection</cfcase>
+<cfcase value="l10n_idelete3">Delete Collection</cfcase>
+<cfcase value="l10n_iindex3">Index Collection</cfcase>
+<cfcase value="conn1z2">Connected Local Verity Collections</cfcase>
+<cfcase value="aliasname">Name</cfcase>
+<cfcase value="Mapped">Mapped</cfcase>
+<cfcase value="onlineStatus">Online</cfcase>
+<cfcase value="k2server">K2 Server</cfcase>
+<cfcase value="no_collections">
+There are currently no available collections.<br />
+Please use the form above to create or map to a collection.
+</cfcase>
+<cfcase value="conn">Connected K2 Verity Collections</cfcase>
+<cfcase value="no_k2_collections">
+There are currently no available K2 collections.<br />
+</cfcase>
+<cfcase value="valid_collection_name">Please enter a valid name for this collection.</cfcase>
+<cfcase value="valid_collection_path">Please enter a valid Directory Path for this collection.</cfcase>
+<cfcase value="collection_indexed"><cfoutput>Collection <cfoutput>#CALLER.collectionname#</cfoutput> Indexed</cfoutput></cfcase>
+<cfcase value="l10n_indexcollection">Index Collection:</cfcase>
+<cfcase value="l10n_indexextensions">File Extensions</cfcase>
+<cfcase value="l10n_indexdirpath">Directory Path</cfcase>
+<cfcase value="browser_server">Browse Server</cfcase>
+<cfcase value="recurse_index_sub_dirs">Recursively Index Sub Directories</cfcase>
+<cfcase value="l10n_indexreturnurl">Return URL</cfcase>
+<cfcase value="10n_indexlanguage">Language</cfcase>
+<cfcase value="k2updated"><cfoutput>
+<i>Verity Server location</i> updated to #CALLER.K2ServerAddress#.
+</cfoutput></cfcase>
+<cfcase value="k2_pagename">Verity K2 Server</cfcase>
+<cfcase value="k2_delete">Delete K2 Server Link</cfcase>
+<cfcase value="k2_edit">Edit K2 Server Link</cfcase>
+<cfcase value="l10n_addk2">Add Verity K2 Server</cfcase>
+<cfcase value="k2_host">K2 Server Host Name</cfcase>
+<cfcase value="k2_port">K2 Server Port</cfcase>
+<cfcase value="k2sumbit">Connect</cfcase>
+<cfcase value="connvconnections">Connected Verity Collections</cfcase>
+<cfcase value="Broker">Broker</cfcase>
+<cfcase value="DocCountLimit">Doc Count Limit</cfcase>
+<cfcase value="max_doccount_exceeded"><cfoutput>
+WARNING: Index count of #CALLER.docCount_l10n# has exceeded the maximum document or 
+database row limits licensed in this ColdFusion server product edition (#CALLER.docCount_l10n#). 
+Additional information regarding the indexing limits associated with 
+ColdFusion editions can be found at <i><a target="_top" href="http://www.macromedia.com/software/coldfusion/">http://www.macromedia.com/software/coldfusion/</a></i>.
+</cfoutput></cfcase>
+<cfcase value="no_k2collections"><cfoutput>
+There are currently no available K2 collections at <i>#CALLER.K2ServerName#:#CALLER.K2ServerPort#</i>. 
+You must manually edit the k2server.ini file to register collections and must start the
+server for the K2 server to search.  Please see the online Help for details.
+</cfoutput></cfcase>
+<cfcase value="conn020">Connected Verity K2 Collections</cfcase>
+<cfcase value="closewindowbttn">Close this window</cfcase>
+<cfcase value="welcomewlcmtextzwv">
+Congratulations! You have successfully installed ColdFusion MX, the rapid server scripting environment for creating Rich Internet Applications.<br />
+<br />
+To experience the power of ColdFusion MX be sure to visit the Getting Started Resource Center for articles, tutorials, a feature tour, and much more.<br />
+<br />
+You will find a link to the Getting Started Resource Center inside the ColdFusion Administrator. Just close this window and login to the ColdFusion Administrator using the password you entered during the installation.<br />
+</cfcase>
+<cfcase value="probe_local">Probe requests must originate from 127.0.0.1</cfcase>
+<cfcase value="probe_enterprise">Probes require the Enterprise edition of ColdFusion.</cfcase>
+<cfcase value="probe_non200">HTTP request returned non-200 status code</cfcase>
+<cfcase value="probe_stringnotfound">Required string not found</cfcase>
+<cfcase value="probe_foundstring">Found the string</cfcase>
+<cfcase value="probe_regexnotmatched">Required regular expression not matched</cfcase>
+<cfcase value="probe_matchedregex">Matched the regular expression</cfcase>
+<cfcase value="probe_cfprobefailure">ColdFusion Probe Failure</cfcase>
+<cfcase value="fail_12341">Failed</cfcase>
+<cfcase value="0k_64564">OK</cfcase>
+<cfcase value="execution_time">Execution Time</cfcase>
+<cfcase value="response_contents">Response contents</cfcase>
+<cfcase value="probe_notfound">Probe not found</cfcase>
+<cfcase value="doc_errorUnzippingExampleApp"><cfoutput>Error unzipping the example app code - Please unzip the file #CALLER.fp1# to the directory #SERVER.coldfusion.rootdir# and the file #CALLER.fp2# to the directory #CALLER.wwwroot#</cfoutput></cfcase>
+<cfcase value="doc_addCFSnippetsError">Error adding example datasource 'cfsnippets'.</cfcase>
+<cfcase value="doc_addCompanyInfoError">Error adding example datasource 'CompanyInfo'.</cfcase>
+<cfcase value="doc_addExampleAppError">Error adding example datasource 'exampleapps'.</cfcase>
+<cfcase value="doc_errorCreatingExampleDsns">Error creating example datasources</cfcase>
+<cfcase value="checkErrorPathsmigration_title">CFMX Migration: Confirm Error Mappings</cfcase>
+<cfcase value="errorPathDesc">
+You must change the following paths from absolute to relative to the web root.
+For example, you would change c:\inetpub\wwwroot\errors\error.cfm to /errors/error.cfm
+Please update the paths and click Next to continue.
+</cfcase>
+<cfcase value="SiteWideErrorLabel">Site-wide Error Handler</cfcase>
+<cfcase value="rds_enable_error"><cfoutput>
+Unable to enable rds.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="rds_pw_error"><cfoutput>
+Unable to set RDS password.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="license_error"><cfoutput>
+Unable to set serial number.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="fatalWizarderror">
+An error has occurred with the Setup wizard. This could be caused by a number of issues.
+More information can be found in the migration.log file. To proceed, do one of the following: 
+<ul>
+<li>Run the Setup wizard again, and skip the step that caused the error. </li>
+<li>Stop running the Setup wizard now, and open the ColdFusion MX Administrator.</li>
+</ul>
+</cfcase>
+<cfcase value="wrapper_errorhandlers">Error Handlers</cfcase>
+<cfcase value="error_verify"><cfoutput>
+Connection verification failed for data source: #CALLER.dsn#<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="doc_ErrorOpeningRegBranch"><cfoutput>Error opening registry branch #CALLER.arguments.branch#\#CALLER.arguments.key#. These Items will not be migrated.</cfoutput></cfcase>
+<cfcase value="export_errorGettingProps">Error retrieving the properties for this dsn</cfcase>
+<cfcase value="export_passworddecrypterror">Error while decrypting your password, it was reset to a blank password for migration. Please edit this dsn in the cfadmin to reset the password.</cfcase>
+<cfcase value="import_cfxcplusError">Unable to import C++ CFX tag</cfcase>
+<cfcase value="import_cfxjavaError">Unable to import Java CFX tag</cfcase>
+<cfcase value="import_clientregvarsettings_error">Client variable settings could not be imported.</cfcase>
+<cfcase value="import_clientregvars_error">Client registry variables could not be imported.</cfcase>
+<cfcase value="import_generalSettings_error">Unable to migrate all the general settings</cfcase>
+<cfcase value="import_sessionVars_error">Unable to migrate all the general settings.</cfcase>
+<cfcase value="import_appliationVars_error">Unable to migrate all the general settings.</cfcase>
+<cfcase value="import_requiresessionvars_error">Because this setup wizard requires the use of session variables we are unable to migrate your disable session variables setting.</cfcase>
+<cfcase value="import_logSlowPages_error">There was an error importing the log slow pages setting.</cfcase>
+<cfcase value="import_logdir_error">There was an error importing your log dir</cfcase>
+<cfcase value="import_logscheduledtasks_error">There was an error enabling scheduled task logging</cfcase>
+<cfcase value="import_mail_error">There was an error importing your mail settings.</cfcase>
+<cfcase value="import_tasks_importtaskerror"><cfoutput>Unable to import scheduled task '#CALLER.task#'.</cfoutput></cfcase>
+<cfcase value="cfx_invalid_tagname_error">
+The cfx name is invalid.
+</cfcase>
+<cfcase value="error_invalidseverity">
+invalid severity type. The valid types are 'warning,error,information,debug'
+</cfcase>
+<cfcase value="access_registry_error"><cfoutput>
+Unable to update the NT registry.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="file_filter_error">File filters must start with "*.", followed by valid file extention and seperated by semi-colon.</cfcase>
+<cfcase value="archive_error_deploy">
+Archive file must be a valid archive (.car extension)<br />
+</cfcase>
+<cfcase value="buildWithErrors">Build completed with errors, \nPlease check logs for more information </cfcase>
+<cfcase value="carFileName_error">
+Invalid archive name. Please make sure that a file with a .car extension is defined.<br />
+</cfcase>
+<cfcase value="DeployWithErrors">Deploy completed with errors, \nPlease check logs for more information </cfcase>
+<cfcase value="severity_error">Error</cfcase>
+<cfcase value="edit_error"><cfoutput>
+Error editing/creating this dsn (#CALLER.dsn#)<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="uniqueName_error">
+Trying to create a datasource with a name that is the same as an existing datasource.<br />
+Please enter in a unique datasource name, or edit the existing datasource.
+</cfcase>
+<cfcase value="invalidName_error">
+Trying to create a datasource with a name that is invalid. Datasource Names must match ColdFusion variable naming conventions
+</cfcase>
+<cfcase value="driverType_error">
+You must select a valid driver type.
+</cfcase>
+<cfcase value="dsn_error">
+Please enter in a valid dsn name.
+</cfcase>
+<cfcase value="driver_error">
+Please select a valid driver type.
+</cfcase>
+<cfcase value="error_driver_not_specified">Not Specified</cfcase>
+<cfcase value="ds_stat_error">Error</cfcase>
+<cfcase value="no_dsn_selected_error">
+A ODBC Datasource Name is required.<br />
+</cfcase>
+<cfcase value="pageTimeout_error">
+A page timeout value greater then zero is required.<br />
+</cfcase>
+<cfcase value="access_sqlexecutive_error"><cfoutput>
+Unable to update the ColdFusion MX ODBC Server.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="errorAccessingODBCDatasource"><cfoutput>
+Error accessing available odbc datasources. - #CALLER.cfcatch.message#<br />
+</cfoutput></cfcase>
+<cfcase value="debug_error_update"><cfoutput>
+Unable to update debugging settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="debug_error_get"><cfoutput>
+Unable to retrieve debugging settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="ip_error_invalid"><cfoutput>
+The IP you attempted to add (#FORM.IPtoBeAdded#) is not valid. 
+IPs are four sets of numbers from 0 to 255 separated by periods (e.g., 127.0.0.1).
+</cfoutput></cfcase>
+<cfcase value="ip_error_add"><cfoutput>
+The IP you attempted to add (#FORM.IPtoBeAdded#) is not valid. 
+IPs are four sets of numbers from 0 to 255 separated by periods (e.g., 127.0.0.1). <br />
+#CALLER.CFCATCH.Message# <br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="ip_error_add_current"><cfoutput>
+An error occurred attempting to add the current IP (#CGI.Remote_Addr#) 
+to the Debugging Service. <br />
+#CALLER.CFCATCH.Message# <br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="ip_error_remove"><cfoutput>
+An error occurred attempting to remove the requested IP(s).
+from the Debugging Service.<br />
+#CALLER.CFCATCH.Message# <br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="ip_error_get"><cfoutput>
+An error occurred attempting to retrieve a list of restricted IP addresses
+from the Debugging Service.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="applets_error_noname">
+You need to give the applet a name.
+</cfcase>
+<cfcase value="applets_error_nocodebase">
+You need to specify a valid Codebase in order to proceed.
+</cfcase>
+<cfcase value="applets_error_nocode_or_archive">
+You need to specify a valid Code or Archive attribute in order to proceed.
+</cfcase>
+<cfcase value="applet_error_delete_old"><cfoutput>
+Unable to update requested applet as the old entry could not be removed.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="applet_error_edit"><cfoutput>
+Unable to update requested applet.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="applet_error_delete"><cfoutput>
+Unable to delete applet '#CALLER.applet#'.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="applet_error_get"><cfoutput>
+Unable to retrieve a list of registered applets.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="cfx_error_get"><cfoutput>
+Unable to retrieve a list of cfx tags.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="nativecfxiniterror">
+You must configure your application server to enable native CFX support. For
+instructions, see "Configuring ColdFusion MX" in the "Installing and
+Using ColdFusion MX" book for your application server.
+</cfcase>
+<cfcase value="corba_error_delete"><cfoutput>
+Unable to delete requested ORB #URL.orb#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="corba_error_apply"><cfoutput>
+Unable to apply default ORB settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="corba_error_get"><cfoutput>
+Unable to retrieve a list of registered ORB connectors.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="corba_error_edit"><cfoutput>
+Unable to update requested ORB #FORM.name#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="corba_error_orbget"><cfoutput>
+Unable to retrieve requested ORB #CALLER.name#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="ct_error_add"><cfoutput>
+Unable to add custom tag path #CALLER.newPath#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="map_error_update">
+Error creating web service. Please ensure that you have
+entered the correct url.
+</cfcase>
+<cfcase value="errormsg_goback">Go Back</cfcase>
+<cfcase value="error_maxflesizemsg">Maximum log file size must be a positive number less than 999999 kb.</cfcase>
+<cfcase value="logging_setting_error"><cfoutput>
+Error saving changes.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="logdir_jserror">The Log Directory cannot be blank. Please enter a Directory.</cfcase>
+<cfcase value="file_exceeded_error">This file has exceeded the log viewer limits.</cfcase>
+<cfcase value="error_accessing">There is an error accessing the log file. This could be caused by an incorrect log file name, or the log file does not exists anymore. Or your ODBC log file driver has a configuration problem.</cfcase>
+<cfcase value="error_displaying">There is an Error displaying your selected log files. This could be caused from selecting log files of different types and mixing ColdFusion logs with non-ColdFusion logs. To view multiple log files please <a href='javascript:history.back()'>go back</a> and choose log files of the same type.</cfcase>
+<cfcase value="error_reading_log_file">There is an error accessing this log file. Please verify that this file still exists and is not locked by another application.</cfcase>
+<cfcase value="error_update"><cfoutput>
+Unable to update mail settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="error_notest">
+The mail server connection was not tested.<br />
+</cfcase>
+<cfcase value="error_get"><cfoutput>
+Unable to retrieve mail settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="password_confirm_error">Your password could not be changed because the new and confirmation passwords did not match.</cfcase>
+<cfcase value="error_toggle"><cfoutput>
+Unable to set admin password.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#
+</cfoutput></cfcase>
+<cfcase value="error_invalidDirectory">
+Invalid Directory, please check your directory and try again.<br />
+</cfcase>
+<cfcase value="error_InvalidFilePermissions">
+Invalid path or path without permisions error.<br />
+Please make sure the file or directory exists and some level of permision is enabled.
+This update could not be completed.
+</cfcase>
+<cfcase value="map_error_badip">
+bad ip/port format, please try another format.
+</cfcase>
+<cfcase value="template_cache_size_error">The template cache size must be a number greater than or equal to zero.</cfcase>
+<cfcase value="max_cached_queries_error">The maximum number of cached queries must be a number greater than or equal to zero.</cfcase>
+<cfcase value="update_caching_error"><cfoutput>
+Unable to update caching settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="cache_too_big_error">Cache size must be an integer value greater than 0 and less than or equal to 250.</cfcase>
+<cfcase value="engines_too_big_error">The maximum number of threads must be an integer value greater than 0 and less than or equal to 5.</cfcase>
+<cfcase value="cache_path_error">You must specify a valid cache path. This must be an existing directory.</cfcase>
+<cfcase value="cv_error_tables">
+Unable to create client tables <br />
+If they already exist, you should uncheck Create Client Tables.
+</cfcase>
+<cfcase value="cv_error_timeout">
+The timeout interval for purging client variables must be numeric.
+</cfcase>
+<cfcase value="max_memory_size_error"><cfoutput>Maximum Memory Size must be a valid number (in megabytes) greater than or equal to <cfoutput>#CALLER.MIN_MAX_SIZE#</cfoutput>.</cfoutput></cfcase>
+<cfcase value="min_memory_size_error">Minimum Memory Size must be a valid number (in megabytes).</cfcase>
+<cfcase value="min_max_size_error">Initial Memory Size must be less than or equal to the Maximum Memory Size.</cfcase>
+<cfcase value="invalid_classpath_error">The classpath that you provided is not a valid class path.</cfcase>
+<cfcase value="cfide_error_update">
+Unable to update /CFIDE system mappings.<br />
+</cfcase>
+<cfcase value="map_error_get"><cfoutput>
+Unable to retrieve mappings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="hours_error">Hours values must be numeric and between 0 and 23.</cfcase>
+<cfcase value="mins_error">Minutes values must be numeric and between 0 and 59.</cfcase>
+<cfcase value="secs_error">Seconds values must be numeric and between 0 and 59.</cfcase>
+<cfcase value="def_bigger_than_max_error">Default values cannot be larger than maximum values.</cfcase>
+<cfcase value="mem_error_update"><cfoutput>
+Unable to update memory variables.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="mem_error_get"><cfoutput>
+Unable to retrieve memory variable settings.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="ss_error_limit">
+Limit Simultaneous Requests must be numeric and greater than zero.
+</cfcase>
+<cfcase value="ss_error_timeout">
+Timeout Requests length must be numeric and greater than one second.
+</cfcase>
+<cfcase value="cant_find_error_handler">
+The file specified as the site wide error handler does not exist.
+The default error handler will be used until a replacement is created.
+</cfcase>
+<cfcase value="ss_error_tmpupd"><cfoutput>
+Unable to update template handler information.
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="ErrorUpdatingJrunSN"><cfoutput>Error Updating JRun OEM License. - #CALLER.cfcatch.message#</cfoutput></cfcase>
+<cfcase value="error_create"><cfoutput>
+  Unable to create collection #FORM.NewCollectionName#.<br />
+  #CALLER.CFCATCH.Message#<br />
+  #CALLER.CFCATCH.Detail#<br />
+  </cfoutput></cfcase>
+<cfcase value="error_repair"><cfoutput>
+Unable to repair collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_repaired"><cfoutput>#URL.CollectionName# Repaired</cfoutput></cfcase>
+<cfcase value="error_optimize"><cfoutput>
+Unable to optimize collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_optimized"><cfoutput>#URL.CollectionName# Optimized</cfoutput></cfcase>
+<cfcase value="error_purge"><cfoutput>
+Unable to purge collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_purged"><cfoutput>#URL.CollectionName# Purged</cfoutput></cfcase>
+<cfcase value="error_delete"><cfoutput>
+Unable to delete collection #URL.CollectionName#.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="col_deleted"><cfoutput>#URL.CollectionName# removed from Verity Collections List.</cfoutput></cfcase>
+<cfcase value="verityiniterror">
+You must configure your application server to enable Verity. 
+For instructions, see "Installing and Using ColdFusion MX."
+</cfcase>
+<cfcase value="errors_get"><cfoutput>
+Unable to retrieve a list of collections.<br />
+#CALLER.CFCATCH.Message#<br />
+#CALLER.CFCATCH.Detail#<br />
+</cfoutput></cfcase>
+<cfcase value="error_indexing_collection"><cfoutput>
+There was an error indexing this collection. <br />
+#CALLER.cfcatch.message#<br />
+#CALLER.cfcatch.detail#
+</cfoutput></cfcase>
+<cfcase value="error_host">Please enter a valid host name or IP address <i>( xxx.xxx.xxx.xxx )</i>.</cfcase>
+<cfcase value="error_port">Please enter a valid port. The default port is 9901.</cfcase>
+<cfcase value="error_k2update">
+An error occurred while attempting to save your changes. 
+Please contact a system administrator.
+</cfcase>
+<cfcase value="error_k2connect">An error occurred attempting to connect to the Verity K2 Server.</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

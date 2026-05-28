@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Structures</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Structures</h1>
+<p>ColdFusion <i>structures</i> consist of key-value pairs, where the keys are text strings and the values can be any ColdFusion data type, including other structures. Structures let you build a collection of related variables that are grouped under a single name. To create a structure, use the ColdFusion <a  href="funca103.htm#wp1113520"><code>StructNew</code></a> function. For example, the following line creates a new, empty, structure called <i>depts</i>:</p>
+<pre><code>&lt;cfset depts=StructNew()&gt;</code>
+</pre><p>You can also create a structure by assigning a value in the structure. For example, the following line creates a new structure called <i>MyStruct</i> with a key, <i>MyValue</i>, equal to 2:</p>
+<pre><code>&lt;cfset MyStruct.MyValue=2&gt;</code>
+</pre><p><strong>Note: </strong>In previous ColdFusion versions, this line created a Variables scope variable named &quot;MyStruct.MyValue&quot; with the value 2.</p><p>After you create a structure, you can use functions or direct references to manipulate its contents, including adding key/value pairs.</p>
+<p>You can use either of the following methods to reference elements stored in a structure:</p>
+<ul><li><strong>StructureName.KeyName</strong></li>
+<li>StructureName[&quot;KeyName&quot;]</li>
+</ul><p>The following examples show these methods:</p>
+<pre><code>depts.John=&quot;Sales&quot;</code>
+depts[&quot;John&quot;]=&quot;Sales&quot;
+</pre><p>When you assign an existing structure to a new variable, ColdFusion does <i>not </i>create a new structure. Instead, the new variable accesses the same data (location) in memory as the original structure variable. In other words, both variables are references to the same object. </p>
+<p>For example, the following line creates a new variable, myStructure2, that is a reference to the same structure as the myStructure variable:</p>
+<pre>&lt;cfset myStructure2=myStructure&gt;
+</pre><p>When you change the contents of myStructure2, you also change the contents of myStructure. To copy the contents of a structure, use the ColdFusion <a  href="functi74.htm#wp1104156"><code>Duplicate</code></a> function, which copies the contents of structures and other complex data types.</p>
+<p>Structure key names can be the names of complex data objects, including structures or arrays. This lets you create arbitrarily complex structures.</p>
+<p>For more information on using structures, see <a  href="arraystr.htm#wp1101236">Using Arrays and Structures</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

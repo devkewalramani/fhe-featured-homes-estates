@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Function local variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Function local variables</h1>
+<p>Variables declared with the Var keyword inside a <a  href="tags-p43.htm#wp2852457">cffunction</a> tag or CFScript <code>function</code> definition are available only in the method in which they are defined, and only last from the time the method is invoked until it returns. You cannot use the Var keyword outside of function definitions. </p>
+<p>All function local variables must be defined at the top of the function definition, before any other CFML code; for example:</p>
+<pre>&lt;cffunction ...&gt;
+   &lt;cfset Var testVariable = &quot;this is a local variable&quot;&gt;
+   ...
+      Function code goes here
+   ...
+   &lt;cfreturn myresult&gt;
+&lt;/cffunction&gt;
+</pre><p>Use function local variables if you put the CFC in a persistent scope such as the Session scope, and the function has data that must be freed when the function exits.</p>
+<p>Local variables do not last between calls to CFC methods.</p>
+<p>These variables are available to pages included by the method.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi49.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

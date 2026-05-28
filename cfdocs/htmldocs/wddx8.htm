@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>write</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>write</h1>
+<h4></h4>
+<p>Appends data to a serialized data stream.</p>
+<h4></h4>
+<pre><strong>object</strong>.write( <strong>str</strong> )
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>object</p>
+</td>
+<td><p>Instance name of the WddxSerializer object</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>str</p>
+</td>
+<td><p>String to be copied to the serialized data stream</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Returns an updated serialized data stream as a String.</p>
+<h4></h4>
+<p>This is an internal function; you do not typically call it.</p>
+<h4></h4>
+<p>This example is from the WddxSerializer <code>serializeValue</code> function:</p>
+<pre>...
+else if (typeof(obj) == &quot;number&quot;)
+{
+   // Number value
+   this.write(&quot;&lt;number&gt;&quot; + obj + &quot;&lt;/number&gt;&quot;);
+}
+else if (typeof(obj) == &quot;boolean&quot;)
+{
+   // Boolean value
+   this.write(&quot;&lt;boolean value=&#39;&quot; + obj + &quot;&#39;/&gt;&quot;);
+}
+...
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/wddx8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

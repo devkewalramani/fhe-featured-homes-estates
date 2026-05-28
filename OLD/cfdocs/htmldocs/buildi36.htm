@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Initializing instance data</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Initializing instance data</h1>
+<p>Some components have <i>instance data</i>, data that persists as long as the component instance exists. For example, a shopping cart component might have instance data that includes the IDs and quantities of items the user puts in the shopping cart. Instance data is often shared by several methods that can create, delete, or modify the data. Components whose methods you invoke transiently, without first instantiating the component, do not typically have instance data.</p>
+<p>You initialize instance data at the top of the component definition, before the method definitions. ColdFusion executes this code when it instantiates the component; for example, when a <a  href="tags-pb5.htm#wp1810139">cfobject</a> tag creates the component instance. Because this code executes only when the instance is created and it typically &quot;constructs&quot; properties of the component, instance data initialization code is sometimes called <i>constructor</i> code.</p>
+<p>You can use any CFML tag or function in constructor code, and the code can perform any ColdFusion processing, such as querying a database or data validation and manipulation. If one component extends another, the parent component's constructor code executes before the child component's constructor code.</p>
+<p><strong>Note: </strong>ColdFusion does not require you to put the initialization code at the top of the component definition; however, it is good programming practice to do so.</p><p>The following example shows constructor code for a shopping cart CFC:</p>
+<pre>&lt;cfcomponent&gt;
+   &lt;!--- Initialize the array for the cart item IDs and quantities ---&gt;
+   &lt;cfset This.CartData = ArrayNew(2)&gt;
+   &lt;!--- The following variable has the ID of the &quot;Special Deal&quot; product for 
+         this session ---&gt;
+   &lt;cfset This.Special_ID = RandRange(1, 999)&gt;
+</pre><p><strong>Note: </strong>For information on the This scope, see <a  href="buildi46.htm#wp1181350">The This scope</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi36.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

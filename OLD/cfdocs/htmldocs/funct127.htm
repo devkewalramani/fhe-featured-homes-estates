@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>IsCustomFunction</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>IsCustomFunction</h1>
+<h4></h4>
+<p>Determines whether a name represents a custom function.</p>
+<h4></h4>
+<p>True, if name can be called as a custom function; False, otherwise.</p>
+<h4></h4>
+<p><a  href="functio7.htm#wp3485787">Decision functions</a></p>
+<h4></h4>
+<pre><code><strong>IsCustomFunction</strong></code>(<i>name</i>)
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Name of a custom function. Must not be in quotes. If not a defined variable or function name, ColdFusion generates an error.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The <code>IsCustomFunction</code> function returns true for any function that can be called as a custom function, including functions defined using CFScript <code>function</code> declarations and <code>cffunction</code> tags, and functions that are ColdFusion component methods. For CFC methods, you must first instantiate the component.</p>
+<p><strong>Note: </strong>To prevent undefined variable exceptions, always precede <code>IsCustomFunction</code> with an <a  href="funct130.htm#wp1106482"><code>IsDefined</code></a> test, as shown in the example.</p><h4></h4>
+<pre>&lt;h3&gt;IsCustomFunction Example&lt;/h3&gt;
+&lt;cfscript&gt;
+function realUDF() {
+   return 1;
+}
+&lt;/cfscript&gt;
+&lt;cfset X = 1&gt;
+
+&lt;!--- Example that fails existence test ---&gt;
+&lt;cfif IsDefined(&quot;Foo&quot;) AND IsCustomFunction(Foo)&gt;
+   Foo is a UDF.&lt;br&gt;
+&lt;/cfif&gt;
+
+&lt;!--- Example that passes existence test but fails IsCustomFunction ---&gt;
+&lt;cfif IsDefined(&quot;X&quot;) AND IsCustomFunction(X)&gt;
+   X is a UDF.&lt;br&gt;
+&lt;/cfif&gt;
+
+&lt;!--- Example that passes both tests---&gt;
+&lt;cfif IsDefined(&quot;realUDF&quot;) AND IsCustomFunction(realUDF)&gt;
+   realUDF is a function.&lt;br&gt;
+&lt;/cfif&gt;
+
+&lt;!--- Example using a CFC, defined in TestCFC.cfc---&gt;
+&lt;cfobject component=&quot;TestCFC&quot; name=&quot;myTestCFCobject&quot;&gt;
+&lt;CFIF IsDefined(&quot;myTestCFCobject.testFunc&quot;) AND 
+      IsCustomFunction(myTestCFCobject.testFunc)&gt;
+   myTestCFCobject.testFunc is a function.
+&lt;/CFIF&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct127.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

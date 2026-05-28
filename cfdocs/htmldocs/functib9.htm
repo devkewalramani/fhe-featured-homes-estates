@@ -1,0 +1,127 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ListFind</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ListFind</h1>
+<h4></h4>
+<p>Determines the index of the first list element in which a specified value occurs. Case-sensitive.</p>
+<h4></h4>
+<p>Index of the first list element that contains <i>value</i>, with matching case. If not found, returns zero. The search is case-sensitive.</p>
+<h4></h4>
+<p><a  href="functi13.htm#wp1099435">List functions</a></p>
+<h4></h4>
+<pre><code><strong>ListFind</strong></code>(<i>list</i>, <i>value</i> [, <i>delimiters</i> ])
+</pre><h4></h4>
+<p><a  href="functib6.htm#wp1107296"><code>ListContains</code></a><code>, </code><a  href="functb10.htm#wp4695870"><code>ListFindNoCase</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>list</p>
+</td>
+<td><p>A list or a variable that contains one</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>value</p>
+</td>
+<td><p>A string, a number, or a variable that contains one. Item for which to search. The search is case-sensitive.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>delimiters</p>
+</td>
+<td><p>A string or a variable that contains one. Character(s) that separate list elements. Default: comma. </p>
+<p>If this parameter contains more than one character, ColdFusion processes each occurrence of each character as a delimiter. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>ColdFusion ignores empty list elements; thus, the list &quot;a,b,c,,,d&quot; has four elements. </p>
+<h4></h4>
+<pre>&lt;!--- Uses ListFind and ListFindNoCase to see if a substring exists in a list ---&gt; 
+&lt;form action=&quot;./listfind.cfm&quot; method=&quot;POST&quot;&gt; 
+   &lt;p&gt;Try changing the case in Leary&#39;s last name: 
+   &lt;br&gt;&lt;input type=&quot;Text&quot; size=&quot;25&quot; name=&quot;myString&quot; value=&quot;Leary&quot;&gt; 
+   &lt;p&gt;Pick a search type: 
+      &lt;select name=&quot;type&quot;&gt; 
+         &lt;option value=&quot;ListFind&quot; selected&gt;Case-Sensitive 
+         &lt;option value=&quot;ListFindNoCase&quot;&gt;Case-Insensitive 
+      &lt;/select&gt; 
+   &lt;input type=&quot;Submit&quot; name=&quot;&quot; value=&quot;Search Employee List&quot;&gt; 
+&lt;/form&gt; 
+
+&lt;!--- wait to have a string for searching defined ---&gt; 
+&lt;cfif IsDefined(&quot;form.myString&quot;) and IsDefined(&quot;form.type&quot;)&gt; 
+
+&lt;cfquery name=&quot;SearchEmpLastName&quot; datasource=&quot;cfsnippets&quot;&gt; 
+   SELECT  FirstName, RTrim(LastName) AS LName, Phone, Department 
+   FROM    Employees 
+&lt;/cfquery&gt; 
+
+&lt;cfset myList = ValueList(SearchEmpLastName.LName)&gt; 
+&lt;!--- Is this case-sensitive or case-insensitive searching ---&gt; 
+&lt;cfif form.type is &quot;ListFind&quot;&gt; 
+   &lt;cfset temp = <code><strong>ListFind(myList, form.myString)</strong></code>&gt; 
+      &lt;cfif temp is 0&gt; 
+         &lt;h3&gt;An employee with that exact last name was not found&lt;/h3&gt; 
+      &lt;cfelse&gt; 
+         &lt;cfoutput&gt; 
+         &lt;p&gt;Employee #ListGetAt(ValueList(SearchEmpLastName.FirstName), temp)# 
+         #ListGetAt(ValueList(SearchEmpLastName.LName), temp)#, of the
+         #ListGetAt(ValueList(SearchEmpLastName.Department), temp)# Department,
+         can be reached at #ListGetAt(ValueList(SearchEmpLastName.Phone), temp)#. 
+         &lt;p&gt;This was the first employee found under this case-sensitive last name
+         search. 
+         &lt;/cfoutput&gt; 
+      &lt;/cfif&gt; 
+      &lt;cfelse&gt; 
+         &lt;cfset temp = <code><strong>ListFindNoCase(myList, form.myString)</strong></code>&gt; 
+         &lt;cfif temp is 0&gt; 
+            &lt;h3&gt;An employee with that exact last name was not found&lt;/h3&gt; 
+         &lt;cfelse&gt; 
+            &lt;cfoutput&gt; 
+            &lt;p&gt;Employee #ListGetAt(ValueList(SearchEmpLastName.FirstName), temp)# 
+            #ListGetAt(ValueList(SearchEmpLastName.LName), temp)#, of the
+            #ListGetAt(ValueList(SearchEmpLastName.Department), temp)# Department,
+            can be reached at #ListGetAt(ValueList(SearchEmpLastName.Phone), temp)#. 
+            &lt;p&gt;This was the first employee found under this case-insensitive last
+            name search. 
+         &lt;/cfoutput&gt; 
+      &lt;/cfif&gt; 
+   &lt;/cfif&gt; 
+&lt;/cfif&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functib9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

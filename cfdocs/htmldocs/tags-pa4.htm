@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfargument</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfargument</h1>
+<h4></h4>
+<p>Creates a parameter definition within a component definition. Defines a function argument. Used within a <a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a> tag. </p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfargument <br />   name=&quot;string&quot; <br />   type=&quot;data type&quot; <br />   required=&quot;Yes or No&quot; <br />   default=&quot;default value&quot; <br />   displayname=&quot;descriptive name&quot;<br />   hint=&quot;extended description&quot;<br />   &gt;
+</pre><h4></h4>
+<p><a  href="tags-a16.htm#wp3350776"><code>cfcomponent</code></a><code>, </code><a  href="tags-p43.htm#wp2852457"><code>cffunction</code></a><code>, </code><a  href="tags-p67.htm#wp2650065"><code>cfinvoke</code></a><code>, </code><a  href="tags-p68.htm#wp3014048"><code>cfinvokeargument</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-b18.htm#wp2498235"><code>cfproperty</code></a><code>, </code><a  href="tags-a28.htm#wp2498057"><code>cfreturn</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>String; an argument name. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>type </p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>any</p>
+</td>
+<td><p>String; a type name; data type of the argument.</p>
+<ul><li>any</li>
+<li>array</li>
+<li>binary</li>
+<li>boolean</li>
+<li>date</li>
+<li>guid - The argument must be a UUID or GUID of the form <i>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</i> where each<i> x</i> is a character representing a hexadecimal number (0-9A-F).</li>
+<li>numeric</li>
+<li>query</li>
+<li>string</li>
+<li>struct</li>
+<li>uuid - The argument must be a ColdFusion UUID of the form <i>xxxxxxxx-xxxx-xxxx-xxxxxxxxxxxxxxxx</i> where each<i> x</i> is a character representing a hexadecimal number (0-9A-F).</li>
+<li>variableName: a string formatted according to ColdFusion variable naming conventions.</li>
+<li>a component name - If the type attribute value is not one of the preceding items, ColdFusion treats it as the name of a ColdFusion component. When The function executes, it generates an error if the argument that is passed in is not a CFC with the specified name.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>required</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>no</p>
+</td>
+<td><p>Whether the parameter is required to execute the component method.</p>
+<ul><li>yes&#160;(the parameter is <i>not</i> required if you specify a <code>default</code> attribute.)</li>
+<li>no</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>default</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>If no argument is passed, specifies a default argument value.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>displayname</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p><code>name</code> attribute value</p>
+</td>
+<td><p>Meaningful only for CFC method parameters. A value to be displayed when using introspection to show information about the CFC.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hint</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Meaningful only for CFC method parameters. Text to be displayed when using introspection to show information about the CFC. The <code>hint</code> attribute value follows the <code>displayname</code> attribute value in the parameter description line. This attribute can be useful for describing the purpose of the parameter.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>This tag must be in a <code>cffunction</code> tag, before any other tags in the <code>cffunction</code> tag body.</p>
+<p>Arguments that are passed when a method is invoked can be accessed from the method body in the following ways:</p>
+<ul><li>With shorthand syntax: <code>#myargument#<br /></code>(This example accesses the argument <code>myargument</code>.)</li>
+<li>Using the arguments scope as an array: <code>#arguments[1]#<br /></code>(This example accesses the first defined argument in the cffunction)</li>
+<li>Using the arguments scope as a struct: <code>#arguments.myargument#<br /></code>(This example accesses the argument <code>myargument</code> in the array)</li>
+</ul><h4></h4>
+<pre>&lt;!--- This example defines a function that takes a course number parameter and returns the course description. ---&gt;
+&lt;cffunction name=&quot;getDescript&quot;&gt;
+   &lt;!--- Identify argument ---&gt;
+   &lt;cfargument name=&quot;Course_Number&quot; type=&quot;numeric&quot; required=&quot;true&quot;&gt;
+   &lt;!--- Use the argument to get a course description from the database ---&gt;
+   &lt;cfquery name=&quot;Description&quot; datasource=&quot;cfsnippets&quot;&gt;
+      SELECT Descript
+      FROM Courses
+      WHERE Number = &#39;#Course_Number#&#39;
+   &lt;/cfquery&gt;
+   &lt;!--- Specify the variable that the function returns ---&gt;
+   &lt;cfreturn Description.Descript&gt;
+&lt;/cffunction&gt;</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pa4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

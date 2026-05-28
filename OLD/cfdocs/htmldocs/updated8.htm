@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating an insert action page with cfquery </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating an insert action page with cfquery </h1>
+<p>For more complex inserts from a form submittal, you can use a SQL INSERT statement in a <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag instead of using a <a  href="tags-p66.htm#wp1100472"><code>cfinsert</code></a> tag. The SQL INSERT statement is more flexible because you can insert information selectively or use functions within the statement.</p>
+<p>The following procedure assumes that you have created the insert_action.cfm page, as described in <a  href="updated7.htm#wp1120781">Creating an insert action page with cfinsert</a>.</p>
+<h4>To create an insert action page with cfquery:</h4>
+<ol><li>In insert_action.cfm, replace the <code>cfinsert</code> tag with the following highlighted <code>cfquery</code> code:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Input form&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;!--- If the Contractor check box is clear), 
+   set the value of the Form.Contract to &quot;No&quot; ---&gt;
+&lt;cfif not isdefined(&quot;Form.Contract&quot;)&gt;
+   &lt;cfset Form.Contract = &quot;No&quot;&gt;
+&lt;/cfif&gt;
+
+&lt;!--- Insert the new record ---&gt;
+<code><strong>&lt;cfquery name=&quot;AddEmployee&quot; datasource=&quot;CompanyInfo&quot;&gt;</strong></code>
+<code><strong>   INSERT INTO Employee</strong></code>
+<code><strong>   VALUES (#Form.Emp_ID#, &#39;#Form.FirstName#&#39;,<br />&#39;#Form.LastName#&#39;, #Form.Dept_ID#,<br />&#39;#Form.StartDate#&#39;, #Form.Salary#, &#39;#Form.Contract#&#39;)</strong></code>
+<code><strong>&lt;/cfquery&gt;</strong></code>
+
+&lt;h1&gt;Employee Added&lt;/h1&gt;
+&lt;cfoutput&gt;You have added #Form.FirstName# #Form.Lastname# to the
+         employee database.
+&lt;/cfoutput&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page.</li><li>View insert_form.cfm in your web browser and enter values.</li><li>Click Submit. </li><p>ColdFusion inserts your values into the Employee table and displays a confirmation message.</p>
+</ol><h4>Reviewing the code</h4>
+<p>The following table describes the highlighted code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;AddEmployee&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   INSERT INTO Employee
+   VALUES (#Form.Emp_ID#,<br />      &#39;#Form.FirstName#&#39;,<br />      &#39;#Form.LastName#&#39;,<br />      #Form.Dept_ID#,<br />      &#39;#Form.StartDate#&#39;,<br />      #Form.Salary#,<br />      &#39;#Form.Contract#&#39;)
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Inserts a new row into the Employee table of the CompanyInfo database. Specifies each form field to be added.</p>
+<p>Because you are inserting data into all database fields in the same left-to-right order as in the database, you do not have to specify the database field names in the query.</p>
+<p>Because #From.Emp_ID#, #Form.Dept_ID#, and #Form.Salary# are numeric, they do not need to be enclosed in quotation marks.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/updated8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

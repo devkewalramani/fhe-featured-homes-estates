@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>serializeVariable</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>serializeVariable</h1>
+<h4></h4>
+<p>Serializes a property of a structure. If an object is not a string, number, array, Boolean, or date, WddxSerializer treats it as a structure.</p>
+<h4></h4>
+<pre><strong>object</strong>.serializeVariable( <strong>name</strong>, <strong>obj</strong> )
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>object</p>
+</td>
+<td><p>Instance name of a WddxSerializer object</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>Property to serialize</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>obj</p>
+</td>
+<td><p>Instance name of the value to serialize</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Returns a Boolean True if serialization was successful, or False if an error occurs. </p>
+<h4></h4>
+<p>This is an internal function; you do not typically call it.</p>
+<h4></h4>
+<p>This example is from the WddxSerializer <code>serializeValue</code> function:</p>
+<pre>...
+// Some generic object; treat it as a structure
+   this.write(&quot;&lt;struct&gt;&quot;);
+   for (prop in obj)
+   {
+      bSuccess = this.serializeVariable(prop, obj[prop]);
+      if (! bSuccess)
+      {
+         break;
+      }
+   }
+   this.write(&quot;&lt;/struct&gt;&quot;);
+...
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/wddx6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

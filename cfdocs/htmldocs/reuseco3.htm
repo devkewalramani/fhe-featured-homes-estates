@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating and calling custom tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating and calling custom tags</h1>
+<p>You implement a custom tag with a single ColdFusion page. You then call the custom tag from a ColdFusion page by inserting the prefix <code>cf_</code> before the page's file name. The page referencing the custom tag is referred to as the <i>calling</i> page. </p>
+<h4>To create and call a custom tag:</h4>
+<ol><li>Create a ColdFusion page, the custom tag page, that shows the current date:</li><pre>&lt;cfoutput&gt;#DateFormat(Now())#&lt;/cfoutput&gt;</pre><li>Save the file as date.cfm.</li><li>Create a ColdFusion page, the calling page, with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Date Custom Tag&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+   &lt;!--- Call the custom tag defined in date.cfm ---&gt;
+   <strong>&lt;cf_date&gt;</strong>
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as callingdate.cfm.</li><li>View callingdate.cfm in your browser. </li><p>This custom tag returns the current date in the format DD-MMM-YY.</p>
+</ol><p>As you can see from this example, creating a custom tag in CFML is no different from writing any ColdFusion page. You can use all CFML constructs, as well as HTML. You are free to use any naming convention that fits your development practice. Unique descriptive names make it easy for you and others to find the right tag. </p>
+<p><strong>Note: </strong>Although tag names in ColdFusion pages are case-insensitive, custom tag filenames must be lowercase on UNIX. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reuseco3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Validating the existence of the trip photo file </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Validating the existence of the trip photo file </h1>
+<p>At this point, you have a more efficient application. The client is handling much of the validation of the Compass Travel new trip business rules. Except for the trip photo file, the server receives only valid data. </p>
+<p>The trip photo file business rule does not fit nicely into this design, however. The last trip photo business rule has two parts:</p>
+<ul><li>A photo filename must accompany all new trips. </li>
+<li>The photo image file must reside within the images directory of the Compass Travel website.</li>
+</ul><p>You used the <code>required</code> attribute for the photo <code>cfinput</code> tag to ensure that a filename is entered. Now you must make sure that the file exists in the right directory so the application can display it to customers.</p>
+<p>Since browser clients are prohibited from doing standard file I/O (input/output) on the web server, the Trips Maintenance application will use server-side validation to ensure the existence of the photo file. You will add the business rule for the photo file to the tripeditaction.cfm page.</p>
+<p>To check to see if a file exists, ColdFusion provides a <code>FileExists</code> function. The syntax of this function is:</p>
+<pre>FileExists(absolute_path)
+</pre><p>This function returns True if the file specified in the argument does exist; otherwise, it returns <code>False</code>. Assume that a data entry page has an input tag named &quot;testFileName&quot;. If a user types in a valid filename, the action page snippet from the following example would display the message &quot;The test file exists&quot;:</p>
+<pre>&lt;cfset fileLocation = &quot;c:\inetpub\wwwroot\images\&quot;&gt;
+&lt;cfif IsDefined(&quot;form.testFileName&quot;)&gt; 
+      &lt;cfif form.testFileName is not &quot;&quot;&gt; 
+   &lt;!---Concatenate the File Location with the FileName passed in---&gt;
+      &lt;cfset fileLocation = fileLocation &amp; form.testFileName&gt; 
+         &lt;cfif FileExists(fileLocation)&gt; 
+            &lt;cfoutput&gt; The test file exists. &lt;/cfoutput&gt;      
+         &lt;/cfif&gt;
+      &lt;/cfif&gt;
+&lt;/cfif&gt;
+</pre><p><strong>Note: </strong>The trip photo images are stored in the following path relative to your web root directory: \cfdocs\getting_ started\photos. Therefore, if your web root is C:\inetpub\wwwroot, then the photos are stored in the C:\inetpub\wwwroot\cfdocs\getting_ started\photos directory. </p><p>For more information about the <code>FileExists</code> function, see <i>CFML Reference</i>.</p>
+<h4>Reviewing the code</h4>
+<p>The following table describes the code used to verify whether a file exists:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif IsDefined(&quot;form.testFileName&quot;)&gt; 
+</pre></td>
+<td><p>The <code>cfif</code> tag checks to see if the form variable <code>testFileName</code> has been entered.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfset fileLocation = fileLocation &amp; form.testFileName&gt;
+</pre></td>
+<td><p>The ColdFusion <code>&amp;</code> operator in the <code>cfset</code> tag combines the original value for <code>fileLocation</code> from the first source line </p>
+<p>(&quot;c:\inetpub\wwwroot\images\&quot;) with the value of the <code>testFileName</code> form variable.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif FileExists(fileLocation)&gt; 
+</pre></td>
+<td><p>FileExists checks to see if the file indicated by the <code>fileLocation</code> variable exists at the specified disk location.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/bus_ru20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

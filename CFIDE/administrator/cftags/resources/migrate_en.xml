@@ -1,0 +1,38 @@
+<cfprocessingdirective suppresswhitespace="yes" pageencoding="ISO-8859-1">
+<cfsilent>
+<!--
+L10N Resource File
+Section: migrate
+Locale: English (en)
+Find the requested resource by id
+-->
+</cfsilent>
+<cfswitch expression="#ATTRIBUTES.id#">
+
+<cfcase value="mig_updated">Updated</cfcase>
+<cfcase value="mig_migrating">Migrating</cfcase>
+<cfcase value="mig_cannotupdate">Cannot update</cfcase>
+<cfcase value="mig_notfound">Could not find value for setting</cfcase>
+<cfcase value="mig_tagpathexists">Custom tag path already exists</cfcase>
+<cfcase value="mig_copiedtags">Copied custom tags from</cfcase>
+<cfcase value="mig_clientregdata">Copied client registry data</cfcase>
+<cfcase value="mig_collectionexists">Collection already exists. To replace the existing collection you must first delete it from CF6.</cfcase>
+<cfcase value="mig_pagetitle">ColdFusion Migration</cfcase>
+<cfcase value="mig_intro">ColdFusion MX will now copy your existing ColdFusion administration settings and resources. These include datasources, custom tags, Verity collections, ColdFusion mappings, mail server settings, debugging settings, and scheduled tasks, among others. If you skip this step, applications that require these resources will not run correctly on ColdFusion MX.<br /><br />  <b>Note:</b> If you have Verity collections in languages other than English, you must install the <a href="http://www.macromedia.com/software/coldfusion/special/verity/">Verity Asian/European Search Pack</a> in order for these collections to migrate properly.</cfcase>
+<cfcase value="mig_skip">Skip</cfcase>
+<cfcase value="mig_continue">Continue</cfcase>
+<cfcase value="mig_skip_warn">Are you sure you want to skip migration?</cfcase>
+<cfcase value="mig_running">Running migration...</cfcase>
+<cfcase value="mig_warnings">Important information:</cfcase>
+<cfcase value="mig_filesnote">Note on files: ColdFusion MX has copied Verity collections and the contents of the CustomTags directory from your previous installation directory and updated the corresponding settings. However, any other data files under your old directory, such as databases and CFX tags, have not been copied, and the corresponding settings still point to their original locations. If you have such files, be sure not to delete your old installation directory without moving them.</cfcase>
+<cfcase value="mig_ok">OK</cfcase>
+<cfcase value="cfadmin_title">ColdFusion Administrator</cfcase>
+<cfcase value="wlcgsttitle">Getting Started with ColdFusion MX</cfcase>
+<cfcase value="doc_title">CFMX Migration</cfcase>
+<cfcase value="mig_complete_no_error">Migration complete.</cfcase>
+<cfcase value="mig_complete_error">The migration encountered errors:</cfcase>
+
+<cfdefaultcase><cfset bSuccess="false"/></cfdefaultcase>
+</cfswitch>
+</cfprocessingdirective>
+

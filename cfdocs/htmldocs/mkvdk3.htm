@@ -1,0 +1,97 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The mkvdk utility syntax</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The mkvdk utility syntax</h1>
+<p>The following is the basic syntax of the mkvdk command:</p>
+<pre>mkvdk -collection path [option] [dockey]
+</pre><p>Multiple options and dockeys can be included, as needed. If dockey is a list of files, it should consist of an at sign (@) followed by the filename that contains a simple list of files (for example, @filelist). For more information about the options for the mkvdk utility, see <a  href="mkvdk4.htm#wp999258">Getting started with the Verity mkvdk utility</a>.</p>
+<p>The following operations occur when you use the mkvdk utility to create a new collection:</p>
+<ol><li>New collection directories are created and the specified style files are copied to the style subdirectory.</li><li>The style file settings are read and the required information is passed to the Verity search engine.</li><li>The gateway is used to open the document files, which are parsed according to the settings in various style files.</li><li>A new partition is created, which includes an index and an attribute table.</li><li>Assist data is generated, which might include a spanning word list.</li></ol><p>When problems occur during an operation, the mkvdk utility writes error messages to the system log file (sysinfo.log). You can direct error and other messages to the console by using the mkvdk command with the <code>-outlevel</code> option. You can direct messages to a file of your choice by using the <code>-loglevel</code> and <code>-logfile</code> options.</p>
+<p>The log file contains the following fields:</p>
+<ul><li>Date</li>
+<li>Time</li>
+<li>Level</li>
+<li>Code</li>
+<li>Component</li>
+<li>Description</li>
+</ul><p>You can use the log file to view details about what happens during the collection creation process. Use the mkvdk <code>-loglevel</code> command and specify the numeric identifier for the message level you want, as summarized in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Type
+</th>
+<th>Number
+</th>
+</tr>
+<tr valign="top">
+<td><p>Fatal</p>
+</td>
+<td><p>1</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Error</p>
+</td>
+<td><p>2</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Warning</p>
+</td>
+<td><p>4</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Status</p>
+</td>
+<td><p>8</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Info</p>
+</td>
+<td><p>16</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Verbose</p>
+</td>
+<td><p>32</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Debug</p>
+</td>
+<td><p>64</p>
+</td>
+</tr>
+</table>
+<p>To calculate the numeric parameter, add the numbers for the message types you want to include. The default for both <code>-outlevel</code> and <code>-loglevel</code> is 15, which selects fatal, error, warning, and status messages (1+2+4+8).</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/mkvdk3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

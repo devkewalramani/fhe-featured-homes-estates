@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ListQualify</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ListQualify</h1>
+<h4></h4>
+<p>Inserts a string at the beginning and end of list elements.</p>
+<h4></h4>
+<p>A copy of the list, with <i>qualifier</i> before and after the specified element(s).</p>
+<h4></h4>
+<p><a  href="functi13.htm#wp1099435">List functions</a></p>
+<h4></h4>
+<pre><code><strong>ListQualify</strong></code>(<i>list</i>, <i>qualifier</i> [, <i>delimiters</i> ] [, <i>elements</i> ])
+</pre><h4></h4>
+<p>ColdFusion MX: Changed behavior: as the <code>elements</code> parameter value, you must specify &quot;<code>all&quot;</code> or &quot;<code>char&quot;</code>; otherwise, ColdFusion throws an exception. (In earlier releases, the function ignored an invalid value, and used &quot;<code>all&quot;</code>; this was inconsistent with other functions.)</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>list</p>
+</td>
+<td><p>A list or a variable that contains one. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>qualifier</p>
+</td>
+<td><p>A string or a variable that contains one. Character or string to insert before and after the list elements specified in the <code>elements</code> attribute.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>delimiters</p>
+</td>
+<td><p>A string or a variable that contains one. Character(s) that separate list elements. Default: comma. </p>
+<p>If this parameter contains more than one character, ColdFusion uses the first character as the delimiter and ignores the remaining characters. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>elements</p>
+</td>
+<td><ul><li>all: all elements</li>
+<li>char: elements that are composed of alphabetic characters </li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>The new list might not preserve all of the delimiters in the list.</p>
+<p>ColdFusion ignores empty list elements; thus, the list &quot;a,b,c,,,d&quot; has four elements.</p>
+<h4></h4>
+<pre>&lt;cfquery name = &quot;GetEmployeeNames&quot; datasource = &quot;cfsnippets&quot;&gt;
+SELECT    FirstName, LastName
+FROM    Employees
+&lt;/cfquery&gt;
+
+&lt;h3&gt;ListQualify Example&lt;/h3&gt;
+&lt;p&gt;This example uses ListQualify to put the full names of the <br />employees in the query within quotation marks.&lt;/p&gt;
+&lt;cfset myArray = ArrayNew(1)&gt;
+
+&lt;!--- loop through query; append these names successively to the last element ---&gt;
+&lt;cfloop query = &quot;GetEmployeeNames&quot;&gt;
+   &lt;cfset temp = ArrayAppend(myArray, &quot;#FirstName# #LastName#&quot;)&gt;
+&lt;/cfloop&gt;
+
+&lt;!--- sort that array descending alphabetically ---&gt;
+&lt;cfset myAlphaArray = ArraySort(myArray, &quot;textnocase&quot;)&gt;
+
+&lt;!--- show the resulting array as a list ---&gt;
+&lt;cfset myList = ArrayToList(myArray, &quot;,&quot;)&gt;
+
+&lt;cfoutput&gt;
+   &lt;p&gt;The contents of the unqualified list are as follows:   &lt;/p&gt;
+   #myList#
+&lt;/cfoutput&gt;
+
+&lt;!--- show the resulting alphabetized array as a qualified list with <br />single quotes around each full name.    ---&gt;
+&lt;cfset qualifiedList1 = <strong>ListQualify(myList,&quot;&#39;&quot;,&quot;,&quot;,&quot;CHAR&quot;)</strong>&gt;
+
+&lt;!--- output the array as a list ---&gt;
+&lt;cfoutput&gt;
+   &lt;p&gt;The contents of the qualified list are as follows:   &lt;/p&gt;
+   &lt;p&gt;#qualifiedList1#&lt;/p&gt;
+&lt;/cfoutput&gt;
+
+&lt;!--- show the resulting alphabetized array as a qualified list with quotation<br />marks around each full name. We use &amp;quot; to denote quotation marks<br />because the quotation mark character is a control character. ---&gt;
+&lt;cfset qualifiedList2 = <strong>ListQualify(myList,&quot;&amp;quot;&quot;,&quot;,&quot;,&quot;CHAR&quot;)</strong>&gt;
+
+&lt;!--- output the array as a list ---&gt;
+&lt;cfoutput&gt;
+   &lt;p&gt;The contents of the second qualified list are:   &lt;/p&gt;
+   &lt;p&gt;#qualifiedList2#&lt;/p&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functb17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

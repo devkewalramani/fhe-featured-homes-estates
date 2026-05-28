@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About error handling in ColdFusion</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About error handling in ColdFusion</h1>
+<p>By default, ColdFusion generates its own error messages when it encounters errors. In addition, it provides a variety of tools and techniques for you to customize error information and handle errors when they occur. You can use any of the following error-management techniques:</p>
+<ul><li>Specify custom pages for ColdFusion to display in each of the following cases:</li>
+<ul><li>when a ColdFusion page is missing (the Missing Template Handler page)</li>
+<li>when an otherwise-unhandled exception error occurs during the processing of a page (the Site-wide Error Handler page) </li>
+<p>You specify these pages on the ColdFusion MX Administrator Server Settings page. For more information on specifying custom error pages in the Administrator, see the ColdFusion MX Administrator Help.</p>
+</ul><li>Use the <code>cferror</code> tag to specify ColdFusion pages to handle specific types of errors.</li>
+<li>Log errors. ColdFusion logs certain errors by default. You can use the <a  href="tags-p72.htm#wp1842314"><code>cflog</code></a> tag to log other errors.</li>
+<li>Use the <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a>, <a  href="tags-a10.htm#wp3395038"><code>cfcatch</code></a>, <a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a>, and <a  href="tags-a27.htm#wp1102913"><code>cfrethrow</code></a> tags to catch and handle exception errors directly on the page where they occur.</li>
+<li>In CFScript, use the <code>try</code> and <code>catch</code> statements to handle exceptions.</li>
+</ul><p>The remaining sections in this chapter provide the following information:</p>
+<ul><li>The basic building blocks for understating types of ColdFusion errors and how ColdFusion handles them</li>
+<li>How to use the <code>cferror</code> tag to specify error-handling pages</li>
+<li>How to log errors</li>
+<li>How to handle ColdFusion exceptions</li>
+</ul><p><strong>Note: </strong>This chapter discusses using the <code>cftry</code> and <code>cfcatch</code> tags, but not the equivalent CFScript <code>try</code> and <code>catch</code> statements. The general discussion of exception handling in this chapter applies to tags and CFScript statements. However, the code that you use and the information available in CFScript differs from those in the tags. For more information on handling exceptions in CFScript, see <a  href="udfs42.htm#wp1120902">Handling errors in UDFs</a> .</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors2.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

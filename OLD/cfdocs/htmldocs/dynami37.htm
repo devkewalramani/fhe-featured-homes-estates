@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Input validation with cfform controls</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Input validation with cfform controls</h1>
+<p>The <a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a> and <a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a> tags include the <code>validate</code> attributes, which lets you specify a valid data entry type for the control. You can validate user entries on the following data types:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Data type
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Date</p>
+</td>
+<td><p>Verifies US date entry in the form mm/dd/yyyy (where the year can have one through four digits).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Eurodate</p>
+</td>
+<td><p>Verifies valid European date entry in the form dd/mm/yyyy (where the year can have one through four digits).</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Time</p>
+</td>
+<td><p>Verifies a time entry in the form hh:mm:ss.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Float</p>
+</td>
+<td><p>Verifies a floating point entry.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Integer</p>
+</td>
+<td><p>Verifies an integer entry.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Telephone</p>
+</td>
+<td><p>Verifies a telephone entry. You must enter telephone data as ###-###-####. You can replace the hyphen separator (-) with a blank. The area code and exchange must begin with a digit between 1 and 9.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Zipcode</p>
+</td>
+<td><p>(U.S. formats only) Number can be a five-digit or nine-digit zip in the form #####-####. You can replace the hyphen separator (-) with a blank.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Creditcard</p>
+</td>
+<td><p>Blanks and dashes are stripped and the number is verified using the mod10 algorithm.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Social_security_number</p>
+</td>
+<td><p>You must enter the number as ###-##-####. You can replace the hyphen separator (-) with a blank.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Regular_expression</p>
+</td>
+<td><p>Matches the input against a JavaScript regular expression pattern. You must use the <code>pattern</code> attribute to specify the regular expression. Any entry containing characters that matches the pattern is valid.</p>
+</td>
+</tr>
+</table>
+<p>When you specify an input type in the <code>validate</code> attribute, ColdFusion tests for the specified input type when you submit the form, and submits form data only on a successful match. A successful form submission returns the value True and returns the value False if validation fails.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami37.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

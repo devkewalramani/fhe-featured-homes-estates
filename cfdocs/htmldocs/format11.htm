@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Requiring users to enter values in form fields</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Requiring users to enter values in form fields</h1>
+<p>One of the limitations of HTML forms is the inability to define input fields as required. Because this is a particularly important requirement for database applications, ColdFusion provides a server-side mechanism for requiring users to enter data in fields.</p>
+<p>To require entry in an input field, use a hidden field that has a <code>name</code> attribute composed of the field name and the suffix &quot;_required.&quot; For example, to require that the user enter a value in the FirstName field, use the following syntax:</p>
+<pre>&lt;input type=&quot;hidden&quot; name=&quot;FirstName_required&quot;&gt;
+</pre><p>If the user leaves the FirstName field empty, ColdFusion rejects the form submittal and returns a message informing the user that the field is required. You can customize the contents of this error message using the <code>value</code> attribute of the hidden field. For example, if you want the error message to read &quot;You must enter your first name.&quot; use the following syntax:</p>
+<pre>&lt;input type=&quot;hidden&quot; <br />   name=&quot;FirstName_required&quot;<br />   value=&quot;You must enter your first name.&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

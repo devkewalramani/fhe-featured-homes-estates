@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfloginuser</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfloginuser</h1>
+<h4></h4>
+<p>Identifies an authenticated user to ColdFusion. Specifies the user ID and roles. Used within a <code>cflogin</code> tag.</p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfloginuser<br />   name = &quot;name&quot;<br />   password = &quot;password-string&quot;<br />   roles = &quot;roles&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a><code>, </code><a  href="tags-p75.htm#wp2871521"><code>cflogout</code></a><code>, </code><a  href="functi86.htm#wp4046631">GetAuthUser</a><code>, </code><a  href="funct142.htm#wp4047189">IsUserInRole</a><code>, </code><a  href="tags-pa3.htm#wp1097308">cfapplication</a><code>, </code><a  href="appsecur.htm#wp1100022">Securing Applications</a> in <i>Developing ColdFusion MX Applications</i></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Changed behavior: if the Session scope is enabled, and the <code>cfapplication</code> tag <code>loginStorage</code> attribute is set to Session, the login remains in effect until the session expires or the user is logged out by the <code>cflogin</code> tag.</p>
+<p>ColdFusion MX: Added this tag.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>name</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A username.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>password</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A user password.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>roles</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A comma-delimited list of role identifiers.</p>
+<p>ColdFusion processes spaces in a list element as part of the element. </p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Used inside the <code>cflogin</code> tag to identify the authenticated user to ColdFusion. After you call this function, the <code>GetAuthUser</code> and <code>IsUserInRoles</code> return the user name and role information.</p>
+<p><strong>Note: </strong>By default, the user information is stored as memory-only cookies. The <a  href="tags-pa3.htm#wp1097308">cfapplication</a> tag can specify that login information be stored in the Session scope.</p><h4></h4>
+<p>See <a  href="tags-p73.htm#wp2991147">cflogin</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p74.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

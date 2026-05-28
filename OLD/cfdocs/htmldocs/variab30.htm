@@ -1,0 +1,138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Conversion between types</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Conversion between types</h1>
+<p>Although the expression evaluation mechanism in ColdFusion is very powerful, it cannot automatically convert all data. For example, the expression <code>&quot;eight&quot; * 10</code> produces an error because ColdFusion cannot convert the string &quot;eight&quot; to the number 8. Therefore, you must understand the rules for conversion between data types.</p>
+<p>The following table explains how conversions are performed. The first column shows values to convert. The remaining columns show the result of conversion to the listed data type.<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Value
+</th>
+<th>As Boolean
+</th>
+<th>As number
+</th>
+<th>As date-time
+</th>
+<th>As string
+</th>
+</tr>
+<tr valign="top">
+<td><p>&quot;Yes&quot;</p>
+</td>
+<td><p>True</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>Error</p>
+</td>
+<td><p>&quot;Yes&quot;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>&quot;No&quot;</p>
+</td>
+<td><p>False</p>
+</td>
+<td><p>0</p>
+</td>
+<td><p>Error</p>
+</td>
+<td><p>&quot;No&quot;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>True</p>
+</td>
+<td><p>True</p>
+</td>
+<td><p>1</p>
+</td>
+<td><p>Error</p>
+</td>
+<td><p>&quot;Yes&quot;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>False</p>
+</td>
+<td><p>False</p>
+</td>
+<td><p>0</p>
+</td>
+<td><p>Error</p>
+</td>
+<td><p>&quot;No&quot;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Number</p>
+</td>
+<td><p>True if Number is not 0; False otherwise.</p>
+</td>
+<td><p>Number</p>
+</td>
+<td><p>See &quot;Date-time values&quot; earlier in this chapter.</p>
+</td>
+<td><p>String representation of the number (for example, &quot;8&quot;).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>String</p>
+</td>
+<td><p>If &quot;Yes&quot;, True</p>
+<p>If &quot;No&quot;, False</p>
+<p>If it can be converted to 0, False</p>
+<p>If it can be converted to any other number, True</p>
+</td>
+<td><p>If it represents a number (for example, &quot;1,000&quot; or &quot;12.36E-12&quot;), it is converted to the corresponding number. If it represents a date-time (see next column), it is converted to the numeric value of the corresponding date-time object.</p>
+</td>
+<td><p>If it is an ODBC date, time, or timestamp (for example &quot;{ts &#39;2001-06-14 11:30:13&#39;}&quot;, or if it is expressed in a standard U.S. date or time format, including the use of full or abbreviated month names, it is converted to the corresponding date-time value. </p>
+<p>Days of the week or unusual punctuation result in an error. </p>
+<p>Dashes, forward-slashes, and spaces are generally allowed. </p>
+</td>
+<td><p>String</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Date</p>
+</td>
+<td><p>Error</p>
+</td>
+<td><p>The numeric value of the date-time object.</p>
+</td>
+<td><p>Date</p>
+</td>
+<td><p>An ODBC timestamp.</p>
+</td>
+</tr>
+</table></p>
+<p>ColdFusion cannot convert complex types, such as arrays, queries, and COM objects, to other types. However, it can convert simple data elements of complex types to other simple data types.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/variab30.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

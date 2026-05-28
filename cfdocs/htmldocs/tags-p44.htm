@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfgraph</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfgraph</h1>
+<h4></h4>
+<p>This tag is deprecated. Use the <a  href="tags-a11.htm#wp2619630">cfchart</a>, <a  href="tags-a12.htm#wp2748541">cfchartdata</a>, and <a  href="tags-a13.htm#wp2741830">cfchartseries</a> tags instead.</p>
+<p>Displays data graphically.</p>
+<h4></h4>
+<p>ColdFusion MX: Deprecated this tag. It works differently than it did in ColdFusion 5, and it might not work in later releases.</p>
+<p>The incompatibilities between the ColdFusion MX implementation and earlier implementations of this tag are as follows:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>cfgraph tag attribute
+</th>
+<th>ColdFusion MX functionality
+</th>
+</tr>
+<tr valign="top">
+<td><p>Title</p>
+</td>
+<td><p>Ignored</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Titlefont</p>
+</td>
+<td><p>Ignored</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Barspacing</p>
+</td>
+<td><p>Ignored</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Bordercolor</p>
+</td>
+<td><p>Color used for border, gridlines, and text displays</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Colorlist</p>
+</td>
+<td><ul><li>Pie chart: list of colors to use for each data point </li>
+<li>Other chart types: ignored </li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Valuelabelfont</p>
+</td>
+<td><p>Sets value label text font. If the <code>Valuelabelfont</code>, <code>Itemlabelfont</code>, and <code>Legendfont</code> values differ, ColdFusion uses the last value that you specify in the tag.</p>
+<p>Arial is not supported; it is mapped to <code>Dialog</code>. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Itemlabelfont</p>
+</td>
+<td><p>Sets item label text font. If the <code>Valuelabelfont</code>, <code>Itemlabelfont</code>, and <code>Legendfont</code> values differ, ColdFusion uses the last value that you specify in the tag</p>
+<p>Arial is not supported; it is mapped to <code>Dialog</code>. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Legendfont</p>
+</td>
+<td><p>Sets legend text font. If the <code>Valuelabelfont</code>, <code>Itemlabelfont</code>, and <code>Legendfont</code> values differ, ColdFusion uses the last value that you specify in the tag</p>
+<p>Arial is not supported; it is mapped to <code>Dialog</code>. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ShowLegend</p>
+</td>
+<td><ul><li>above, below, left, right: these options cause the legend to display, but have no effect on its location. </li>
+<li>none: prevents display of a legend</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Valuelabelsize</p>
+</td>
+<td><p>Sets value label text size. If the <code>Valuelabelsize</code> and <code>Itemlabelsize</code> values differ, ColdFusion uses the last value that you specify in the tag</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Itemlabelsize</p>
+</td>
+<td><p>Sets item label text size </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Itemlabelorientation</p>
+</td>
+<td><p>Ignored. ColdFusion calculates best orientation based on label and graph size.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Borderwidth</p>
+</td>
+<td><ul><li>a non-zero number: default-width border, regardless of number value</li>
+<li>0: no border</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Depth</p>
+</td>
+<td><ul><li> 0: displays graph with two-dimensional appearance</li>
+<li>any other value: displays graph with threedimensional appearance</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>Linewidth</p>
+</td>
+<td><p>Ignored</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Showvaluelabel</p>
+</td>
+<td><ul><li>yes: displays values on mouse-click;</li>
+<li>no: suppresses value displays</li>
+<li>rollover: displays values on mouse-over.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>Valuelocation</p>
+</td>
+<td><p>Ignored</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>url</p>
+</td>
+<td><p>URL of page to open if any item in the graph is clicked. </p>
+<p>The following variables may be used within the URL; they are substituted with real values before the URL is accessed:</p>
+<ul><li>&quot;$value$&quot;: selected row/column value or an empty string</li>
+<li>&quot;$itemlabel$&quot;: selected item (column) value or an empty string</li>
+<li>&quot;$serieslabel$&quot;: selected series (row) value or an empty string</li>
+<li>&quot;javascript:...&quot;: executes client side scripts. </li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>Urlcolumn</p>
+</td>
+<td><p>Ignored. </p>
+<p>This attribute generates a graph, but the url link is missing data that the linked page may expect. Thus, drilling-down in the graph may result in an error.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Type=&quot;HorizontalBar&quot;</p>
+</td>
+<td><p>The (0,0) coordinate is located at the lower-left.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>ScaleFrom </p>
+</td>
+<td><p>If the smallest value in the data is less than scaleFrom or the largest value in the data is greater than scaleTo, the respective data value is used as the minimum or maximum on the Y scale. Therefore, regardless of the scaleFrom or scaleTo value, all data values display.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-p44.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

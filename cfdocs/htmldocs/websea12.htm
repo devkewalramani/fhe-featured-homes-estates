@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Apache</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Apache</h1>
+<p>When using Apache, you modify the <i>apache_root</i>/conf/httpd.conf file to create virtual hosts and run the Web Server Configuration Tool. You store CFM pages under the web root of each virtual website.</p>
+<h4>To connect multiple virtual hosts on a web server to a single ColdFusion server:</h4>
+<ol><li>Open the <i>apache_root</i>/conf/httpd.conf file in a text editor and create virtual hosts, as necessary. For more information, see your Apache documentation. For example:</li><pre>...
+# JRun Settings
+LoadModule jrun_module &quot;C:/CFusionMX/runtime/lib/wsconfig/2/mod_jrun20.so&quot;
+&lt;IfModule mod_jrun20.c&gt;
+    JRunConfig Verbose false
+    JRunConfig Apialloc false
+    JRunConfig Ssl false
+    JRunConfig Ignoresuffixmap false
+    JRunConfig Serverstore &quot;C:/CFusionMX/runtime/lib/wsconfig/2/jrunserver.store&quot;
+    JRunConfig Bootstrap 127.0.0.1:51020
+    #JRunConfig Errorurl &lt;optionally redirect to this URL on errors&gt;
+    AddHandler jrun-handler .jsp .jws .cfm .cfml .cfc
+&lt;/IfModule&gt;
+
+NameVirtualHost 127.0.0.1
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@yoursite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs&quot;
+    ServerName SERVER02
+    ErrorLog logs/error.log
+&lt;/VirtualHost&gt;
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@yoursite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs2&quot;
+    ServerName mystore
+    ErrorLog logs/error-store.log
+&lt;/VirtualHost&gt;
+&lt;VirtualHost 127.0.0.1&gt;
+    ServerAdmin admin@yoursite.com
+    DocumentRoot &quot;C:/Program Files/Apache Group/Apache2/htdocs3&quot;
+    ServerName myemployee
+    ErrorLog logs/error-employee.log
+&lt;/VirtualHost&gt;
+...</pre> 
+<li>Configure DNS for each virtual website, as described in your web server documentation.</li><li>Restart Apache to ensure that the virtual hosts are defined correctly. You store CFM files for each virtual host in the directory specified by the DocumentRoot directive.</li><li>Test each virtual host to ensure that HTML pages are served correctly.</li><li>Run the Web Server Configuration Tool, as follows:</li><ul><li><strong>GUI</strong>&#160;Specify Apache for the Web Server, specify the directory containing the httpd.conf file, and select the Configure web server for ColdFusion MX applications option.</li>
+<li><strong>Command line</strong>&#160;Specify <code>-ws</code> <code>apache</code> and the directory containing the httpd.conf file, as shown in the following example:</li>
+<pre><code><i>java_home</i></code>/bin/java -jar wsconfig.jar  -ws apache -dir &quot;c:\program&#160;files\apache&#160;group\apache2\conf&quot; -map .cfm,.cfc,.cfml,.jsp,.jws -coldfusion -v</pre><p>For additional Unix command-line examples, see <a  href="websera7.htm#wp103727">Using the command-line interface</a>.</p>
+</ul><li>The JavaScript validation used by the <code>cfform</code> tag references the CFIDE/scripts/cfform.js file. However in a multi-homed environment, each virtual website may not contain this directory and file. Either copy this file and store it in your virtual website's web root in a CFIDE/scripts directory or modify all <code>cfform</code> tags to use the <code>scriptsrc</code> attribute to specify the location of the cfform.js file.</li><li>Ensure that Cache Web Server Paths is disabled in the Caching page of the ColdFusion MX Administrator (in the J2EE configuration on JRun, set the <code>cacheRealPath</code> attribute to false for the ProxyService in the jrun.xml file).</li><li>Test each virtual host to ensure that CFM pages are served correctly.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/websea12.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

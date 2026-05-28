@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Context root</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Context root</h1>
+<p>Because the J2EE environment supports multiple, isolated web applications running in a server instance, J2EE web applications running in a server are each rooted at a unique base URL, called a <i>context root</i> (or context path). The J2EE application server uses this initial portion of the URL (that is, the portion immediately following http://<i>hostname</i>) to determine which web application services an incoming request.</p>
+<p>For example, if you are running ColdFusion MX with a context root of <i>cfmx</i>, you display the ColdFusion MX Administrator using the URL http://localhost/<i>cfmx</i>/CFIDE/administrator/index.cfm.</p>
+<p>Most J2EE application servers allow one application in each server instance to use / (forward slash) for the context root. Setting the context root to / for the ColdFusion MX application is especially useful when serving CFM pages from the web server because it supports the functionality most similar to previous ColdFusion releases. In addition, the RDS web application is not required if you use a context root of /.</p>
+<p>When you deploy the ColdFusion MX EAR file, it uses the context root specified when you ran the installation wizard (which copied your specification to the <code>context-root</code> element of the META-INF/application.xml file). When you deploy ColdFusion MX as a WAR file, you use application-server-specific functionality to define the context root.</p>
+<p><strong>Note: </strong>Each web application running in a server instance must have a unique context root. The JRun default web application uses / for a context root so if you want to use / for the ColdFusion MX context root when deploying on JRun, you must either delete the default-war application or change the default-war context root by editing the default-ear/META-INF/application.xml file.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/instala4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Linking to JavaScript from a pie chart</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Linking to JavaScript from a pie chart</h1>
+<p>In the following example, when you click a pie wedge, ColdFusion uses JavaScript to display a pop-up window about the wedge. </p>
+<h4>Create a dynamic chart using JavaScript</h4>
+<ol><li>Create a new application page with the following content:</li><pre>&lt;script&gt;
+function Chart_OnClick(theSeries, theItem, theValue){
+alert(&quot;Series: &quot; + theSeries + &quot;, Item: &quot; + theItem + &quot;, Value: &quot; + theValue);
+   }
+&lt;/script&gt;
+
+&lt;cfchart 
+      xAxisTitle=&quot;Department&quot;
+      yAxisTitle=&quot;Salary Average&quot;
+      tipstyle=none
+      url=&quot;javascript:Chart_OnClick(&#39;$SERIESLABEL$&#39;,&#39;$ITEMLABEL$&#39;,&#39;$VALUE$&#39;);&quot;
+   &gt;
+   &lt;cfchartseries type=&quot;bar&quot; seriesLabel=&quot;Average Salaries by Department&quot;&gt;
+      &lt;cfchartData item=&quot;Finance&quot; value=&quot;75000&quot;&gt;
+      &lt;cfchartData item=&quot;Sales&quot; value=&quot;120000&quot;&gt;
+      &lt;cfchartData item=&quot;IT&quot; value=&quot;83000&quot;&gt;
+      &lt;cfchartData item=&quot;Facilities&quot; value=&quot;45000&quot;&gt;   
+   &lt;/cfchartseries&gt;
+&lt;/cfchart&gt;</pre> 
+<li>Save the page as chartdata_withJS.cfm in myapps under the web root directory.</li><li>Return to your browser and enter the following URL to view chartdata_withJS.cfm:</li><p>http://127.0.0.1/myapps/chartdata_withJS.cfm</p>
+<li>Click the slices of the pie chart to display the pop-up window.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphi21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

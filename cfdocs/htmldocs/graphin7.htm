@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Charting a query</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Charting a query</h1>
+<p>When you chart a query, you specify the query name using the <code>query</code> attribute of the <a  href="tags-a13.htm#wp2741830"><code>cfchartseries</code></a> tag. For example, the code for a simple bar chart might be as follows:</p>
+<pre>&lt;cfchart
+      xAxisTitle=&quot;Department&quot;
+      yAxisTitle=&quot;Salary Average&quot;
+   &gt;
+
+   &lt;cfchartseries 
+      type=&quot;bar&quot; 
+      query=&quot;DataTable&quot; 
+      valueColumn=&quot;AvgByDept&quot; 
+      itemColumn=&quot;Dept_Name&quot;
+      /&gt;
+
+&lt;/cfchart&gt;
+</pre><p>This example displays the values in the AvgByDept column of the DataTable query. It displays the Dept_Name column value as the item label by each bar. </p>
+<p>You use the following attributes of the <code>cfchartseries</code> tag when working with queries:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>query</p>
+</td>
+<td><p>The query that contains the data. You must also specify <code>valueColumn</code> and <code>itemColumn</code>. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>valueColumn</p>
+</td>
+<td><p>The query column that contains the values to be charted.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>itemColumn</p>
+</td>
+<td><p>The query column that contains the description for this data point. The item normally appears on the horizontal axis of bar and line charts, on the vertical axis of horizontal bar charts, and in the legend in pie charts.</p>
+</td>
+</tr>
+</table>
+<p>Using queries of queries provides significant power in generating the data for the chart. For example, you can use aggregating functions such as SUM, AVG, and GROUP BY to create a query of queries with statistical data based on a raw database query. For more information, see <a  href="using_re.htm#wp1181595">Using Query of Queries</a>.</p>
+<p>You can also take advantage of the ability to reference and modify query data dynamically. For example, you can loop through the entries in a query column and reformat the data to show whole dollar values.</p>
+<p>The example in the following procedure analyzes the salary data in the CompanyInfo database using a query of queries and displays the data as a bar chart.</p>
+<h4>To chart a query of queries:</h4>
+<ol><li>Create a new ColdFusion page with the following content:</li><pre>&lt;!-- Get the raw data from the database. --&gt;
+&lt;cfquery name=&quot;GetSalaries&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT Departmt.Dept_Name, 
+      Employee.Salary
+   FROM Departmt, Employee
+   WHERE Departmt.Dept_ID = Employee.Dept_ID
+&lt;/cfquery&gt;
+
+&lt;!-- Generate a query with statistical data for each department. --&gt;
+&lt;cfquery dbtype = &quot;query&quot; name = &quot;DeptSalaries&quot;&gt;
+   SELECT 
+      Dept_Name,
+      AVG(Salary) AS AvgByDept
+   FROM GetSalaries
+   GROUP BY Dept_Name
+&lt;/cfquery&gt;
+
+&lt;!--- Reformat the generated numbers to show only thousands ---&gt;
+&lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;#DeptSalaries.RecordCount#&quot;&gt;
+   &lt;cfset DeptSalaries.AvgByDept[i]=Round(DeptSalaries.AvgByDept[i]/1000)*1000&gt;
+&lt;/cfloop&gt;
+
+&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Employee Salary Analysis&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h1&gt;Employee Salary Analysis&lt;/h1&gt; 
+
+&lt;!--- Bar chart, from DeptSalaries Query of Queries ---&gt;
+&lt;cfchart 
+      xAxisTitle=&quot;Department&quot;
+      yAxisTitle=&quot;Salary Average&quot;
+      font=&quot;Arial&quot;
+      gridlines=6
+      showXGridlines=&quot;yes&quot;
+      showYGridlines=&quot;yes&quot;
+      showborder=&quot;yes&quot;
+      show3d=&quot;yes&quot; 
+   &gt; 
+
+   &lt;cfchartseries 
+      type=&quot;bar&quot; 
+      query=&quot;DeptSalaries&quot; 
+      valueColumn=&quot;AvgByDept&quot; 
+      itemColumn=&quot;Dept_Name&quot;
+      seriesColor=&quot;olive&quot; 
+      paintStyle=&quot;plain&quot;
+   /&gt;
+&lt;/cfchart&gt;
+
+&lt;br&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the page as chartdata.cfm in myapps under the web root directory. For example, the directory path on Windows might be C:\Inetpub\wwwroot\myapps. </li><li>Return to your browser and enter the following URL to view chartdata.cfm:</li><p>http://127.0.0.1/myapps/chartdata.cfm</p>
+<p>The following figure appears:</p>
+<br />
+<img src="images/chart_o2.jpg" alt="Three dimentional bar chart showing the results of a query of queries" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p><strong>Note: </strong>If a query contains two rows with the same value for the <code>itemColumn</code>, ColdFusion graphs the last row in the query for that value. For the previous example, if the query contains two rows for the Sales department, ColdFusion graphs the value for the last row in the query for Sales. </p><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery name=&quot;GetSalaries&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT Departmt.Dept_Name, 
+      Employee.Salary
+   FROM Departmt, Employee
+   WHERE Departmt.Dept_ID =<br />      Employee.Dept_ID
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Query the CompanyInfo database to get the Dept_Name and Salary for each employee. Because the Dept_Name is in the Departmt table and the Salary is in the Employee table, you need a table join in the WHERE clause. The raw results of this query could be used elsewhere on the page.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfquery dbtype = &quot;query&quot; 
+      name = &quot;DeptSalaries&quot;&gt;
+   SELECT 
+      Dept_Name,
+      AVG(Salary) AS AvgByDept
+   FROM GetSalaries
+   GROUP BY Dept_Name
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>Generate a new query from the GetSalaries query. Use the AVG aggregating function to get statistical data on the employees. Use the GROUP BY statement to ensure that there is only one row for each department.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfloop index=&quot;i&quot; from=&quot;1&quot;<br />      to=&quot;#DeptSalaries.RecordCount#&quot;&gt;
+   &lt;cfset DeptSalaries.AvgByDept[i]=<br />   Round(DeptSalaries.AvgByDept[i]<br />   /1000)*1000&gt;
+&lt;/cfloop&gt;
+</pre></td>
+<td><p>Loop through all the rows in DeptSalaries query and round the salary data to the nearest thousand. This loop uses the query variable RecordCount to get the number of rows and changes the contents of the query object directly.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfchart 
+      xAxisTitle=&quot;Department&quot;
+      yAxisTitle=&quot;Salary Average&quot;
+      font=&quot;Arial&quot;
+      gridlines=6
+      showXGridlines=&quot;yes&quot;
+      showYGridlines=&quot;yes&quot;
+      showborder=&quot;yes&quot;
+      show3d=&quot;yes&quot; &gt; 
+   &lt;cfchartseries 
+      type=&quot;bar&quot; 
+      query=&quot;DeptSalaries&quot; 
+      valueColumn=&quot;AvgByDept&quot; 
+      itemColumn=&quot;Dept_Name&quot;
+      seriesColor=&quot;olive&quot; 
+      paintStyle=&quot;plain&quot;/&gt;
+&lt;/cfchart&gt;
+</pre></td>
+<td><p>Create a bar chart using the data from the AvgByDept column of the DeptSalaries query. Label the bars with the Department names.</p>
+</td>
+</tr>
+</table>
+<p>You can also rewrite this example to use the <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> and <a  href="tags-a12.htm#wp2748541"><code>cfchartdata</code></a> tags within the <a  href="tags-a13.htm#wp2741830"><code>cfchartseries</code></a> tag, instead of using the loop, to round the salary data, as the following code shows: </p>
+<pre>&lt;cfchartseries 
+   type=&quot;bar&quot; 
+   seriesColor=&quot;olive&quot; 
+   paintStyle=&quot;plain&quot;&gt;
+
+   &lt;cfoutput query=&quot;deptSalaries&quot;&gt;
+      &lt;cfchartdata item=&quot;#dept_name#&quot; value=#Round(AvgByDept/1000)*1000#&gt;
+   &lt;/cfoutput&gt;
+
+&lt;/cfchartseries&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/graphin7.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>An application authentication security scenario</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>An application authentication security scenario</h1>
+<p>An application that does its own authentication might work as follows. The example in <a  href="appsec26.htm#wp1130940">Application-based user security example</a> implements this scenario.</p>
+<ol><li>Whenever ColdFusion receives a request for a ColdFusion page, it runs the contents of the Application.cfm page before it runs the requested page. The Application.cfm page contains a <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> tag. ColdFusion executes the <code>cflogin</code> tag body if the user is not logged-in. A user is logged-in if the <a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a> tag has run during the current session and the user had not been logged out by a <a  href="tags-p75.htm#wp2871521"><code>cflogout</code></a> tag.</li><li>Code in the <code>cflogin</code> tag body checks to see if it has received a user ID and password, normally from a login form. </li><li>If there is no user ID or password, the code in the <code>cflogin</code> tag body displays a login form that asks for the user's ID and password. </li><p>The form posts the login information back to the originally requested page, and the <code>cflogin</code> tag in Application.cfm runs again. This time, the <code>cflogin</code> tag body code checks the user name and password against a database, LDAP directory, or other policy store, to ensure that the user is valid and get the user's roles.</p>
+<li>If the user name and password are valid, the <code>cflogin</code> tag body code calls the <code>cfloginuser</code> tag with the user's ID, password, and roles, to identify the user to ColdFusion.</li><li>When the user is logged-in, application pages use the <a  href="funct142.htm#wp4047189"><code>IsUserInRole</code></a> function to check whether the user belongs to a role before they run protected code that must be available only to users in that role. </li><p>The application can use the <a  href="functi86.htm#wp4046631"><code>GetAuthUser</code></a> function to determine the user ID; for example, to display the ID for personalization. It can also use the ID as a database key to get user-specific data.</p>
+<li>Each application page displays a link to a logout form that uses the <code>cflogout</code> tag to log out the user. Typically, the logout link is in a page header that appears in all pages. The logout form can also be on the Application.cfm page.</li></ol><p><strong>Note: </strong>A log-out option is not always required, as the user is automatically logged out when all browser windows are closed (except when using ColdFusion Session variables) or is inactive for the login or session time-out period. If the user closes the browser, the login variables remain in the server memory until the session times. You can enhance security in cases where a system might be shared by providing a log-out facility. You must explicitly log out a user before a new user can log in while the browser is running.</p><p>While this scenario shows one method for implementing user security, it is only an example. For example, your application could require users to log in for only some pages, such as pages in a folder that contains administrative functions. When you design your user security implementation, remember the following: </p>
+<ul><li>Code in the <code>cflogin</code> tag body executes only if there is no user logged in. </li>
+<li>With application authentication, you write the code that gets the identification from the user and tests this information against a secure credential store.</li>
+<li>After you have authenticated the user, you use the <code>cfloginuser</code> tag to log the user into ColdFusion. </li>
+</ul><p>The following figure shows this flow of control. For simplicity, it omits the log-out option.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

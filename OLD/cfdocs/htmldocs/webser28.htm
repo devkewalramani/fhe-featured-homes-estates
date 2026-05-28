@@ -1,0 +1,97 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Producing WSDL files</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Producing WSDL files</h1>
+<p>ColdFusion automatically creates a WSDL file for any component referenced as a web service. For example, if you have a component named echo.cfc in your web root directory, you can view its corresponding WSDL file by requesting the component as follows:</p>
+<pre>http://localhost/echo.cfc?wsdl
+</pre><p>For example, you define a ColdFusion component as follows:</p>
+<pre>&lt;cfcomponent&gt;
+   &lt;cffunction <br />name = &quot;echoString&quot; <br />returnType = &quot;string&quot; <br />output = &quot;no&quot;<br />access = &quot;remote&quot;&gt;
+      &lt;cfargument name = &quot;input&quot; type = &quot;string&quot;&gt;
+      &lt;cfreturn #arguments.input#&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;
+</pre><p>If you register the component in Dreamweaver MX, it appears in the Components tab of the Application panel.</p>
+<p>Requesting the WSDL file returns the following:</p>
+<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt; 
+&lt;wsdl:definitions targetNamespace=&quot;http://webservices&quot; <br />xmlns:wsdl=&quot;http://schemas.xmlsoap.org/wsdl/&quot; <br />xmlns:xsd=&quot;http://www.w3.org/2001/XMLSchema&quot; <br />xmlns:wsdlsoap=&quot;http://schemas.xmlsoap.org/wsdl/soap/&quot; <br />xmlns:intf=&quot;http://webservices&quot; <br />xmlns:impl=&quot;http://webservices-impl&quot; <br />xmlns:SOAP-ENC=&quot;http://schemas.xmlsoap.org/soap/encoding/&quot; <br />xmlns=&quot;http://schemas.xmlsoap.org/wsdl/&quot;&gt;
+<strong>   &lt;wsdl:message name=&quot;echoStringResponse&quot;&gt;</strong>
+<strong>         &lt;wsdl:part name=&quot;return&quot; type=&quot;SOAP-ENC:string&quot; /&gt; </strong>
+<strong>   &lt;/wsdl:message&gt;</strong>
+<strong>   &lt;wsdl:message name=&quot;echoStringRequest&quot;&gt;</strong>
+<strong>      &lt;wsdl:part name=&quot;input&quot; type=&quot;SOAP-ENC:string&quot; /&gt; </strong>
+<strong>   &lt;/wsdl:message&gt;</strong>
+   &lt;wsdl:portType name=&quot;echo&quot;&gt;
+      &lt;wsdl:operation name=&quot;echoString&quot; parameterOrder=&quot;in0&quot;&gt;
+         &lt;wsdl:input message=&quot;intf:echoStringRequest&quot; /&gt; 
+         &lt;wsdl:output message=&quot;intf:echoStringResponse&quot; /&gt; 
+      &lt;/wsdl:operation&gt;
+   &lt;/wsdl:portType&gt;
+   &lt;wsdl:binding name=&quot;echo.cfcSoapBinding&quot; type=&quot;intf:echo&quot;&gt;
+      &lt;wsdlsoap:binding style=&quot;rpc&quot; transport=&quot;http://schemas.xmlsoap.org/soap/http&quot; /&gt; 
+      &lt;<code><strong>wsdl:operation name=&quot;echoString&quot;</strong></code>&gt;
+         &lt;wsdlsoap:operation soapAction=&quot;&quot; style=&quot;rpc&quot; /&gt; 
+         &lt;<code><strong>wsdl:input</strong></code>&gt;
+            &lt;wsdlsoap:body use=&quot;encoded&quot; encodingStyle=&quot;http://schemas.xmlsoap.org/soap/encoding/&quot; namespace=&quot;http://webservices&quot; /&gt; 
+         &lt;/wsdl:input&gt;
+         &lt;<code><strong>wsdl:output</strong></code>&gt;
+            &lt;wsdlsoap:body use=&quot;encoded&quot; encodingStyle=&quot;http://schemas.xmlsoap.org/soap/encoding/&quot; namespace=&quot;http://webservices&quot; /&gt; 
+         &lt;/wsdl:output&gt;
+      &lt;/wsdl:operation&gt;
+   &lt;/wsdl:binding&gt;
+   &lt;wsdl:service name=&quot;echo.cfcService&quot;&gt;
+      &lt;wsdl:port name=&quot;echo.cfc&quot; binding=&quot;intf:echo.cfcSoapBinding&quot;&gt;
+         &lt;wsdlsoap:address location=&quot;http://SMGILSON02/webservices/echo.cfc&quot; /&gt; 
+      &lt;/wsdl:port&gt;
+   &lt;/wsdl:service&gt;
+&lt;/wsdl:definitions&gt;
+</pre><h4>To publish a web service:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;cfcomponent output=&quot;false&quot;&gt;
+   &lt;cffunction <br />         name = &quot;echoString&quot; <br />         returnType = &quot;string&quot; <br />         output = &quot;no&quot; <br />         access = &quot;remote&quot;&gt;
+      &lt;cfargument name = &quot;input&quot; type = &quot;string&quot;&gt;
+      &lt;cfreturn #arguments.input#&gt;
+   &lt;/cffunction&gt;
+&lt;/cfcomponent&gt;</pre> 
+<li>Save this file as echo.cfc in your web root directory.</li><li>Create a ColdFusion page with the following content:</li><pre>&lt;cfinvoke webservice =&quot;http://localhost/echo.cfc?wsdl&quot;
+   method =&quot;echoString&quot;
+   input = &quot;hello&quot; 
+   returnVariable=&quot;foo&quot;&gt;
+
+&lt;cfoutput&gt;#foo#&lt;/cfoutput&gt;</pre> 
+<li>Save this file as echoclient.cfm in your web root directory.</li><li>Request echoclient.cfm in your browser. </li><p>The following string appears in your browser:</p>
+<pre>hello</pre></ol><p>You can also invoke the web service using the following code:</p>
+<pre>&lt;cfscript&gt;
+   ws = CreateObject(&quot;webservice&quot;, &quot;http://localhost/echo.cfc?wsdl&quot;);
+   wsresults = ws.echoString(&quot;hello&quot;);
+   writeoutput(wsresults);
+&lt;/cfscript&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

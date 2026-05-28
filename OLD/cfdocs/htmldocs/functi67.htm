@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>DE</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>DE</h1>
+<h4></h4>
+<p>Postpones evaluation of a string as an expression, when it is passed as a parameter to the <a  href="funct117.htm#wp1105815"><code>IIf</code></a> or <a  href="functi76.htm#wp1104252"><code>Evaluate</code></a> functions. Escapes any double quotation marks in the parameter and wraps the result in double quotation marks. </p>
+<p>This function is especially useful with the <code>IIf</code> function, to prevent the function from evaluating a string that is to be output.</p>
+<p>This applies to expressions that are <i>not</i> surrounded by pound signs. (If pound signs surround any part of an expression, a ColdFusion function evaluates that part first, regardless of whether the <code>DE </code>function is present.)</p>
+<h4></h4>
+<p>Parameter, surrounded by double quotation marks, with any inner double quotation marks escaped. </p>
+<h4></h4>
+<p><a  href="functio9.htm#wp1099242">Dynamic evaluation functions</a></p>
+<h4></h4>
+<pre><code><strong>DE</strong></code>(<i>string</i>)
+</pre><h4></h4>
+<p><a  href="functi76.htm#wp1104252"><code>Evaluate</code></a><code>, </code><a  href="funct117.htm#wp1105815"><code>IIf</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>String to evaluate, after delay</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>Consider this example: </p>
+<pre>&lt;condition&gt; &lt;true expression&gt; &lt;false expression&gt;<br />IIf( 1 eq 2, DE(&#39;#Var1#&#39;), DE(&#39;#Var2#&#39;))</pre><p>ColdFusion evaluates whatever is surrounded by pounds in the expression before executing it. So, although this expression is never true (because <code>Var1</code> does not exist), the expression fails with an &#39;Error Resolving Parameter&#39; error, because ColdFusion evaluates #Var1#&#39; and #Var2#&#39; before executing either expression.</p>
+<p>This example returns &#39;Var2&#39;:</p>
+<pre>IIf( 1 eq 2, DE(&#39;Var1&#39;), DE(&#39;Var2&#39;)) </pre><p>The following example uses <code>IIF</code> to alternate table-row background colors, white and gray. It uses the <code>DE</code> function to prevent ColdFusion from evaluating the color strings.</p>
+<pre>&lt;cfoutput&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;3&quot;&gt;
+&lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;10&quot;&gt;
+   &lt;tr bgcolor=&quot;#IIF( i mod 2 eq 0, DE(&quot;white&quot;), DE(&quot;gray&quot;) )#&quot;&gt;
+      &lt;td&gt;
+         hello #i#
+      &lt;/td&gt;
+   &lt;/tr&gt;
+&lt;/cfloop&gt;
+&lt;/table&gt;
+&lt;/cfoutput&gt;
+</pre><p>For more information and code examples, see <a  href="expressa.htm#wp2689636">Using Expressions and Pound Signs</a> in <i>Developing ColdFusion MX Applications</i>.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of DE and Evaluate ---&gt;
+&lt;h3&gt;DE Example&lt;/h3&gt;
+&lt;cfif IsDefined(&quot;FORM.myExpression&quot;)&gt;
+&lt;h3&gt;The Expression Result&lt;/h3&gt;
+&lt;cftry&gt;
+&lt;!--- Evaluate the expression ---&gt;
+&lt;cfset myExpression = Evaluate(FORM.myExpression)&gt;
+&lt;!--- Use DE to output the value of the variable, unevaluated ---&gt;
+&lt;cfoutput&gt;
+&lt;I&gt;The value of the expression #Evaluate(DE(FORM.MyExpression))#
+is #MyExpression#.&lt;/I&gt;
+&lt;/cfoutput&gt;
+&lt;!--- specify the type of error for which we are searching ---&gt;
+&lt;cfcatch type = &quot;Any&quot;&gt;
+&lt;!--- the message to display ---&gt;
+   &lt;h3&gt;Sorry, there's been an &lt;B&gt;Error&lt;/B&gt;.
+   Try a simple expression, such as &quot;2+2&quot;.&lt;/h3&gt;
+&lt;cfoutput&gt;
+&lt;!--- and the diagnostic message from ColdFusion Server ---&gt;
+  &lt;p&gt;#cfcatch.message#
+&lt;/cfoutput&gt;
+&lt;/cfcatch&gt;
+&lt;/cftry&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi67.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

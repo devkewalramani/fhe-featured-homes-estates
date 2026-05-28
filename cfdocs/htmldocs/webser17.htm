@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using CFScript to consume a web service</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using CFScript to consume a web service</h1>
+<p>The example in this section uses CFScript to consume a web service. In CFScript, you use the <a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> function to connect to the web service. After connecting, you can make requests to the service. The <code>CreateObject</code> function has the following syntax:</p>
+<pre><code><i>webServiceName</i></code> = CreateObject(&quot;webservice&quot;, &quot;<code><i>URLtoWSDL</i></code>&quot;)
+</pre><p>where <i>URLtoWSDL</i> specifies the URL to the WSDL file for the web service. </p>
+<p>After creating the web service object, you can call operations of the web service using <i>dot</i> notation, in the following form:</p>
+<pre><code><i>webServiceName.operationName(inputVal1, inputVal2, ... )</i></code>
+</pre><p>You can handle return values from web services by writing them to a variable, as the following example shows:</p>
+<pre><code><i>resultVar = webServiceName.operationName(inputVal1, inputVal2,</i></code><i> ... </i>);
+</pre><p>Or, you can pass the return values directly to a function, such as the <a  href="funca120.htm#wp1114329"><code>WriteOutput</code></a> function, as follows:</p>
+<pre><code>writeoutput</code>(<code><i>webServiceName.operationName(inputVal1, inputVal2,</i></code><i> ...</i>) );
+</pre><h4>To access a web service from CFScript:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;cfscript&gt;
+<strong>   </strong>ws = CreateObject(&quot;webservice&quot;, <br />            &quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;);
+   xlatstring = ws.BabelFish(&quot;en_es&quot;, &quot;Hello world, friend&quot;);
+   writeoutput(xlatstring);
+&lt;/cfscript&gt;</pre> 
+<li>Save the page as wscfscript.cfm in your web root directory.</li><li>View the page in your browser.</li><p>The following string appears in your browser:</p>
+<pre>Hola mundo, amigo</pre></ol><p>You can also use named parameters to pass information to a web service. The following example performs the same operation as above, except that it uses named parameters to make the web service request:</p>
+<pre>&lt;cfscript&gt;
+   ws = createObject(&quot;webservice&quot;,<br />&quot;http://www.xmethods.net/sd/2001/BabelFishService.wsdl&quot;);
+   xlatstring = ws.BabelFish(translationmode = &quot;en_es&quot;, <br />               sourcedata = &quot;Hello world, friend&quot;);
+&lt;/cfscript&gt;
+&lt;cfoutput&gt;#xlatstring#&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/webser17.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

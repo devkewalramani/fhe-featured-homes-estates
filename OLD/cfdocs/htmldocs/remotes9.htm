@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example: caching a connection</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example: caching a connection</h1>
+<pre>&lt;cflock scope=&quot;Session&quot; timeout=10&gt;
+&lt;cfftp action=&quot;Open&quot;<br />   username=&quot;anonymous&quot;<br />   password=&quot;me@home.com&quot;<br />   server=&quot;ftp.eclipse.com&quot;<br />   connection=&quot;Session.myconnection&quot;&gt;
+&lt;/cflock&gt;
+</pre><p>In this example, the connection cache remains available to other pages within the current session. You must enable session variables in your application for this approach to work, and you must lock code that uses session variables. For more information on locking, see <a  href="sharedva.htm#wp1159066">Using Persistent Data and Locking</a>.</p>
+<p><strong>Note: </strong>Changing a connection's characteristics, such the <code>retrycount</code> or <code>timeout</code> values, might require you to re-establish the connection.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/remotes9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

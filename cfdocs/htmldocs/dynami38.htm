@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Validating with regular expressions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Validating with regular expressions</h1>
+<p>You can use <i>regular expressions</i> to match and validate the text that users enter in <a  href="tags-p65.htm#wp1100379"><code>cfinput</code></a> and <a  href="tags-c12.htm#wp1103963"><code>cftextinput</code></a> tags. Ordinary characters are combined with special characters to define the match pattern. The validation succeeds only if the user input matches the pattern.</p>
+<p>Regular expressions allow you to check input text for a wide variety of conditions. For example, if a date field must only contain dates between 1950 and 2050, you can create a regular expression that matches only numbers in that range. You can concatenate simple regular expressions into complex search criteria to validate against complex patterns, such as any of several words with different endings.</p>
+<p>You can use ColdFusion variables and functions in regular expressions. The ColdFusion server evaluates the variables and functions before the regular expression is evaluated. For example, you can validate against a value that you generate dynamically from other input data or database values.</p>
+<p><strong>Note: </strong>The rules listed in this section are for JavaScript regular expressions, and apply to the regular expressions used in <code>cfinput</code> and <code>cftextinput</code> tags only. These rules differ from those used by the ColdFusion functions <a  href="functa63.htm#wp1111015"><code>REFind</code></a>, <a  href="functa71.htm#wp1111522"><code>REReplace</code></a>, <a  href="functa64.htm#wp1111121"><code>REFindNoCase</code></a>, and <a  href="functa72.htm#wp1111577"><code>REReplaceNoCase</code></a>. For information on regular expressions used in ColdFusion functions, see <a  href="regexp.htm#wp1100400">Using Regular Expressions in Functions</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami38.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

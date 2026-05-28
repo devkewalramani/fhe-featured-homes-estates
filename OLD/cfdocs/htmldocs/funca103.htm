@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>StructNew</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>StructNew</h1>
+<h4></h4>
+<p>Creates a structure.</p>
+<h4></h4>
+<p>A structure.</p>
+<h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<pre><code><strong>StructNew</strong></code>()
+</pre><h4></h4>
+<p><a  href="functi18.htm#wp1099964">Structure functions</a></p>
+<h4></h4>
+<p>None</p>
+<h4></h4>
+<pre>&lt;!--- Shows StructNew. Calls CF_ADDEMPLOYEE, which uses the |<br />addemployee.cfm file to add employee record to database. ---&gt;
+&lt;h1&gt;Add New Employees&lt;/h1&gt;
+&lt;cfparam name = &quot;FORM.firstname&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.lastname&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.email&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.phone&quot; default = &quot;&quot;&gt;
+&lt;cfparam name = &quot;FORM.department&quot; default = &quot;&quot;&gt; 
+&lt;cfif FORM.firstname EQ &quot;&quot;&gt;
+ &lt;p&gt;Please fill out the form.
+&lt;cfelse&gt;
+   &lt;cfoutput&gt;
+  &lt;cfscript&gt;
+   employee = <strong>StructNew()</strong>;
+   StructInsert(employee, &quot;firstname&quot;, FORM.firstname);
+   StructInsert(employee, &quot;lastname&quot;, FORM.lastname);
+   StructInsert(employee, &quot;email&quot;, FORM.email);
+   StructInsert(employee, &quot;phone&quot;, FORM.phone);
+   StructInsert(employee, &quot;department&quot;, FORM.department);
+ &lt;/cfscript&gt;
+   &lt;p&gt;First name is #StructFind(employee, &quot;firstname&quot;)#
+   &lt;p&gt;Last name is #StructFind(employee, &quot;lastname&quot;)#
+   &lt;p&gt;EMail is #StructFind(employee, &quot;email&quot;)#
+   &lt;p&gt;Phone is #StructFind(employee, &quot;phone&quot;)#
+   &lt;p&gt;Department is #StructFind(employee, &quot;department&quot;)#
+   &lt;/cfoutput&gt;
+&lt;!--- Call the custom tag that adds employees ---&gt;
+ &lt;CF_ADDEMPLOYEE EMPINFO = &quot;#employee#&quot;&gt;
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funca103.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

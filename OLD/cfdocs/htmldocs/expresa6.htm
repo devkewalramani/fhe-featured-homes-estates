@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Decision operators</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Decision operators</h1>
+<p>The ColdFusion decision, or comparison, operators produce a Boolean True/False result. The following table describes the decision operators:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Operator
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>IS</p>
+</td>
+<td><p>Perform a case-insensitive comparison of two values. Return True if the values are identical.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>IS NOT</p>
+</td>
+<td><p>Opposite of IS. Perform a case-insensitive comparison of two values. Return True if the values are not identical.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>CONTAINS</p>
+</td>
+<td><p>Return True if the value on the left contains the value on the right.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>DOES NOT CONTAIN</p>
+</td>
+<td><p>Opposite of CONTAINS. Return True if the value on the left does not contain the value on the right.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>GREATER THAN</p>
+</td>
+<td><p>Return True if the value on the left is greater than the value on the right.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>LESS THAN</p>
+</td>
+<td><p>Opposite of GREATER THAN. Return True if the value on the left is smaller than the value on the right.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>GREATER THAN OR EQUAL TO</p>
+</td>
+<td><p>Return True if the value on the left is greater than or equal to the value on the right.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>LESS THAN OR EQUAL TO</p>
+</td>
+<td><p>Return True if the value on the left is less than or equal to the value on the right.</p>
+</td>
+</tr>
+</table>
+<h4>Alternative notation for decision operators</h4>
+<p>You can replace some decision operators with alternative notations to make your CFML more compact, as shown in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Operator
+</th>
+<th>Alternative name(s)
+</th>
+</tr>
+<tr valign="top">
+<td><p>IS</p>
+</td>
+<td><p>EQUAL, EQ</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>IS NOT</p>
+</td>
+<td><p>NOT EQUAL, NEQ</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>GREATER THAN</p>
+</td>
+<td><p>GT</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>LESS THAN</p>
+</td>
+<td><p>LT</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>GREATER THAN OR EQUAL TO</p>
+</td>
+<td><p>GTE, GE</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>LESS THAN OR EQUAL TO</p>
+</td>
+<td><p>LTE, LE</p>
+</td>
+</tr>
+</table>
+<h4>Decision operator rules</h4>
+<p>The following rules apply to decision operators:</p>
+<ul><li>When ColdFusion evaluates an expression that contains a decision operator other than CONTAINS or DOES NOT CONTAIN, it first determines if the data can be converted to numeric values. If they can be converted, it performs a numeric comparison on the data. If they cannot be converted, it performs a string comparison. This can sometimes result in unexpected results. For more information on this behavior, see <a  href="variab32.htm#wp1117587">Evaluation and type conversion issues</a>.</li>
+<li>When ColdFusion evaluates an expression with CONTAINS or DOES NOT CONTAIN it does a string comparison. The expression A CONTAINS B evaluates to True if B is a substring of A. Therefore an expression such as the following evaluates as True:</li>
+<pre>123.45 CONTAINS 3.4</pre><li>When a ColdFusion decision operator compares strings, it ignores the case. As a result, the following expression is True: </li>
+<pre>&quot;a&quot; IS &quot;A&quot;</pre><li>When a ColdFusion decision operator compares strings, it evaluates the strings from left to right, comparing the characters in each position according to their sorting order. The first position where the characters differ determines the relative values of the strings. As a result, the following expressions are True: </li>
+<pre>&quot;ab&quot; LT &quot;aba&quot;
+&quot;abde&quot; LT &quot;ac&quot;</pre> 
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/expresa6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

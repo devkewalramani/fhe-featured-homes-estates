@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Case sensitivity</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Case sensitivity</h1>
+<p>ColdFusion supports two string functions, <code>UPPER()</code> and <code>LOWER()</code>, which you can use to achieve case-insensitive matching.</p>
+<h4>Examples</h4>
+<p>The following example matches only &#39;Sylvester&#39;:</p>
+<pre>SELECT dog_name
+FROM Dogs
+WHERE dog_name LIKE &#39;Sylvester&#39;;
+</pre><p>The following example is not case-sensitive; it uses the <code>LOWER()</code> function to treat &#39;Sylvester&#39;, &#39;sylvester&#39;, &#39;SYLVESTER&#39;, and so on as all lowercase, and matches them with the all lowercase string, `sylvester':</p>
+<pre>SELECT dog_name
+FROM Dogs
+WHERE LOWER(dog_name) LIKE &#39;sylvester&#39;;
+</pre><p>If you use a variable on the right side of the LIKE conditional and want to ensure that the comparison is not case-sensitive, use the <code>LCase</code> or <code>UCase</code> function to force the variable text to be all of one case, as in the following example:</p>
+<pre>WHERE LOWER(dog_name) LIKE &#39;#LCase(FORM.SearchString)#&#39;;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/using_27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

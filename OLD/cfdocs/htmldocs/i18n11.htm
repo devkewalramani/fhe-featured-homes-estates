@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Setting the locale</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Setting the locale</h1>
+<p>ColdFusion determines the locale value as follows: </p>
+<ul><li>By default, ColdFusion uses the JVM locale, and the default JVM locale is the operating system locale. You can set the JVM locale value explicitly in ColdFusion MX in the ColdFusion MX Administrator Java and JVM Settings page JVM Arguments field; for example: </li>
+<pre>-Duser.language=de -Duser.region=DE.</pre><li>A locale set using the <a  href="functa80.htm#wp5042691"><code>SetLocale</code></a> function persists for the current request or until it is reset by another <code>SetLocale</code> function in the request.</li>
+<li>If a request has multiple <code>SetLocale</code> functions, the current locale setting affects how locale-sensitive ColdFusion tags and functions (such as the functions that start with <strong>LS</strong>) format data. The last <code>SetLocale</code> function that ColdFusion processes before sending a response to the requestor (typically the client browser) determines the value of the response <code>Content-Language</code> HTTP header. The browser that requested the page displays the response according to the rules for the language specified by the <code>Content-Language</code> header.</li>
+<li>ColdFusion ignores any <code>SetLocale</code> functions that follow a <a  href="tags-p37.htm#wp2130748"><code>cfflush</code></a> tag.</li>
+</ul>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/i18n11.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

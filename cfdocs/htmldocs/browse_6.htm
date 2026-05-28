@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The navigation action page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The navigation action page</h1>
+<p>To properly build the SQL SELECT statement for previous and next row navigation, you must know the current <code>tripID</code>. This is the reason for using the hidden input tag <code>RecordID</code> on the Trip Detail page. You can then use the form variable <code>#Form.RecordID#</code> in the navigation action page for building the proper test in the WHERE clause of the SQL SELECT statement. The following code (from navigationaction.cfm) processes the navigation button requests on the Trip Detail page:</p>
+<pre>&lt;!---         NAVIGATION BUTTONS          ---&gt;
+
+&lt;cfquery name=&quot;TripQuery&quot; dataSource=&quot;compasstravel&quot; maxRows=1&gt;
+
+   SELECT tripID FROM trips
+
+   &lt;cfif IsDefined(&quot;Form.btnPrev.X&quot;)&gt;
+      WHERE tripID &lt; #Form.RecordID#
+      ORDER BY tripID DESC
+
+   &lt;cfelseif IsDefined(&quot;Form.btnNext.X&quot;)&gt;
+      WHERE tripID &gt; #Form.RecordID#
+      ORDER BY tripID
+
+   &lt;cfelseif IsDefined(&quot;Form.btnFirst.X&quot;)&gt;
+      ORDER BY tripID
+
+   &lt;cfelseif IsDefined(&quot;Form.btnLast.X&quot;)&gt;
+      ORDER BY tripID DESC
+   &lt;/cfif&gt;
+
+&lt;/cfquery&gt;
+
+&lt;cfif TripQuery.RecordCount is 1&gt;
+   &lt;cflocation url=&quot;tripdetail.cfm?ID=#TripQuery.tripID#&quot;&gt;
+&lt;cfelse&gt;
+   &lt;cflocation url=&quot;tripdetail.cfm?ID=#Form.RecordID#&quot;&gt;
+&lt;/cfif&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code used to process the navigation button requests:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code 
+</th>
+<th>Explanation
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfquery<br />   name=&quot;TripQuery&quot;<br />   dataSource=&quot;compasstravel&quot; <br />   maxRows=1&gt;
+</pre></td>
+<td><p>The <code>cfquery</code> tag identifies that a query named &quot;TripQuery&quot; will be executed against the &quot;CompassTravel&quot; data source. The number of rows returned cannot exceed 1 (<code>maxRows</code>=1).</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>SELECT tripID FROM trips
+</pre></td>
+<td><p>The SQL SELECT statement will always start with &quot;SELECT tripID FROM trips&quot;.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfif IsDefined(&quot;Form.btnPrev.X&quot;)&gt;
+   WHERE tripID &lt; #Form.RecordID#
+   ORDER BY tripID DESC
+
+&lt;cfelseif IsDefined(&quot;Form.btnNext.X&quot;)&gt;
+   WHERE tripID &gt; #Form.RecordID#
+   ORDER BY tripID
+
+&lt;cfelseif IsDefined(&quot;Form.btnFirst.X&quot;)&gt;
+   ORDER BY tripID
+
+&lt;cfelseif IsDefined(&quot;Form.btnLast.X&quot;)&gt;
+   WHERE tripID &gt; #Form.RecordID#
+   ORDER BY tripID DESC
+
+&lt;/cfif&gt;
+
+&lt;/cfquery&gt;
+</pre></td>
+<td><p>The <code>cfif</code> tag checks if the user pressed a navigation button on the browse page. The X property is checked since the buttons on the detail page use image type HTML input tags. The X property is a mouse offset that gets sent when you click a graphic button.</p>
+<p></p>
+<p>The WHERE and ORDER BY clauses will vary depending on the navigation button clicked by the user.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfif TripQuery.RecordCount is 1&gt;
+&lt;cflocation url=&quot;tripdetail.cfm?RecordID=#TripQuery.tripID#&quot;&gt;
+&lt;cfelse&gt;
+&lt;cflocation url=&quot;tripdetail.cfm?RecordID=#Form.RecordID#&quot;&gt;
+&lt;/cfif&gt;
+</pre></td>
+<td><p><code>The </code><code>cfif</code> tag checks if the query returned a row to display. If it did, use that <code>tripID</code> to form a URL to navigate to using the <code>cflocation</code> tag. If the query returned no rows, navigate back to the detail page with current record id passed in the hidden form variable <code>RecordID</code>.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/browse_6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

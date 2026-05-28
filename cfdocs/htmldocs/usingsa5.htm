@@ -1,0 +1,100 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Accessing parameters passed from Flash</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Accessing parameters passed from Flash</h1>
+<p>To access variables passed from Flash movies, you append the parameter name to the Flash scope or use the <code>Flash.Params</code> array. Depending on how the values were passed from Flash, you refer to array values using ordered array syntax or structure name syntax. Only ActionScript objects can pass named parameters.</p>
+<p>For example, if you pass the parameters as an ordered array from Flash<code>,</code> <code>array[1]</code> references the first value. If you pass the parameters as named parameters, you use standard structure-name syntax like <code>params.name</code>.</p>
+<p>You can use most of the CFML array and structure functions on ActionScript collections. However, the StructCopy CFML function does not work with ActionScript collections. The following table describes the collections and examples:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Collection
+</th>
+<th>ActionScript example
+</th>
+<th>Notes
+</th>
+</tr>
+<tr valign="top">
+<td><p>Strict array</p>
+</td>
+<td><pre>var myArray = new Array(); 
+myArray[1] = &quot;one&quot;; 
+myArray[2] = &quot;two&quot;; 
+myService.myMethod(myArray);
+</pre></td>
+<td><p>The Flash Remoting service converts the array argument to a ColdFusion MX array. All CFML array operations work as expected. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Named or associative array</p>
+</td>
+<td><pre>var myStruct = new Array(); 
+myStruct[&quot;one&quot;] = &quot;banana&quot;; 
+myStruct[&quot;two&quot;] = &quot;orange&quot;; 
+</pre></td>
+<td><p>In ActionScript, named array keys are not case-sensitive. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Mixed array</p>
+</td>
+<td><pre>var myMixedArray = new Array();
+myMixedArray[&quot;one&quot;] = 1; 
+myMixedArray[2] = true;
+</pre></td>
+<td><p>Treat this collection like a structure in ColdFusion MX. However, keys that start with numbers are invalid CFML variable names. Depending on how you attempt to retrieve this data, ColdFusion MX might throw an exception. The following ColdFusion component example throws an exception: </p>
+<p><code>&lt;cfargument name=&quot;ca&quot; type=&quot;struct&quot;&gt; </code></p>
+<p><code>&lt;cfreturn ca.2&gt; </code></p>
+<p></p>
+<p>The following ColdFusion component example does not throw an exception:</p>
+<p><code>&lt;cfargument name=&quot;ca&quot; type=&quot;struct&quot;&gt; </code></p>
+<p><code>&lt;cfreturn ca[&quot;2&quot;]&gt; </code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Using an ActionScript object initializer for named arguments</p>
+</td>
+<td><pre>myService.myMethod<br />({ x:1, Y:2, z:3 });
+</pre></td>
+<td><p>This notation provides a convenient way of passing named arguments to a ColdFusion MX-based Flash Remoting service. You can access these arguments in ColdFusion pages as members of the Flash scope, or as normal named arguments of a ColdFusion component function</p>
+</td>
+</tr>
+</table>
+<p>The <code>Flash.Params</code> array retains the order of the parameters as they were passed to the function. You use standard structure name syntax to reference the parameters; for example:</p>
+<pre>&lt;cfquery name=&quot;flashQuery&quot; datasource=&quot;exampleapps&quot; dbtype=&quot;ODBC&quot;&gt;
+   SELECT ItemName, ItemDescription, ItemCost
+   FROM tblItems
+   WHERE ItemName EQ <code><strong>&#39;#Flash.paramName#&#39;</strong></code>
+&lt;/cfquery&gt;
+</pre><p>In this example, the query results are filtered by the value of <code>Flash.paramName</code>, which<code> </code>references the first parameter in the array. If the parameters were passed as an ordered array from Flash, you use standard structure name syntax; for example:</p>
+<pre>&lt;cfset flash.result = &quot;Variable 1:#Flash.params[1]#, Variable 2: #Flash.params[2]#&quot;&gt;
+</pre><p>In this ActionScript example, notice that ActionScript starts the array index at zero. ColdFusion array indexes start at one. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/usingsa5.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

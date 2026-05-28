@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using backreferences in replacement strings</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using backreferences in replacement strings</h1>
+<p>You can use backreferences in the replacement string of both the <a  href="functa71.htm#wp1111522"><code>REReplace</code></a> and <a  href="functa72.htm#wp1111577"><code>REReplaceNoCase</code></a> functions. For example, to replace the first repeated word in a text string with a single word, use the following syntax:</p>
+<pre>REReplace(&quot;There is is a cat in in the kitchen&quot;,<br />&quot;([A-Za-z ]+)\1&quot;,&quot;\1&quot;)
+</pre><p>This results in the sentence:</p>
+<pre>&quot;There is a cat in in the kitchen&quot;
+</pre><p>You can use the optional fourth parameter to <code>REReplace</code>, scope, to replace all repeated words, as in the following code:</p>
+<pre>REReplace(&quot;There is is a cat in in the kitchen&quot;,<br />&quot;([A-Za-z ]+)\1&quot;,&quot;\1&quot;,&quot;ALL&quot;) 
+</pre><p>This results in the following string:</p>
+<pre>&quot;There is a cat in the kitchen&quot;
+</pre><p>The next example uses two backreferences to reverse the order of the words &quot;apples&quot; and &quot;pears&quot; in a sentence: </p>
+<pre>&lt;cfset astring = &quot;apples and pears, apples and pears, apples and pears&quot;&gt;
+&lt;cfset newString = REReplace(&quot;#astring#&quot;, &quot;(apples) and (pears)&quot;,<br />&quot;\2 and \1&quot;,&quot;ALL&quot;)&gt;
+</pre><p>In this example, you reference the subexpression (apples) as \1 and the subexpression (pears) as \2. The <code>REReplace</code> function returns the string:</p>
+<p>&quot;pears and apples, pears and apples, pears and apples&quot;</p>
+<p><strong>Note: </strong>To use backreferences in either the search string or the replace string, you must use parentheses within the regular expression to create the corresponding subexpression. Otherwise, ColdFusion throws an exception.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

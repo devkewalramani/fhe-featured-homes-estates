@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Zone searches</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Zone searches</h1>
+<p>You can perform zone searches on markup language documents. The Verity zone filter includes built-in support for HTML and several file formats; for a list of supported file formats, see <a  href="indexsea.htm#wp1164916">Building a Search Interface</a>. Verity searches XML files by treating the XML tags as zones. When you use the zone filter, the Verity engine builds zone information into the collection's full-word index. This index, enhanced with zone information, permits quick and efficient searches over zones. The zone filter can automatically define a zone, or you can define it yourself in the style.zon file. You can use zone searching to limit your search to a particular zone. This can produce more accurate, but not necessarily faster, search results than searching an entire file.</p>
+<p><strong>Note: </strong>The contents of a zone cannot be returned in the results list of an application.</p><h4>Examples</h4>
+<p>The following examples perform zone searching on XML files. In a list of rock bands, you could have XML files with tags for the instruments and for comments. In the following XML file, the word Pete appears in a comment field:</p>
+<pre>&lt;band.xml&gt;
+    &lt;Lead_Guitar&gt;Dan&lt;/Lead_Guitar&gt;
+    &lt;Rhythm_Guitar&gt;Jake&lt;/Rhythm_Guitar&gt;
+    &lt;Bass_Guitar&gt;Mike&lt;/Bass_Guitar&gt;
+    &lt;Drums&gt;Chris&lt;/Drums&gt;
+    &lt;COMMENT_A&gt;Dan plays guitar, better than Pete.&lt;/COMMENT_A&gt;
+    &lt;COMMENT_B&gt;Jake plays rhythm guitar.&lt;/COMMENT_B&gt;
+&lt;/band.xml&gt;
+</pre><p>The following CFML code shows a search for the word Pete:</p>
+<pre>&lt;cfsearch name = &quot;band_search&quot;
+   collection=&quot;my_collection&quot; 
+   type = &quot;simple&quot;
+criteria=&quot;Pete&quot;&gt;
+</pre><p>The above search for Pete returns this XML file because this search target is in the COMMENT_A field. In contrast, Pete is the lead guitarist in the following XML file:</p>
+<pre>&lt;band.xml&gt;
+    &lt;Lead_Guitar&gt;Pete&lt;/Lead_Guitar&gt;
+    &lt;Rhythm_Guitar&gt;Roger&lt;/Rhythm_Guitar&gt;
+   &lt;Bass_Guitar&gt;John&lt;/Bass_Guitar&gt;
+    &lt;Drums&gt;Kenny&lt;/Drums&gt;
+    &lt;COMMENT_A&gt;Who knows who&#39;s better than this band?&lt;/COMMENT_A&gt;
+    &lt;COMMENT_B&gt;Ticket prices correlated with decibels.&lt;/COMMENT_B&gt;
+&lt;/band.xml&gt;
+</pre><p>To retrieve only the files in which Pete is the lead guitarist, perform a zone search using the IN operator according to the following syntax:</p>
+<pre>(query) &lt;IN&gt; <i>(zone1, zone2, ...)</i>
+</pre><p><strong>Note: </strong>As with other operators, IN might be uppercase or lowercase. Unlike AND, OR, or NOT, you must enclose IN within brackets.</p><p>Thus, the following explicit search retrieves files in which Pete is the lead guitarist:</p>
+<pre>(Pete) &lt;in&gt; Lead_Guitar
+</pre><p>This is expressed in CFML as follows:</p>
+<pre>&lt;cfsearch name = &quot;band_search&quot;
+   collection=&quot;my_collection&quot; 
+   type = &quot;explicit&quot;
+   criteria=&quot;(Pete) &lt;in&gt; Lead_Guitar&quot;&gt;
+</pre><p>To retrieve files in which Pete plays either lead or rhythm guitar, use the following explicit search:</p>
+<pre>(Pete) &lt;in&gt; (Lead_Guitar,Rhythm_Guitar)
+</pre><p>This is expressed in CFML as follows:</p>
+<pre>&lt;cfsearch name = &quot;band_search&quot;
+   collection=&quot;bbb&quot; 
+   type = &quot;explicit&quot;
+   criteria=&quot;(Pete) &lt;in&gt; (Lead_Guitar,Rhythm_Guitar)&quot;&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/indexa21.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

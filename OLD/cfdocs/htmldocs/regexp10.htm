@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using subexpressions</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using subexpressions</h1>
+<p>Parentheses group parts of regular expressions together into grouped <i>subexpressions</i> that you can treat as a single unit. For example, the regular expression &quot;ha&quot; specifies to match a single occurrence of the string. The regular expression &quot;(ha)+&quot; matches one or more instances of &quot;ha&quot;. </p>
+<p>In the following example, you use the regular expression &quot;B(ha)+&quot; to match the letter &quot;B&quot; followed by one or more occurrences of the string &quot;ha&quot;:</p>
+<pre>&lt;cfset IndexOfOccurrence=REFind(&quot;B(ha)+&quot;, &quot;hahaBhahahaha&quot;)&gt;
+&lt;!--- The value of IndexOfOccurrence is 5 ---&gt;
+</pre><p>You can use the special character | in a subexpression to create a logical &quot;OR&quot;. You can use the following regular expression to search for the word &quot;jelly&quot; or &quot;jellies&quot;:</p>
+<pre>&lt;cfset IndexOfOccurrence=REFind(&quot;jell(y|ies)&quot;, &quot;I like peanut butter and jelly&quot;&gt;
+&lt;!--- The value of IndexOfOccurrence is 26---&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/regexp10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

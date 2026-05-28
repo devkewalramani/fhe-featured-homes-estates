@@ -1,0 +1,118 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Requesting a component page from the browser</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Requesting a component page from the browser</h1>
+<p>When you access a CFC directly with a web browser without specifying a component method, the following chain of events occurs:</p>
+<ol><li>The request is redirected to CFCExplorer.cfc, which is located in the [webroot]\CFIDE\componentutils directory. </li><li>The CFCExplorer component prompts users for the ColdFusion RDS or Administrator password, if necessary. </li><li>The CFCExplorer renders an HTML description and returns it to the browser. </li></ol><p>The resulting display looks like the following example:</p>
+<p><img src="images/buildina.jpg" border="0" hspace="0" vspace="0"/>
+</p>
+<p>tests.cfcs.arithCFC<br />Component arithCFC (Arithmetic Functions) </p>
+<p>Miscellaneous functions for doing arithmetic</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>hierarchy:</p>
+</td>
+<td><p>WEB-INF.cftags.component<br />tests.cfcs.arithCFC</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>path:</p>
+</td>
+<td><p>C:\cfmx\wwwroot\tests\cfcs\arithCFC.cfc</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>properties:</p>
+</td>
+<td><p>something</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>methods:</p>
+</td>
+<td><p>add, multiply*</p>
+</td>
+</tr>
+</table>
+<p>* - private method</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p></p>
+<p><code><strong>Property</strong></code></p>
+</td>
+<td><p></p>
+<p><code><strong>Hint</strong></code></p>
+</td>
+<td><p></p>
+<p><code><strong>Type</strong></code></p>
+</td>
+<td><p></p>
+<p><code><strong>Req.</strong></code></p>
+</td>
+<td><p></p>
+<p><code><strong>Implemented In</strong></code></p>
+</td>
+<td><p><code><strong>Default Value</strong></code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Prop1 (display name here)</p>
+</td>
+<td><p>I just need this for an example</p>
+</td>
+<td><p>any </p>
+</td>
+<td><p></p>
+</td>
+<td><p>arithCFC </p>
+</td>
+<td><p>- </p>
+</td>
+</tr>
+</table>
+<p></p>
+<p><code>add (Addition Function) <table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><i>remote numeric</i> <strong>add</strong> ( <i>numeric</i> arg1, <i>numeric</i> arg2 ) <br /><br />Adds integers or floating point numbers<br /><br />Output: enabled<br />Parameters:<br />arg1: numeric, optional, argument 1 - must be numeric <br />arg2: numeric, optional, arg2</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><strong>multiply* </strong></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><i>private numeric</i> <strong>multiply</strong> ( <i>numeric</i> argA, <i>numeric</i> argB ) <br /><br />Output: enabled<br />Parameters:<br />argA: numeric, optional, argA <br />argB: numeric, optional, argB </p>
+</td>
+</tr>
+</table></code></p>
+<p><img src="images/buildia2.jpg" border="0" hspace="0" vspace="0"/>
+</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/buildi31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

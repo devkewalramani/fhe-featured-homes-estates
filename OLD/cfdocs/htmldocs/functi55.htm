@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>DateAdd</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>DateAdd</h1>
+<h4></h4>
+<p>Adds units of time to a date.</p>
+<h4></h4>
+<p>A date/time object.</p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>DateAdd</strong></code>(&quot;<i>datepart&quot;</i>, <i>number</i>, <i>&quot;date&quot;)</i> 
+</pre><h4></h4>
+<p><a  href="functi57.htm#wp1103075"><code>DateConvert</code></a><code>, </code><a  href="functi60.htm#wp1103355"><code>DatePart</code></a><code>, </code><a  href="functi53.htm#wp1102715"><code>CreateTimeSpan</code></a></p>
+<h4></h4>
+<p>ColdFusion MX 6.1: Added the <i>datepart</i> character L or l to represent milliseconds.</p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>datepart</p>
+</td>
+<td><p>String:</p>
+<ul><li>yyyy: Year</li>
+<li>q: Quarter</li>
+<li>m: Month</li>
+<li>y: Day of year</li>
+<li>d: Day</li>
+<li>w: Weekday</li>
+<li>ww: Week</li>
+<li>h: Hour</li>
+<li>n: Minute</li>
+<li>s: Second</li>
+<li>l: Millisecond</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>number</p>
+</td>
+<td><p>Number of units of <i>datepart</i> to add to <i>date</i> (positive, to get dates in the future; negative, to get dates in the past)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>date</p>
+</td>
+<td><p>Date/time object, in the range 100 AD-9999 AD.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The <i>datepart</i> specifiers <code>y</code>, <code>d</code>, and <code>w</code> add a number of days to a date.</p>
+<p>When passing a date/time object as a string, you must enclose it in quotation marks. Otherwise, it is interpreted as a numeric representation of a date/time object.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of DateAdd ---&gt;
+&lt;cfparam name=&quot;value&quot; default=&quot;70&quot;&gt;
+&lt;cfparam name=&quot;type&quot; default=&quot;m&quot;&gt;
+
+&lt;!--- if numbers passed, then use those ---&gt;
+&lt;cfif IsDefined(&quot;form.value&quot;)&gt;
+   &lt;cfset value = form.value&gt;
+&lt;/cfif&gt;
+&lt;cfif IsDefined(&quot;form.type&quot;)&gt;
+   &lt;cfset type = form.type&gt;
+&lt;/cfif&gt;
+
+
+&lt;cfquery name=&quot;GetMessages&quot; datasource=&quot;cfsnippets&quot;&gt;
+SELECT    UserName, Subject, Posted
+FROM   Messages
+&lt;/cfquery&gt;
+
+&lt;p&gt;This example uses DateAdd to determine when a message in
+the database will expire. Currently, messages older
+than &lt;cfoutput&gt;#value#&lt;/cfoutput&gt;
+
+&lt;cfswitch expression=&quot;#type#&quot;&gt;
+   &lt;cfcase value=&quot;yyyy&quot;&gt;years&lt;/cfcase&gt;
+   &lt;cfcase value=&quot;q&quot;&gt;quarters&lt;/cfcase&gt;
+   &lt;cfcase value=&quot;m&quot;&gt;months&lt;/cfcase&gt;
+   &lt;cfcase value=&quot;y&quot;&gt;days of year&lt;/cfcase&gt;   
+   &lt;cfcase value=&quot;w&quot;&gt;weekdays&lt;/cfcase&gt;   
+   &lt;cfcase value=&quot;ww&quot;&gt;weeks&lt;/cfcase&gt;   
+   &lt;cfcase value=&quot;h&quot;&gt;hours&lt;/cfcase&gt;   
+   &lt;cfcase value=&quot;n&quot;&gt;minutes&lt;/cfcase&gt;   
+   &lt;cfcase value=&quot;s&quot;&gt;seconds&lt;/cfcase&gt;      
+   &lt;cfdefaultcase&gt;years&lt;/cfdefaultcase&gt;
+&lt;/cfswitch&gt;
+ are expired.
+
+&lt;table&gt;
+&lt;tr&gt;
+   &lt;td&gt;UserName&lt;/td&gt;
+   &lt;td&gt;Subject&lt;/td&gt;
+   &lt;td&gt;Posted&lt;/td&gt;
+&lt;/tr&gt;
+&lt;cfoutput query=&quot;GetMessages&quot;&gt;
+&lt;tr&gt;
+   &lt;td&gt;#UserName#&lt;/td&gt;
+   &lt;td&gt;#Subject#&lt;/td&gt;
+   &lt;td&gt;#Posted# &lt;cfif DateAdd(type, value, posted) LT Now()&gt;&lt;font color=&quot;red&quot;&gt;EXPIRED&lt;/font&gt;&lt;/cfif&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/cfoutput&gt;
+&lt;/table&gt;
+
+&lt;cfform action=&quot;#CGI.Script_Name#&quot; method=&quot;post&quot;&gt;
+
+Select an expiration value:
+&lt;cfinput type=&quot;Text&quot; name=&quot;value&quot; value=&quot;#value#&quot; message=&quot;Please enter whole numbers only&quot; validate=&quot;integer&quot; required=&quot;Yes&quot;&gt;
+&lt;select name=&quot;type&quot;&gt;
+   &lt;option value=&quot;yyyy&quot;&gt;years
+   &lt;option value=&quot;m&quot; selected&gt;months
+   &lt;option value=&quot;d&quot;&gt;days
+   &lt;option value=&quot;ww&quot;&gt;weeks            
+   &lt;option value=&quot;h&quot;&gt;hours
+   &lt;option value=&quot;n&quot;&gt;minutes
+   &lt;option value=&quot;s&quot;&gt;seconds
+&lt;/select&gt;
+   
+&lt;input type=&quot;Submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/cfform&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functi55.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

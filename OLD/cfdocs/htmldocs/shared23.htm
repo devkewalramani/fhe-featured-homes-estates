@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Deleting client variables </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Deleting client variables </h1>
+<p>To delete a client variable, use the <a  href="functa93.htm#wp1112839"><code>StructDelete</code></a> function or the <a  href="functi71.htm#wp1104013"><code>DeleteClientVariable</code></a> function. For example, the following lines are equivalent:</p>
+<pre>&lt;cfset IsDeleteSuccessful=DeleteClientVariable(&quot;MyClientVariable&quot;)&gt;
+&lt;cfset IsDeleteSuccessful=StructDelete(Client, &quot;MyClientVariable&quot;)&gt;
+</pre><p>The Client Variables page of ColdFusion MX Administrator lets you set a time-out period of inactivity after which ColdFusion removes client variables stored in either the Registry or a data source. (The default value is 10 days for client variables stored in the Registry, and 90 days for client variables stored in a data source.)</p>
+<p><strong>Note: </strong>You cannot delete the system-provided client variables (<code>CFID</code>, <code>CFToken</code>, <code>URLToken</code>, <code>HitCount</code>, <code>TimeCreated</code>, and <code>LastVisit</code>).</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/shared23.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

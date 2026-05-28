@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Exercise: testing the Trip Search Results page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Exercise: testing the Trip Search Results page</h1>
+<p>Follow these steps to test the Trip Search Results page:</p>
+<ol><li>Copy the tripsearch.cfm and tripsearchresult.cfm files from the solutions directory to the my_app directory.</li><li>View the tripsearch.cfm from the my_app directory in your browser and do the following:</li><ol><li>In the Trip Location drop-down list box select the Begins With option, and enter the value C in the text box.</li><li>Click Search. </li><p>The Trip Results page displays several entries, as follows:</p>
+<br />
+<img src="images/tripque8.jpg" alt="This image shows a picture of the trip search results." border="0" hspace="0" vspace="0"/>
+<br />
+<li>Notice in the Trip Results page that only one trip has a trip location of China.</li><li>Click the Back button in your browser to return to the Trip Search page.</li></ol><li>In the Trip Location drop-down list box of the Trip Search page, select the Is option, enter the value China, then click Search. </li><p>The Trip Results page displays only one entry for the trip to China in the HTML table.</p>
+<li>Verify that the other criteria (departure date and price) are not taken into consideration yet as follows:</li><ol><li>Click the Back button in the browser to return to the Trip Search page. </li><li>In the Departure Date drop-down list box, select Before, enter 1/1/1900 as the date, and select Smaller Than 0 for the price. </li><p>Obviously, either of these conditions would produce a results page with no rows. </p>
+<li>Click the Search button. </li><p>The Search Result page should be identical to <a  href="builda19.htm#wp1153170">step 3</a> because the code to build the WHERE clause in the Trip Results page does not include departure date and price.</p>
+</ol></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/builda19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

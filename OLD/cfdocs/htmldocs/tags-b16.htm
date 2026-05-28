@@ -1,0 +1,228 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfprocparam</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfprocparam</h1>
+<h4></h4>
+<p>Defines stored procedure parameters. This tag is nested within a <a  href="tags-pc9.htm#wp2607555"><code>cfstoredproc</code></a> tag. </p>
+<h4></h4>
+<p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+<h4></h4>
+<pre>&lt;cfprocparam <br />   type = &quot;in&quot; or &quot;out&quot; or &quot;inout&quot;<br />   variable = &quot;variable name&quot;<br />   value = &quot;parameter value&quot;<br />   CFSQLType = &quot;parameter datatype&quot;<br />   maxLength = &quot;length&quot;<br />   scale = &quot;decimal places&quot; <br />   null = &quot;Yes&quot; or &quot;No&quot;&gt;
+</pre><h4></h4>
+<p><a  href="tags-p66.htm#wp1100472"><code>cfinsert</code></a><code>, </code><a  href="tags-b17.htm#wp1102246"><code>cfprocresult</code></a><code>, </code><a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a><code>, </code><a  href="tags-b20.htm#wp1102474"><code>cfqueryparam</code></a><code>, </code><a  href="tags-pc9.htm#wp2607555"><code>cfstoredproc</code></a><code>, </code><a  href="tags-c15.htm#wp1104164"><code>cftransaction</code></a><code>, </code><a  href="tags-c19.htm#wp1104662"><code>cfupdate</code></a></p>
+<h4></h4>
+<p>ColdFusion MX: </p>
+<ul><li>The <code>maxrows</code> attribute is obsolete. </li>
+<li>Changed the <code>dbvarname</code> attribute behavior: it is now ignored for all drivers. ColdFusion MX uses JDBC 2.2 and does not support named parameters.</li>
+<li>Changed the <code>maxLength</code> attribute behavior: it now applies to IN and INOUT parameter values.</li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>in</p>
+</td>
+<td><ul><li>in: The parameter is used to send data to the database system only. Passes the parameter by value. </li>
+<li>out: The parameter is used to receive data from the database system only. Passes the parameter as a bound variable.</li>
+<li>inout: The parameter is used to send and receive data. Passes the parameter as a bound variable.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>variable</p>
+</td>
+<td><p>Required if <code>type = &quot;OUT&quot;</code> or <code>&quot;INOUT&quot;</code> </p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>ColdFusion variable name; references the value that the output parameter has after the stored procedure is called. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Required if <code>type = &quot;IN&quot;</code> or <code>&quot;INOUT&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Value that ColdFusion passes to the stored procedure.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>CFSQLType</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>SQL type to which the parameter (any type) is bound. ColdFusion supports the following values, where the last element of the name corresponds to the SQL data type. Different database systems might support different subsets of this list. See your DBMS documentation for information on supported parameter types.</p>
+<ul><li>CF_SQL_BIGINT</li>
+<li>CF_SQL_BIT</li>
+<li>CF_SQL_BLOB  </li>
+<li>CF_SQL_CHAR</li>
+<li>CF_SQL_CLOB </li>
+<li>CF_SQL_DATE</li>
+<li>CF_SQL_DECIMAL</li>
+<li>CF_SQL_DOUBLE</li>
+<li>CF_SQL_FLOAT</li>
+<li>CF_SQL_IDSTAMP</li>
+<li>CF_SQL_INTEGER</li>
+<li>CF_SQL_LONGVARCHAR</li>
+<li>CF_SQL_MONEY</li>
+<li>CF_SQL_MONEY4</li>
+<li>CF_SQL_NUMERIC</li>
+<li>CF_SQL_REAL</li>
+<li>CF_SQL_REFCURSOR</li>
+<li>CF_SQL_SMALLINT</li>
+<li>CF_SQL_TIME</li>
+<li>CF_SQL_TIMESTAMP</li>
+<li>CF_SQL_TINYINT</li>
+<li>CF_SQL_VARCHAR</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>maxLength</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>0</p>
+</td>
+<td><p>Maximum length of a string or character IN or INOUT <code>value</code> attribute. A <code>maxLength</code> of 0 allows any length. The maxLength attribute is not required when specifying type=out.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>scale</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>0</p>
+</td>
+<td><p>Number of decimal places in numeric parameter. A <code>scale</code> of 0 allows any number of decimal places. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>null</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><p>Whether the parameter is passed in as a null value. Not used with OUT type parameters.</p>
+<ul><li>Yes: tag ignores the <code>value</code> attribute</li>
+<li>No</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>Use this tag to identify stored procedure parameters and their data types. Code one <code>cfprocparam</code> tag for each parameter. The parameters that you code vary based on parameter type and DBMS. ColdFusion MX supports positional parameters only and you must code <code>cfprocparam</code> tags in the same order as the associated parameters in the stored procedure definition.</p>
+<p>Output variables are stored in the ColdFusion variable specified by the <code>variable</code> attribute.</p>
+<p>You cannot use the <code>cfprocparam</code> tag for Oracle 8 reference cursors. Instead, use the <code>cfprocresult</code> tag.</p>
+<h4></h4>
+<p>The following example shows how to invoke an Oracle 8 PL/SQL stored procedure. It makes use of Oracle 8 support of the Reference Cursor type.</p>
+<p>The following package, <code>Foo_Data,</code> houses a procedure <code>refcurproc</code> that declares output parameters as Reference Cursor:</p>
+<ul><li>Parameter <code>pParam1</code> returns the rows in the EMP table</li>
+<li>Parameter <code>pParam2</code> returns the rows in the DEPT table </li>
+</ul><p>The procedure declares one input parameter as an integer, and one output parameter as a two-byte char varying type. Before the <code>cfstoredproc</code> tag can call this procedure, it must be created, compiled, and bound in the RDBMS environment.</p>
+<pre>CREATE OR REPLACE PACKAGE Foo_Data AS
+    TYPE EmpTyp IS REF CURSOR RETURN Emp%ROWTYPE;
+    TYPE DeptTyp IS REF CURSOR RETURN Dept%ROWTYPE;
+ PROCEDURE refcurproc(pParam1 in out EmpTyp, pParam2 in out DeptTyp, <br />pParam3 in integer, pParam4 out varchar2);
+END foo_data;
+
+CREATE OR REPLACE PACKAGE BODY Foo_Data AS
+   PROCEDURE RefCurProc(pParam1 in out EmpTyp,
+         pParam2 in out DeptTyp,
+         pParam3 in integer,
+         pParam4 out varchar2) IS
+   BEGIN
+      OPEN pParam1 FOR select * from emp;
+      OPEN pParam2 FOR select * from dept;
+      IF pParam3 = 1
+      THEN
+         pParam4 : = &#39;hello&#39;;
+      ELSE
+         pParam4 : = &#39;goodbye&#39;;
+      END IF;
+   END RefCurProc;
+END Foo_Data;
+</pre><p>The following CFML example shows how to invoke the <code>RefCurProc</code> procedure using <code>cfstoredproc</code>, <code>cfprocparam</code>, and <code>cfprocresult</code>:</p>
+<pre>&lt;cfstoredproc&#160;&#160;procedure = &quot;foo_data.refcurproc&quot;
+   dataSource = &quot;oracle8i&quot; 
+   username = &quot;scott&quot;
+   password = &quot;tiger&quot;
+   returnCode = &quot;No&quot;&gt;
+
+   &lt;cfprocparam type = &quot;Out&quot; CFSQLType = &quot;CF_SQL_REFCURSOR&quot; 
+      variable = &quot;param1&quot;&gt;
+   &lt;cfprocparam type = &quot;Out&quot; CFSQLType = &quot;CF_SQL_REFCURSOR&quot;
+      variable = &quot;param2&quot;&gt;
+   &lt;cfprocparam type = &quot;IN&quot; CFSQLType = &quot;CF_SQL_INTEGER&quot; value = &quot;1&quot;&gt;
+
+   &lt;cfprocparam type = &quot;OUT&quot; CFSQLType = &quot;CF_SQL_VARCHAR&quot; 
+      variable = &quot;FOO&quot;&gt;
+   &lt;cfprocresult name = &quot;rs1&quot;&gt;
+   &lt;cfprocresult name = &quot;rs2&quot; resultSet = &quot;2&quot;&gt;
+&lt;/cfstoredproc&gt;
+
+&lt;b&gt;The first result set:&lt;/b&gt;&lt;br&gt;
+&lt;hr&gt;
+&lt;cftable query = &quot;rs1&quot; colHeaders HTMLTable border = &quot;1&quot;&gt;
+   &lt;cfcol header = &quot;EMPNO&quot; text = &quot;#EMPNO#&quot;&gt;
+   &lt;cfcol header = &quot;EMPLOYEE name&quot; text = &quot;#ENAME#&quot;&gt;
+   &lt;cfcol header = &quot;JOB&quot; text = &quot;#JOB#&quot;&gt;
+   &lt;cfcol header = &quot;SALARY&quot; text = &quot;#SAL#&quot;&gt;
+   &lt;cfcol header = &quot;DEPT NUMBER&quot; text = &quot;#DEPTNO#&quot;&gt;
+&lt;/cftable&gt;
+
+&lt;hr&gt;
+&lt;b&gt;The second result set:&lt;/b&gt;&lt;br&gt;
+
+&lt;cftable query = &quot;rs2&quot; colHeaders HTMLTable border = &quot;1&quot;&gt;
+   &lt;cfcol header = &quot;DEPT name&quot; text = &quot;#DNAME#&quot;&gt;
+   &lt;cfcol header = &quot;DEPT NUMBER&quot; text = &quot;#DEPTNO#&quot;&gt;
+&lt;/cftable&gt;
+&lt;hr&gt;
+&lt;cfoutput&gt;
+   &lt;b&gt;The output parameter is:&lt;/b&gt;&#39;#FOO#&#39;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-b16.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

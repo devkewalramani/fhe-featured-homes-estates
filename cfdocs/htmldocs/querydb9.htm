@@ -1,0 +1,125 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Getting information about query results </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Getting information about query results </h1>
+<p>Each time you query a database with the <a  href="tags-b19.htm#wp1102316"><code>cfquery</code></a> tag, you get the data (the record set) and the query variables; together these comprise the query object. The following table describes the query variables, which are sometimes referred to as query properties:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>RecordCount</p>
+</td>
+<td><p>The total number of records returned by the query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>ColumnList</p>
+</td>
+<td><p>A comma-delimited list of the query columns, in alphabetical order.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>CurrentRow</p>
+</td>
+<td><p>The current row of the query being processed by <code>cfoutput</code>.</p>
+</td>
+</tr>
+</table>
+<p>In your CFML code, you can use these variables as if they were columns in a database table.</p>
+<h4>To output the query record count on your page:</h4>
+<ol><li>Edit emplist.cfm so that it appears as follows:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Employee List&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Employee List&lt;/h1&gt;
+&lt;cfquery name=&quot;EmpList&quot; datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT FirstName, LastName, Salary, Contract
+   FROM Employee
+&lt;/cfquery&gt;
+&lt;cfoutput query=&quot;EmpList&quot;&gt;
+   #EmpList.FirstName#, #EmpList.LastName#, #EmpList.Salary#, #EmpList.Contract#&lt;br&gt;
+&lt;/cfoutput&gt;
+&lt;br&gt;
+<code><strong>&lt;cfoutput&gt;</strong></code>
+<code><strong>   The query returned #EmpList.RecordCount# records.</strong></code>
+<code><strong>&lt;/cfoutput&gt;</strong></code>
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file and view it in your web browser:</li><br />
+<img src="images/emplist4.jpg" alt="Query output from the cfoutput tag in a browser including the record count" border="0" hspace="0" vspace="0"/>
+<br />
+<p>The number of employees now appears below the list of employees. You might have to refresh your browser and scroll to see the RecordCount output.</p>
+</ol><p><strong>Note: </strong>The variable <code>cfquery.executionTime</code> contains the amount of time, in milliseconds, it took for the query to complete. Do not prefix the variable name with the query name.</p><h4>Reviewing the code</h4>
+<p>You now display the number of records retrieved in the query. The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfoutput&gt;
+</pre></td>
+<td><p>Displays what follows.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>The query returned
+</pre></td>
+<td><p>Displays the text &quot;The query returned&quot;.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>#EmpList.RecordCount#
+</pre></td>
+<td><p>Displays the number of records retrieved in the EmpList query.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>records.
+</pre></td>
+<td><p>Displays the text &quot;records.&quot;</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Ends the <code>cfoutput</code> block.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/querydb9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

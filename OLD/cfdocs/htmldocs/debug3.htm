@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Debugging Settings page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Debugging Settings page</h1>
+<p>In the Administrator, the following options on the Debugging Settings page determine the information that ColdFusion displays in debugging output:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Option
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Enable Robust Exception Information</p>
+</td>
+<td><p>Enables the display of the following information when ColdFusion displays the exception error page. (Cleared by default.)</p>
+<ul><li>Path and URL of the page that caused the error</li>
+<li>Line number and short snippet of the code where the error was identified</li>
+<li>Any SQL statement and data source</li>
+<li>Java stack trace</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Enable Debugging</p>
+</td>
+<td><p>Enables debugging output. When this option is cleared, no debugging information is displayed, including all output of <code>cftrace</code> calls. (Cleared by default.)</p>
+<p>You should disable debugging output on production servers. Doing so increases security by ensuring that users cannot see debugging information. It also improves server response times. You can also limit debugging output to specific IP addresses; for more information, see <a  href="debug4.htm#wp1159336">Debugging IP addresses page</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Select Debugging Output Format</p>
+</td>
+<td><p>Determines how to display debugging output: </p>
+<ul><li>The classic.cfm template (the default) displays information as plain HTML text at the bottom of the page. </li>
+<li>The dockable.cfm template uses DHTML to display the debugging information using an expanding tree format in a separate window. This window can be either a floating pane or docked to the browser window. For more information on the dockable output format, see <a  href="debug16.htm#wp1118082">Using the dockable.cfm output format</a>.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Report Execution Times</p>
+</td>
+<td><p>Lists ColdFusion pages that run as the result of an HTTP request and displays execution times, ColdFusion also highlights in red pages with processing times greater than the specified value, and you can select between a summary display or a more detailed, tree structured, display.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>General Debug Information</p>
+</td>
+<td><p>Displays general information about the request: ColdFusion MX Version, Template, Time Stamp, User Locale, User Agent, User IP, and Host Name.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Database Activity</p>
+</td>
+<td><p>Displays debugging information about access to SQL data sources and stored procedures. (Selected by default.)</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Exception information</p>
+</td>
+<td><p>Lists all ColdFusion exceptions raised in processing the request. (Selected by default.)</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Tracing information</p>
+</td>
+<td><p>Displays an entry for each <a  href="tags-c14.htm#wp2698629"><code>cftrace</code></a> tag. When this option is cleared, the debugging output does not include tracing information, but the output page does include information for <code>cftrace</code> tags that specify <code>inline=&quot;Yes&quot;</code>. (Selected by default.)</p>
+<p>For more information on using the <code>cftrace</code> tag, see<a  href="debug23.htm#wp1116956">Using the cftrace tag to trace execution</a>.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Variables</p>
+</td>
+<td><p>Enables the display of ColdFusion variable values. When this option is cleared, disables display of all ColdFusion variables in the debugging output. (Selected by default.)</p>
+<p>When enabled, ColdFusion displays the values of variables in the selected scopes. You can select to display the contents of any of the ColdFusion scopes except Variables, Attributes, Caller, and ThisTag. To enhance security, Application, Server, and Request variable display is disabled by default, </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Enable Performance Monitoring</p>
+</td>
+<td><p>Allows the standard NT Performance Monitor application to display information about a running ColdFusion application server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Enable CFSTAT</p>
+</td>
+<td><p>Enables you to use of the <code>cfstat</code> command line utility to monitor real-time performance. This utility displays the same information that ColdFusion writes to the NT System Monitor, without using the System Monitor application. For information on the <code>cfstat</code> utility, see <i>Configuring and Administering ColdFusion MX</i>.</p>
+</td>
+</tr>
+</table>
+<p>The following figure shows a sample debugging output using the classic output format:</p>
+<br />
+<img src="images/debugcl2.jpg" alt="Sample debugging output using the classic output format" border="0" hspace="0" vspace="0"/>
+<br />
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/debug3.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

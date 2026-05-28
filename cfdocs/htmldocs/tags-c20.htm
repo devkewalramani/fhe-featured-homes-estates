@@ -1,0 +1,193 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfwddx</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfwddx</h1>
+<h4></h4>
+<p>Serializes and deserializes CFML data structures to the XML-based WDDX format. The WDDX is an XML vocabulary for describing complex data structures in a standard, generic way. Implementing it lets you use the HTTP protocol to such information among application server platforms, application servers, and browsers. </p>
+<p>This tag generates JavaScript statements to instantiate JavaScript objects equivalent to the contents of a WDDX packet or CFML data structure. Interoperates with Unicode. </p>
+<h4></h4>
+<p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfwddx <br />   action = &quot;action&quot; <br />   input = &quot;inputdata&quot; <br />   output = &quot;resultvariablename&quot; <br />   topLevelVariable = &quot;toplevelvariablenameforjavascript&quot;<br />   useTimeZoneInfo = &quot;Yes&quot; or &quot;No&quot;<br />   validate = &quot;Yes&quot; or &quot;No&quot; &gt;
+</pre><h4></h4>
+<p><a  href="tags-a15.htm#wp1097667"><code>cfcollection</code></a><code>, </code><a  href="tags-p21.htm#wp1734655"><code>cfdump</code></a><code>, </code><a  href="tags-p25.htm#wp1098198"><code>cfexecute</code></a><code>, </code><a  href="tags-p64.htm#wp1100286"><code>cfindex</code></a><code>, </code><a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a><code>, </code><a  href="tags-a26.htm#wp1102863"><code>cfreport</code></a><code>, </code><a  href="tags-ptb.htm#wp1103106"><code>cfsearch</code></a></p>
+<h4></h4>
+<p>ColdFusion MX</p>
+<ul><li>Changed column name case behavior: ColdFusion preserves the case of column names in JavaScript. (Earlier releases converted query column names to lowercase.) </li>
+<li>Changed encoding format support: this tag supports several encoding formats. The default encoding format is UTF-8. The tag interoperates with Unicode. </li>
+</ul><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>action</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><ul><li>cfml2wddx: serialize CFML to WDDX</li>
+<li>wddx2cfml: deserialize WDDX to CFML</li>
+<li>cfml2js: serialize CFML to JavaScript</li>
+<li>wddx2js: deserialize WDDX to JavaScript</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>input</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>A value to process</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>output</p>
+</td>
+<td><p>Required if <code>action = &quot;wddx2cfml&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of variable for output. If <code>action = &quot;WDDX2JS&quot;</code> or <code>&quot;CFML2JS&quot;</code>, and this attribute is omitted, result is output in HTML stream. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>topLevelVariable</p>
+</td>
+<td><p>Required if <code>action = &quot;wddx2js&quot;</code> or <code>&quot;cfml2js&quot;</code></p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>Name of top-level JavaScript object created by deserialization. The object is an instance of the <code>WddxRecordset</code> object.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>useTimeZoneInfo</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>Yes</p>
+</td>
+<td><p>Whether to output time-zone information when serializing CFML to WDDX. </p>
+<ul><li>Yes: the hour-minute offset, represented in ISO8601 format, is output. </li>
+<li>No: the local time is output.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>validate</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>No</p>
+</td>
+<td><p>Applies if <code>action = &quot;wddx2cfml&quot;</code> or <code>&quot;wddx2js&quot;</code>. </p>
+<ul><li>yes: validates WDDX input with an XML parser using WDDX DTD. If parser processes input without error, packet is deserialized. Otherwise, an error is thrown. </li>
+<li>no: no input validation</li>
+</ul></td>
+</tr>
+</table>
+<h4></h4>
+<p>ColdFusion preserves the case of column names cases in JavaScript.</p>
+<p>The <code>wddx2js</code> and <code>cfml2js</code> actions create a WddxRecordset javascript object when they encounter a RecordSet java object. The serialized JavaScript code requires a wddx.js file.</p>
+<p>This tag performs the following conversions:<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>From
+</th>
+<th>To
+</th>
+</tr>
+<tr valign="top">
+<td><p>CFML</p>
+</td>
+<td><p>WDDX</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>CFML</p>
+</td>
+<td><p>JavaScript</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>WDDX</p>
+</td>
+<td><p>CFML</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>WDDX</p>
+</td>
+<td><p>JavaScript</p>
+</td>
+</tr>
+</table></p>
+<p>For more information, and a list of the ColdFusion array and structure functions that you can use to manage XML document objects and functions, see <a  href="xml.htm#wp1158596">Using XML and WDDX</a> in <i>Developing ColdFusion MX Applications</i>. </p>
+<h4></h4>
+<pre>&lt;!--- This shows basic use of the cfwddx tag. ---&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;!--- Create a simple query ---&gt;
+&lt;cfquery name = &quot;q&quot; dataSource = &quot;cfsnippets&quot;&gt;
+   select Message_Id, Thread_id, Username from messages
+&lt;/cfquery&gt;
+
+The recordset data is:...&lt;p&gt;
+&lt;cfoutput query = q&gt;
+   #Message_ID# #Thread_ID# #Username#&lt;br&gt;
+&lt;/cfoutput&gt;&lt;p&gt;
+
+&lt;!--- Serialize data to WDDX format ---&gt;
+Serializing CFML data...&lt;p&gt;
+&lt;cfwddx action = &quot;cfml2wddx&quot; input = #q# output = &quot;wddxText&quot;&gt;
+
+&lt;!--- Display WDDX XML packet ---&gt;
+Resulting WDDX packet is:
+&lt;xmp&gt;&lt;cfoutput&gt;#wddxText#&lt;/cfoutput&gt;&lt;/xmp&gt;
+
+&lt;!--- Deserialize to a variable named wddxResult ---&gt;
+Deserializing WDDX packet...&lt;p&gt;
+&lt;cfwddx action = &quot;wddx2cfml&quot; input = #wddxText# output = &quot;qnew&quot;&gt;
+
+The recordset data is:...&lt;p&gt;
+&lt;cfoutput query = qnew&gt;
+   #Message_ID# #Thread_ID# #Username#&lt;br&gt;
+&lt;/cfoutput&gt;&lt;p&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-c20.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

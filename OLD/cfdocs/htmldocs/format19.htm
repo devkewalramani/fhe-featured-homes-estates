@@ -1,0 +1,112 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Returning results incrementally </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Returning results incrementally </h1>
+<p>You can use the <a  href="tags-p37.htm#wp2130748"><code>cfflush</code></a> tag to incrementally output long-running requests to the browser before a ColdFusion page is fully processed. This allows you to give the user quick feedback when it takes a long time to complete processing a request. For example, when a request takes time to return results, you can use <code>cfflush</code> to display the message, &quot;Processing your request -- please wait.&quot;. You can also use it to incrementally display a long list as it gets retrieved.</p>
+<p>The first time you use the <code>cfflush</code> tag on a page, it sends to the browser all of the HTML headers and any other available HTML. Subsequent <code>cfflush</code> tags on the page send only the output that ColdFusion generates since the previous flush.</p>
+<p>You can specify an <code>interval</code> attribute to tell ColdFusion to flush the output each time that at least the specified number of bytes become available. (The count does not include HTML headers and any data that is already available when you make this call.) You can use the <code>cfflush</code> tag in a <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a> to incrementally flush data as it becomes available. This format is particularly useful when a query responds slowly with large amounts of data. </p>
+<p>When you flush data, make sure that a sufficient amount of information is available, because some browsers might not respond if you flush only a very small amount. Similarly, if you use an <code>interval</code> attribute, set it for a reasonable size, such as a few hundred bytes or more but not many thousands of bytes.</p>
+<p><strong>Caution: </strong>Because the <code>cfflush</code> tag sends data to the browser when it executes, it has several limitations, including the following: Using any of the following tags or functions on a page anywhere after the <code>cfflush</code> tag can cause errors or unexpected results: <a  href="tags-a17.htm#wp2850760"><code>cfcontent</code></a>, <a  href="tags-a18.htm#wp1097825"><code>cfcookie</code></a>, <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a>, <a  href="tags-p56.htm#wp1355655"><code>cfheader</code></a>, <a  href="tags-p57.htm#wp1099843"><code>cfhtmlhead</code></a>, <a  href="tags-p70.htm#wp1100753"><code>cflocation</code></a>, and <a  href="functa80.htm#wp5042691">SetLocale</a>. (These tags and functions normally modify the HTML header, but cannot do so after a <code>cfflush</code> tag, because the <code>cfflush</code> sends the header.) Using the <a  href="tags-pc5.htm#wp1103445">cfset</a> tag to set a cookie anywhere on a page that has a <code>cfflush</code> tag does not set the cookie in the browser. Using the <code>cfflush</code> tag within the body of several tags, including <a  href="tags-a29.htm#wp1844410">cfsavecontent</a>, <a  href="tags-b19.htm#wp1102316">cfquery</a>, and custom tags, cause errors. If you save Client variables as cookies, any client variables that you set after a <code>cfflush</code> tag are not saved in the browser. You can catch <code>cfflush</code> errors, except Cookie errors, with a <a  href="tags-a10.htm#wp3395038"><code>cfcatch</code></a> <code>type=&quot;template&quot;</code> tag. Catch cookie errors with <code>cfcatch</code> <code>type=&quot;Any&quot;</code>. </p><p>The following example uses the <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a> tag and the <a  href="functa60.htm#wp1110860"><code>Rand</code></a> random number generating function to artificially delay the generation of data for display. It simulates a situation in which it takes time to retrieve the first data and additional information becomes available slowly.</p>
+<pre>&lt;html&gt;
+&lt;head&gt;
+   &lt;title&gt;Your Magic numbers&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h1&gt;Your Magic numbers&lt;/h1&gt;
+&lt;P&gt;It will take us a little while to calculate your ten magic numbers.
+It takes a lot of work to find numbers that truly fit your personality.
+So relax for a minute or so while we do the hard work for you.&lt;/P&gt;
+<strong>&lt;h2&gt;We are sure you will agree it was worth the short wait!&lt;/h2&gt;</strong>
+<strong>&lt;cfflush&gt;</strong>
+
+<strong>&lt;cfflush interval=10&gt;</strong>
+&lt;!--- Delay Loop to make is seem harder ---&gt;
+&lt;cfloop index=&quot;randomindex&quot; from=&quot;1&quot; to=&quot;200000&quot; step=&quot;1&quot;&gt;
+   &lt;cfset random=rand()&gt;
+&lt;/cfloop&gt;
+
+&lt;!--- Now slowly output 10 random numbers ---&gt;
+&lt;cfloop index=&quot;Myindex&quot; from=&quot;1&quot; to=&quot;10&quot; step=&quot;1&quot;&gt;
+   &lt;cfloop index=&quot;randomindex&quot; from=&quot;1&quot; to=&quot;100000&quot; step=&quot;1&quot;&gt;
+      &lt;cfset random=rand()&gt;
+   &lt;/cfloop&gt;
+   &lt;cfoutput&gt;
+      Magic number number #Myindex# is:&amp;nbsp;&amp;nbsp;#RandRange(<br />100000, 999999)#&lt;br&gt;&lt;br&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;h2&gt;We are sure you will agree it was<br />   worth the short wait!&lt;/h2&gt;
+&lt;cfflush&gt;
+</pre></td>
+<td><p>Sends the HTML header and all HTML output to the <a  href="tags-p37.htm#wp2130748"><code>cfflush</code></a> tag to the user. This displays the explanatory paragraph and H2 tag contents.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfflush interval=10&gt;
+</pre></td>
+<td><p>Flushes additional data to the user every time at least 10 bytes are available.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>&lt;cfloop index=&quot;randomindex&quot; from=&quot;1&quot;<br />      to=&quot;200000&quot; step=&quot;1&quot;&gt;
+   &lt;cfset random=Rand()&gt;
+&lt;/cfloop&gt;
+</pre></td>
+<td><p>Inserts an artificial delay by using the <a  href="functa60.htm#wp1110860"><code>Rand</code></a> function to calculate many random numbers.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>&lt;cfloop index=&quot;Myindex&quot; from=&quot;1&quot;<br />      to=&quot;10&quot; step=&quot;1&quot;&gt;
+   &lt;cfloop index=&quot;randomindex&quot;<br />      from=&quot;1&quot; to=&quot;100000&quot; step=&quot;1&quot;&gt;
+   &lt;cfset random=rand()&gt;
+   &lt;/cfloop&gt;
+   &lt;cfoutput&gt;
+   Magic number number #Myindex#<br />      is:&amp;nbsp;&amp;nbsp;#RandRange<br />      (100000,999999)#&lt;br&gt;&lt;br&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfloop&gt;
+</pre></td>
+<td><p>Generates and displays 10 random numbers. This code uses two loops. The outer loop repeats ten times, once for each number to display. The inner loop uses the <code>Rand</code> function to create another delay by generating more (unused) random numbers. It then calls the <a  href="functa62.htm#wp1110957"><code>RandRange</code></a> function to generate a six-digit random number for display.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/format19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

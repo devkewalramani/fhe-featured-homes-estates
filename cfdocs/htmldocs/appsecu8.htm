@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About web server authentication</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About web server authentication</h1>
+<p>All major web servers support basic HTTP authentication. Some web servers also support other authentication methods, including Digest HTTP authentication and Microsoft NTLM authentication.</p>
+<p><strong>Note: </strong>Basic HTTP authentication sends the user name and password in a base64-encoded string with each request. If you do not use SSL (Secure Sockets Layer) for all page transactions, the user ID and password are not protected from unauthorized access. </p><p><strong>Note: </strong>Macromedia DreamWeaver MX and Studio MX do not support NTLM security with RDS. Therefore, you cannot use RDS with these applications if the ColdFusion RDS servlet (<i>cf_root</i>/CFIDE/main/ide.cfm) is in a directory that is protected using NTLM security.</p><p>In web server authentication, the web server requires the user to log in to access pages in a particular directory, as follows:</p>
+<ol><li>When the user first requests a page in the secured directory, the web server presents the user with a login page. </li><li>The user fills in the login page and submits it.</li><li>The web server checks the user's login ID and password, using its own user authentication mechanism. </li><li>If the user logs in successfully, the browser caches the authentication information and sends it in an HTTP Authorization header with every subsequent page request from the user. </li><li>The web server processes the requested page and all future page requests from the browser that contain the HTTP Authorization header, if it is valid for the requested page.</li></ol><p>You can use web server authentication without using any ColdFusion security features. In this case, you configure and manage all user security through the web server's interfaces.</p>
+<p>You can also use web server authentication with ColdFusion application authentication, and thus you can use ColdFusion security for authorization. If the web server uses basic HTML authentication, the ColdFusion <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> tag provides access to the user ID and password that the user entered to log in to the web server. If the web server uses Digest or NTLM authentication, the <code>cflogin</code> tag normally gets the user ID, but not the password. </p>
+<p>As a result, your application can rely on the web server to authenticate the user against its user and password information, and does not have to display a login page. You use the <code>cflogin</code> and <a  href="tags-p74.htm#wp2873089"><code>cfloginuser</code></a> tags to log the user into the ColdFusion user security system, and use the <a  href="funct142.htm#wp4047189"><code>IsUserInRole</code></a> and <a  href="functi86.htm#wp4046631"><code>GetAuthUser</code></a> functions to ensure user authorization. For more information on this form of security, see <a  href="appsec20.htm#wp1139642">A web server authentication security scenario</a>.</p>
+<p><strong>Note: </strong>If a user has logged in using web server authentication and has not logged in using ColdFusion application authentication, the <code>GetAuthUser</code> tag returns the web server user ID. You could use this feature to combine web server authentication with application authorization based on the user's ID.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsecu8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Debugging Settings page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Debugging Settings page</h1>
+<p>The Debugging Settings page provides the following debugging options:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Setting
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>Enable Robust Exception Information</p>
+</td>
+<td><p>Displays detailed information in the exceptions page, including the template's physical path and URI, the line number and snippet, the SQL statement used (if any), the data source name (if any), and the Java stack trace.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Enable Debugging</p>
+</td>
+<td><p>Enables the ColdFusion debugging service. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Select Debugging Output Format</p>
+</td>
+<td><p>Select a format of: </p>
+<ul><li>classic.cfm - The format available in ColdFusion 5 and earlier. It provides a basic view and few browser restrictions. </li>
+<li>dockable.cfm - A dockable tree-based debugging panel. For details about the panel and browser restrictions, see the online Help.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Report stack trace to a depth of [n] rows</p>
+</td>
+<td><p>Reports execution times. The stack trace shows a hierarchical tree of executed templates, includes, modules, and custom tags that were executing at the time of the exception. The default is 5. A blank value or 0 implies no limit.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Database Activity </p>
+</td>
+<td><p>Shows the database activity for the SQL Query events and Stored Procedure events in the debugging output. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Exception Information</p>
+</td>
+<td><p>Shows all ColdFusion exceptions raised for the request in the debugging output. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Tracing Information</p>
+</td>
+<td><p>Shows trace event information in the debugging output. Tracing lets you track program flow and efficiency through the use of the <code>cftrace</code> tag. </p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Variables</p>
+</td>
+<td><p>Displays information about parameters, URL parameters, cookies, session, and CGI variables in the debugging output.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Enable Robust Exception Information</p>
+</td>
+<td><p>Lets visitors view detailed information in the exceptions page, including: the template's physical path and URI, the line number and snippet, the SQL statement used (if any), the Data Source Name (if any), and the Java stack trace.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Enable Performance Monitoring*</p>
+<p>(Server configuration only)</p>
+</td>
+<td><p>Enables the standard NT Performance Monitor application to display information about a running ColdFusion Application Server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Enable CFSTAT*</p>
+<p>(Server configuration only)</p>
+</td>
+<td><p>Shows performance information on platforms that do not support the NT Performance Monitor. For more information, see <a  href="basico25.htm#wp1304018">Using the cfstat utility</a>.</p>
+</td>
+</tr>
+</table>
+<p class="caption">* Restart ColdFusion MX after changing this setting.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/basico24.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

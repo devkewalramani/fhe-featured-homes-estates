@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>About ColdFusion and Java objects </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>About ColdFusion and Java objects </h1>
+<p>Java objects include the following:</p>
+<ul><li>Standard Java classes and methods that make up the J2EE API</li>
+<li>Custom-written Java objects, including the following:</li>
+<ul><li>Custom classes, including JavaBeans</li>
+<li>Enterprise JavaBeans</li>
+</ul></ul><p>ColdFusion pages use the <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag to access Java objects. </p>
+<p>ColdFusion MX searches for the objects in the following order:</p>
+<ol><li>The ColdFusion Java Dynamic Class Load directories:</li><ul><li>Java archive (.jar) files in <i>web_root</i>/WEB-INF/lib</li>
+<li>Class (.class) files in <i>web_root</i>/WEB-INF/classes</li>
+<p>ColdFusion reloads classes from these directories, as described in the next section, <a  href="java7.htm#wp1167055">About class loading</a>.</p>
+</ul><li>The classpath specified on the ColdFusion MX Administrator JVM and Java Settings page.</li><li>The default JVM classpath.</li></ol>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/java6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

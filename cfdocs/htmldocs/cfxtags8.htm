@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Writing a Java CFX tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Writing a Java CFX tag</h1>
+<p>To create a Java CFX tag, create a class that implements the <a  href="cfxrefa3.htm#wp1116533">CustomTag interface</a>. This interface contains one method, <code>processRequest</code>, which is passed <code>Request</code> and <code>Response</code> objects that are then used to do the work of the tag. </p>
+<p>The example in the following procedure creates a very simple Java CFX tag named <code>cfx_MyHelloColdFusion</code> that writes a text string back to the calling page. </p>
+<h4>To create a Java CFX tag:</h4>
+<ol><li>Create a new source file in your editor with the following code:</li><pre>import com.allaire.cfx.* ;
+
+public class MyHelloColdFusion implements CustomTag&#160;{
+   public void processRequest( Request request, Response response )
+      throws Exception&#160;{
+      String strName = request.getAttribute( &quot;NAME&quot; ) ;
+      response.write( &quot;Hello, &quot; + strName ) ;
+   }
+}</pre> 
+<li>Save the file as MyHelloColdFusion.java in the <i>web_root</i>/WEB_INF/classes directory.</li><li>Compile the java source file into a class file using the Java compiler. If you are using the command-line tools bundled with the JDK, use the following command line, which you execute from within the classes directory: </li><pre>javac -classpath <i>cf_root</i>\lib\cfx.jar MyHelloColdFusion.java</pre><p><strong>Note: </strong>The previous command works only if the Java compiler (<code>javac.exe</code>) is in your path. If it is not in your path, specify the fully qualified path; for example, c:\jdk1.3.1_01\bin\javac on Windows or /usr/java/bin/javac on UNIX.</p></ol><p>If you receive errors during compilation, check the source code to make sure you entered it correctly. If no errors occur, you successfully wrote your first Java CFX tag. For information on using your new tag in a ColdFusion page, see <a  href="cfxtags9.htm#wp1127344">Calling the CFX tag from a ColdFusion page</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfxtags8.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

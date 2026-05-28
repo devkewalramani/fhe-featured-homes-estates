@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Building drop-down list boxes </title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Building drop-down list boxes </h1>
+<p>The drop-down list box that you can create in a <a  href="tags-p38.htm#wp2433198"><code>cfform</code></a> tag with <a  href="tags-pc2.htm#wp2553073"><code>cfselect</code></a> is similar to the HTML <code>select</code> tag. However, <code>cfselect</code> gives you more control over user inputs, provides error handling, and, most importantly, allows you to automatically populate the selection list from a query.</p>
+<p>You can populate the drop-down list box from a query, or using lists of option elements created by the <code>option</code> tag. The syntax for the <code>option</code> tag with <code>cfselect</code> is the same as for the HTML <code>option</code> tag.</p>
+<p>When you populate a <code>cfselect</code> with data from a query, you only need to specify the name of the query that is supplying data for the <code>cfselect</code> and the query column name for each list element to display. </p>
+<h4>To populate a drop-down list box with query data using cfselect:</h4>
+<ol><li>Create a ColdFusion page with the following content: </li><pre>&lt;cfquery name=&quot;getNames&quot;
+   datasource=&quot;CompanyInfo&quot;&gt;
+   SELECT * FROM Employee
+&lt;/cfquery&gt;
+
+&lt;cfform name=&quot;Form1&quot; action=&quot;submit.cfm&quot;&gt;
+
+   &lt;cfselect name=&quot;employees&quot;
+      query=&quot;getNames&quot;
+      value=&quot;Emp_ID&quot;
+      display=&quot;FirstName&quot;
+      required=&quot;Yes&quot;
+      multiple=&quot;Yes&quot;
+      size=&quot;8&quot;&gt;
+   &lt;/cfselect&gt;
+
+   &lt;br&gt;&lt;input type=&quot;Submit&quot; value=&quot;Submit&quot;&gt;
+&lt;/cfform&gt;</pre> 
+<li>Save the file as selectbox.cfm and view it in your browser. The following figure shows the output of this code:</li><br />
+<img src="images/selectb7.jpg" alt="Drop-down list box containing query data" border="0" hspace="0" vspace="0"/>
+<br />
+</ol><p>Because the tag includes the <code>multiple</code> attribute, the user can select multiple entries in the list box. Also, because the <code>value</code> tag specifies Emp_ID, the primary key for the Employee table, Employee IDs (not first names) get passed in the Form.Employee variable to the application page specified in the <code>cfform</code> <code>action</code> attribute.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/dynami19.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

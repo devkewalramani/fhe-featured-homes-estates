@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ArrayAvg</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ArrayAvg</h1>
+<h4></h4>
+<p>Calculates the average of the values in an array. </p>
+<h4></h4>
+<p>Number. If the <code>array</code> parameter value is an empty array, returns zero. </p>
+<h4></h4>
+<p><a  href="functio3.htm#wp3473387">Array functions</a>, <a  href="functi14.htm#wp1099613">Mathematical functions</a></p>
+<h4></h4>
+<pre><code><strong>ArrayAvg</strong></code>(<i>array</i>)
+</pre><h4></h4>
+<p><a  href="functa17.htm#wp1100909"><code>ArraySum</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>array</p>
+</td>
+<td><p>Name of an array</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The following example uses the ColdFusion built-in variable <code>Form.fieldNames</code>, which is available on the action page of a form. It contains a comma-delimited list of the names of the fields on the form. </p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of ArrayAvg ---&gt;
+&lt;!-- The following lines of code keep track of the form fields that can 
+be dynamically generated on the screen. It uses the Fieldnames variable
+with the ListLen function to determine the number of fields on the form. ---&gt;
+&lt;cfset FormElem = 2&gt;
+   &lt;cfif Isdefined(&quot;Form.Submit&quot;)&gt;
+      &lt;cfif Form.Submit is &quot;More&quot;&gt;
+         &lt;cfset FormElem = ListLen(Form.Fieldnames)&gt;
+      &lt;/cfif&gt;
+   &lt;/cfif&gt;
+
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;ArrayAvg Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;ArrayAvg Example&lt;/h3&gt;
+&lt;p&gt; This example uses ArrayAvg to find the average of the numbers that you enter<br />into an array.&lt;br&gt; 
+To enter more than two numbers press the &lt;b&gt;more&lt;/b&gt; button.
+&lt;/p&gt;
+&lt;form action = &quot;arrayavg.cfm&quot;&gt;
+&lt;!--- The following code initially creates two fields. It adds fields if the user<br />presses MORE. FormElem is initialized to two at the beginning of this<br />code to show that the form has two fields. -----&gt;
+&lt;input type = &quot;submit&quot; name = &quot;submit&quot; value = &quot;more&quot;&gt;
+&lt;table cellspacing = &quot;2&quot; cellpadding = &quot;2&quot; border = &quot;0&quot;&gt;
+&lt;cfloop index = &quot;LoopItem&quot; from = &quot;1&quot; to = &quot;#FormElem#&quot;&gt;
+   &lt;tr&gt;
+      &lt;cfoutput&gt;
+        &lt;th align = &quot;left&quot;&gt;Number #LoopItem#&lt;/th&gt;
+        &lt;td&gt;&lt;input type = &quot;text&quot; name = &quot;number#LoopItem#&quot;&gt;&lt;/td&gt;
+      &lt;/cfoutput&gt;
+   &lt;/tr&gt;
+&lt;/cfloop&gt;
+&lt;/table&gt;
+&lt;input type = &quot;submit&quot; name = &quot;submit&quot; value = &quot;get the average&quot;&gt;
+&lt;/form&gt;
+
+&lt;!--- create an array ---&gt;
+&lt;cfif IsDefined(&quot;FORM.submit&quot;)&gt;
+   &lt;cfset myNumberArray = ArrayNew(1)&gt;
+   &lt;cfset Count = 1&gt;
+   &lt;cfloop index = &quot;ListItem&quot; list = &quot;#Form.Fieldnames#&quot;&gt;
+       &lt;cfif Left(ListItem,3) is &quot;Num&quot;&gt;
+         &lt;cfset myNumberArray[Count] = Val(Evaluate(&quot;number#Count#&quot;))&gt;
+         &lt;cfset count = IncrementValue(Count)&gt;
+      &lt;/cfif&gt; 
+   &lt;/cfloop&gt;
+      
+   &lt;cfif Form.Submit is &quot;get the average&quot;&gt;   
+      &lt;!--- use ArrayAvg to get the average of the two numbers ---&gt;
+      &lt;p&gt;The average of the numbers that you entered is
+      &lt;cfoutput&gt;#ArrayAvg(myNumberArray)#.&lt;/cfoutput&gt;
+   &lt;cfelse&gt;
+      &lt;cfoutput&gt;Try again. You must enter at least two numeric values.
+      &lt;/cfoutput&gt;
+   &lt;/cfif&gt;   
+&lt;/cfif&gt;   
+&lt;/body&gt;
+&lt;/html&gt; 
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/functia4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

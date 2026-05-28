@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Example: loginform.cfm</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Example: loginform.cfm</h1>
+<p>The loginform.cfm page consists of the following:</p>
+<pre>&lt;H2&gt;Please Log In&lt;/H2&gt;
+&lt;cfoutput&gt;
+   &lt;form action=&quot;#CGI.script_name#?#CGI.query_string#&quot; method=&quot;Post&quot;&gt;
+      &lt;table&gt;
+         &lt;tr&gt;
+            &lt;td&gt;username:&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;text&quot; name=&quot;j_username&quot;&gt;&lt;/td&gt;
+         &lt;/tr&gt;
+         &lt;tr&gt;
+            &lt;td&gt;password:&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;password&quot; name=&quot;j_password&quot;&gt;&lt;/td&gt;
+         &lt;/tr&gt;
+      &lt;/table&gt;
+      &lt;br&gt;
+      &lt;input type=&quot;submit&quot; value=&quot;Log In&quot;&gt;
+   &lt;/form&gt;
+&lt;/cfoutput&gt;
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the loginform.cfm page CFML code and its function:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>&lt;H2&gt;Please Log In&lt;/H2&gt;
+&lt;cfoutput&gt;
+   &lt;form<br />action=&quot;#CGI.script_name#?#CGI.<br />query_string#&quot;<br />method=&quot;Post&quot;&gt;
+      &lt;table&gt;
+         &lt;tr&gt;
+            &lt;td&gt;username:&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;text&quot;
+               name=&quot;j_username&quot;&gt;&lt;/td&gt;
+         &lt;/tr&gt;
+         &lt;tr&gt;
+            &lt;td&gt;password:&lt;/td&gt;
+            &lt;td&gt;&lt;input type=&quot;password&quot;
+               name=&quot;j_password&quot;&gt;&lt;/td&gt;
+         &lt;/tr&gt;
+      &lt;/table&gt;
+      &lt;br&gt;
+      &lt;input type=&quot;submit&quot; value=&quot;Login&quot;&gt;
+   &lt;/form&gt;
+&lt;/cfoutput&gt;
+</pre></td>
+<td><p>Displays the login form. </p>
+<p></p>
+<p>Constructs the form <code>action</code> attribute from CGI variables, with a ? character preceding the query string variable. This technique works because loginform.cfm is accessed by a <code>cfinclude</code> tag on Application.cfm, so the CGI variables are those for the originally requested page.</p>
+<p></p>
+<p>The form requests a user ID and password and posts the user's input to the page specified by the newurl variable.</p>
+<p>Uses the field names j_username and j_password. ColdFusion automatically puts form fields with these values in the cflogin.name and cflogin.password variables inside the <a  href="tags-p73.htm#wp2991147"><code>cflogin</code></a> tag.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec28.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

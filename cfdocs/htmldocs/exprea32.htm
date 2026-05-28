@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using the IIF function</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using the IIF function</h1>
+<p>The <a  href="funct117.htm#wp1105815"><code>IIf</code></a> function is a shorthand for the following code:</p>
+<pre>&lt;cfif <strong>argument1</strong>&gt;
+   &lt;cfset result = Evaluate(<strong>argument1</strong><code>)&gt;</code>
+&lt;cfelse&gt;
+   &lt;cfset result = Evaluate(<strong>argument2</strong><code>)&gt;</code>
+&lt;/cfif&gt;
+</pre><p>The function returns the value of the result variable. It is comparable to the use of the JavaScript and Java ? : operator, and can result in more compact code. As a result, the <code>IIF</code> function can be convenient even if you are not using dynamic expressions.</p>
+<p>The <code>IIF</code> function requires the <a  href="functi67.htm#wp1103833"><code>DE</code></a> function to prevent ColdFusion from evaluating literal strings, as the following example shows:</p>
+<pre>&lt;cfoutput&gt;
+#IIf(IsDefined(&quot;LocalVar&quot;), &quot;LocalVar&quot;, DE(&quot;The variable is not<br />defined.&quot;))#
+&lt;/cfoutput&gt;
+</pre><p>If you do not enclose the string &quot;The variable is not defined.&quot; in a <code>DE</code> function, the <code>IIF</code> function tries to evaluate the contents of the string as an expression and generates an error (in this case, an invalid parser construct error).</p>
+<p>The <code>IIF</code> function is useful for incorporating ColdFusion logic in-line in HTML code, but it entails a processing time penalty in cases where you do not otherwise need dynamic expression evaluation.</p>
+<p>The following example shows using <code>IIF</code> to alternate table row background color between white and gray. It also shows the use of the <code>DE</code> function to prevent ColdFusion from evaluating the color strings.</p>
+<pre>&lt;cfoutput&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;3&quot;&gt;
+&lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;10&quot;&gt;
+   &lt;tr bgcolor=&quot;#IIF( i mod 2 eq 0, DE(&quot;white&quot;), DE(&quot;gray&quot;) )#&quot;&gt;
+      &lt;td&gt;
+         hello #i#
+      &lt;/td&gt;
+   &lt;/tr&gt;
+&lt;/cfloop&gt;
+&lt;/table&gt;
+&lt;/cfoutput&gt;
+</pre><p>This code is more compact than the following example which does not use <code>IIF</code> or <code>DE</code>.</p>
+<pre>&lt;cfoutput&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;3&quot;&gt;
+&lt;cfloop index=&quot;i&quot; from=&quot;1&quot; to=&quot;10&quot;&gt;
+   &lt;cfif i mod 2 EQ 0&gt;
+      &lt;cfset Color = &quot;white&quot;&gt;
+   &lt;cfelse&gt;
+      &lt;cfset Color = &quot;gray&quot;&gt;
+   &lt;/cfif&gt;
+   &lt;tr bgcolor=&quot;#color#&quot;&gt;
+      &lt;td&gt;
+         hello #i#
+      &lt;/td&gt;
+   &lt;/tr&gt;
+&lt;/cfloop&gt;
+&lt;/table&gt;
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating an HTML insert form</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating an HTML insert form</h1>
+<p>The following procedure creates a form using standard HTML tags. The form looks like the following in your web browser:</p>
+<br />
+<img src="images/form_ht3.jpg" alt="An HTML insert form in a web browser" border="0" hspace="0" vspace="0"/>
+<br />
+<h4>To create an insert form:</h4>
+<ol><li>Create a ColdFusion page with the following content:</li><pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Insert Data Form&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;h2&gt;Insert Data Form&lt;/h2&gt;
+
+&lt;table&gt;
+&lt;!--- begin html form; 
+put action page in the &quot;action&quot; attribute of the form tag ---&gt;
+&lt;form action=&quot;insert_action.cfm&quot; method=&quot;post&quot;&gt;
+&lt;tr&gt;
+   &lt;td&gt;Employee ID:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;text&quot; name=&quot;Emp_ID&quot; size=&quot;4&quot; maxlength=&quot;4&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;First Name:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;Text&quot; name=&quot;FirstName&quot; size=&quot;35&quot; maxlength=&quot;50&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Last Name:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;Text&quot; name=&quot;LastName&quot; size=&quot;35&quot; maxlength=&quot;50&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Department Number:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;Text&quot; name=&quot;Dept_ID&quot; size=&quot;4&quot; maxlength=&quot;4&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Start Date:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;Text&quot; name=&quot;StartDate&quot; size=&quot;16&quot; maxlength=&quot;16&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Salary:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;Text&quot; name=&quot;Salary&quot; size=&quot;10&quot; maxlength=&quot;10&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;Contractor:&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;checkbox&quot; name=&quot;Contract&quot; value=&quot;Yes&quot; checked&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+   &lt;td&gt;&amp;nbsp;&lt;/td&gt;
+   &lt;td&gt;&lt;input type=&quot;Submit&quot; value=&quot;Submit&quot;&gt;&amp;nbsp;&lt;input type=&quot;Reset&quot;
+value=&quot;Clear Form&quot;&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/form&gt;
+&lt;!--- end html form ---&gt;
+&lt;/table&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre> 
+<li>Save the file as insert_form.cfm in the myapps directory under your <i>web_root</i> and view it in your web browser.</li></ol><p><strong>Note: </strong>The form will not work until you write an action page for it. For more information, see <a  href="updated6.htm#wp1101373">Creating an action page to insert data</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/updated4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

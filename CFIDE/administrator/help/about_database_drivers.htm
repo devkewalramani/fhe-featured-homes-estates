@@ -1,0 +1,248 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+
+<!--(==============================================================)-->
+<!--(Document created with RoboEditor. )============================-->
+<!--(==============================================================)-->
+
+<head>
+
+<title>About database drivers</title>
+
+<!--(Meta)==========================================================-->
+
+<meta http-equiv=content-type content="text/html; charset=windows-1252">
+<meta name=date content="02 15, 2002 7:53:38 AM">
+<meta name=generator content="RoboHELP by eHelp Corporation - www.ehelp.com">
+<meta name=generator-major-version content=0.1>
+<meta name=generator-minor-version content=1>
+<meta name=filetype content=kadov>
+<meta name=filetype-version content=1>
+<meta name=page-count content=1>
+<meta name=layout-height content=692>
+<meta name=layout-width content=634>
+
+
+<!--(Links)=========================================================-->
+
+<link rel="StyleSheet" href="cfstyles.css">
+
+
+
+<style type="text/css">
+<!--
+ul.whs1 {list-style: disc;}
+p.whs2 {text-align: right;}
+hr.whs3 {float: alignleft; width: 100.145%; height: 1px;}
+table.whs4 {x-cell-content-align: top; width: 63.711%; border-spacing: 0px; border-spacing: 0px;}
+col.whs5 {width: 75.584%;}
+col.whs6 {width: 24.416%;}
+tr.whs7 {x-cell-content-align: top;}
+td.whs8 {width: 75.584%; padding-right: 10px; padding-left: 10px; border-left-color: #c0c0c0; border-top-style: Solid; border-top-color: #c0c0c0; border-right-style: Solid; border-right-color: #c0c0c0; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-left-style: solid; border-top-width: 1px;}
+p.whs9 {font-weight: bold;}
+td.whs10 {width: 24.416%; padding-right: 10px; padding-left: 10px; border-top-style: Solid; border-top-color: #c0c0c0; border-right-style: Solid; border-right-color: #c0c0c0; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; border-top-width: 1px; border-right-width: 1px;}
+p.whs11 {text-align: center; font-weight: bold;}
+td.whs12 {width: 75.584%; padding-right: 10px; padding-left: 10px; border-left-color: #c0c0c0; border-right-style: Solid; border-right-color: #c0c0c0; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; border-right-width: 1px; border-left-width: 1px; border-left-style: solid;}
+td.whs13 {width: 24.416%; padding-right: 10px; padding-left: 10px; border-right-style: Solid; border-right-color: #c0c0c0; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-bottom-width: 1px; border-right-width: 1px;}
+p.whs14 {text-align: center;}
+td.whs15 {width: 75.584%; padding-right: 10px; padding-left: 10px; border-left-color: #c0c0c0; border-right-style: Solid; border-right-color: #c0c0c0; border-bottom-style: Solid; border-bottom-color: #c0c0c0; border-right-width: 1px; border-left-width: 1px; border-left-style: solid; border-bottom-width: 1px;}
+-->
+</style>
+<style type="text/css">
+<!--
+  div.WebHelpPopupMenu {position:absolute; left:0px; top:0px; z-index:4; visibility:hidden;}
+  p.WebHelpNavBar {text-align:right;}
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="whmsg.js"></script>
+<script type="text/javascript" language="javascript" src="whver.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whproxy.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whutils.js"></script>
+<script type="text/javascript" language="javascript1.2" src="whtopic.js"></script>
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.gbWhTopic)
+{
+	if (window.setRelStartPage)
+	{
+	setRelStartPage("cfadminhelp.htm");
+addTocInfo("Data & Services\nData Sources\nAbout database drivers");
+addAvenueInfo("Untitled","verify_coldfusion_data_sources.htm","conxstringopt.htm");
+addButton("prev",BTN_TEXT,"<<","","","","",0,0,"whd_prev0.gif","whd_prev2.gif","whd_prev1.gif");
+addButton("next",BTN_TEXT,">>","","","","",0,0,"whd_next0.gif","whd_next2.gif","whd_next1.gif");
+
+	}
+}
+else
+	document.location.reload();
+//-->
+</script>
+</head>
+
+<!--(Body)==========================================================-->
+
+
+<body>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(4);
+//-->
+</script>
+<ul type="disc" class="whs1">
+	
+	<li class=kadov-p><p align="right" class="whs2"><a href="about_coldfusion_data_sources.htm" title="about_coldfusion_data_sources.htm">Overview</a></p></li>
+</ul>
+
+
+<!--(HR)============================================================-->
+<hr align="left" width="100.145%" size="1" class="whs3">
+
+
+<h1>About database drivers</h1>
+
+<p>JDBC drivers have four types. In general, Type 4 drivers, also known 
+ as native-protocol/all-Java drivers, offer superior performance to other 
+ JDBC driver types. ColdFusion MX Enterprise Edition includes a wide variety 
+ of Type 4 drivers and the Standard Edition includes a Type 4 driver for 
+ Microsoft SQL Server. ColdFusion MX also supplies Type 3 drivers for Microsoft 
+ Access and for the ODBC Socket as well as a Type 2 driver for use with 
+ Microsoft Access Unicode databases.</p>
+
+<p>&nbsp;</p>
+
+<p>The JDBC-ODBC Bridge is a Type 1 driver. Macromedia advises using the 
+ JDBC-ODBC Bridge only when necessary, because of the relatively low performance 
+ of Type 1 drivers. For example, use the JDBC-ODBC Bridge when your ColdFusion 
+ MX server is running Windows 98/ME. Because Windows 98/ME architecture 
+ does not support services, the Microsoft Access and ODBC Socket drivers 
+ (which are both Type 3 drivers) are unavailable. Therefore, you use the 
+ JDBC-ODBC Bridge to connect your Windows 98/ME ColdFusion MX server to 
+ an ODBC data source.</p>
+
+<p>&nbsp;</p>
+
+<p>The following table describes the JDBC drivers for ColdFusion MX, and 
+ provides links to procedures for connecting to data sources using those 
+ drivers:</p>
+
+<p>&nbsp;</p>
+
+<!--(Table)=========================================================-->
+<table x-use-null-cells cellspacing="0" width="63.711%" summary=" &nbsp; " class="whs4">
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table><table x-use-null-cells cellspacing='0' width='63.711%' border='1' bordercolor='silver' bordercolorlight='silver' bordercolordark='silver'>");
+//--></script>
+<col class="whs5">
+<col class="whs6">
+
+<tr valign="top" class="whs7">
+<td width="75.584%" class="whs8">
+<p class="whs9">Driver</td>
+<td width="24.416%" class="whs10">
+<p align="center" class="whs11">Type </td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="db2_universal_db_connect_to.htm" title="db2_universal_db_connect_to.htm">DB2 Universal Database</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">4</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="informix_connect_to.htm" title="informix_connect_to.htm">Informix</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">4</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="access_connect_to.htm" title="access_connect_to.htm">Microsoft Access</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">3</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="access_unicode_connect_to.htm" title="access_unicode_connect_to.htm">Microsoft Access with Unicode</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">2</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="sqlsvr_connect_to.htm" title="sqlsvr_connect_to.htm">Microsoft SQL Server</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">4</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="mysql_connect_to.htm" title="mysql_connect_to.htm">MySQL</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">4</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="odbc_socket_connect_to.htm" title="odbc_socket_connect_to.htm">ODBC Socket</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">3</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="oracle_connect_to.htm" title="oracle_connect_to.htm">Oracle</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">4</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs12">
+<p><a href="other_connect_to.htm" title="other_connect_to.htm">Other</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">&nbsp;</td></tr>
+
+<tr valign="top" class="whs7">
+<td colspan="1" rowspan="1" width="75.584%" class="whs15">
+<p><a href="sybase_connect_to.htm" title="sybase_connect_to.htm">Sybase</a></td>
+<td colspan="1" rowspan="1" width="24.416%" class="whs13">
+<p align="center" class="whs14">4</td></tr>
+<script language='JavaScript'><!--
+if ((navigator.appName == "Netscape") && (parseInt(navigator.appVersion) == 4)) document.write("</table></table><table>");
+//--></script>
+</table>
+
+<p class=RelatedTopics>Related topics</p>
+
+<ul type="disc" class="whs1">
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="overview_of_coldfusion_data_sources.htm" title="overview_of_coldfusion_data_sources.htm">Data 
+ sources overview</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="about_the_data_sources_page.htm" title="about_the_data_sources_page.htm">About 
+ the Data Sources page</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="create_a_data_source.htm" title="create_a_data_source.htm">Create a data 
+ source</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="verify_coldfusion_data_sources.htm" title="verify_coldfusion_data_sources.htm">Verify 
+ a data source</a></p></li>
+	
+	<li style="margin-left: -20px;"
+		class=kadov-p><p><a href="overview_of_verity_collections.htm" title="overview_of_verity_collections.htm">Verity 
+ collections overview</a></p></li>
+</ul>
+
+<p>&nbsp;</p>
+
+<script type="text/javascript" language="javascript1.2">
+<!--
+if (window.autoSync)
+	autoSync(0);
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+//-->
+</script>
+</body>
+
+</html>

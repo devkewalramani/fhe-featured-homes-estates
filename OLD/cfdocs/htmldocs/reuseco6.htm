@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Calling custom tags using the cfimport tag</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Calling custom tags using the cfimport tag</h1>
+<p>You can use the <a  href="tags-p62.htm#wp2693767"><code>cfimport</code></a> tag to import custom tags from a directory as a tag library. The following example imports the tags from the directory myCustomTags:</p>
+<pre>&lt;cfimport prefix=&quot;mytags&quot; taglib=&quot;myCustomTags&quot;&gt;
+</pre><p>Once imported, you call the custom tags using the prefix that you set when importing, as the following example shows: </p>
+<pre>&lt;mytags:customTagName&gt;
+</pre><p>where customTagName corresponds to a ColdFusion application page named customTagName.cfm. If the tag takes attributes, you include them in the call:</p>
+<pre>&lt;mytags:custom_tag_name attribute1=val_1 attribute2=val_2&gt;
+</pre><p>You can also include end tags when calling your custom tags, as the following example shows:</p>
+<pre>&lt;mytags:custom_tag_name attribute1=val_1 attribute2=val_2&gt;
+...
+&lt;/mytags:custom_tag_name&gt;
+</pre><p>ColdFusion calls the custom tag page twice for a tag that includes an end tag: once for the start tag and once for the end tag. For more information on how ColdFusion handles end tags, and how to write your custom tags to handle them, see <a  href="reusec19.htm#wp1126569">Handling end tags</a>. </p>
+<p>One of the advantages to using the <code>cfimport</code> tag is that you can define a directory structure for your custom tags to organize them by category. For example, you can put all security tags in one directory, and all interface tags in another. You then import the tags from each directory and give them a different prefix:</p>
+<pre>&lt;cfimport prefix=&quot;security&quot; taglib=&quot;securityTags&quot;&gt;
+&lt;cfimport prefix=&quot;ui&quot; taglib=&quot;uiTags&quot;&gt;
+...
+&lt;security:validateUser name=&quot;Bob&quot;&gt;
+...
+&lt;ui:greeting name=&quot;Bob&quot;&gt;
+...
+</pre><p>Reading your code becomes easier because you can identify the location of your custom tags from the prefix. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/reuseco6.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

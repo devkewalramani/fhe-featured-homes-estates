@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using pound signs in ColdFusion tag attribute values</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using pound signs in ColdFusion tag attribute values</h1>
+<p>You can put variables, functions, or expressions inside tag attributes by enclosing the variable or expression with pound signs. For example, if the variable CookieValue has the value &quot;MyCookie&quot;, the following line sets the <a  href="tags-a18.htm#wp1097825"><code>cfcookie</code></a> <code>value</code> attribute to &quot;The value is MyCookie&quot;:</p>
+<pre>&lt;cfcookie name=&quot;TestCookie&quot; value=&quot;The value is #CookieValue#&quot;&gt;
+</pre><p>You can optionally omit quotation marks around variables used as attribute values as shown in the following example:</p>
+<pre>&lt;cfcookie name = TestCookie value = #CookieValue#&gt;
+</pre><p>However, surrounding all attribute values in quotation marks is more consistent with HTML coding style.</p>
+<p>If you use string expressions to construct an attribute value, as shown in the following example, the strings inside the expression use single quotation marks (') to differentiate the quotation marks from the quotation marks that surround the attribute value.</p>
+<pre>&lt;cfcookie name=&quot;TestCookie2&quot; value=&quot;The #CookieValue &amp; &#39;ate the cookie!&#39;#&quot;&gt;
+</pre><p><strong>Note: </strong>You do not need to use pound signs when you use the <a  href="tags-pc5.htm#wp1103445">cfset</a> tag to assign one variable's value to another value. For example, the following tag assigns the value of the oldVar variable to the new variable, newVar: &lt;cfset newVar = oldVar&gt;. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/exprea14.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

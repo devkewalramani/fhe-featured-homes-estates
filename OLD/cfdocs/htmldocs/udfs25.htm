@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Defining the function using CFScript</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Defining the function using CFScript</h1>
+<pre><code>&lt;cfscript&gt;</code>
+<code>function TotalInterest(principal, annualPercent, months)&#160;{</code>
+<code>   Var years = 0;</code>
+<code>   Var interestRate = 0;</code>
+<code>   Var totalInterest = 0;</code>
+   principal = trim(principal);
+<code>   principal = REReplace(principal,&quot;[\$,]&quot;,&quot;&quot;,&quot;ALL&quot;);</code>
+<code>   annualPercent = Replace(annualPercent,&quot;%&quot;,&quot;&quot;,&quot;ALL&quot;);</code>
+<code>   interestRate = annualPercent / 100;</code>
+<code>   years = months / 12;</code>
+<code>   totalInterest = principal*(((1+ interestRate)^years)-1);</code>
+<code>   Return DollarFormat(totalInterest);</code>
+<code>}</code>
+<code>&lt;/cfscript&gt;</code>
+</pre><h4>Reviewing the code</h4>
+<p>The following table describes the code:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Code
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><pre>function TotalInterest(principal, annualPercent,
+   months)&#160;{
+</pre></td>
+<td><p>Starts the <code>TotalInterest</code> function definition. Requires three variables: the principal amount, the annual percentage rate, and the loan duration in months.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>Var years = 0;
+Var interestRate = 0;
+Var totalInterest = 0;
+</pre></td>
+<td><p>Declares intermediate variables used in the function and initializes them to 0. All <code>var</code> statements must precede the rest of the function code.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><pre>principal = trim(principal);
+principal = REReplace(principal,&quot;[\$,]&quot;,&quot;&quot;,&quot;ALL&quot;);
+annualPercent = 
+   Replace(annualPercent,&quot;%&quot;,&quot;&quot;,&quot;ALL&quot;);
+interestRate = annualPercent / 100;
+years = months / 12;
+</pre></td>
+<td><p>Removes any leading or trailing spaces from the principal argument. Removes any dollar sign ($) and comma (,) characters from the principal argument to get a numeric value.</p>
+<p>Removes any percent (%) character from the <code>annualPercent</code> argument to get a numeric value, then divides the percentage value by 100 to get the interest rate.</p>
+<p>Converts the loan from months to years.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><pre>   totalInterest = principal*(((1+ interestRate)^years)-1);
+   Return DollarFormat(totalInterest);
+}
+</pre></td>
+<td><p>Calculates the total amount of interest due. It is possible to calculate the value in the <code>Return</code> statement, but this example uses an intermediate totalInterest variable to make the code easier to read. Returns the result formatted as a US currency string.</p>
+<p>Ends the function definition.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/udfs25.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

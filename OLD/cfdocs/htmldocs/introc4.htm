@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Collection structure and ColdFusion MX</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Collection structure and ColdFusion MX</h1>
+<p>Collections created in ColdFusion MX, either through the ColdFusion MX Administrator or by using the <code>cfcollection</code> tag, have different directory structures than external collections. An <i>external</i> collection is one created by a tool other than ColdFusion MX, such as the native Verity indexing tool mkvdk. For more information on mkvdk, see <a  href="mkvdk.htm#wp1003023">Managing Collections with the mkvdk Utility</a>.</p>
+<p>The directory structure of a collection that was created with ColdFusion MX consists of two subdirectories-custom and file-that are not present in external collections. </p>
+<p>The type of index used dictates which folder is populated with index data. Based on the <code>type</code> attribute of the <code>cfindex</code> tag, the file folder is used for <code>type=&quot;File&quot;</code> and for <code>type=&quot;Path&quot;</code>; the custom folder is used for <code>type=&quot;Custom&quot;</code>. For more information on indexing, see <i>Developing ColdFusion MX Applications</i>. </p>
+<p>The <code>type</code> information is important when you configure the <code>collPath</code> attribute of a collection in your k2server.ini file. The name of the external collection (for example, col_01) is C:\myColls\col_01. In contrast, the collection created by ColdFusion MX (cfdocumentation) actually contains two collections-C:\CFusionMX\Verity\Collections\cfdocumentation\file and C:\CFusionMX\Verity\Collections\cfdocumentation\custom. Using CFML tags, you only need to refer to <i>cfdocumentation</i> to access both the file and custom collections. However, since Verity tools, such as K2 Server, do not understand the ColdFusion MX collection structure, you must explicitly specify both the file collection and the custom collection in order for K2 Server to search collections created with ColdFusion MX.</p>
+<p>For more information about configuring the <code>collPath</code> attribute, see <a  href="k23.htm#wp1021643">Editing the k2server.ini file</a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/introc4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

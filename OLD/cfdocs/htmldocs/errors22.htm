@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating an error application page</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating an error application page</h1>
+<p>The following table lists the rules and considerations that apply to error application pages:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Type
+</th>
+<th>Considerations
+</th>
+</tr>
+<tr valign="top">
+<td><p>Validation</p>
+</td>
+<td><ul><li>Cannot use CFML tags. </li>
+<li>Can use HTML tags. </li>
+<li>Can use the <code>Error.InvalidFields</code>, <code>Error.validationHeader</code>, and <code>Error.validationFooter</code> variables by enclosing them with pound signs (#). </li>
+<li>Cannot use any other CFML variables.</li>
+</ul></td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Request </p>
+</td>
+<td><ul><li>Cannot use CFML tags.</li>
+<li>Can use HTML tags. </li>
+<li>Can use nine CFML error variables, such as <code>Error.Diagnostics</code>, by enclosing them with pound signs.</li>
+<li>Cannot use other CFML variables.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>Exception</p>
+</td>
+<td><ul><li>Can use full CFML syntax, including tags, functions, and variables. </li>
+<li>Can use nine standard CFML Error variables and cfcatch variables. Use either <code>Error</code> or <code>cferror</code> as the prefix for both types of variables.</li>
+<li>Can use other application-defined CFML variables.</li>
+<li>To display any CFML variable, use the <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> tag.</li>
+</ul></td>
+</tr>
+</table>
+<p>The following table describes the variables available on error pages:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Error page type
+</th>
+<th>Error variable
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td colspan="1" rowspan="3"><p>Validation</p>
+</td>
+<td><p>error.invalidFields</p>
+</td>
+<td><p>Unordered list of validation errors that occurred. This includes any text that you specify in the value attribute or a hidden tag used to validate form input.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.validationHeader</p>
+</td>
+<td><p>Text for the header of the default validation message.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.validationFooter</p>
+</td>
+<td><p>Text for the footer of the default validation message.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td colspan="1" rowspan="9"><p>Exception and </p>
+<p>Request</p>
+</td>
+<td><p>error.browser</p>
+</td>
+<td><p>Browser that was running when the error occurred.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.dateTime</p>
+</td>
+<td><p>Date and time when the error occurred.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.diagnostics</p>
+</td>
+<td><p>Detailed error diagnostics.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.generatedContent</p>
+</td>
+<td><p>Any content that ColdFusion generated in response to the request prior to the error.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.HTTPReferer</p>
+</td>
+<td><p>Page containing the HTML link to the page on which the error occurred. This value is an empty string if the user specified the page directly in the browser.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.mailTo</p>
+</td>
+<td><p>E-mail address of the administrator who should be notified. This value is set in the <code>mailTo</code> attribute of the <a  href="tags-p24.htm#wp2022557"><code>cferror</code></a> tag.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.queryString</p>
+</td>
+<td><p>URL query string of the client&#39;s request, if any. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>error.remoteAddress</p>
+</td>
+<td><p>IP address of the remote client.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>error.template</p>
+</td>
+<td><p>Page being executed when the error occurred. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Exception only</p>
+</td>
+<td><p>error.messge</p>
+</td>
+<td><p>Error message associated with the exception.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p></p>
+</td>
+<td><p>error.rootCause</p>
+</td>
+<td><p>Java servlet exception reported by the JVM as the cause of the &quot;root cause&quot; of the exception. This variable is a Java object.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p></p>
+</td>
+<td><p>error.tagContext</p>
+</td>
+<td><p>Array of structures containing information for each tag in the tag stack The tag stack consists of each tag that is currently open. For more information, see <a  href="errors31.htm#wp1131396">Exception information in cfcatch blocks</a></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p></p>
+</td>
+<td><p>error.type</p>
+</td>
+<td><p>Exception type. For more information, see <a  href="errors6.htm#wp1133743">About ColdFusion exceptions</a>. </p>
+</td>
+</tr>
+</table>
+<p>Exception error pages can also use all of the exception variables listed in the section <a  href="errors31.htm#wp1131396">Exception information in cfcatch blocks</a>. To use these variables, replace the <code>cfcatch</code> prefix with <code>cferror</code> or <code>error</code>. For example, to use the exception message in an error page, refer to it as <code>error.message</code>.</p>
+<p>In general, production Exception and Request pages should not display detailed error information, such as that supplied by the <code>error.diagnostics</code> variable. Typically, Exception pages e-mail detailed error information to an administrative address or log the information using the <code>cflog</code> tag instead of displaying it to the user. For more information on using the <code>cflog</code> tag, see <a  href="errors25.htm#wp1103550"><code>Logging errors with the cflog tag</code></a>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors22.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

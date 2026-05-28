@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ColdFusion authentication storage and persistence</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ColdFusion authentication storage and persistence</h1>
+<p>How ColdFusion application authentication information is maintained by the browser and ColdFusion, and therefore how long it is available, depends on the following:</p>
+<ul><li>Whether the user's browser enables cookies</li>
+<li>Whether the application supports the Session scope for login storage</li>
+</ul><h4>Authentication and cookies</h4>
+<p>Because HTTP is connectionless, a login can last beyond a single web page viewing only if the browser provides a unique identifier that can be used to confirm that the current user is authenticated. Normally, this is done by using memory-only cookies that are automatically destroyed when the user closes all open browser windows. The specific cookies and how they are used depend on whether the application supports the Session scope for login storage.</p>
+<p><strong>Note: </strong>For information on user logins without cookies, see <a  href="appsec11.htm#wp1139097">Using ColdFusion security without cookies</a>.</p><h4>Using the Session scope</h4>
+<p>If you do the following, ColdFusion maintains login information in the Session scope instead of the Cookie scope:</p>
+<ul><li>Enable the Session scope in the ColdFusion MX Administrator and the <code>cfapplication</code> tag</li>
+<li>Specify <code>loginStorage=&quot;Session&quot;</code> in the <code>cfapplication</code> tag</li>
+</ul><p>When ColdFusion maintains login information in the Session scope, it stores the authentication details in a Session.cfauthorization variable, and ColdFusion uses the session cookie information to identify the user. Session-based authentication has the following advantages over less persistent login storage:</p>
+<ul><li>After the user logs in, the user ID and password are not passed between the server and the browser.</li>
+<li>The login information and the session share a single time-out. There is no need to manually synchronize sessions and logins.</li>
+<li>If you use server clusters, the Session scope login ID can be available across the cluster. For more information on server clustering, see <i>Configuring and Administering ColdFusion MX</i>.</li>
+</ul><p>If you do not enable the Session scope, the authentication information is not kept in a persistent scope. Instead, the detailed login information is put in a memory-only cookie (CFAUTHORIZATION_applicationName) with a base64-encoded string that contains the user name, password, and application name. The client sends this cookie to the web server each time it makes a page request while the user is logged-in. If you do not use SSL for all page transactions, the user ID and password are not protected from unauthorized access. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/appsec10.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

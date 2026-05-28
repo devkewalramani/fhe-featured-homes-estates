@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>The cfpop query variables</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>The cfpop query variables</h1>
+<p>Like any ColdFusion query, each <a  href="tags-b14.htm#wp1101854"><code>cfpop</code></a> query returns two variables that provide record number information:</p>
+<ul><li><strong>RecordCount</strong>&#160;The total number of records returned by the query.</li>
+<li><strong>CurrentRow</strong>&#160;The current row of the query being processed by <a  href="tags-b12.htm#wp1101659"><code>cfoutput</code></a> or <a  href="tags-p76.htm#wp3301338"><code>cfloop</code></a> in a query-driven loop.</li>
+</ul><p>You can reference these properties in a <code>cfoutput</code> tag by prefixing the query variable with the query name in the <code>name</code> attribute of <code>cfpop</code>:</p>
+<pre>&lt;<code>cfoutput</code>&gt;
+This operation returned #Sample.RecordCount# messages.
+&lt;/<code>cfoutput</code>&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/email18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

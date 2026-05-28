@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfrethrow</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfrethrow</h1>
+<h4></h4>
+<p>Rethrows the currently active exception. Preserves the exception's <code>cfcatch</code>.<code>type</code> and <code>cfcatch.tagContext</code> variable values. </p>
+<h4></h4>
+<p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a>, <a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+<h4></h4>
+<pre>&lt;cfrethrow&gt;
+</pre><h4></h4>
+<p><a  href="tags-p24.htm#wp2022557"><code>cferror</code></a><code>, </code><a  href="tags-c13.htm#wp1104088"><code>cfthrow</code></a><code>, </code><a  href="tags-c18.htm#wp1104557"><code>cftry</code></a></p>
+<h4></h4>
+<p>Use this tag within a <code>cfcatch</code> block. This tag is useful in error handling code, if the error handler cannot handle an error that it catches. For example, if <code>cfcatch type = &quot;any&quot;</code> gets a DATABASE exception, and the code is designed to handle only CFX exceptions, the handler raises the exceptions again, with details intact, so that a higher-level handler can process the error information. If you used the <code>cfthrow</code> tag, the type and details of the original exception would be lost.</p>
+<h4></h4>
+<pre>&lt;h3&gt;cfrethrow Example&lt;/h3&gt;
+&lt;!--- Rethrow a DATABASE exception. ---&gt;
+&lt;cftry&gt;
+   &lt;cftry&gt;
+      &lt;cfquery name = &quot;GetMessages&quot; dataSource = &quot;cfsnippets&quot;&gt;
+         SELECT  *
+         FROM   Messages
+      &lt;/cfquery&gt;
+   &lt;cfcatch type = &quot;DATABASE&quot;&gt;
+      &lt;!---- If database signalled a 50555 error, ignore; otherwise rethrow<br />exception. ----&gt;
+      &lt;cfif cfcatch.sqlstate neq 50555&gt;
+         <strong>&lt;cfrethrow&gt;</strong>
+      &lt;/cfif&gt;
+   &lt;/cfcatch&gt;
+   &lt;/cftry&gt;
+&lt;cfcatch&gt;
+   &lt;h3&gt;Sorry, this request can&#39;t be completed&lt;/h3&gt;
+   &lt;h4&gt;Catch variables&lt;/h4&gt;
+   &lt;cfoutput&gt;
+      &lt;cfloop collection = #cfcatch# item = &quot;c&quot;&gt;
+         &lt;br&gt;
+         &lt;cfif IsSimpleValue(cfcatch[c])&gt;#c# = #cfcatch[c]#
+         &lt;/cfif&gt;
+      &lt;/cfloop&gt;
+   &lt;/cfoutput&gt;
+&lt;/cfcatch&gt;
+&lt;/cftry&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-a27.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Hash</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Hash</h1>
+<h4></h4>
+<p>Converts a variable-length string to a 32-byte, hexadecimal string, using the MD5 algorithm. (It is not possible to convert the hash result back to the source string.) </p>
+<h4></h4>
+<p>32-byte, hexadecimal string</p>
+<h4></h4>
+<p><a  href="functio5.htm#wp1098761">Conversion functions</a>, <a  href="functi15.htm#wp3493621">Other functions</a>, <a  href="functi17.htm#wp1099887">String functions</a></p>
+<h4></h4>
+<pre><code><strong>Hash</strong></code>(<i>string</i>)
+</pre><h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>string</p>
+</td>
+<td><p>A string or a variable that contains one.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The result is useful for comparison and validation. For example, a developer can store the hash of a password in a database without exposing the password. The developer can check the validity of the password with the following code:</p>
+<pre>&lt;cfif hash(form.password) is not myQuery.passwordHash&gt;
+  &lt;cflocation url = &quot;unauthenticated.cfm&quot;&gt;
+&lt;/cfif&gt;
+</pre><h4></h4>
+<pre>&lt;!--- How to use Hash for password validation. This assumes that UserID <br />value is passed to this page with a URL parameter. ---&gt;
+&lt;h3&gt;Hash Example&lt;/h3&gt;
+
+&lt;cfquery name = &quot;CheckPerson&quot; datasource = &quot;UserData&quot;&gt;
+   SELECT PasswordHash
+   FROM SecureData
+   WHERE UserID = &lt;cfqueryparam value = &quot;#UserID#&quot;
+      cfsqltype = &quot;CF_SQL_CHARVAR&quot;&gt; 
+&lt;/cfquery&gt;
+
+&lt;cfif <strong>Hash(form.password)</strong> is not checkperson.passwordHash&gt;
+  &lt;cflocation url = &quot;unauthenticated.cfm&quot;&gt;
+&lt;cfelse&gt;
+   ...
+&lt;/cfif&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct113.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

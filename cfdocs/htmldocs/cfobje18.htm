@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Connecting to COM objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Connecting to COM objects</h1>
+<p>The <code>action</code> attribute of the <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag provides the following two ways to connect to COM objects:</p>
+<ul><li><strong>Create method</strong> (<code>cfobject action=&quot;Create&quot;</code>)&#160;Takes a COM object, typically a DLL, and instantiates it prior to invoking methods and assigning properties.</li>
+<li><strong>Connect method</strong> (<code>cfobject action=&quot;Connect&quot;</code>)&#160;Links to an object, typically an executable, that is already running on the server.</li>
+</ul><p>You can use the optional <code>cfobject</code> <code>context</code> attribute to specify the object context. If you do not specify a context, ColdFusion uses the setting in the Registry. The following table describes the <code>context</code> attribute values:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute value
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>InProc</p>
+</td>
+<td><p>An in-process server object (typically a DLL) that is running in the same process space as the calling process, such as ColdFusion.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>local</p>
+</td>
+<td><p>An out-of-process server object (typically an EXE file) that is running outside the ColdFusion process space but running locally on the same server.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>remote</p>
+</td>
+<td><p>An out-of-process server object (typically an EXE file) that is running remotely on the network. If you specify <code>remote</code>, you must also use the <code>server</code> attribute to identify where the object resides.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfobje18.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

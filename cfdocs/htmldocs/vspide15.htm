@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>-start</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>-start</h1>
+<p>Specifies a starting point for an indexing job. You can specify multiple instances, or use multiple values in a single instance. </p>
+<p>When you execute an indexing job from a command line, and you do not use a command file (with the <code>-cmdfile</code> option), you must URL-escape any special characters in the starting point. To URL-escape a special character, use &quot;%hex-ASCII-character-number&quot; in place of the character. For example, use /time%26/ instead of /time&amp;/. This allows the operating system to properly process the command string.</p>
+<p>If an indexing task halts, you can rerun the task as-is. The persistent store for the specified collection is read, and only those candidate URLs that are in the queue but not yet processed are parsed. Candidate URLs correspond to URLs of the following status, as reported by vsdb:</p>
+<pre>cand, used, inse, upda, dele, fail
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Repository type
+</th>
+<th>Starting point 
+</th>
+</tr>
+<tr valign="top">
+<td><p>Web</p>
+</td>
+<td><p>The URL or URLs from which Verity Spider is to begin indexing. Use other options, such as the <code>-jumps</code> option, to control how far from the starting point Verity Spider goes.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>File</p>
+</td>
+<td><p>The starting directory or directories in which Verity Spider will start indexing. All subdirectories beneath the starting point will be indexed, unless you use the <br /><code>-pathlen</code> option or any of the inclusion or exclusion criteria.</p>
+</td>
+</tr>
+</table>
+</pre><p><strong>Note: </strong>By using the <code>-start</code> option with the <code>-refresh</code> option, you provide a starting point for Verity Spider and therefore do not need to use at least one of the following options: <code>-host</code>, <code>-domain</code>, <br /><code>-nofollow</code>, or <code>-unlimited</code>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/vspide15.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

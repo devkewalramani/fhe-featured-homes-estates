@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Copying arrays</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Copying arrays</h1>
+<p>You can copy arrays of simple variables (numbers, strings, Boolean values, and date-time values) by assigning the original array to a new variable name. You do not have to use <a  href="functa12.htm#wp1100696"><code>ArrayNew</code></a> to create the new array first. When you assign the existing array to a new variable, ColdFusion creates a new array and copies the old array's contents to the new array. The following example creates and populates a two-element array. It then copies the original array, changes one element of the copied array and dumps both arrays. As you can see, the original array is unchanged and the copy has a new second element.</p>
+<pre>&lt;cfset myArray=ArrayNew(1)&gt;
+&lt;cfset myArray[1]=&quot;First Array Element&quot;&gt;
+&lt;cfset myArray[2]=&quot;Second Array Element&quot;&gt;
+&lt;cfset newArray=myArray&gt;
+&lt;cfset newArray[2]=&quot;New Array Element 2&quot;&gt;
+&lt;cfdump var=#myArray#&gt;&lt;br&gt;
+&lt;cfdump var=#newArray#&gt;
+</pre><p>If your array contains complex variables (structures, query objects, or external objects such as COM objects) assigning the original array to a new variable does not make a complete copy of the original array. The array structure is copied; however, the new array does not get its own copy of the complex data, only references to it. To demonstrate this behavior, run the following code:</p>
+<pre>Create an array that contains a structure.&lt;br&gt;
+&lt;cfset myStruct=StructNew()&gt;
+&lt;cfset myStruct.key1=&quot;Structure key 1&quot;&gt;
+&lt;cfset myStruct.key2=&quot;Structure key 2&quot;&gt;
+&lt;cfset myArray=ArrayNew(1)&gt;
+&lt;cfset myArray[1]=myStruct&gt;
+&lt;cfset myArray[2]=&quot;Second array element&quot;&gt;
+&lt;cfdump var=#myArray#&gt;&lt;br&gt;
+&lt;br&gt;
+Copy the array and dump it.&lt;br&gt;
+&lt;cfset myNewArray=myArray&gt;
+&lt;cfdump var=#myNewArray#&gt;&lt;br&gt;
+&lt;br&gt;
+Change the values in the new array.&lt;br&gt;
+&lt;cfset myNewArray[1].key1=&quot;New first array element&quot;&gt;
+&lt;cfset myNewArray[2]=&quot;New second array element&quot;&gt;
+&lt;br&gt;
+Contents of the original array after the changes:&lt;br&gt;
+&lt;cfdump var=#myArray#&gt;&lt;br&gt;
+Contents of the new array after the changes:&lt;br&gt;
+&lt;cfdump var=#myNewArray#&gt;
+</pre><p>The change to the new array also changes the contents of the structure in the original array.</p>
+<p>To make a complete copy of an array that contains complex variables, use the <a  href="functi74.htm#wp1104156"><code>Duplicate</code></a> function.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/arrays13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

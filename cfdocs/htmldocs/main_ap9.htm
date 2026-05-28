@@ -1,0 +1,48 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Enhancing the look of the search results and detail pages</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Enhancing the look of the search results and detail pages</h1>
+<p>The Trip Maintenance search now provides a useful drill-down mechanism for locating trips. While this application is functionally sound, the appearance of the dates and dollar amounts could be improved. </p>
+<p>ColdFusion provides several functions to improve the application appearance. The <code>DateFormat</code> and <code>DollarFormat</code> functions format dates and currency variables.</p>
+<p>Another part of the application that could be improved is the Trip Search Results table. In a large list, it is sometimes difficult to correctly read the contents of a row in the middle of the table because it is sandwiched between two other rows. To avoid mistakes in reading the table, it would be helpful to alternate the background color of each row in the table.</p>
+<p>The HTML table row <code>&lt;tr&gt;</code> tag has a <code>bgcolor</code> attribute to change the background color for a given row. To highlight every other row, the background color could be changed alternatively to yellow or white. To change the background color for each row, you must determine whether the row is an odd or even row. Therefore, you must obtain the sequence number of the current row and test if it is evenly divisible by 2. </p>
+<p>As described in <a  href="cfml_bas.htm#wp1141005">CFML Basics</a>, ColdFusion offers a modulus function (<code>MOD</code>) that returns the remainder (modulus) after a number is divided by a divisor; for example,<code>10 MOD 3</code> is 1. </p>
+<p>If the <code>MOD</code> function returns a value greater than 0, a <code>cfif</code> test of its result evaluates to True. If the <code>MOD</code> function returns 0, the <code>cfif</code> check evaluates to <code>False</code>. </p>
+<p>The following example uses the <code>MOD</code> function to alternate the background color of table rows:</p>
+<pre>&lt;cfoutput query=&quot;tripResult&quot;&gt;
+&lt;cfif CurrentRow Mod 2&gt;
+   &lt;cfset BackColor=&quot;White&quot;&gt;
+&lt;cfelse&gt;
+   &lt;cfset BackColor=&quot;Yellow&quot;&gt;
+&lt;/cfif&gt;
+&lt;tr bgcolor= &quot;#BackColor#&quot;&gt; 
+</pre><p>Notice that the <code>MOD</code> function uses a variable called <code>CurrentRow</code>. Notice also that <code>CurrentRow</code> is not defined anywhere in tripsearchresult.cfm. The <code>CurrentRow</code> variable is one of a few variables that ColdFusion automatically exposes that provide information about the query. These<code> </code>variables are often called<strong> </strong><i>query variables</i>.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/main_ap9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

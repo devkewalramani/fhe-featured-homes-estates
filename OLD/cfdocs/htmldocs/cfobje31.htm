@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Creating CORBA objects</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Creating CORBA objects</h1>
+<p>The <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> tag and <a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> functions create in ColdFusion a stub, or proxy object, for the CORBA object on the remote server. You use this stub object to invoke the remote object. </p>
+<p>The following table describes the attributes you use in the <code>cfobject</code> tag to create a CORBA object: </p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Description 
+</th>
+</tr>
+<tr valign="top">
+<td><p>type</p>
+</td>
+<td><p>Must be CORBA. COM is the default.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>context</p>
+</td>
+<td><p>Specifies the CORBA binding method, that is, how the object is obtained, as follows:</p>
+<ul><li><code>IOR</code>&#160;Uses a file containing the object&#39;s unique Interoperable Object Reference. </li>
+<li><code>NameService</code>&#160;Uses a naming service.</li>
+</ul></td>
+</tr>
+<tr valign="top">
+<td><p>class</p>
+</td>
+<td><p>Specifies the information required for the binding method to access the object.</p>
+<p>If you set the <code>context</code> attribute to <code>IOR</code>, The <code>class</code> attribute must be to the full pathname of a file containing the string version of the IOR. ColdFusion must be able to read this IOR file at all times, so make it local to the server or put it on the network in an accessible location.</p>
+<p>If you set the <code>context</code> attribute to <code>NameService</code>, The <code>class</code> attribute must be a name delimited by forward slashes (/), such as MyCompany/Department/Dev. You can use period-delimited &quot;kind&quot; identifiers as part of the class attribute; for example, Macromedia.current/Eng.current/CF&quot;</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>name</p>
+</td>
+<td><p>Specifies the name (handle) that your application uses to call the object&#39;s interface. </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>locale</p>
+</td>
+<td><p>(Optional) Identifies the connector configuration. You can omit this option if ColdFusion MX Administrator has only one connector configuration, or if it has multiple connector configurations and you want to use the one that is currently selected in the Administrator. If you specify this attribute, it must be an ORB name you specified in the CORBA Connector ORB Name field when you configured a CORBA connector in ColdFusion MX Administrator; for example, Visibroker.</p>
+</td>
+</tr>
+</table>
+<p>For example, use the following CFML to invoke a CORBA object specified by the tester.ior file if you configured your ORB name as Visibroker:</p>
+<pre>&lt;cfobject action = &quot;create&quot; type = &quot;CORBA&quot; context = &quot;IOR&quot; <br />class = &quot;d:\temp\tester.ior&quot; name = &quot;handle&quot; locale = &quot;Visibroker&quot;&gt;
+</pre><p>When you use the <code>CreateObject</code> function to invoke this CORBA object, specify the name as the function return variable, and specify the type, class, context, and locale as arguments. For example, the following line creates the same object as the preceding <code>cfobject</code> tag:</p>
+<pre>handle = CreateObject(&quot;CORBA&quot;, &quot;d:\temp\tester.ior&quot;, &quot;IOR&quot;, &quot;Visibroker&quot;)
+</pre><p>For the complete <a  href="tags-pb5.htm#wp1810139"><code>cfobject</code></a> and <a  href="functi42.htm#wp1102241"><code>CreateObject</code></a> syntax, see <i>CFML Reference</i>. </p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/cfobje31.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

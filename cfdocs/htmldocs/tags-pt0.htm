@@ -1,0 +1,812 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>ColdFusion Tags</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>ColdFusion Tags</h1>
+<p>ColdFusion Markup Language (CFML) includes a set of tags that you use in ColdFusion pages to interact with data sources, manipulate data, and display output. CFML tag syntax is similar to HTML element syntax.</p>
+<p>This chapter contains categorized and alphabetical lists of the tags followed by the detailed tag descriptions.</p>
+<a name="wp2466090"> </a><h3>Contents</h3>
+<dl><dt><a  href="tags-pt0.htm#wp2460679">Tag summary</a></dt>
+<dt><a  href="tags-pt2.htm#wp2460343">Tags by function</a></dt>
+<dt><a  href="tags-p16.htm#wp2462067">Tag changes since ColdFusion 5</a></dt>
+<dt><a  href="tags-pt1.htm#wp3400401">Tag descriptions</a></dt>
+</dl><a name="wp2460679"> </a><h1>Tag summary</h1>
+<p>The following table briefly describes CFML tags:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>CFML tag
+</th>
+<th>Category
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pt1.htm#wp3400401">cfabort</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Stops the processing of a ColdFusion page at the tag location</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pa2.htm#wp1097239">cfapplet</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Embeds Java applets in a <code>cfform</code> tag</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pa3.htm#wp1097308">cfapplication</a></p>
+</td>
+<td><p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+</td>
+<td><p>Defines an application name; activates client variables; specifies client variable storage mechanism</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pa4.htm#wp2855190">cfargument</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Creates a parameter definition within a component definition; defines a function argument</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pa5.htm#wp3393273">cfassociate</a></p>
+</td>
+<td><p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+</td>
+<td><p>Enables subtag data to be saved with a base tag</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pa7.htm#wp1097484">cfbreak</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Breaks out of a CFML looping construct</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pa8.htm#wp1097532">cfcache</a></p>
+</td>
+<td><p><a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+</td>
+<td><p>Caches ColdFusion pages</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pa9.htm#wp2664410">cfcase</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Used with the <code>cfswitch</code> and <code>cfdefaultcase</code> tags</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a10.htm#wp3395038">cfcatch</a></p>
+</td>
+<td><p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a>, <br /><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Catches exceptions in ColdFusion pages</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a11.htm#wp2619630">cfchart</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+</td>
+<td><p>Generates and displays a chart</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a12.htm#wp2748541">cfchartdata</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+</td>
+<td><p>Defines chart data points</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a13.htm#wp2741830">cfchartseries</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+</td>
+<td><p>Defines style in which chart data displays</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a14.htm#wp1097607">cfcol</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+</td>
+<td><p>Defines table column header, properties</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a15.htm#wp1097667">cfcollection</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Administers Verity collections</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a16.htm#wp3350776">cfcomponent</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Creates and defines a component object</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a17.htm#wp2850760">cfcontent</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>,<br /><a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+</td>
+<td><p>Defines content type and filename of a file to be downloaded by current page</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a18.htm#wp1097825">cfcookie</a></p>
+</td>
+<td><p><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Defines and sets cookie variables, including expiration and security options</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a19.htm#wp2664493">cfdefaultcase</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Receives control if there is no matching <code>cfcase</code> tag value</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a20.htm#wp1097918">cfdirectory</a></p>
+</td>
+<td><p><a  href="tags-pt9.htm#wp2459859">File management tags</a></p>
+</td>
+<td><p>Performs typical directory-handling tasks from within a ColdFusion application</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p21.htm#wp1734655">cfdump</a></p>
+</td>
+<td><p><a  href="tags-pt6.htm#wp2459702">Debugging tags</a>,<br /><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Outputs variables for debugging</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p22.htm#wp3138301">cfelse</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Creates IF-THEN-ELSE constructs</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p23.htm#wp2647667">cfelseif</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Creates IF-THEN-ELSE constructs</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p24.htm#wp2022557">cferror</a></p>
+</td>
+<td><p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a>, <br /><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+</td>
+<td><p>Displays custom HTML error pages when errors occur</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p25.htm#wp1098198">cfexecute</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a>,<br /><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Executes developer-specified process on server computer</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p26.htm#wp1098252">cfexit</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Aborts processing of executing CFML tag</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p27.htm#wp1098395">cffile</a></p>
+</td>
+<td><p><a  href="tags-pt9.htm#wp2459859">File management tags</a></p>
+</td>
+<td><p>Performs typical file-handling tasks from within ColdFusion application</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p37.htm#wp2130748">cfflush</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>,<br /><a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+</td>
+<td><p>Flushes currently available data to client</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p38.htm#wp2433198">cfform</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Builds input form; performs client-side input validation</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p39.htm#wp1800554">cfftp</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>, <br /><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Permits FTP file operations</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p43.htm#wp2852457">cffunction</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Defines function that you build in CFML</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p46.htm#wp1836171">cfgrid</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Displays tabular grid control, in <code>cfform</code> tag</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p51.htm#wp1099558">cfgridcolumn</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Used in <code>cfform</code>; defines columns in a <code>cfgrid</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p54.htm#wp1099725">cfgridrow</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Defines a grid row; used with <code>cfgrid</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p55.htm#wp1099751">cfgridupdate</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Directly updates ODBC data source from edited grid data</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p56.htm#wp1355655">cfheader</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>, <br /><a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+</td>
+<td><p>Generates HTTP headers</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p57.htm#wp1099843">cfhtmlhead</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>, <br /><a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+</td>
+<td><p>Writes text and HTML to HEAD section of page</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p58.htm#wp1632966">cfhttp</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Performs GET and POST to upload file or post form, cookie, query, or CGI variable directly to server</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p59.htm#wp1100049">cfhttpparam</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Specifies parameters required for a <code>cfhttp</code> POST operation; used with <code>cfhttp</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p60.htm#wp1100123">cfif</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Creates IF-THEN-ELSE constructs</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p62.htm#wp2693767">cfimport</a> </p>
+</td>
+<td><p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a> </p>
+</td>
+<td><p>Imports JSP tag libraries into a CFML page</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p63.htm#wp1100248">cfinclude</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Embeds references to ColdFusion pages</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p64.htm#wp1100286">cfindex</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Creates Verity search indexes</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p65.htm#wp1100379">cfinput</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Creates an input element (radio button, check box, text entry box); used in <code>cfform</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p66.htm#wp1100472">cfinsert</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Inserts records in a data source</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p67.htm#wp2650065">cfinvoke</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Invokes component methods from a ColdFusion page or component</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p68.htm#wp3014048">cfinvokeargument</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Passes a parameter to a component method or a web service</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p69.htm#wp1100581">cfldap</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Provides access to LDAP directory servers</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p70.htm#wp1100753">cflocation</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Controls execution of a page</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p71.htm#wp1100787">cflock</a></p>
+</td>
+<td><p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+</td>
+<td><p>Ensures data integrity and synchronizes execution of CFML code</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p72.htm#wp1842314">cflog</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>, <br /><a  href="tags-p15.htm#wp2460200">Other tags</a></p>
+</td>
+<td><p>Writes a message to a log file</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p73.htm#wp2991147">cflogin</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Defines a container for user login and authentication code</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p74.htm#wp2873089">cfloginuser</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Identifies an authenticated user to ColdFusion</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-p75.htm#wp2871521">cflogout</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Logs the current user out</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-p76.htm#wp3301338">cfloop</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Repeats a set of instructions based on conditions</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pta.htm#wp2355015">cfmail</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Assembles and posts an e-mail message</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pb2.htm#wp1101294">cfmailparam</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Attaches a file or adds a header to an e-mail message</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pb3.htm#wp2732354">cfmailpart</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Contains one part of a multi-part mail message.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pb4.htm#wp1810047">cfmodule</a></p>
+</td>
+<td><p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+</td>
+<td><p>Invokes a custom tag for use in a ColdFusion page</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pb5.htm#wp1810139">cfobject</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Creates COM, component, CORBA, Java and web service objects</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-b11.htm#wp2310692">cfobjectcache</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Flushes the query cache</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-b12.htm#wp1101659">cfoutput</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+</td>
+<td><p>Displays the output of a database query or other operation</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-b13.htm#wp1101730">cfparam</a></p>
+</td>
+<td><p><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Defines a parameter and its default value</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-b14.htm#wp1101854">cfpop</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a>,<br /><a  href="tags-p12.htm#wp2460062">Internet Protocol tags</a></p>
+</td>
+<td><p>Gets and deletes messages from POP mail server</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-b15.htm#wp1102085">cfprocessingdirective</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+</td>
+<td><p>Suppresses white space and other output</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-b16.htm#wp1102102">cfprocparam</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Holds parameter information for stored procedure</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-b17.htm#wp1102246">cfprocresult</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Result set name that ColdFusion tags use to access result set of a stored procedure</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-b18.htm#wp2498235">cfproperty</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Defines components</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-b19.htm#wp1102316">cfquery</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Passes SQL statements to a database</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-b20.htm#wp1102474">cfqueryparam</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Checks data type of a query parameter</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a21.htm#wp1102654">cfregistry</a></p>
+</td>
+<td><p><a  href="tags-p15.htm#wp2460200">Other tags</a>,<br /><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Reads, writes, and deletes keys and values in a Windows system registry</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a26.htm#wp1102863">cfreport</a></p>
+</td>
+<td><p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a></p>
+</td>
+<td><p>Embeds a Crystal Reports report</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a27.htm#wp1102913">cfrethrow</a></p>
+</td>
+<td><p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a></p>
+</td>
+<td><p>Rethrows currently active exception</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a28.htm#wp2498057">cfreturn</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Returns results from a component method</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a29.htm#wp1844410">cfsavecontent</a></p>
+</td>
+<td><p><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Saves generated content inside tag body in a variable</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-a30.htm#wp1843993">cfschedule</a></p>
+</td>
+<td><p><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Schedules page execution; optionally, produces static pages</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-a31.htm#wp1103056">cfscript</a></p>
+</td>
+<td><p><a  href="tags-pt3.htm#wp2463072">Application framework tags</a></p>
+</td>
+<td><p>Encloses a set of <code>cfscript</code> statements</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-ptb.htm#wp1103106">cfsearch</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Executes searches against data indexed in Verity collections, using <code>cfindex</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pc2.htm#wp2553073">cfselect</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Creates a drop-down list box form element; used in <code>cfform</code> tag</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pc5.htm#wp1103445">cfset</a></p>
+</td>
+<td><p><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Defines a variable</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pc6.htm#wp1103514">cfsetting</a></p>
+</td>
+<td><p><a  href="tags-p15.htm#wp2460200">Other tags</a>,<br /><a  href="tags-p14.htm#wp2460154">Variable manipulation tags</a></p>
+</td>
+<td><p>Defines and controls ColdFusion settings</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pc7.htm#wp1103549">cfsilent</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a>, <br /><a  href="tags-p13.htm#wp2460108">Page processing tags</a></p>
+</td>
+<td><p>Suppresses CFML output within tag scope</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-pc8.htm#wp2612389">cfslider</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Creates slider control; used in <code>cfform</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-pc9.htm#wp2607555">cfstoredproc</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Holds database connection information; identifies a stored procedure to execute</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-c10.htm#wp1103819">cfswitch</a></p>
+</td>
+<td><p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Evaluates passed expression; passes control to matching <code>cfcase</code> tag</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-c11.htm#wp1103885">cftable</a></p>
+</td>
+<td><p><a  href="tags-pt5.htm#wp2459638">Data output tags</a></p>
+</td>
+<td><p>Builds a table in a ColdFusion page</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-c12.htm#wp1103963">cftextinput</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Puts a one-line text entry box in a form</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-c13.htm#wp1104088">cfthrow</a></p>
+</td>
+<td><p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a>,<br /><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Throws a developer-specified exception</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-c14.htm#wp2698629">cftrace</a></p>
+</td>
+<td><p><a  href="tags-pt6.htm#wp2459702">Debugging tags</a></p>
+</td>
+<td><p>Displays and logs application debugging data </p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-c15.htm#wp1104164">cftransaction</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Groups <code>cfquery</code> operations into one transaction; performs rollback processing</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-c16.htm#wp1104271">cftree</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Creates tree control element; used in <code>cfform</code></p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-c17.htm#wp1104421">cftreeitem</a></p>
+</td>
+<td><p><a  href="tags-p11.htm#wp2459968">Forms tags</a></p>
+</td>
+<td><p>Populates a tree control element in a form; used with <code>cftree</code></p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-c18.htm#wp1104557">cftry</a></p>
+</td>
+<td><p><a  href="tags-pt7.htm#wp2459716">Exception handling tags</a>, <br /><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+</td>
+<td><p>Catches exceptions in ColdFusion pages</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-c19.htm#wp1104662">cfupdate</a></p>
+</td>
+<td><p><a  href="tags-pt4.htm#wp2459589">Database manipulation tags</a></p>
+</td>
+<td><p>Updates rows in a database data source</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p><a  href="tags-c20.htm#wp2682044">cfwddx</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Serializes and de-serializes CFML data structures to XML-based WDDX format</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p><a  href="tags-b21.htm#wp2497244">cfxml</a></p>
+</td>
+<td><p><a  href="tags-pt8.htm#wp2459750">Extensibility tags</a></p>
+</td>
+<td><p>Creates an XML document object </p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pt0.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

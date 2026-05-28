@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Using dynamic SQL to browse (navigate) the Trips table</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Using dynamic SQL to browse (navigate) the Trips table</h1>
+<p>The <code>tripID</code> uniquely identifies a trip in the Trips table. In <a  href="main_app.htm#wp1181359">Lesson 3: Creating a Main Application Page</a>, you displayed the Trip Detail page for a trip by passing the ID as a parameter of the URL launching the detail page. Therefore, you would navigate to the following URL to display the detail information for a trip with the ID of 20: </p>
+<pre>http://localhost/cfdocs/getting_started/my_app/tripdetail.cfm?ID=20
+</pre><p>The main objective of the Navigation Action page (navigationaction.cfm) is to navigate to the Trip Detail page with a proper URL identifying the correct <code>tripID</code> based on the navigation button clicked. Unfortunately, because trips are added and later deleted, trips might not be ordered sequentially by ID. There can be missing IDs where trips were deleted. Therefore, if the current trip ID is 1 and the user clicks the next navigation button, it will not navigate to 2.</p>
+<p>In order to ensure that the proper <code>tripID</code> is retrieved, you must create a query to the database to find out what the next (or previous, first, or last) ID is based on the current <code>tripID</code>. The navigation action page uses dynamic SQL to build a query to find the appropriate ID to use. </p>
+<p>In <a  href="build_1s.htm#wp1141005">Lesson 2: Writing Your First ColdFusion Application</a>, you used ColdFusion string manipulation to construct the proper SQL SELECT WHERE clause. In this lesson, you will use a similar approach to build the WHERE clause for navigation. Additionally, it is necessary to use the proper ORDER BY clause to select the correct trip row.</p>
+<p>For example, if the current tripID equals 6, the following table identifies the proper SQL statement based on the navigation button clicked by the user:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th><br />Navigation button
+</th>
+<th>SQL statement to navigate to correct trip ID
+</th>
+<th><br />SQL statement description
+</th>
+</tr>
+<tr valign="top">
+<td><p>First Row</p>
+</td>
+<td><p>SELECT tripID FROM trips<br />ORDER BY tripID</p>
+</td>
+<td><p>Returns the list of all <code>tripIDs</code> in ascending (1,2,3...) order.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Previous Row</p>
+</td>
+<td><p>SELECT tripID FROM trips</p>
+<p>WHERE tripID &lt; 6</p>
+<p>ORDER BY tripID DESC</p>
+</td>
+<td><p>Returns the list of all <code>tripIDs</code> less than 6 in descending (5,4,3...) order.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>Next Row</p>
+</td>
+<td><p>SELECT tripID FROM trips</p>
+<p>WHERE tripID &gt; 6</p>
+<p>ORDER BY tripID </p>
+</td>
+<td><p>Returns the list of all <code>tripIDs</code> greater than 6 in ascending (7,8,9...) order.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>Last Row</p>
+</td>
+<td><p>SELECT tripID FROM trips<br />ORDER BY tripID DESC</p>
+</td>
+<td><p>Returns the list of all <code>tripIDs</code> in descending (99,98,97...) order.</p>
+</td>
+</tr>
+</table>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/browse_4.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

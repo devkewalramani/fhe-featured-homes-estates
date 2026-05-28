@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Hour</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Hour</h1>
+<h4></h4>
+<p>Gets the current hour of the day. </p>
+<h4></h4>
+<p>Ordinal value of the hour, in the range 0 - 23. </p>
+<h4></h4>
+<p><a  href="functio6.htm#wp1098968">Date and time functions</a></p>
+<h4></h4>
+<pre><code><strong>Hour</strong></code>(<i>date</i>)
+</pre><h4></h4>
+<p><a  href="functi60.htm#wp1103355"><code>DatePart</code></a><code>, </code><a  href="functa44.htm#wp1109855"><code>Minute</code></a><code>, </code><a  href="functa78.htm#wp1111887"><code>Second</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Parameter
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>date</p>
+</td>
+<td><p>Date/time object, in the range 100 AD-9999 AD.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>When passing a date/time value as a string, you must enclose it in quotation marks. Otherwise, it is interpreted as a number representation of a date/time object.</p>
+<h4></h4>
+<pre>&lt;!--- This example shows the use of Hour, Minute, and Second ---&gt;
+&lt;h3&gt;Hour Example&lt;/h3&gt;
+&lt;cfoutput&gt;
+The time is currently #TimeFormat(Now())#.
+We are in hour #<strong>Hour(Now()</strong>)#, Minute #Minute(Now())#
+and Second #Second(Now())# of the day.
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/funct114.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

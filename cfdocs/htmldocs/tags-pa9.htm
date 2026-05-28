@@ -1,0 +1,106 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>cfcase</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>cfcase</h1>
+<h4></h4>
+<p>Used only inside the <a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a> tag body. Contains code to execute when the expression specified in the <code>cfswitch</code> tag has one or more specific values. </p>
+<h4></h4>
+<p><a  href="tags-p10.htm#wp2459878">Flow-control tags</a></p>
+<h4></h4>
+<pre>&lt;cfcase <br />   value = &quot;value or delimited set of values&quot;<br />   delimiters = &quot;delimiter characters&quot;<br />&gt;
+</pre><h4></h4>
+<p><a  href="tags-a19.htm#wp2664493"><code>cfdefaultcase</code></a><code>, </code><a  href="tags-c10.htm#wp1103819"><code>cfswitch</code></a></p>
+<h4></h4>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Attribute
+</th>
+<th>Req/Opt
+</th>
+<th>Default
+</th>
+<th>Description
+</th>
+</tr>
+<tr valign="top">
+<td><p>value</p>
+</td>
+<td><p>Required</p>
+</td>
+<td><p>&#160;</p>
+</td>
+<td><p>The value or values that the <code>expression</code> attribute of the <code>cfswitch</code> tag must match. To specify multiple matching values, separate the values with the <code>delimiter</code> character. The value or values must be simple constants or constant expressions, not variables.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>delimiter</p>
+</td>
+<td><p>Optional</p>
+</td>
+<td><p>, (comma)</p>
+</td>
+<td><p>Specifies the delimiter character or characters that separate multiple values to match. If you specify multiple delimiter characters, you can use any of them to separate the values to be matched.</p>
+</td>
+</tr>
+</table>
+<h4></h4>
+<p>The contents of the <code>cfcase</code> tag body executes only if the <code>expression</code> attribute of the <code>cfswitch</code> tag evaluates to a value specified by the <code>value</code> attribute. The contents of the <code>cfcase</code> tag body can include HTML and text, and CFML tags, functions, variables, and expressions. You do not have to explicitly break out of the <code>cfcase</code> tag, as you do in some languages.</p>
+<p>One <code>cfcase</code> tag can match multiple <code>expression</code> values. To do this, separate the matching values with the delimiter character, which is the comma by default. For example the following line matches &quot;red&quot;, &quot;blue&quot;, or &quot;green&quot;:</p>
+<pre>&lt;cfcase value=&quot;red,blue,green&quot;&gt;
+</pre><p>You can use the <code>delimiter</code> attribute to specify one or more delimiters to use in place of the comma. For example, the following line matches &quot;cargo, live&quot;, &quot;cargo, liquid&quot;, and &quot;cargo, solid&quot;:</p>
+<pre>&lt;cfcase value=&quot;cargo, live;cargo, liquid-cargo, solid&quot; delimiters=&quot;;-&quot;&gt;
+</pre><h4></h4>
+<pre>&lt;!--- The following example displays a grade based on a 1-10 score.
+      Several of the cfcase tags match more than one score.
+      For simplicity, the example sets the score to 7 ---&gt;
+&lt;cfset score=&quot;7&quot;&gt;
+&lt;cfswitch expression=&quot;#score#&quot;&gt;
+   &lt;cfcase value=&quot;10&quot;&gt;
+      &lt;cfset grade=&quot;A&quot;&gt;
+   &lt;/cfcase&gt;
+   &lt;cfcase value=&quot;9;8&quot; delimiters=&quot;;&quot;&gt;
+      &lt;cfset grade=&quot;B&quot;&gt;
+   &lt;/cfcase&gt;
+   &lt;cfcase value=&quot;7;6&quot; delimiters=&quot;;&quot;&gt;
+      &lt;cfset grade=&quot;C&quot;&gt;
+   &lt;/cfcase&gt;
+   &lt;cfcase value=&quot;5;4;&quot; delimiters=&quot;;&quot;&gt;
+      &lt;cfset grade=&quot;D&quot;&gt;
+   &lt;/cfcase&gt;
+   &lt;cfdefaultcase&gt;
+      &lt;cfset grade=&quot;F&quot;&gt;
+   &lt;/cfdefaultcase&gt;
+&lt;/cfswitch&gt;
+&lt;cfoutput&gt;
+   Your grade is #grade#
+&lt;/cfoutput&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/tags-pa9.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

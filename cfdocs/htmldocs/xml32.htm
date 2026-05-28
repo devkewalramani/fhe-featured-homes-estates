@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Replacing or moving an element</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Replacing or moving an element</h1>
+<p>To replace an element with a new element, use a standard replacement expression. For example, to replace the mydoc.employee.department element with a new element named organization, use either of the following lines:</p>
+<pre>&lt;cfset mydoc.employee.department = XmlElemNew(mydoc, &quot;Organization&quot;)&gt;
+&lt;cfset mydoc.employee.XmlChildren[1] = XmlElemNew(mydoc, &quot;Organization&quot;)&gt;
+</pre><p>To replace an element with a copy of an existing element, use the existing element on the right side of an expression. For example, the following line replaces the phoneNumber element for mydoc.employee.name[2] with the phoneNumber element from mydoc.employee.name[1]:</p>
+<pre>&lt;cfset mydoc.employee.name[2].phoneNumber=mydoc.employee.name[1].phoneNumber&gt;
+</pre><p>This creates a true copy of the name[1].phoneNumber element as name[2].phoneNumber.</p>
+<p>To move an element, you must assign it to its new location, then delete it from its old location. For example, the following lines move the phoneNumber element from mydoc.employee.name[1] to mydoc.employee.name[2]:</p>
+<pre>&lt;cfset mydoc.employee.name[2].phoneNumber=mydoc.employee.name[1].phoneNumber&gt;
+&lt;cfset StructDelete(mydoc.employee.name[1], &quot;phoneNumber&quot;)&gt;
+</pre>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/xml32.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <title>Runtime exception errors</title>
+  <link rel="StyleSheet" href="help.css" type="text/css" />
+<script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/context.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/towwhdir.js"></script>
+  <script type="text/javascript" language="JavaScript1.2" src="wwhdata/common/wwhpagef.js"></script>
+
+  <script type="text/javascript" language="JavaScript1.2">
+   <!--
+    // Set reference to top level help frame
+    //
+    var  WWHFrame = WWHGetWWHFrame("");
+   // -->
+  </script>
+ </head>
+
+ <body onLoad="WWHUpdate();">
+
+<h1>Runtime exception errors</h1>
+<p>If ColdFusion encounters a runtime exception, it does the action for the <i>first</i> matching condition in the following table:</p>
+<table width="100%" border="0" cellpadding="4" cellspacing="1">
+<tr valign="top">
+<th>Condition
+</th>
+<th>Action
+</th>
+</tr>
+<tr valign="top">
+<td><p>The code with the error is inside a <a  href="tags-c18.htm#wp1104557"><code>cftry</code></a> tag and the exception type is specified in a <code>cfcatch</code> tag.</p>
+</td>
+<td><p>Executes the code in the <a  href="tags-a10.htm#wp3395038"><code>cfcatch</code></a> tag.</p>
+<p>If the <code>cftry</code> block does not have a <code>cfcatch</code> tag for this error, tests for an appropriate <a  href="tags-p24.htm#wp2022557"><code>cferror</code></a> handler or site-wide error handler.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>A <code>cferror</code> tag specifies an exception error handler for the exception type.</p>
+</td>
+<td><p>Uses the error page specified by the <code>cferror</code> tag.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>The Administrator Settings Site-wide Error Handler field specifies an error handler page.</p>
+</td>
+<td><p>Uses the custom error page specified by the Administrator setting.</p>
+</td>
+</tr>
+<tr valign="top" bgcolor="#EEEEEE">
+<td><p>A <code>cferror</code> tag specifies a Request error handler.</p>
+</td>
+<td><p>Uses the error page specified by the <code>cferror</code> tag.</p>
+</td>
+</tr>
+<tr valign="top">
+<td><p>The default case.</p>
+</td>
+<td><p> Uses the standard error message format</p>
+</td>
+</tr>
+</table>
+<p>For example, if an exception occurs in CFML code that is not in a <code>cftry</code> block, but a <code>cferror</code> tag specifies a page to handle this error type, ColdFusion uses the specified error page.</p>
+
+<script type="text/javascript" language="JavaScript1.2">
+   <!--
+    document.write(WWHRelatedTopicsDivTag() + WWHPopupDivTag());
+   // -->
+  </script>
+<h4><center><a href="http://livedocs.macromedia.com/coldfusion/6.1/htmldocs/errors13.htm" target="_blank">View comments on LiveDocs</a></center></h4>
+ </body>
+</html>
